@@ -1,0 +1,1698 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIOL2401 CH10 Nervous System Overview | Student Activities</title>
+  <style>
+    :root { --ink:#111111; --paper:#fffaf0; --panel:#fffdf8; --sky:#8ee3ef; --lime:#d8f171; --melon:#ffb997; --rose:#ff8fab; --sand:#f7e8d0; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); font-family:"Trebuchet MS", Verdana, sans-serif; background: radial-gradient(circle at top left, rgba(255,143,171,.16), transparent 28%), linear-gradient(90deg, rgba(17,17,17,.06) 1px, transparent 1px), linear-gradient(rgba(17,17,17,.06) 1px, transparent 1px), var(--paper); background-size:auto, 28px 28px, 28px 28px, auto; }
+    a { color:inherit; text-decoration:none; }
+    .view { display:none; min-height:100vh; } .view.active { display:block; }
+    .hero { min-height:72vh; padding:36px clamp(20px,5vw,72px); display:grid; align-content:center; border-bottom:5px solid var(--ink); background:linear-gradient(135deg,var(--lime) 0 35%,var(--sky) 35% 68%,var(--rose) 68%); }
+    .badge,.pill,.cta,.back-btn,.nav-chip,.pw-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 14px; border:3px solid var(--ink); background:#fff; box-shadow:5px 5px 0 var(--ink); font-weight:900; text-transform:uppercase; cursor:pointer; transition:transform .1s, box-shadow .1s; }
+    .badge:active,.pill:active,.cta:active,.back-btn:active,.nav-chip:active,.pw-btn:active { transform:translate(2px,2px); box-shadow:3px 3px 0 var(--ink); }
+    .back-btn { background:var(--lime); } .cta { background:var(--rose); } .nav-chip { min-width:48px; background:var(--sky); } .pw-btn { background:var(--lime); }
+    h1,h2,h3 { margin:0; line-height:.94; text-transform:uppercase; }
+    .hero h1 { margin-top:24px; max-width:1100px; font-size:clamp(46px,10vw,86px); }
+    .hero-copy { margin-top:20px; max-width:920px; padding:20px; border:4px solid var(--ink); background:rgba(255,255,255,.95); box-shadow:9px 9px 0 var(--ink); font-size:clamp(18px,2.2vw,26px); font-weight:800; }
+    .layout { padding:clamp(18px,4vw,52px); }
+    .intro,.resource-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin-bottom:30px; }
+    .panel,.activity-card,.detail-shell,.detail-block,.lock-card,.resource-card { border:4px solid var(--ink); background:var(--panel); box-shadow:8px 8px 0 var(--ink); }
+    .panel,.resource-card { padding:18px; } .panel h2,.resource-card h3 { margin-bottom:10px; font-size:28px; }
+    .resource-card:nth-child(1) { background:#fff8b8; } .resource-card:nth-child(2) { background:#dffbff; } .resource-card:nth-child(3) { background:#ffe0e8; }
+    .section-title { font-size:clamp(30px,4vw,52px); margin:34px 0 18px; }
+    .activity-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:24px; }
+    .activity-card { padding:20px; transition:transform .16s ease, box-shadow .16s ease; }
+    .activity-card:nth-child(4n+1) { background:#fff8b8; } .activity-card:nth-child(4n+2) { background:#dffbff; } .activity-card:nth-child(4n+3) { background:#ffe0e8; } .activity-card:nth-child(4n) { background:#f8efd7; }
+    .activity-card:hover { transform:translate(-3px,-3px); box-shadow:12px 12px 0 var(--ink); }
+    .card-top,.meta-row,.detail-top { display:flex; flex-wrap:wrap; gap:10px; align-items:center; } .card-top,.detail-top { justify-content:space-between; } .meta-row { justify-content:flex-start; margin:14px 0; }
+    .pill.time { background:var(--sky); } .pill.num { background:var(--melon); } .meta-row .pill { font-size:12px; background:var(--lime); }
+    .activity-card h3 { margin:18px 0 12px; font-size:29px; } .objective { margin:0; padding-left:12px; border-left:8px solid var(--ink); font-weight:900; }
+    .detail-shell { margin:clamp(18px,4vw,38px); padding:clamp(20px,4vw,42px); background:linear-gradient(180deg,rgba(142,227,239,.25),transparent 160px),var(--panel); }
+    .detail-header { margin:26px 0 22px; padding-bottom:18px; border-bottom:4px solid var(--ink); } .detail-header h2 { margin-top:18px; font-size:clamp(34px,5vw,64px); } .detail-lead { max-width:920px; margin-top:14px; font-size:20px; font-weight:700; }
+    .detail-block { padding:20px; overflow-x:auto; } .detail-block h3 { margin:20px 0 14px; font-size:24px; } .detail-block h4,.detail-block h5,.detail-block h6 { margin:18px 0 8px; font-size:20px; text-transform:uppercase; }
+    .detail-block p,.detail-block li,.resource-card p,.panel p { font-size:17px; line-height:1.5; } .detail-block ul,.detail-block ol { margin:10px 0; padding-left:22px; } .detail-block li { margin-bottom:8px; }
+    .detail-block table { width:100%; border-collapse:collapse; background:#fff; margin:20px 0; } .detail-block th,.detail-block td { border:3px solid var(--ink); padding:12px; text-align:left; vertical-align:top; font-size:16px; } .detail-block th { background:var(--sand); font-weight:900; }
+    .detail-block pre { border:3px solid var(--ink); background:#fff; padding:14px; overflow-x:auto; box-shadow:4px 4px 0 var(--ink); } .detail-block code { font-family:"Courier New",monospace; font-weight:800; background:#fff8b8; padding:2px 4px; border:1px solid var(--ink); }
+    .nav-strip { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; } .warning-panel { border:3px solid var(--ink); background:var(--melon); padding:16px; font-weight:700; margin:20px 0; box-shadow:4px 4px 0 var(--ink); }
+    .lock-container { display:flex; justify-content:center; align-items:center; padding:60px 20px; } .lock-card { max-width:450px; width:100%; padding:30px; background:#fff; text-align:center; } .lock-card h3 { font-size:28px; margin-bottom:15px; }
+    .lock-card input { width:100%; padding:12px; border:3px solid var(--ink); font-size:18px; font-weight:bold; text-align:center; margin-bottom:15px; outline:none; box-shadow:4px 4px 0 var(--ink); } .lock-card input:focus { background:var(--sky); } .error-msg { color:#d9383a; font-weight:900; margin-top:10px; display:none; text-transform:uppercase; }
+    footer { margin-top:40px; padding:24px clamp(18px,4vw,52px); border-top:5px solid var(--ink); background:var(--ink); color:#fff; font-weight:800; }
+    @media (max-width:860px) { .detail-shell { margin:0; border-left:0; border-right:0; box-shadow:none; } }
+    @media print { .panel,.activity-card,.detail-shell,.detail-block,.resource-card { box-shadow:none; } }
+  </style>
+</head>
+<body>
+  <section class="view active" id="home">
+    <header class="hero">
+      <span class="badge">BIOL2401 | Chapter 10</span>
+      <h1>Nervous System Overview</h1>
+      <p class="hero-copy">Student and instructor resource site for nervous-system organization, CNS/PNS vocabulary, meninges and CSF, neurons, glia, membrane potentials, action potentials, conduction speed, synapses, summation, neural circuits, and clinical integration.</p>
+      <div class="nav-strip" aria-label="Activity navigation"><a class="nav-chip" href="#activity-1-student">1</a>
+<a class="nav-chip" href="#activity-2-student">2</a>
+<a class="nav-chip" href="#activity-3-student">3</a>
+<a class="nav-chip" href="#activity-4-student">4</a>
+<a class="nav-chip" href="#activity-5-student">5</a>
+<a class="nav-chip" href="#activity-6-student">6</a>
+<a class="nav-chip" href="#activity-7-student">7</a>
+<a class="nav-chip" href="#activity-8-student">8</a>
+<a class="nav-chip" href="#activity-9-student">9</a>
+<a class="nav-chip" href="#activity-10-student">10</a>
+<a class="nav-chip" href="#activity-11-student">11</a>
+<a class="nav-chip" href="#activity-12-student">12</a>
+<a class="nav-chip" href="#activity-13-student">13</a>
+<a class="nav-chip" href="#activity-14-student">14</a>
+<a class="nav-chip" href="#activity-15-student">15</a><a class="nav-chip" href="#instructor-resources">Instructor</a></div>
+    </header>
+    <main class="layout">
+      <section class="intro">
+        <div class="panel"><h2>Session Flow</h2><p>Map nervous-system organization first, then build anatomical vocabulary and protection layers, then sequence neurons, glia, membrane potentials, action potentials, conduction, synapses, summation, and clinical integration.</p></div>
+        <div class="panel"><h2>Materials</h2><p>Blank paper or mini whiteboards Index cards for sequencing and sorting activities Optional colored pencils or markers Optional printed action potential and synapse graph templates Timer</p></div>
+        <div class="panel"><h2>Student Goal</h2><p>Explain how nervous-system structures route information, protect CNS tissue, generate electrical signals, transmit synaptic messages, and adapt through circuits and plasticity.</p></div>
+      </section>
+      <h2 class="section-title">Student Resources Check</h2>
+      <section class="resource-grid"><div class="resource-card"><h3>Student Tasking</h3><p>Each activity view preserves the student-facing description plus any scenario lists, cards, required labels, cases, or prompts that appear before the instructor key.</p></div>
+<div class="resource-card"><h3>Diagram Support</h3><p>Chapter 10 includes student resources for classification trees, pathway maps, nerve cross-sections, meningeal layer stacks, neuron diagrams, membrane maps, action potential graphs, and EPSP/IPSP graphs.</p></div>
+<div class="resource-card"><h3>Practice Materials</h3><p>Blank paper or mini whiteboards Index cards for sequencing and sorting activities Optional colored pencils or markers Optional printed action potential and synapse graph templates Timer</p></div></section>
+      <h2 class="section-title">Instructor Resources Check</h2>
+      <section class="resource-grid"><div class="resource-card"><h3>Instructor Keys</h3><p>Each instructor version is password-gated and preserves the full key, tables, sequences, expected answers, clinical mechanisms, and common corrections.</p></div>
+<div class="resource-card"><h3>Planning Resources</h3><p>A separate locked Instructor Resources route includes Pedagogical Conclusions and Implementation Recommendations from the markdown.</p></div>
+<div class="resource-card"><h3>Facilitation Focus</h3><p>The conversion keeps pacing, group-dynamics guidance, common student difficulties, and materials as instructor planning assets.</p></div></section>
+      <h2 class="section-title">Activities</h2>
+      <section class="activity-grid">
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 1</span>
+            <span class="pill time">8 minutes</span>
+          </div>
+          <h3>Nervous System Functions: Fast Control Map</h3>
+          <p class="objective">H-01-01 - Describe the general functions of the nervous system</p>
+          <p>Students individually list examples of nervous system activity (2 min).</p>
+          <div class="meta-row">
+            <span class="pill">Think-Pair-Share -&gt; Whole Class</span>
+            <span class="pill">Remember, Understand</span>
+          </div>
+          <a class="cta" href="#activity-1-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 2</span>
+            <span class="pill time">12 minutes</span>
+          </div>
+          <h3>CNS/PNS and Afferent/Efferent Sorting Tree</h3>
+          <p class="objective">H-02-01, H-02-02, H-02-04, H-02-05 - Compare CNS/PNS and sensory/motor divisions</p>
+          <p>Groups create a branching classification tree of the nervous system.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Remember, Understand, Apply</span>
+          </div>
+          <a class="cta" href="#activity-2-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 3</span>
+            <span class="pill time">10 minutes</span>
+          </div>
+          <h3>Control System Pathway Challenge</h3>
+          <p class="objective">H-02-03 - Describe the nervous system as a control system</p>
+          <p>Pairs choose one scenario and map it using five required parts: receptor, afferent pathway, control center, efferent pathway, and effector.</p>
+          <div class="meta-row">
+            <span class="pill">Pairs</span>
+            <span class="pill">Understand, Apply, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-3-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 4</span>
+            <span class="pill time">11 minutes</span>
+          </div>
+          <h3>Gray Matter, White Matter, Nucleus, Ganglion, Tract, Nerve</h3>
+          <p class="objective">H-03-01, H-03-03, H-03-04 - Describe gray/white matter and compare nucleus/ganglion and tract/nerve</p>
+          <p>Groups complete a nervous-system vocabulary grid.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Remember, Understand, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-4-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 5</span>
+            <span class="pill time">10 minutes</span>
+          </div>
+          <h3>Typical Nerve Build-a-Cross-Section</h3>
+          <p class="objective">H-03-02 - Describe the structure of a typical nerve</p>
+          <p>Students draw a cross-section of a peripheral nerve and label axons, myelin, Schwann cells, endoneurium, perineurium, epineurium, fascicles, and blood vessels.</p>
+          <div class="meta-row">
+            <span class="pill">Individual -&gt; Pair Check</span>
+            <span class="pill">Remember, Understand, Apply</span>
+          </div>
+          <a class="cta" href="#activity-5-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 6</span>
+            <span class="pill time">13 minutes</span>
+          </div>
+          <h3>CNS Protection Layer Stack</h3>
+          <p class="objective">H-04-01, H-04-02, H-04-03, H-04-06, H-04-07 - Describe CNS protection, meninges, spaces, and CSF functions</p>
+          <p>Groups draw a layer stack from superficial to deep for the brain and spinal cord.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Remember, Understand, Apply</span>
+          </div>
+          <a class="cta" href="#activity-6-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 7</span>
+            <span class="pill time">10 minutes</span>
+          </div>
+          <h3>CSF Flow Sequencing</h3>
+          <p class="objective">H-04-04, H-04-05, H-04-08 - Describe dural sinuses/septa and CSF production, flow, and reabsorption</p>
+          <p>Pairs sequence CSF flow cards from production to reabsorption.</p>
+          <div class="meta-row">
+            <span class="pill">Pairs</span>
+            <span class="pill">Remember, Understand, Apply</span>
+          </div>
+          <a class="cta" href="#activity-7-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 8</span>
+            <span class="pill time">13 minutes</span>
+          </div>
+          <h3>Neuron Structure and Classification</h3>
+          <p class="objective">H-05-01, H-05-02, H-05-03 - Identify neuron parts and compare structural/functional neuron types</p>
+          <p>Groups draw a typical neuron and label dendrites, cell body, nucleus, Nissl bodies, axon hillock, axon, myelin sheath, nodes, axon terminals, and synaptic knobs.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Remember, Understand, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-8-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 9</span>
+            <span class="pill time">14 minutes</span>
+          </div>
+          <h3>Neuroglia Six-Cell Jigsaw</h3>
+          <p class="objective">H-06-01, H-06-02 - Describe neuroglial cells and myelination</p>
+          <p>Expert groups each learn one glial cell: astrocyte, oligodendrocyte, microglial cell, ependymal cell, Schwann cell, or satellite cell.</p>
+          <div class="meta-row">
+            <span class="pill">Jigsaw Small Groups</span>
+            <span class="pill">Remember, Understand, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-9-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 10</span>
+            <span class="pill time">12 minutes</span>
+          </div>
+          <h3>Resting Membrane Potential Ion Channel Map</h3>
+          <p class="objective">H-07-01, H-07-02, H-07-03 - Classify ion channels and explain resting membrane potential</p>
+          <p>Pairs draw a neuron membrane at rest.</p>
+          <div class="meta-row">
+            <span class="pill">Pairs</span>
+            <span class="pill">Understand, Apply</span>
+          </div>
+          <a class="cta" href="#activity-10-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 11</span>
+            <span class="pill time">16 minutes</span>
+          </div>
+          <h3>Action Potential Graph Lab</h3>
+          <p class="objective">H-07-04, H-07-05, H-07-06, H-07-07, H-07-08, H-07-12, H-07-13 - Explain and graph action potentials and refractory periods</p>
+          <p>Groups draw a voltage-versus-time action potential graph.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Understand, Apply, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-11-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 12</span>
+            <span class="pill time">10 minutes</span>
+          </div>
+          <h3>Conduction Speed: Myelin and Diameter Predictions</h3>
+          <p class="objective">H-07-09, H-07-10, H-07-11 - Explain how axon diameter and myelination affect conduction velocity</p>
+          <p>Students rank four axons from slowest to fastest: small unmyelinated, large unmyelinated, small myelinated, large myelinated.</p>
+          <div class="meta-row">
+            <span class="pill">Think-Pair-Share</span>
+            <span class="pill">Apply, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-12-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 13</span>
+            <span class="pill time">15 minutes</span>
+          </div>
+          <h3>Chemical Synapse Sequencing and EPSP/IPSP Graphs</h3>
+          <p class="objective">H-08-01, H-08-03, H-08-04, H-08-06, H-08-10 - Describe chemical synapse structure, transmission, postsynaptic potentials, and termination</p>
+          <p>Groups sequence chemical synapse event cards, then draw one EPSP graph and one IPSP graph.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Understand, Apply, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-13-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 14</span>
+            <span class="pill time">16 minutes</span>
+          </div>
+          <h3>Summation and Neural Circuit Decision Case *(Synthesis Activity 1)*</h3>
+          <p class="objective">H-08-05, H-08-06, H-08-07, H-08-08, H-08-09, H-09-01 - Explain synaptic response types, neurotransmitter effects, summation, and neural circuits</p>
+          <p>Groups analyze a postsynaptic neuron receiving multiple inputs.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Analyze, Evaluate</span>
+          </div>
+          <a class="cta" href="#activity-14-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 15</span>
+            <span class="pill time">18 minutes</span>
+          </div>
+          <h3>Nervous System Overview Clinical Integration *(Synthesis Activity 2)*</h3>
+          <p class="objective">H-02-03, H-05-01, H-06-02, H-07-05, H-07-06, H-07-09, H-08-04, H-09-03 - Integrate nervous system organization, neuron structure, myelin, action potentials, synapses, and plasticity</p>
+          <p>Groups analyze three brief cases.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students) -&gt; Whole Class Discussion</span>
+            <span class="pill">Analyze, Evaluate</span>
+          </div>
+          <a class="cta" href="#activity-15-student">Open Student Activity</a>
+        </article>
+    </section>
+    </main>
+    <footer>BIOL2401 - Human Anatomy &amp; Physiology I | CH10 Nervous System Overview | Student and Instructor Resource Website</footer>
+  </section>
+  <section class="view" id="instructor-resources">
+    <div class="detail-shell">
+      <div class="detail-top"><a class="back-btn" href="#home">&larr; Back to Dashboard</a></div>
+      <div class="detail-header"><span class="badge">Instructor Planning Resources</span><h2>Chapter 10 Facilitation Notes</h2><p class="detail-lead">Locked planning notes preserved from the markdown: pedagogical conclusions, pacing, group management, common student difficulties, and materials.</p></div>
+      <div class="instructor-gate" id="gate-container-resources"><div class="lock-container"><div class="lock-card"><h3>Instructor Resources Locked</h3><p>Enter the master password to view planning resources.</p><input type="password" id="pw-input-resources" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 'resources')"><button class="pw-btn" onclick="verifyAccess('resources')">Unlock Resources</button><p class="error-msg" id="error-resources">Incorrect Password. Please try again.</p></div></div></div>
+      <div class="detail-block instructor-resource" id="content-container-resources" style="display:none;"><h3>Pedagogical and Implementation Resources</h3><h2>Pedagogical Conclusions</h2>
+<p>These 15 activities build nervous-system overview literacy through four progressive phases:</p>
+<ol>
+<li><p><strong>System organization</strong> (Activities 1-4): Students map functions, divisions, control pathways, and core CNS/PNS terminology.</p>
+</li>
+<li><p><strong>Anatomical support and protection</strong> (Activities 5-7): Students build peripheral nerve structure, meninges/spaces, and CSF flow.</p>
+</li>
+<li><p><strong>Cells and signaling</strong> (Activities 8-13): Students identify neuron structures, compare neuroglia, explain resting membrane potential, graph action potentials, predict conduction speed, and sequence synaptic transmission.</p>
+</li>
+<li><p><strong>Integration and clinical reasoning</strong> (Activities 14-15): Students apply summation, neurotransmitter effects, neural circuits, myelination, ion channels, and plasticity to decision-making and clinical cases.</p>
+</li>
+</ol>
+<p>Activity formats avoid repetition: think-pair-share (Activities 1, 12), branching maps (Activity 2), pathway analysis (Activity 3), vocabulary grids (Activity 4), diagrams (Activities 5, 6, 8, 10, 11), sequencing (Activities 7 and 13), jigsaw (Activity 9), prediction tasks (Activity 12), and synthesis cases (Activities 14-15).</p>
+<h2>Implementation Recommendations</h2>
+<h3>Timing and Pacing</h3>
+<ul>
+<li>Activities 1-4 (~41 min) establish organization and vocabulary.</li>
+<li>Activities 5-7 (~33 min) cover nerve structure, CNS protection, and CSF.</li>
+<li>Activities 8-13 (~80 min) cover neurons, glia, membrane potentials, action potentials, conduction, and synapses.</li>
+<li>Activities 14-15 (~34 min) work best as synthesis/review after students have completed signaling activities.</li>
+</ul>
+<h3>Managing Group Dynamics</h3>
+<ul>
+<li>For diagrams, require arrows showing signal direction; nervous-system errors often come from direction confusion.</li>
+<li>For action potential graphs, ask students to label both channel state and ion movement.</li>
+<li>For synapse sequencing, have groups physically arrange event cards before writing the final answer.</li>
+<li>For clinical cases, require mechanism before naming a disorder or toxin.</li>
+</ul>
+<h3>Common Student Difficulties</h3>
+<ul>
+<li><strong>Afferent vs. efferent:</strong> Use &quot;afferent arrives&quot; and &quot;efferent exits.&quot;</li>
+<li><strong>CNS vs. PNS terms:</strong> Nucleus/ganglion and tract/nerve differ mainly by location.</li>
+<li><strong>Meningeal spaces:</strong> The subarachnoid space contains CSF; the cranial epidural and subdural spaces are potential spaces.</li>
+<li><strong>Resting membrane potential:</strong> The sodium-potassium pump maintains gradients, but K+ leak channels are central to the resting voltage.</li>
+<li><strong>Graded vs. action potentials:</strong> Graded potentials can summate and fade; action potentials are all-or-none and propagate.</li>
+<li><strong>Myelin:</strong> Myelin does not make the signal &quot;stronger&quot;; it makes conduction faster and more efficient.</li>
+<li><strong>EPSP/IPSP:</strong> Excitatory means closer to threshold; inhibitory means farther from threshold or less likely to fire.</li>
+</ul>
+<h3>Materials Needed</h3>
+<ul>
+<li>Blank paper or mini whiteboards</li>
+<li>Index cards for sequencing and sorting activities</li>
+<li>Optional colored pencils or markers</li>
+<li>Optional printed action potential and synapse graph templates</li>
+<li>Timer</li>
+</ul>
+</div>
+    </div>
+  </section>
+  <div id="views-root">
+      <section class="view" id="activity-1-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-1-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 1</span>
+            <h2>Nervous System Functions: Fast Control Map</h2>
+            <p class="detail-lead">Use pathway direction, CNS/PNS vocabulary, cell structure, ion movement, and synaptic logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> H-01-01 - Describe the general functions of the nervous system</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand</p>
+            <p><strong>Format:</strong> Think-Pair-Share -&gt; Whole Class</p>
+            <p><strong>Duration:</strong> 8 minutes</p>
+            <p><strong>Task Description:</strong> Students individually list examples of nervous system activity (2 min). Pairs sort examples into three major functions: sensory input, integration, and motor output (3 min). Whole class builds a master map linking each function to an everyday example (3 min).</p>
+            
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Sort examples into sensory input, integration, and motor output, then tie each to homeostasis.</div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-1-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-1-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 1 | Instructor Key</span>
+            <h2>Nervous System Functions: Fast Control Map</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting student reasoning, diagrams, sequences, and clinical mechanisms.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-1">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view instructor-only resources.</p>
+                <input type="password" id="pw-input-1" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 1)">
+                <button class="pw-btn" onclick="verifyAccess(1)">Unlock Key</button>
+                <p class="error-msg" id="error-1">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-1" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table>
+<thead>
+<tr>
+  <th>Function</th>
+  <th>Meaning</th>
+  <th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Sensory input</strong></td>
+  <td>Receptors detect internal or external change</td>
+  <td>Skin detects heat; stretch receptors detect blood pressure</td>
+</tr>
+<tr>
+  <td><strong>Integration</strong></td>
+  <td>CNS processes information and makes decisions</td>
+  <td>Brain interprets pain; spinal cord coordinates reflex</td>
+</tr>
+<tr>
+  <td><strong>Motor output</strong></td>
+  <td>Effectors respond</td>
+  <td>Skeletal muscle contracts; glands secrete; smooth muscle changes diameter</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key Concept:</strong>
+The nervous system maintains homeostasis by rapidly detecting change, interpreting information, and activating muscles or glands.</p>
+<hr />
+
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-2-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-2-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 2</span>
+            <h2>CNS/PNS and Afferent/Efferent Sorting Tree</h2>
+            <p class="detail-lead">Use pathway direction, CNS/PNS vocabulary, cell structure, ion movement, and synaptic logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> H-02-01, H-02-02, H-02-04, H-02-05 - Compare CNS/PNS and sensory/motor divisions</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Apply</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 12 minutes</p>
+            <p><strong>Task Description:</strong> Groups create a branching classification tree of the nervous system. Required branches: CNS, PNS, sensory/afferent, motor/efferent, somatic sensory, visceral sensory, somatic motor, autonomic motor, sympathetic, parasympathetic, enteric. Groups add one structure and one function example to each major branch.</p>
+            
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Keep structure divisions separate from signal-direction divisions; afferent arrives, efferent exits.</div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-2-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-2-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 2 | Instructor Key</span>
+            <h2>CNS/PNS and Afferent/Efferent Sorting Tree</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting student reasoning, diagrams, sequences, and clinical mechanisms.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-2">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view instructor-only resources.</p>
+                <input type="password" id="pw-input-2" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 2)">
+                <button class="pw-btn" onclick="verifyAccess(2)">Unlock Key</button>
+                <p class="error-msg" id="error-2">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-2" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Organization:</strong></p>
+<ul>
+<li><strong>CNS:</strong> Brain and spinal cord; integration and command center</li>
+<li><strong>PNS:</strong> Cranial nerves, spinal nerves, ganglia, receptors; communication lines outside CNS</li>
+<li><strong>Sensory/afferent division:</strong> Carries information toward CNS<ul>
+<li><strong>Somatic sensory:</strong> Skin, skeletal muscles, joints, special senses</li>
+<li><strong>Visceral sensory:</strong> Organs, blood vessels, internal chemical/stretch/pain information</li>
+</ul>
+</li>
+<li><strong>Motor/efferent division:</strong> Carries commands away from CNS<ul>
+<li><strong>Somatic motor:</strong> Voluntary control of skeletal muscle</li>
+<li><strong>Autonomic motor:</strong> Involuntary control of smooth muscle, cardiac muscle, glands<ul>
+<li>Sympathetic, parasympathetic, enteric divisions</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p><strong>Memory Cue:</strong>
+Afferent arrives; efferent exits.</p>
+<hr />
+
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-3-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-3-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 3</span>
+            <h2>Control System Pathway Challenge</h2>
+            <p class="detail-lead">Use pathway direction, CNS/PNS vocabulary, cell structure, ion movement, and synaptic logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> H-02-03 - Describe the nervous system as a control system</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Apply, Analyze</p>
+            <p><strong>Format:</strong> Pairs</p>
+            <p><strong>Duration:</strong> 10 minutes</p>
+            <p><strong>Task Description:</strong> Pairs choose one scenario and map it using five required parts: receptor, afferent pathway, control center, efferent pathway, and effector. Scenarios: touching a hot pan, standing up quickly, seeing a ball coming toward your face, bladder stretch, or shivering in a cold room.</p>
+            
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Map every response as receptor, afferent pathway, control center, efferent pathway, and effector.</div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-3-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-3-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 3 | Instructor Key</span>
+            <h2>Control System Pathway Challenge</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting student reasoning, diagrams, sequences, and clinical mechanisms.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-3">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view instructor-only resources.</p>
+                <input type="password" id="pw-input-3" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 3)">
+                <button class="pw-btn" onclick="verifyAccess(3)">Unlock Key</button>
+                <p class="error-msg" id="error-3">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-3" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table>
+<thead>
+<tr>
+  <th>Control System Part</th>
+  <th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Receptor</strong></td>
+  <td>Pain/temperature receptors in skin</td>
+</tr>
+<tr>
+  <td><strong>Afferent pathway</strong></td>
+  <td>Sensory neuron carries signal into spinal cord</td>
+</tr>
+<tr>
+  <td><strong>Control center</strong></td>
+  <td>Spinal cord reflex circuit; brain becomes aware</td>
+</tr>
+<tr>
+  <td><strong>Efferent pathway</strong></td>
+  <td>Somatic motor neuron exits spinal cord</td>
+</tr>
+<tr>
+  <td><strong>Effector</strong></td>
+  <td>Skeletal muscles withdraw hand</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key Concept:</strong>
+Some responses are spinal reflexes that occur before conscious awareness; the brain still receives sensory information for perception and learning.</p>
+<hr />
+
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-4-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-4-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 4</span>
+            <h2>Gray Matter, White Matter, Nucleus, Ganglion, Tract, Nerve</h2>
+            <p class="detail-lead">Use pathway direction, CNS/PNS vocabulary, cell structure, ion movement, and synaptic logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> H-03-01, H-03-03, H-03-04 - Describe gray/white matter and compare nucleus/ganglion and tract/nerve</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Analyze</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 11 minutes</p>
+            <p><strong>Task Description:</strong> Groups complete a nervous-system vocabulary grid. They must define each term, identify whether it is CNS or PNS, and give a structural example. Then groups answer: &quot;Why are tract and nerve not interchangeable terms?&quot;</p>
+            
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Use location as the anchor: nucleus/tract in CNS; ganglion/nerve in PNS.</div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-4-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-4-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 4 | Instructor Key</span>
+            <h2>Gray Matter, White Matter, Nucleus, Ganglion, Tract, Nerve</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting student reasoning, diagrams, sequences, and clinical mechanisms.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-4">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view instructor-only resources.</p>
+                <input type="password" id="pw-input-4" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 4)">
+                <button class="pw-btn" onclick="verifyAccess(4)">Unlock Key</button>
+                <p class="error-msg" id="error-4">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-4" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table>
+<thead>
+<tr>
+  <th>Term</th>
+  <th>CNS or PNS?</th>
+  <th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Gray matter</strong></td>
+  <td>CNS</td>
+  <td>Neuron cell bodies, dendrites, synapses, unmyelinated axons, glia</td>
+</tr>
+<tr>
+  <td><strong>White matter</strong></td>
+  <td>CNS</td>
+  <td>Mostly myelinated axons organized into tracts</td>
+</tr>
+<tr>
+  <td><strong>Nucleus</strong></td>
+  <td>CNS</td>
+  <td>Cluster of neuron cell bodies in CNS</td>
+</tr>
+<tr>
+  <td><strong>Ganglion</strong></td>
+  <td>PNS</td>
+  <td>Cluster of neuron cell bodies in PNS</td>
+</tr>
+<tr>
+  <td><strong>Tract</strong></td>
+  <td>CNS</td>
+  <td>Bundle of axons in CNS</td>
+</tr>
+<tr>
+  <td><strong>Nerve</strong></td>
+  <td>PNS</td>
+  <td>Bundle of axons in PNS with connective tissue wrappings</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer to Prompt:</strong>
+A tract and a nerve are both axon bundles, but a tract is in the CNS and a nerve is in the PNS.</p>
+<hr />
+
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-5-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-5-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 5</span>
+            <h2>Typical Nerve Build-a-Cross-Section</h2>
+            <p class="detail-lead">Use pathway direction, CNS/PNS vocabulary, cell structure, ion movement, and synaptic logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> H-03-02 - Describe the structure of a typical nerve</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Apply</p>
+            <p><strong>Format:</strong> Individual -&gt; Pair Check</p>
+            <p><strong>Duration:</strong> 10 minutes</p>
+            <p><strong>Task Description:</strong> Students draw a cross-section of a peripheral nerve and label axons, myelin, Schwann cells, endoneurium, perineurium, epineurium, fascicles, and blood vessels. Pairs check whether each connective tissue layer surrounds the correct structure.</p>
+            
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Use location as the anchor: nucleus/tract in CNS; ganglion/nerve in PNS.</div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-5-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-5-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 5 | Instructor Key</span>
+            <h2>Typical Nerve Build-a-Cross-Section</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting student reasoning, diagrams, sequences, and clinical mechanisms.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-5">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view instructor-only resources.</p>
+                <input type="password" id="pw-input-5" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 5)">
+                <button class="pw-btn" onclick="verifyAccess(5)">Unlock Key</button>
+                <p class="error-msg" id="error-5">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-5" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table>
+<thead>
+<tr>
+  <th>Structure</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Axon</strong></td>
+  <td>Neuronal process carrying signals</td>
+</tr>
+<tr>
+  <td><strong>Schwann cell/myelin</strong></td>
+  <td>PNS glial cell that may wrap axons with myelin</td>
+</tr>
+<tr>
+  <td><strong>Endoneurium</strong></td>
+  <td>Connective tissue around individual axons</td>
+</tr>
+<tr>
+  <td><strong>Perineurium</strong></td>
+  <td>Connective tissue around a fascicle</td>
+</tr>
+<tr>
+  <td><strong>Epineurium</strong></td>
+  <td>Connective tissue around the entire nerve</td>
+</tr>
+<tr>
+  <td><strong>Fascicle</strong></td>
+  <td>Bundle of axons within a nerve</td>
+</tr>
+<tr>
+  <td><strong>Blood vessels</strong></td>
+  <td>Supply nerve tissues</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key Concept:</strong>
+Peripheral nerves can contain sensory axons, motor axons, autonomic axons, glia, blood vessels, and connective tissue.</p>
+<hr />
+
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-6-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-6-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 6</span>
+            <h2>CNS Protection Layer Stack</h2>
+            <p class="detail-lead">Use pathway direction, CNS/PNS vocabulary, cell structure, ion movement, and synaptic logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> H-04-01, H-04-02, H-04-03, H-04-06, H-04-07 - Describe CNS protection, meninges, spaces, and CSF functions</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Apply</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 13 minutes</p>
+            <p><strong>Task Description:</strong> Groups draw a layer stack from superficial to deep for the brain and spinal cord. Required labels: bone, epidural space, dura mater, subdural space, arachnoid mater, subarachnoid space, pia mater, CNS tissue, and CSF. Groups mark which spaces are real/possible and which contains CSF.</p>
+            
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Build layers superficial-to-deep and clearly mark which space contains CSF.</div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-6-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-6-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 6 | Instructor Key</span>
+            <h2>CNS Protection Layer Stack</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting student reasoning, diagrams, sequences, and clinical mechanisms.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-6">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view instructor-only resources.</p>
+                <input type="password" id="pw-input-6" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 6)">
+                <button class="pw-btn" onclick="verifyAccess(6)">Unlock Key</button>
+                <p class="error-msg" id="error-6">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-6" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Brain protection, superficial to deep:</strong>
+Skull -&gt; dura mater -&gt; subdural space (potential) -&gt; arachnoid mater -&gt; subarachnoid space with CSF -&gt; pia mater -&gt; brain.</p>
+<p><strong>Spinal cord protection, superficial to deep:</strong>
+Vertebra -&gt; epidural space with fat/venous plexus -&gt; dura mater -&gt; subdural space (potential) -&gt; arachnoid mater -&gt; subarachnoid space with CSF -&gt; pia mater -&gt; spinal cord.</p>
+<p><strong>CSF functions:</strong></p>
+<ul>
+<li>Buoyancy and support for brain</li>
+<li>Shock absorption</li>
+<li>Chemical stability</li>
+<li>Transport of nutrients, wastes, and signaling molecules</li>
+</ul>
+<p><strong>Brain vs. spinal dura:</strong>
+Brain dura has periosteal and meningeal layers; spinal dura is separated from vertebrae by a real epidural space.</p>
+<hr />
+
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-7-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-7-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 7</span>
+            <h2>CSF Flow Sequencing</h2>
+            <p class="detail-lead">Use pathway direction, CNS/PNS vocabulary, cell structure, ion movement, and synaptic logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> H-04-04, H-04-05, H-04-08 - Describe dural sinuses/septa and CSF production, flow, and reabsorption</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Apply</p>
+            <p><strong>Format:</strong> Pairs</p>
+            <p><strong>Duration:</strong> 10 minutes</p>
+            <p><strong>Task Description:</strong> Pairs sequence CSF flow cards from production to reabsorption. Then they add where dural venous sinuses fit into the pathway and identify one function of cranial dural septa.</p>
+            
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Build layers superficial-to-deep and clearly mark which space contains CSF.</div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-7-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-7-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 7 | Instructor Key</span>
+            <h2>CSF Flow Sequencing</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting student reasoning, diagrams, sequences, and clinical mechanisms.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-7">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view instructor-only resources.</p>
+                <input type="password" id="pw-input-7" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 7)">
+                <button class="pw-btn" onclick="verifyAccess(7)">Unlock Key</button>
+                <p class="error-msg" id="error-7">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-7" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>CSF flow sequence:</strong></p>
+<ol>
+<li>Choroid plexus produces CSF in ventricles</li>
+<li>Lateral ventricles</li>
+<li>Interventricular foramina</li>
+<li>Third ventricle</li>
+<li>Cerebral aqueduct</li>
+<li>Fourth ventricle</li>
+<li>Median and lateral apertures</li>
+<li>Subarachnoid space around brain and spinal cord</li>
+<li>Arachnoid villi/granulations</li>
+<li>Dural venous sinuses</li>
+<li>Venous blood</li>
+</ol>
+<p><strong>Dural venous sinuses:</strong>
+Channels between dural layers that drain venous blood from the brain and receive CSF from arachnoid granulations.</p>
+<p><strong>Cranial dural septa:</strong>
+Extensions of meningeal dura that partition and stabilize the brain, such as falx cerebri and tentorium cerebelli.</p>
+<hr />
+
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-8-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-8-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 8</span>
+            <h2>Neuron Structure and Classification</h2>
+            <p class="detail-lead">Use pathway direction, CNS/PNS vocabulary, cell structure, ion movement, and synaptic logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> H-05-01, H-05-02, H-05-03 - Identify neuron parts and compare structural/functional neuron types</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Analyze</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 13 minutes</p>
+            <p><strong>Task Description:</strong> Groups draw a typical neuron and label dendrites, cell body, nucleus, Nissl bodies, axon hillock, axon, myelin sheath, nodes, axon terminals, and synaptic knobs. Then groups classify neuron examples by structural type and functional type.</p>
+            
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Separate input regions, trigger zone, conducting axon, and neurotransmitter output regions.</div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-8-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-8-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 8 | Instructor Key</span>
+            <h2>Neuron Structure and Classification</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting student reasoning, diagrams, sequences, and clinical mechanisms.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-8">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view instructor-only resources.</p>
+                <input type="password" id="pw-input-8" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 8)">
+                <button class="pw-btn" onclick="verifyAccess(8)">Unlock Key</button>
+                <p class="error-msg" id="error-8">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-8" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Neuron parts:</strong></p>
+<ul>
+<li><strong>Dendrites:</strong> Receive input</li>
+<li><strong>Cell body/soma:</strong> Metabolic center; contains nucleus and Nissl bodies</li>
+<li><strong>Axon hillock:</strong> Trigger zone where action potentials often begin</li>
+<li><strong>Axon:</strong> Transmits output away from soma</li>
+<li><strong>Myelin sheath:</strong> Increases conduction speed</li>
+<li><strong>Nodes of Ranvier:</strong> Gaps in myelin where saltatory conduction occurs</li>
+<li><strong>Axon terminals:</strong> Release neurotransmitter</li>
+</ul>
+<p><strong>Structural types:</strong></p>
+<table>
+<thead>
+<tr>
+  <th>Type</th>
+  <th>Structure</th>
+  <th>Common Location/Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Multipolar</strong></td>
+  <td>Many dendrites, one axon</td>
+  <td>Most motor neurons and interneurons</td>
+</tr>
+<tr>
+  <td><strong>Bipolar</strong></td>
+  <td>One dendrite, one axon</td>
+  <td>Special senses, such as retina and olfactory epithelium</td>
+</tr>
+<tr>
+  <td><strong>Unipolar/pseudounipolar</strong></td>
+  <td>Single process splits into peripheral and central branches</td>
+  <td>Most sensory neurons in dorsal root ganglia</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Functional types:</strong></p>
+<ul>
+<li><strong>Sensory/afferent:</strong> Carry input toward CNS</li>
+<li><strong>Interneurons:</strong> Integrate within CNS</li>
+<li><strong>Motor/efferent:</strong> Carry output to effectors</li>
+</ul>
+<hr />
+
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-9-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-9-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 9</span>
+            <h2>Neuroglia Six-Cell Jigsaw</h2>
+            <p class="detail-lead">Use pathway direction, CNS/PNS vocabulary, cell structure, ion movement, and synaptic logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> H-06-01, H-06-02 - Describe neuroglial cells and myelination</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Analyze</p>
+            <p><strong>Format:</strong> Jigsaw Small Groups</p>
+            <p><strong>Duration:</strong> 14 minutes</p>
+            <p><strong>Task Description:</strong> Expert groups each learn one glial cell: astrocyte, oligodendrocyte, microglial cell, ependymal cell, Schwann cell, or satellite cell. Students then return to mixed groups and teach location, structure clue, and function. Each mixed group answers: &quot;How is myelination different in CNS and PNS?&quot;</p>
+            
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Compare CNS versus PNS glia and distinguish oligodendrocyte from Schwann-cell myelination.</div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-9-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-9-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 9 | Instructor Key</span>
+            <h2>Neuroglia Six-Cell Jigsaw</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting student reasoning, diagrams, sequences, and clinical mechanisms.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-9">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view instructor-only resources.</p>
+                <input type="password" id="pw-input-9" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 9)">
+                <button class="pw-btn" onclick="verifyAccess(9)">Unlock Key</button>
+                <p class="error-msg" id="error-9">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-9" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table>
+<thead>
+<tr>
+  <th>Glial Cell</th>
+  <th>Location</th>
+  <th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Astrocyte</strong></td>
+  <td>CNS</td>
+  <td>Supports neurons, regulates extracellular environment, contributes to blood-brain barrier, repairs/scars</td>
+</tr>
+<tr>
+  <td><strong>Oligodendrocyte</strong></td>
+  <td>CNS</td>
+  <td>Myelinates multiple CNS axons</td>
+</tr>
+<tr>
+  <td><strong>Microglial cell</strong></td>
+  <td>CNS</td>
+  <td>Immune defense and phagocytosis</td>
+</tr>
+<tr>
+  <td><strong>Ependymal cell</strong></td>
+  <td>CNS ventricles/central canal</td>
+  <td>Lines cavities; helps produce/circulate CSF</td>
+</tr>
+<tr>
+  <td><strong>Schwann cell</strong></td>
+  <td>PNS</td>
+  <td>Myelinates one axon segment; supports regeneration</td>
+</tr>
+<tr>
+  <td><strong>Satellite cell</strong></td>
+  <td>PNS ganglia</td>
+  <td>Supports neuron cell bodies</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Myelination comparison:</strong>
+Oligodendrocytes can myelinate portions of multiple axons in the CNS. Schwann cells myelinate one segment of one axon in the PNS. Myelin increases conduction speed and enables saltatory conduction.</p>
+<hr />
+
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-10-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-10-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 10</span>
+            <h2>Resting Membrane Potential Ion Channel Map</h2>
+            <p class="detail-lead">Use pathway direction, CNS/PNS vocabulary, cell structure, ion movement, and synaptic logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> H-07-01, H-07-02, H-07-03 - Classify ion channels and explain resting membrane potential</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Apply</p>
+            <p><strong>Format:</strong> Pairs</p>
+            <p><strong>Duration:</strong> 12 minutes</p>
+            <p><strong>Task Description:</strong> Pairs draw a neuron membrane at rest. They label intracellular/extracellular sodium and potassium concentrations, potassium leak channels, sodium leak channels, sodium-potassium ATPase, negatively charged intracellular proteins, and resting membrane potential. Then they classify channel types and locations.</p>
+            
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Explain gradients, K+ leak, intracellular anions, and the Na+/K+ ATPase as separate contributors.</div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-10-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-10-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 10 | Instructor Key</span>
+            <h2>Resting Membrane Potential Ion Channel Map</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting student reasoning, diagrams, sequences, and clinical mechanisms.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-10">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view instructor-only resources.</p>
+                <input type="password" id="pw-input-10" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 10)">
+                <button class="pw-btn" onclick="verifyAccess(10)">Unlock Key</button>
+                <p class="error-msg" id="error-10">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-10" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Resting membrane potential basics:</strong></p>
+<ul>
+<li>Typical neuron RMP is about -70 mV</li>
+<li>More sodium outside; more potassium inside</li>
+<li>Potassium leak channels allow K+ to leave more easily than Na+ enters</li>
+<li>Large intracellular anions contribute to negativity inside</li>
+<li>Sodium-potassium ATPase moves 3 Na+ out and 2 K+ in, maintaining gradients</li>
+</ul>
+<p><strong>Channel types:</strong></p>
+<table>
+<thead>
+<tr>
+  <th>Channel Type</th>
+  <th>Opens In Response To</th>
+  <th>Typical Location/Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Leak/passive</strong></td>
+  <td>Usually open</td>
+  <td>Resting membrane potential</td>
+</tr>
+<tr>
+  <td><strong>Voltage-gated</strong></td>
+  <td>Membrane voltage change</td>
+  <td>Axon hillock and axon; action potentials</td>
+</tr>
+<tr>
+  <td><strong>Ligand-gated</strong></td>
+  <td>Chemical binding</td>
+  <td>Dendrites/cell body; synapses</td>
+</tr>
+<tr>
+  <td><strong>Mechanically gated</strong></td>
+  <td>Physical deformation</td>
+  <td>Sensory receptors</td>
+</tr>
+</tbody>
+</table>
+<hr />
+
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-11-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-11-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 11</span>
+            <h2>Action Potential Graph Lab</h2>
+            <p class="detail-lead">Use pathway direction, CNS/PNS vocabulary, cell structure, ion movement, and synaptic logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> H-07-04, H-07-05, H-07-06, H-07-07, H-07-08, H-07-12, H-07-13 - Explain and graph action potentials and refractory periods</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Apply, Analyze</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 16 minutes</p>
+            <p><strong>Task Description:</strong> Groups draw a voltage-versus-time action potential graph. They label resting potential, threshold, depolarization, repolarization, hyperpolarization, voltage-gated Na+ channels, voltage-gated K+ channels, Na+ movement, K+ movement, absolute refractory period, and relative refractory period. Then they compare action potentials to graded potentials.</p>
+            
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Label channel states, Na+ movement, K+ movement, refractory periods, and graph phase names.</div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-11-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-11-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 11 | Instructor Key</span>
+            <h2>Action Potential Graph Lab</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting student reasoning, diagrams, sequences, and clinical mechanisms.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-11">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view instructor-only resources.</p>
+                <input type="password" id="pw-input-11" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 11)">
+                <button class="pw-btn" onclick="verifyAccess(11)">Unlock Key</button>
+                <p class="error-msg" id="error-11">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-11" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table>
+<thead>
+<tr>
+  <th>Phase/Concept</th>
+  <th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Threshold</strong></td>
+  <td>Voltage at which enough voltage-gated Na+ channels open to trigger AP</td>
+</tr>
+<tr>
+  <td><strong>Depolarization</strong></td>
+  <td>Na+ enters; membrane potential becomes more positive</td>
+</tr>
+<tr>
+  <td><strong>Repolarization</strong></td>
+  <td>Na+ channels inactivate; K+ exits; membrane becomes more negative</td>
+</tr>
+<tr>
+  <td><strong>Hyperpolarization</strong></td>
+  <td>K+ channels close slowly; membrane briefly becomes more negative than rest</td>
+</tr>
+<tr>
+  <td><strong>Absolute refractory period</strong></td>
+  <td>No second AP possible because voltage-gated Na+ channels are open/inactivated</td>
+</tr>
+<tr>
+  <td><strong>Relative refractory period</strong></td>
+  <td>Stronger stimulus needed because membrane is hyperpolarized</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Graded vs. action potentials:</strong></p>
+<table>
+<thead>
+<tr>
+  <th>Feature</th>
+  <th>Graded Potential</th>
+  <th>Action Potential</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Location</strong></td>
+  <td>Dendrites/cell body</td>
+  <td>Axon hillock/axon</td>
+</tr>
+<tr>
+  <td><strong>Size</strong></td>
+  <td>Variable</td>
+  <td>All-or-none</td>
+</tr>
+<tr>
+  <td><strong>Distance</strong></td>
+  <td>Decreases with distance</td>
+  <td>Propagates without decrement</td>
+</tr>
+<tr>
+  <td><strong>Channels</strong></td>
+  <td>Often ligand/mechanical channels</td>
+  <td>Voltage-gated Na+ and K+ channels</td>
+</tr>
+<tr>
+  <td><strong>Can summate?</strong></td>
+  <td>Yes</td>
+  <td>No, due to refractory periods</td>
+</tr>
+</tbody>
+</table>
+<hr />
+
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-12-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-12-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 12</span>
+            <h2>Conduction Speed: Myelin and Diameter Predictions</h2>
+            <p class="detail-lead">Use pathway direction, CNS/PNS vocabulary, cell structure, ion movement, and synaptic logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> H-07-09, H-07-10, H-07-11 - Explain how axon diameter and myelination affect conduction velocity</p>
+            <p><strong>Bloom's Level(s):</strong> Apply, Analyze</p>
+            <p><strong>Format:</strong> Think-Pair-Share</p>
+            <p><strong>Duration:</strong> 10 minutes</p>
+            <p><strong>Task Description:</strong> Students rank four axons from slowest to fastest: small unmyelinated, large unmyelinated, small myelinated, large myelinated. Pairs justify rankings using resistance, myelin, nodes, and saltatory conduction.</p>
+            
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Rank by both axon diameter and myelination; explain saltatory conduction at nodes of Ranvier.</div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-12-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-12-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 12 | Instructor Key</span>
+            <h2>Conduction Speed: Myelin and Diameter Predictions</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting student reasoning, diagrams, sequences, and clinical mechanisms.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-12">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view instructor-only resources.</p>
+                <input type="password" id="pw-input-12" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 12)">
+                <button class="pw-btn" onclick="verifyAccess(12)">Unlock Key</button>
+                <p class="error-msg" id="error-12">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-12" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>General ranking, slowest to fastest:</strong>
+Small unmyelinated -&gt; large unmyelinated -&gt; small myelinated -&gt; large myelinated.</p>
+<p><strong>Why diameter matters:</strong>
+Larger axons have less internal resistance, so current spreads faster.</p>
+<p><strong>Why myelin matters:</strong>
+Myelin insulates axons, reduces current leakage, and allows action potentials to be regenerated mainly at nodes of Ranvier.</p>
+<p><strong>Saltatory conduction:</strong>
+In myelinated axons, the action potential appears to jump from node to node, greatly increasing conduction speed.</p>
+<hr />
+
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-13-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-13-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 13</span>
+            <h2>Chemical Synapse Sequencing and EPSP/IPSP Graphs</h2>
+            <p class="detail-lead">Use pathway direction, CNS/PNS vocabulary, cell structure, ion movement, and synaptic logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> H-08-01, H-08-03, H-08-04, H-08-06, H-08-10 - Describe chemical synapse structure, transmission, postsynaptic potentials, and termination</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Apply, Analyze</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 15 minutes</p>
+            <p><strong>Task Description:</strong> Groups sequence chemical synapse event cards, then draw one EPSP graph and one IPSP graph. Groups identify three ways neurotransmitter activity can end.</p>
+            
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Sequence calcium entry, vesicle fusion, receptor binding, EPSP/IPSP, and termination mechanisms.</div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-13-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-13-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 13 | Instructor Key</span>
+            <h2>Chemical Synapse Sequencing and EPSP/IPSP Graphs</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting student reasoning, diagrams, sequences, and clinical mechanisms.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-13">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view instructor-only resources.</p>
+                <input type="password" id="pw-input-13" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 13)">
+                <button class="pw-btn" onclick="verifyAccess(13)">Unlock Key</button>
+                <p class="error-msg" id="error-13">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-13" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Chemical synapse sequence:</strong></p>
+<ol>
+<li>Action potential reaches axon terminal</li>
+<li>Voltage-gated calcium channels open</li>
+<li>Calcium enters presynaptic terminal</li>
+<li>Synaptic vesicles fuse with membrane</li>
+<li>Neurotransmitter is released into synaptic cleft</li>
+<li>Neurotransmitter binds postsynaptic receptors</li>
+<li>Ion channels or second-messenger pathways change postsynaptic activity</li>
+<li>EPSP or IPSP occurs</li>
+<li>Neurotransmitter effect ends by reuptake, enzymatic breakdown, or diffusion</li>
+</ol>
+<p><strong>EPSP vs. IPSP:</strong></p>
+<ul>
+<li><strong>EPSP:</strong> Depolarizes postsynaptic membrane; brings it closer to threshold</li>
+<li><strong>IPSP:</strong> Hyperpolarizes or stabilizes postsynaptic membrane; moves it farther from threshold</li>
+</ul>
+<p><strong>Termination mechanisms:</strong></p>
+<ul>
+<li>Reuptake into presynaptic cell or glia</li>
+<li>Enzymatic breakdown in synaptic cleft</li>
+<li>Diffusion away from synapse</li>
+</ul>
+<hr />
+
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-14-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-14-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 14</span>
+            <h2>Summation and Neural Circuit Decision Case *(Synthesis Activity 1)*</h2>
+            <p class="detail-lead">Use pathway direction, CNS/PNS vocabulary, cell structure, ion movement, and synaptic logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> H-08-05, H-08-06, H-08-07, H-08-08, H-08-09, H-09-01 - Explain synaptic response types, neurotransmitter effects, summation, and neural circuits</p>
+            <p><strong>Bloom's Level(s):</strong> Analyze, Evaluate</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 16 minutes</p>
+            <p><strong>Task Description:</strong> Groups analyze a postsynaptic neuron receiving multiple inputs. Input A is excitatory and fires repeatedly. Input B is excitatory and fires at the same time as A. Input C is inhibitory and fires near the axon hillock. Groups predict whether the postsynaptic neuron reaches threshold under different combinations and explain temporal summation, spatial summation, and inhibition.</p>
+            
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Compare temporal summation, spatial summation, inhibition near the axon hillock, and receptor-specific effects.</div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-14-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-14-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 14 | Instructor Key</span>
+            <h2>Summation and Neural Circuit Decision Case *(Synthesis Activity 1)*</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting student reasoning, diagrams, sequences, and clinical mechanisms.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-14">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view instructor-only resources.</p>
+                <input type="password" id="pw-input-14" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 14)">
+                <button class="pw-btn" onclick="verifyAccess(14)">Unlock Key</button>
+                <p class="error-msg" id="error-14">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-14" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Temporal summation:</strong>
+Repeated signals from the same presynaptic neuron arrive close together in time, adding their effects.</p>
+<p><strong>Spatial summation:</strong>
+Signals from multiple presynaptic neurons arrive at the same postsynaptic neuron and combine.</p>
+<p><strong>Inhibitory influence:</strong>
+An IPSP near the axon hillock can strongly reduce the likelihood of reaching threshold because the axon hillock is the trigger zone.</p>
+<p><strong>Neurotransmitter principles:</strong></p>
+<ul>
+<li>Glutamate is a common excitatory neurotransmitter in the CNS.</li>
+<li>GABA is a common inhibitory neurotransmitter in the CNS.</li>
+<li>A single neurotransmitter can have different effects depending on the receptor type on the postsynaptic cell.</li>
+<li>Ionotropic receptors tend to produce fast responses; metabotropic receptors tend to produce slower, longer-lasting responses.</li>
+</ul>
+<p><strong>Neural circuit:</strong>
+A neural circuit is a functional group of interconnected neurons that processes information to produce a specific output.</p>
+<hr />
+
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-15-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-15-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 15</span>
+            <h2>Nervous System Overview Clinical Integration *(Synthesis Activity 2)*</h2>
+            <p class="detail-lead">Use pathway direction, CNS/PNS vocabulary, cell structure, ion movement, and synaptic logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> H-02-03, H-05-01, H-06-02, H-07-05, H-07-06, H-07-09, H-08-04, H-09-03 - Integrate nervous system organization, neuron structure, myelin, action potentials, synapses, and plasticity</p>
+            <p><strong>Bloom's Level(s):</strong> Analyze, Evaluate</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students) -&gt; Whole Class Discussion</p>
+            <p><strong>Duration:</strong> 18 minutes</p>
+            <p><strong>Task Description:</strong> Groups analyze three brief cases. For each, they identify the most relevant nervous system structure/process, predict functional consequences, and explain the mechanism. Groups share one case during debrief.
+
+**Cases:**
+
+**Case 1:** A demyelinating disorder damages oligodendrocytes in the CNS. The patient develops slowed movement, sensory changes, and fatigue.
+
+**Case 2:** A toxin blocks voltage-gated sodium channels in sensory neurons. The affected region becomes numb and cannot transmit pain signals normally.
+
+**Case 3:** A student practices a piano passage every day for weeks and becomes faster and more accurate.</p>
+            
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Identify the disrupted structure/process first, then predict functional consequences and mechanism.</div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-15-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-15-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 15 | Instructor Key</span>
+            <h2>Nervous System Overview Clinical Integration *(Synthesis Activity 2)*</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting student reasoning, diagrams, sequences, and clinical mechanisms.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-15">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view instructor-only resources.</p>
+                <input type="password" id="pw-input-15" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 15)">
+                <button class="pw-btn" onclick="verifyAccess(15)">Unlock Key</button>
+                <p class="error-msg" id="error-15">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-15" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Case 1: CNS demyelination</strong></p>
+<ul>
+<li><strong>Relevant structure/process:</strong> Oligodendrocytes, CNS myelin, saltatory conduction</li>
+<li><strong>Mechanism:</strong> Myelin loss increases current leakage and slows or blocks action potential conduction</li>
+<li><strong>Consequences:</strong> Motor and sensory signaling become slower or unreliable; symptoms depend on CNS location</li>
+</ul>
+<p><strong>Case 2: Sodium channel blockade</strong></p>
+<ul>
+<li><strong>Relevant structure/process:</strong> Voltage-gated Na+ channels and action potential depolarization</li>
+<li><strong>Mechanism:</strong> If Na+ channels cannot open, neurons cannot generate/propagate action potentials normally</li>
+<li><strong>Consequences:</strong> Sensory information does not reach CNS effectively; numbness or loss of pain signaling occurs</li>
+</ul>
+<p><strong>Case 3: Practice and plasticity</strong></p>
+<ul>
+<li><strong>Relevant structure/process:</strong> Neural circuits and neural plasticity</li>
+<li><strong>Mechanism:</strong> Repeated activation can strengthen synaptic connections and improve circuit efficiency</li>
+<li><strong>Consequences:</strong> Motor performance becomes faster, more coordinated, and more accurate</li>
+</ul>
+<p><strong>Integration Point:</strong>
+Normal nervous system function requires organized pathways, intact neurons and glia, ion gradients, functional voltage-gated channels, efficient synapses, and adaptable neural circuits.</p>
+
+          </div>
+        </div>
+      </section>
+    </div>
+  <script>
+    const activityIds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
+    const gateIds = activityIds.concat(['resources']);
+    function isUnlocked() { return localStorage.getItem('instructor_unlocked') === 'true'; }
+    function verifyAccess(id) {
+      const inputVal = document.getElementById(`pw-input-${id}`).value;
+      if (inputVal.toLowerCase() === 'hypothalamus') { localStorage.setItem('instructor_unlocked','true'); unlockAllGates(); }
+      else { const errorEl=document.getElementById(`error-${id}`); if(errorEl) errorEl.style.display='block'; }
+    }
+    function checkPasswordOnEnter(event,id) { if(event.key==='Enter') verifyAccess(id); }
+    function unlockAllGates() { gateIds.forEach(id=>{ const gate=document.getElementById(`gate-container-${id}`); const content=document.getElementById(`content-container-${id}`); if(gate&&content){ gate.style.display='none'; content.style.display='block'; } }); }
+    function handleGateVisibilityOnRoute() {
+      if (isUnlocked()) { unlockAllGates(); } else { gateIds.forEach(id=>{ const gate=document.getElementById(`gate-container-${id}`); const content=document.getElementById(`content-container-${id}`); if(gate&&content){ gate.style.display='block'; content.style.display='none'; const errorEl=document.getElementById(`error-${id}`); if(errorEl) errorEl.style.display='none'; const inputEl=document.getElementById(`pw-input-${id}`); if(inputEl) inputEl.value=''; } }); }
+    }
+    const views = Array.from(document.querySelectorAll('.view'));
+    function showViewFromHash() {
+      const hash = window.location.hash || '#home';
+      const target = document.querySelector(hash);
+      views.forEach(view=>view.classList.remove('active'));
+      if(target && target.classList.contains('view')) { target.classList.add('active'); if(hash.includes('instructor') || hash.includes('resources')) handleGateVisibilityOnRoute(); }
+      else { document.getElementById('home').classList.add('active'); }
+      window.scrollTo({top:0, behavior:'auto'});
+    }
+    window.addEventListener('hashchange', showViewFromHash);
+    window.addEventListener('DOMContentLoaded', showViewFromHash);
+  </script>
+</body>
+</html>

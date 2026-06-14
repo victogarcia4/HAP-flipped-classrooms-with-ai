@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIOL 2402 CH16 Lymphatic System and Immunity | Student Activities</title>
+  <style>
+    :root {
+      --ink: #111111;
+      --paper: #fffaf0;
+      --panel: #fffdf8;
+      --sky: #8ee3ef;
+      --lime: #d8f171;
+      --melon: #ffb997;
+      --rose: #ff8fab;
+      --sand: #f7e8d0;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 143, 171, 0.16), transparent 28%),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        var(--paper);
+      background-size: auto, 28px 28px, 28px 28px, auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .view {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .hero {
+      min-height: 72vh;
+      padding: 36px clamp(20px, 5vw, 72px);
+      display: grid;
+      align-content: center;
+      border-bottom: 5px solid var(--ink);
+      background: linear-gradient(135deg, var(--lime) 0 35%, var(--sky) 35% 68%, var(--rose) 68%);
+    }
+
+    .badge,
+    .pill,
+    .cta,
+    .back-btn,
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      box-shadow: 5px 5px 0 var(--ink);
+      font-weight: 900;
+      text-transform: uppercase;
+      font-family: monospace;
+    }
+
+    .back-btn { background: var(--lime); cursor: pointer; }
+    .cta { background: var(--rose); cursor: pointer; }
+    .nav-chip { min-width: 48px; background: var(--sky); cursor: pointer; }
+    .nav-chip:hover, .back-btn:hover, .cta:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 0.94;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin-top: 24px;
+      max-width: 980px;
+      font-size: clamp(40px, 8vw, 84px);
+    }
+
+    .hero-copy {
+      margin-top: 20px;
+      max-width: 780px;
+      padding: 20px;
+      border: 4px solid var(--ink);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 9px 9px 0 var(--ink);
+      font-size: clamp(16px, 2vw, 22px);
+      font-weight: 800;
+    }
+
+    .layout {
+      padding: clamp(18px, 4vw, 52px);
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .panel,
+    .activity-card,
+    .detail-shell,
+    .detail-block {
+      border: 4px solid var(--ink);
+      background: var(--panel);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .panel { padding: 18px; }
+    .panel h2 {
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .activity-card {
+      padding: 20px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .activity-card:nth-child(4n+1) { background: #fff8b8; }
+    .activity-card:nth-child(4n+2) { background: #dffbff; }
+    .activity-card:nth-child(4n+3) { background: #ffe0e8; }
+    .activity-card:nth-child(4n) { background: #f8efd7; }
+    
+    .activity-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 12px 12px 0 var(--ink);
+    }
+
+    .card-top,
+    .meta-row,
+    .detail-top,
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .card-top,
+    .detail-top {
+      justify-content: space-between;
+    }
+
+    .meta-row {
+      justify-content: flex-start;
+      margin: 14px 0;
+    }
+
+    .pill.time { background: var(--sky); }
+    .pill.num { background: var(--melon); }
+    .meta-row .pill {
+      font-size: 12px;
+      background: var(--lime);
+    }
+
+    .activity-card h3 {
+      margin: 18px 0 12px;
+      font-size: 24px;
+      word-wrap: break-word;
+    }
+
+    .objective {
+      margin: 0;
+      padding-left: 12px;
+      border-left: 8px solid var(--ink);
+      font-weight: 900;
+      font-family: monospace;
+      font-size: 13px;
+    }
+
+    .detail-shell {
+      margin: clamp(18px, 4vw, 38px);
+      padding: clamp(20px, 4vw, 42px);
+      background:
+        linear-gradient(180deg, rgba(142, 227, 239, 0.25), transparent 160px),
+        var(--panel);
+    }
+
+    .detail-header {
+      margin: 26px 0 22px;
+      padding-bottom: 18px;
+      border-bottom: 4px solid var(--ink);
+    }
+
+    .detail-header h2 {
+      margin-top: 18px;
+      font-size: clamp(30px, 5vw, 54px);
+    }
+
+    .detail-lead {
+      max-width: 920px;
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .detail-block {
+      padding: 24px;
+      background: #ffffff;
+    }
+
+    .detail-block h3 {
+      margin-bottom: 14px;
+      font-size: 24px;
+    }
+
+    .detail-block p,
+    .detail-block li {
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .detail-block ul,
+    .detail-block ol {
+      margin: 12px 0;
+      padding-left: 22px;
+    }
+
+    .detail-block table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      margin: 20px 0;
+    }
+
+    .detail-block th,
+    .detail-block td {
+      border: 3px solid var(--ink);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 16px;
+    }
+
+    .detail-block th { background: var(--sand); font-weight: 900; }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .notebook-container {
+      margin-top: 24px;
+    }
+
+    .notebook-container textarea {
+      width: 100%;
+      height: 150px;
+      border: 3px solid var(--ink);
+      padding: 12px;
+      font-family: monospace;
+      font-size: 14px;
+      background: #ffffff;
+      box-shadow: 5px 5px 0 var(--ink);
+      resize: vertical;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(17,17,17,0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: var(--panel);
+      border: 4px solid var(--ink);
+      box-shadow: 9px 9px 0 var(--ink);
+      padding: 30px;
+      width: 100%;
+      max-width: 480px;
+      transform: scale(0.9);
+      transition: transform 0.2s ease;
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-card h2 {
+      margin-bottom: 15px;
+      font-size: 26px;
+    }
+
+    .modal-card p {
+      font-size: 15px;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .modal-card input {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      margin-bottom: 10px;
+      font-family: inherit;
+    }
+
+    .modal-card .error-msg {
+      color: #df2020;
+      font-weight: 900;
+      margin-bottom: 15px;
+      display: none;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 24px clamp(18px, 4vw, 52px);
+      border-top: 5px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .focus-box {
+      border: 3px solid var(--ink);
+      background: var(--melon);
+      padding: 16px;
+      margin-top: 20px;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .focus-box strong {
+      display: block;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      font-size: 14px;
+      font-family: monospace;
+    }
+
+    @media (max-width: 860px) {
+      .detail-shell {
+        margin: 0;
+        border-left: 0;
+        border-right: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media print {
+      .panel,
+      .activity-card,
+      .detail-shell,
+      .detail-block {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="view active" id="home">
+    <header class="hero">
+      <span class="badge">BIOL 2402 | Chapter 16</span>
+      <h1>Lymphatic System and Immunity</h1>
+      <p class="hero-copy">Student flipped classroom workbook analyzing lymph circulation, lymphoid organs, innate defense barriers, inflammatory signaling, adaptive MHC presentation pathways, cell-mediated cytotoxicity, and antibody mechanics.</p>
+      <div class="nav-strip" id="home-nav" aria-label="Activity navigation"></div>
+    </header>
+
+    <main class="layout">
+      <section class="intro">
+        <div class="panel">
+          <h2>Session Flow</h2>
+          <p>Trace lymphatic circulation and fluid dynamics, map innate barrier defenses, analyze antigen presentation via MHC proteins, and evaluate humoral and cell-mediated adaptive responses.</p>
+        </div>
+        <div class="panel">
+          <h2>Materials</h2>
+          <p>Blank paper sheets, index cards for immune cells and antibody mapping, scenario pathways, and timing tools.</p>
+        </div>
+        <div class="panel">
+          <h2>Student Goal</h2>
+          <p>Differentiate lymphatic flow from blood circulation, isolate primary and secondary lymphatic structures, and map the coordination of innate, humoral, and cellular immune paths.</p>
+        </div>
+      </section>
+
+      <section class="activity-grid" id="activity-grid"></section>
+    </main>
+
+    <footer>BIOL 2402 - Human Anatomy &amp; Physiology II | CH16 Lymphatic System and Immunity | Student Version</footer>
+  </section>
+
+  <!-- Container for dynamically rendered views -->
+  <div id="views-root"></div>
+
+  <!-- Instructor Key Password Modal -->
+  <div class="modal-overlay" id="password-modal">
+    <div class="modal-card">
+      <h2>🔐 Instructor Keys Locked</h2>
+      <p>Enter the master clinical keyword (the neural brain region coordinating systemic homeostatic output) to reveal solutions.</p>
+      <input type="password" id="gate-password-input" placeholder="Enter keyword here..." onkeydown="handlePasswordKeydown(event)">
+      <div class="error-msg" id="password-error">Incorrect keyword! Hint: hypothalamus.</div>
+      <div class="modal-actions">
+        <button class="back-btn" onclick="closePasswordModal()">Cancel</button>
+        <button class="cta" onclick="verifyInstructorCode()">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const activities = [
+      {
+        id: 1,
+        duration: "8 minutes",
+        title: "Lymphatic System Function Map",
+        objective: "L-01-01 - Describe the major functions of the lymphatic system",
+        blooms: "Remember, Understand",
+        format: "Think-Pair-Share -> Whole Class",
+        cardSummary: "Students list real-world fluid balance and immunological needs, sorting them into fluid return, lipid transport, and surveillance matrices.",
+        studentLead: "Students individually list situations where the body needs lymphatic support, sort them into core physiological categories, and help build a class map.",
+        studentDescription: "Students individually list situations where the body needs lymphatic support (2 min). Pairs sort examples into endocrine/vascular-like categories: fluid balance, lipid absorption, immune surveillance, and immune response (4 min). Whole class builds a master function map linking each category to anatomical structures (2 min).",
+        studentFocus: "Recognize that the lymphatic system continuously bridges fluid mechanics with critical systemic immune surveillance.",
+        instructorLead: "Instructor reference key mapping primary physiological domains of the lymphatic system to specific structural units and outcomes.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Function</th><th>Meaning & Mechanism</th><th>Representative Example</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Fluid balance</strong></td><td>Returns excess interstitial fluid and filtered proteins to the venous blood circulation</td><td>Prevents systemic edema; recycles 2-4 liters of tissue filtrate daily</td></tr>
+              <tr><td><strong>Lipid absorption</strong></td><td>Specialized lymphatic capillaries (lacteals) absorb dietary lipids in the small intestine</td><td>Chyle transport through lymphatic trunks to the thoracic duct</td></tr>
+              <tr><td><strong>Immune surveillance</strong></td><td>Lymph node and mucosal tissues monitor lymph and tissue environments for structural threats</td><td>Pathogen detection and phagocytosis within regional nodes</td></tr>
+              <tr><td><strong>Immune response</strong></td><td>Antigen-presenting cells (APCs) activate specific lymphocytes to initiate cellular/humoral responses</td><td>Clonal expansion of B and T lymphocytes inside germinal centers</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 2,
+        duration: "11 minutes",
+        title: "Fluid Compartments and Lymph Formation",
+        objective: "L-02-01, L-02-04 - Compare and contrast whole blood, plasma, interstitial fluid, and lymph; describe mechanisms of lymph formation",
+        blooms: "Understand, Apply",
+        format: "Pairs",
+        cardSummary: "Pairs draw microcapillary loops to model how high filtration pressures push plasma water out into tissue spaces, creating lymph.",
+        studentLead: "Pairs sketch a capillary bed to illustrate pressure-driven fluid filtration and the subsequent entry of interstitial fluid into lymphatic capillaries.",
+        studentDescription: "Pairs draw a capillary bed and adjacent lymphatic capillary. They label plasma, filtrate/interstitial fluid, lymph, plasma proteins, and the one-way minivalve endothelial junctions. They write a summary explaining how capillary filtration and lymphatic uptake are hydrostatically connected.",
+        studentFocus: "Remember: Lymph does not have a central pump; its formation depends directly on capillary filtration pressure gradients.",
+        instructorLead: "Instructor comparative key detailing structural differences between extracellular fluid compartments and uptake mechanics.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Fluid Type</th><th>Primary Anatomical Location</th><th>Key Solute & Protein Profile</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Whole Blood</strong></td><td>Inside cardiovascular heart chambers and blood vessels</td><td>Contains plasma, water, dissolved gases, erythrocytes, leukocytes, and platelets</td></tr>
+              <tr><td><strong>Plasma</strong></td><td>Liquid extracellular matrix of blood inside cardiovascular vessels</td><td>High concentration of proteins (e.g., Albumin) that do not easily cross capillary membranes</td></tr>
+              <tr><td><strong>Interstitial Fluid</strong></td><td>Extracellular fluid filling spaces between tissue cells</td><td>Very low protein content; high in waste metabolites and oxygen/nutrient gradients</td></tr>
+              <tr><td><strong>Lymph</strong></td><td>Within the lymphatic capillaries, vessels, trunks, and ducts</td><td>Identical to interstitial fluid; contains absorbed fats (MALT/lacteals) and scanning lymphocytes</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Uptake Mechanics:</strong> High interstitial fluid pressure pushes against the overlapping endothelial cells of lymphatic capillaries, swinging the one-way minivalves open. Fluid enters the lumen. As interior pressure rises, the minivalves swing shut, preventing backflow.</p>
+        `
+      },
+      {
+        id: 3,
+        duration: "13 minutes",
+        title: "Lymphatic Vessel Pathway Challenge",
+        objective: "L-02-02, L-02-03, L-02-04 - Compare lymphatic and blood vessels; describe path and mechanisms of lymph circulation",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups map a drop of lymph from distal tissue spaces through trunks and ducts to its final entry in the subclavian veins.",
+        studentLead: "Groups trace the systemic pathway of lymph circulation and contrast lymphatic structural properties with those of the cardiovascular system.",
+        studentDescription: "Groups build a flowchart tracking lymph from tissue capillaries to the right lymphatic or thoracic duct. They compare lymphatic vessels with blood veins and identify four distinct physiological mechanisms that move lymph without a cardiac pump.",
+        studentFocus: "Consider how blockage of the thoracic duct or a major trunk would affect systemic interstitial fluid levels.",
+        instructorLead: "Instructor guide for the lymphatic circuit pathway, venous junctions, and passive transport mechanisms.",
+        instructorContent: `
+          <p><strong>Unidirectional Circulation Pathway:</strong></p>
+          <p>Lymphatic Capillaries &rarr; Afferent Lymphatic Vessels &rarr; Lymph Nodes (filtering) &rarr; Efferent Lymphatic Vessels &rarr; Lymphatic Trunks &rarr; Lymphatic Ducts &rarr; Subclavian Venous Junctions.</p>
+          <p><strong>Vascular Drainage Termini:</strong></p>
+          <ul>
+            <li><strong>Right Lymphatic Duct:</strong> Drains the upper right quadrant of the body (right head, neck, thorax, and arm) into the right subclavian vein.</li>
+            <li><strong>Thoracic Duct:</strong> Drains the rest of the body (entire lower half, left side of head, thorax, and left arm) into the left subclavian vein.</li>
+          </ul>
+          <p><strong>Passive Return Forces:</strong> 1) Skeletal muscle pump, 2) Respiratory pump (thoracic pressure drop), 3) Rhythmic smooth muscle contractions in lymphatic trunks, and 4) One-way semilunar valves preventing retrograde drift.</p>
+        `
+      },
+      {
+        id: 4,
+        duration: "18 minutes",
+        title: "Lymphatic Tissue and Organ Stations",
+        objective: "L-03-01, L-03-02, L-03-03 - Describe lymphatic tissues, nodules, MALT, tonsils, lymph nodes, thymus, and spleen",
+        blooms: "Remember, Understand, Analyze",
+        format: "Rotating Stations",
+        cardSummary: "Groups rotate through lymphoid stations to contrast the spleen's blood filtration with the lymph node's lymph filtration.",
+        studentLead: "Rotate through five collaborative stations to compare structural differences and functional specializations of lymphoid tissues and organs.",
+        studentDescription: "Set up five stations: 1) Lymphatic Tissue/Nodules, 2) MALT & Tonsils, 3) Lymph Nodes, 4) Thymus, and 5) Spleen. Groups rotate, filling a matrix of cellular populations, tissue frameworks (reticular fibers), and distinct functions for each site.",
+        studentFocus: "Always distinguish primary lymphoid organs (T/B cell maturation) from secondary organs (site of antigen activation).",
+        instructorLead: "Instructor reference key outlining cellular niches, structural setups, and functional assignments of organs.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Lymphoid Organ/Tissue</th><th>Primary Cells Present</th><th>Unique Structural Anatomy</th><th>Primary Homeostatic Function</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Lymph Nodes</strong></td><td>T cells, B cells, Macrophages, Dendritic cells</td><td>Afferent/efferent vessels, trabeculae, cortex (germinal centers), and inner medulla</td><td>Filters lymph; removes pathogens; mounts specific immune defenses</td></tr>
+              <tr><td><strong>Spleen</strong></td><td>Lymphocytes, Macrophages, Erythrocytes</td><td>Red pulp (RBC graveyard), White pulp (lymphoid islands around central arteries)</td><td>Filters blood; breaks down senescent RBCs; stores iron/platelets</td></tr>
+              <tr><td><strong>Thymus</strong></td><td>T Lymphocyte precursors, epithelial reticular cells</td><td>Lobules with cortex/medulla; lacks follicles; blood-thymus barrier in cortex</td><td>Primary site of T cell maturation, positive selection, and self-tolerance testing</td></tr>
+              <tr><td><strong>Tonsils / MALT</strong></td><td>B cells, T cells, Macrophages</td><td>Invaginated crypts (tonsils); unencapsulated mucosal patches (peyer's patches)</td><td>Capture and present pathogens entering digestive and respiratory pathways</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 5,
+        duration: "12 minutes",
+        title: "Innate vs. Adaptive Immunity Sort",
+        objective: "L-04-01 through L-04-04 - Compare and contrast innate and adaptive defenses, define immunity, and explain cooperation",
+        blooms: "Remember, Understand, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups sort defense cards to isolate immediate nonspecific defenses from slower, highly specific antibody or cell-mediated memory loops.",
+        studentLead: "Analyze and sort immune cards to contrast innate (nonspecific) defenses with adaptive (specific) memory-driven responses.",
+        studentDescription: "Groups sort immune system defense cards into Innate, Adaptive, or Bridge/Cooperation categories. They evaluate parameters including response speed, antigenic specificity, immunological memory, and primary leukocyte players.",
+        studentFocus: "Look closely at how antigen-presenting cells act as a vital communication bridge between both defense systems.",
+        instructorLead: "Instructor breakdown of innate vs. adaptive branches and their functional synergy.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>System Parameter</th><th>Innate Immunity (Nonspecific)</th><th>Adaptive Immunity (Specific)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Response Velocity</strong></td><td>Immediate (seconds to hours); ready to act</td><td>Delayed (days); requires clonal selection/expansion</td></tr>
+              <tr><td><strong>Specificity Limit</strong></td><td>Broadly recognizes conserved molecular patterns (PAMPs)</td><td>Highly specific; targets unique amino acid sequences</td></tr>
+              <tr><td><strong>Immunological Memory</strong></td><td>None; response intensity is identical across exposures</td><td>Present; secondary response is faster and stronger</td></tr>
+              <tr><td><strong>Primary Cells</strong></td><td>Neutrophils, Macrophages, NK cells, Dendritic cells</td><td>B lymphocytes, Plasma cells, CD4+ and CD8+ T cells</td></tr>
+            </tbody>
+          </table>
+          <p><strong>System Synergy:</strong> Innate phagocytes (Dendritic cells/Macrophages) engulf pathogens, digest them, and present antigen fragments on MHC receptors to activate naive T cells of the adaptive branch.</p>
+        `
+      },
+      {
+        id: 6,
+        duration: "12 minutes",
+        title: "Surface Barriers and Innate Vocabulary Match",
+        objective: "L-05-01, L-05-02, L-05-06 - Describe surface barriers and define diapedesis, chemotaxis, opsonization, MAC, and pattern-recognition receptors",
+        blooms: "Remember, Understand, Apply",
+        format: "Pairs",
+        cardSummary: "Pairs align physical barrier mechanisms (acid mantle, lysozymes) with active cellular infiltration actions.",
+        studentLead: "Match mechanical, chemical, and biological surface barriers with cellular and chemical defense terms.",
+        studentDescription: "Pairs match barrier cards and vocabulary terms to functional examples. They define the precise roles of skin physical blockades, stomach acid, normal microflora, and active processes like opsonization and the assembly of the membrane attack complex.",
+        studentFocus: "Remember: Opsonization makes a pathogen 'tasty' by coating its surface with handle-like proteins for phagocytes.",
+        instructorLead: "Instructor terminology key and physiological definitions for physical barriers and chemical defense processes.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Defense Term</th><th>Physiological Definition</th><th>Functional Mechanism or Example</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Surface Barriers</strong></td><td>Physical and chemical outer blocks to pathogen entry</td><td>Skin keratin layers, low vaginal pH, acid mantle, lysozyme in tears</td></tr>
+              <tr><td><strong>Diapedesis</strong></td><td>Squeezing of phagocytes through capillary walls into tissues</td><td>Leukocytes roll, adhere (integrins), and migrate into inflamed tissues</td></tr>
+              <tr><td><strong>Chemotaxis</strong></td><td>Directional cell migration driven by chemical concentration gradients</td><td>Phagocytes follow chemokine or complement (C5a) trails to injury sites</td></tr>
+              <tr><td><strong>Opsonization</strong></td><td>Target coating to facilitate and enhance phagocytosis</td><td>Complement proteins (C3b) or antibodies bind pathogen surfaces</td></tr>
+              <tr><td><strong>Membrane Attack Complex (MAC)</strong></td><td>Assembly of complement proteins to form a lethal transmembrane pore</td><td>C5b-C9 organize a ring structure, causing target cell osmotic lysis</td></tr>
+              <tr><td><strong>PRRs (Pattern-Recognition)</strong></td><td>Receptors recognizing broad microbial molecules (PAMPs)</td><td>Toll-like receptors (TLRs) on macrophages bind bacterial endotoxins</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 7,
+        duration: "14 minutes",
+        title: "Phagocytosis, NK Cells, Complement, and Interferon Flow",
+        objective: "L-05-03, L-05-04, L-05-05 - Describe phagocytosis, NK cells, complement, and interferon",
+        blooms: "Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups diagram intracellular destruction in phagocytes, perforin release by NK cells, and the cascade pathways of complement.",
+        studentLead: "Construct step-by-step pathways illustrating phagocytosis, NK cell cellular attack, complement activation, and interferon antiviral warnings.",
+        studentDescription: "Groups map three physiological pathways: 1) Phagocytosis steps (adherence to exocytosis), 2) Natural Killer cell recognition of missing MHC-I resulting in cell apoptosis, and 3) Three pathways of Complement activation (classical, lectin, alternative). They add Interferon actions on healthy neighboring cells.",
+        studentFocus: "Understand how Interferons act as local paracrine signals: they cannot save the infected cell, but they shield neighbors from viral replication.",
+        instructorLead: "Instructor pathway key for cellular defense pathways and chemical defense cascades.",
+        instructorContent: `
+          <p><strong>1. Phagocytosis Sequence:</strong></p>
+          <ol>
+            <li><strong>Chemotaxis & Adherence:</strong> Phagocyte binds pathogen (assisted by opsonins).</li>
+            <li><strong>Ingestion:</strong> Pseudopods wrap pathogen, forming a membrane-bound vesicle called a <strong>phagosome</strong>.</li>
+            <li><strong>Phagolysosome Formation:</strong> Phagosome fuses with an enzyme-filled lysosome.</li>
+            <li><strong>Digestion:</strong> Lysozyme, proteases, and toxic oxygen radicals (respiratory burst) destroy the pathogen.</li>
+            <li><strong>Exocytosis:</strong> Residual indigestible debris is discharged from the cell.</li>
+          </ol>
+          <p><strong>2. Natural Killer (NK) Cells:</strong> Scan host cells. If a cell lacks MHC Class I (due to viral takeover or cancer), NK cells bind and release <em>perforins</em> (create pores) and <em>granzymes</em> (enter pores to trigger apoptosis).</p>
+          <p><strong>3. Complement Cascade Convergence:</strong> Three triggers (Classical via antibodies, Lectin, or Alternative via direct microbial binding) converge on <strong>Factor C3</strong>. This results in: 1) C3a (promotes inflammation), 2) C3b (opsonization), and 3) C5b-C9 assembly into the Membrane Attack Complex (MAC) for direct cell lysis.</p>
+        `
+      },
+      {
+        id: 8,
+        duration: "16 minutes",
+        title: "Inflammation and Fever Case Map",
+        objective: "L-05-07 through L-05-12 - Explain inflammation initiation, cells/chemicals, signs, benefits, fever mechanisms, and benefits",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups analyze a deep skin puncture wound, mapping vasodilation and hyperthermia back to tissue prostaglandins and systemic pyrogens.",
+        studentLead: "Model the cellular and chemical cascade of tissue inflammation and map the systemic pyrogenic pathway of fever.",
+        studentDescription: "Groups analyze a skin puncture scenario. They trace inflammatory mediator release, localized vascular changes, leukocyte recruitment (margination to phagocytosis), and match these events to the four cardinal signs. They then diagram how pyrogens alter the hypothalamic thermostat to cause fever.",
+        studentFocus: "Every cardinal sign of inflammation has a logical physiological cause related to blood flow and vessel permeability.",
+        instructorLead: "Instructor evaluation key for inflammatory tissue microenvironments and fever generation pathways.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Cardinal Sign</th><th>Local Physiological Cause</th><th>Homeostatic Benefit</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Redness (Rubor)</strong></td><td>Arteriolar vasodilation; driven by local histamine, heparin, and prostaglandins</td><td>Increases local blood delivery, bringing defensive cells and oxygen to damaged tissue</td></tr>
+              <tr><td><strong>Heat (Calor)</strong></td><td>Increased delivery of warm core blood to the superficial tissue injury site</td><td>Accelerates local metabolic and enzymatic repair reactions</td></tr>
+              <tr><td><strong>Swelling (Tumor)</strong></td><td>Increased capillary permeability allows plasma filtrate (exudate) to enter interstitial spaces</td><td>Delivers clotting factors, dilutes toxins, and pushes fluid into lymphatics for scanning</td></tr>
+              <tr><td><strong>Pain (Dolor)</strong></td><td>Nociceptors stimulated by physical swelling pressure, bradykinin, and prostaglandins</td><td>Signals conscious awareness, encouraging immobilization and protection of the injured tissue</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Systemic Fever Axis:</strong> Macrophages release cytokines (pyrogens like IL-1 or TNF-alpha) &rarr; trigger PGE2 synthesis in the hypothalamus &rarr; raises the thermoregulatory set point &rarr; shivering and vasoconstriction raise core body temperature to inhibit bacterial replication and accelerate tissue repair.</p>
+        `
+      },
+      {
+        id: 9,
+        duration: "15 minutes",
+        title: "Antigens, MHC, and APC Pathway",
+        objective: "L-07-01 through L-07-07 - Define antigen, self-antigen, MHC, Class I/II MHC, and describe antigen presentation",
+        blooms: "Remember, Understand, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups construct comparative grids mapping antigen processing inside nucleated somatic cells versus professional APC phagosomes.",
+        studentLead: "Analyze how major histocompatibility complex (MHC) proteins process and display endogenous and exogenous antigens to activate lymphocytes.",
+        studentDescription: "Groups build an antigen presentation comparison table for MHC Class I and MHC Class II. They define complete antigens, haptens, and antigenic determinants (epitopes), and list three examples of professional Antigen-Presenting Cells (APCs).",
+        studentFocus: "MHC Class I displays what is happening INSIDE a cell; MHC Class II displays what the cell has CAPTURED from the outside.",
+        instructorLead: "Instructor reference key for MHC classifications, cellular expression, and adaptive targeting.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Feature</th><th>MHC Class I</th><th>MHC Class II</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Cellular Expression</strong></td><td>Found on the surface of almost all nucleated somatic cells</td><td>Exclusively on professional Antigen-Presenting Cells (APCs)</td></tr>
+              <tr><td><strong>Professional APC Examples</strong></td><td>N/A</td><td>Dendritic cells, Macrophages, mature B lymphocytes</td></tr>
+              <tr><td><strong>Antigen Origin</strong></td><td><strong>Endogenous:</strong> Intracellular proteins (viral or mutated cancer proteins synthesized inside the cell)</td><td><strong>Exogenous:</strong> Extracellular pathogens captured via phagocytosis/endocytosis and digested</td></tr>
+              <tr><td><strong>Recipient Lymphocyte</strong></td><td>CD8+ T cells (which differentiate into active Cytotoxic T cells)</td><td>CD4+ T cells (which differentiate into active Helper T cells)</td></tr>
+              <tr><td><strong>Functional Outcome</strong></td><td>If self: ignored. If foreign: targets the expressing cell for apoptotic destruction</td><td>Activates helper T cells to coordinate systemic humoral and cellular immune arms</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Epitopes & Haptens:</strong> An <em>epitope</em> is the specific peptide portion of an antigen bound by receptors. A <em>hapten</em> is a small molecule that is not antigenic on its own, but triggers an immune response when bound to a larger carrier protein.</p>
+        `
+      },
+      {
+        id: 10,
+        duration: "18 minutes",
+        title: "B Cell and T Cell Clonal Selection",
+        objective: "L-08-01 through L-08-07 - Describe lymphocyte structures and functions, immunocompetence, self tolerance, origins, locations, and clonal selection",
+        blooms: "Understand, Apply, Analyze",
+        format: "Jigsaw Small Groups",
+        cardSummary: "Expert groups split to analyze B cell, Helper T, Cytotoxic T, and Regulatory T niches, then reassemble to map clonal expansion.",
+        studentLead: "Trace the life cycle of B and T lymphocytes from bone marrow origin, through selection and immunocompetence, to clonal selection and memory.",
+        studentDescription: "Expert groups master one cell lineage: B cells, Helper T cells, Cytotoxic T cells, Regulatory T cells, or Memory cells. Mixed groups then build a complete clonal selection flowchart tracing a naive cell from antigen challenge to effector and memory populations.",
+        studentFocus: "Immunocompetence (recognizing a specific foreign antigen) must occur before a lymphocyte ever encounters its target antigen.",
+        instructorLead: "Instructor master reference for lymphocyte life cycles, selection filters, and cellular activation outcomes.",
+        instructorContent: `
+          <p><strong>Lymphocyte Maturation & Selection:</strong></p>
+          <ul>
+            <li><strong>Origins:</strong> Both B and T lymphocytes originate from hematopoietic stem cells in the red bone marrow.</li>
+            <li><strong>Immunocompetence Site:</strong> B cells mature in the <em>red bone marrow</em>. T cells migrate to and mature in the <em>thymus</em>.</li>
+            <li><strong>Thymic Selection (T Cells):</strong>
+              <ol>
+                <li><strong>Positive Selection:</strong> Do T cell receptors recognize self-MHC proteins? If yes &rarr; survive. If no &rarr; apoptosis. (Ensures MHC restriction).</li>
+                <li><strong>Negative Selection:</strong> Do T cell receptors bind self-antigens displayed on MHC? If no &rarr; survive. If yes &rarr; apoptosis. (Prevents autoimmune reactions).</li>
+              </ol>
+            </li>
+          </ul>
+          <p><strong>Activation Outcomes:</strong></p>
+          <table>
+            <thead>
+              <tr><th>Lymphocyte Class</th><th>Activated Effector Cell</th><th>Primary Defensive Action</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>B Lymphocyte</strong></td><td>Plasma Cell</td><td>Secretes thousands of antigen-specific antibodies into blood/lymph daily</td></tr>
+              <tr><td><strong>CD4+ T Lymphocyte</strong></td><td>Helper T (Th) Cell</td><td>Secretes cytokines (interleukins) to stimulate B cells and CD8+ T cells</td></tr>
+              <tr><td><strong>CD8+ T Lymphocyte</strong></td><td>Cytotoxic T (Tc) Cell</td><td>Directly attacks infected cells via perforin/granzyme release</td></tr>
+              <tr><td><strong>Regulatory T Cell</strong></td><td>Treg Cell</td><td>Releases inhibitory cytokines to wind down and control the immune response</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 11,
+        duration: "12 minutes",
+        title: "Humoral vs. Cell-Mediated Immunity",
+        objective: "L-06-01, L-08-05, L-08-06 - Compare and contrast antibody-mediated and cell-mediated immunity and B/T cell defense mechanisms",
+        blooms: "Understand, Analyze",
+        format: "Pairs",
+        cardSummary: "Pairs compare how the immune system targets extracellular bacteria in tissue fluids versus intracellular viral takeovers.",
+        studentLead: "Contrast the defensive mechanisms and target environments of antibody-mediated (humoral) and cell-mediated (cellular) immunity.",
+        studentDescription: "Pairs analyze two infection scenarios: 1) extracellular bacteria circulating in blood/lymph, and 2) virus-infected lung epithelial cells hiding intracellular pathogens. They identify which arm of adaptive immunity is best suited for each scenario and explain how they coordinate.",
+        studentFocus: "Antibodies cannot enter living cells; they can only target extracellular pathogens in plasma, lymph, or interstitial secretions.",
+        instructorLead: "Instructor comparison grid of humoral vs. cell-mediated adaptive immunity branches.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Immunological Parameter</th><th>Humoral (Antibody-Mediated) Immunity</th><th>Cellular (Cell-Mediated) Immunity</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Primary Effector Target</strong></td><td>Extracellular pathogens (free bacteria, viruses, extracellular parasites, toxins) in body fluids</td><td>Intracellular pathogens (viruses inside cells, intracellular bacteria), cancer cells, foreign tissue grafts</td></tr>
+              <tr><td><strong>Key Lymphocyte Drivers</strong></td><td>B Lymphocytes &rarr; Plasma Cells</td><td>CD8+ Cytotoxic T Cells, CD4+ Helper T Cells</td></tr>
+              <tr><td><strong>Core Defense Mechanism</strong></td><td>Antibodies neutralize, agglutinate, and tag antigens for destruction by phagocytes or complement</td><td>Direct cell-to-cell lysis via perforins/granzymes; induction of apoptosis</td></tr>
+              <tr><td><strong>Helper T (CD4+) Role</strong></td><td colspan="2">Cooperates with both arms; releases cytokines to stimulate B cell division and recruit CD8+ T cells</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 12,
+        duration: "15 minutes",
+        title: "Antibody Structure, Classes, and Actions",
+        objective: "L-09-01, L-09-02, L-09-03 - Describe antibody structure, mechanisms of action, and antibody classes",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups draw a Y-shaped immunogloblin monomer and match the five major antibody classes to mucosal or placental barriers.",
+        studentLead: "Sketch the molecular anatomy of an antibody monomer and categorize the distinct protective roles of the five major immunoglobulin classes.",
+        studentDescription: "Groups sketch a Y-shaped antibody monomer, labeling heavy and light chains, variable (antigen-binding) and constant regions. They define five key mechanisms of antibody action (neutralization, agglutination, precipitation, complement activation, opsonization) and match the five antibody classes (IgG, IgA, IgM, IgE, IgD) to their functional niches.",
+        studentFocus: "The constant region (stem of the Y) determines the antibody's class and effector function, while the variable regions determine its target specificity.",
+        instructorLead: "Instructor master reference for immunoglobulin classifications and molecular actions.",
+        instructorContent: `
+          <p><strong>Mechanisms of Antibody Action (PLAN):</strong></p>
+          <ul>
+            <li><strong>P - Precipitation:</strong> Cross-links soluble molecules (toxins) into large complexes that drop out of solution, making them easy for phagocytes to capture.</li>
+            <li><strong>L - Lysis (Complement Activation):</strong> Antigen-antibody binding exposes complement-binding sites on the constant region, triggering classic complement activation and MAC assembly.</li>
+            <li><strong>A - Agglutination:</strong> Cross-links cell-bound antigens into large clumps (e.g., clumping mismatched red blood cells).</li>
+            <li><strong>N - Neutralization:</strong> Antibodies mask the active sites of bacterial toxins or viral surface proteins, preventing them from binding host cell receptors.</li>
+          </ul>
+          <p><strong>Immunoglobulin Classes:</strong></p>
+          <table>
+            <thead>
+              <tr><th>Ig Class</th><th>Structural State</th><th>Primary Clinical Association & Location</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>IgG</strong></td><td>Monomer</td><td>Most abundant in plasma (~80%); crosses the placenta to provide passive fetal protection; dominant in secondary immune responses</td></tr>
+              <tr><td><strong>IgA</strong></td><td>Dimer</td><td>Found in body secretions (saliva, sweat, tears, intestinal juices, colostrum/breast milk); provides mucosal surface protection</td></tr>
+              <tr><td><strong>IgM</strong></td><td>Pentamer</td><td>First antibody class secreted by plasma cells during primary immune response; potent agglutinating agent due to 10 antigen-binding sites</td></tr>
+              <tr><td><strong>IgE</strong></td><td>Monomer</td><td>Binds mast cells and basophils; triggers histamine release during allergic reactions and coordinates defenses against parasitic worms</td></tr>
+              <tr><td><strong>IgD</strong></td><td>Monomer</td><td>Located on B cell membranes; acts as an antigen receptor to initiate naive B cell activation</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 13,
+        duration: "10 minutes",
+        title: "Primary and Secondary Immune Response Graph",
+        objective: "L-06-02, L-09-04 - Describe the immunological memory response and interpret antibody concentration graphs",
+        blooms: "Apply, Analyze",
+        format: "Individual -> Pair Check",
+        cardSummary: "Students sketch antibody concentration curves over time, contrasting the long lag phase of first exposure with the rapid peak of reinfection.",
+        studentLead: "Sketch and compare the primary and secondary antibody concentration curves over time after exposure to an antigen.",
+        studentDescription: "Students individually plot a graph with 'Antibody Titer' on the Y-axis and 'Time' on the X-axis. They show two antigen exposure events, labeling lag phases, peak titers, response durations, and identify the class switch from IgM to IgG. Pairs analyze the role of memory cells in the secondary response.",
+        studentFocus: "Look closely at the difference in peak concentration and lag time between the first and second exposures.",
+        instructorLead: "Instructor interpretation key for adaptive immune memory kinetics.",
+        instructorContent: `
+          <p><strong>Immune Response Kinetics:</strong></p>
+          <ul>
+            <li><strong>Primary Response (First Exposure):</strong>
+              <ul>
+                <li><strong>Lag Phase:</strong> 3-6 days while naive B cells undergo selection, activation, and clonal expansion into plasma cells.</li>
+                <li><strong>Peak Titer:</strong> Reached in about 10 days; relatively low concentration.</li>
+                <li><strong>Predominant Class:</strong> Secretion begins with IgM, then switches to IgG. Antibody levels decline rapidly.</li>
+              </ul>
+            </li>
+            <li><strong>Secondary Response (Re-exposure):</strong>
+              <ul>
+                <li><strong>Lag Phase:</strong> Extremely short (hours to 1-2 days) because sensitized memory B cells respond immediately.</li>
+                <li><strong>Peak Titer:</strong> Reached in 3-5 days; up to 100-1000 times higher than primary peak.</li>
+                <li><strong>Predominant Class:</strong> Dominated by high-affinity IgG. Antibody levels remain elevated for weeks or months.</li>
+              </ul>
+            </li>
+          </ul>
+        `
+      },
+      {
+        id: 14,
+        duration: "12 minutes",
+        title: "Active and Passive Immunity Scenario Sort",
+        objective: "L-10-01, L-10-02 - Distinguish between active and passive immunity; natural and artificial examples",
+        blooms: "Remember, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups classify clinical scenarios (such as breastfeeding, antivenoms, or vaccinations) into active/passive grids.",
+        studentLead: "Classify clinical scenarios to distinguish active (self-generated memory) from passive (received preformed antibodies) immunity.",
+        studentDescription: "Groups sort clinical scenarios (breastfeeding, antivenom injections, flu vaccinations, recovering from chickenpox) into four categories: Natural Active, Artificial Active, Natural Passive, and Artificial Passive. They contrast each by memory production and protective duration.",
+        studentFocus: "If the recipient's B cells did not actively respond to the antigen, no long-term memory cells are formed.",
+        instructorLead: "Instructor classification matrix for acquired immunity types and memory generation.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Immunity Class</th><th>Physiological Mechanism</th><th>Clinical Example</th><th>Memory Produced?</th><th>Duration</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Natural Active</strong></td><td>Direct environmental exposure to a live pathogen triggers a self-generated primary immune response</td><td>Infection and recovery from chickenpox or influenza</td><td><strong>Yes</strong></td><td>Long-lasting (years to life)</td></tr>
+              <tr><td><strong>Artificial Active</strong></td><td>Exposure to weakened, dead, or component antigens (vaccine) triggers a self-generated response</td><td>Receiving the MMR or hepatitis B vaccine</td><td><strong>Yes</strong></td><td>Long-lasting (often needs boosters)</td></tr>
+              <tr><td><strong>Natural Passive</strong></td><td>Preformed antibodies are passed naturally from mother to offspring</td><td>IgG crossing the placenta; IgA passed through colostrum/breast milk</td><td><strong>No</strong></td><td>Temporary (weeks to months)</td></tr>
+              <tr><td><strong>Artificial Passive</strong></td><td>Injection of preformed exogenous antibodies (immune globulins) to combat acute exposure</td><td>Antivenom injection for snakebite; anti-rabies antibodies</td><td><strong>No</strong></td><td>Temporary (decays in weeks)</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 15,
+        duration: "18 minutes",
+        title: "Lymphatic and Immune Homeostasis Integration",
+        objective: "L-01-01, L-02-03, L-03-03, L-04-04, L-05-03, L-08-05, L-09-02, L-11-01, L-11-02 - Integrate lymphatic flow, immune cooperation, and homeostasis",
+        blooms: "Analyze, Evaluate",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups trace the biological response to a skin injury from early inflammation through lymph node filtering to clonal expansion.",
+        studentLead: "Trace the integrated physiological response to a localized pathogen entering through a skin injury, from early inflammation to lymphatic scanning and adaptive antibody production.",
+        studentDescription: "Groups analyze a deep skin scratch scenario. They map fluid filtrate entry into lymphatics, transport to regional lymph nodes, phagocyte action, antigen presentation, helper T cell cytokine release, B and T cell activation, and antibody-mediated clearance.",
+        studentFocus: "Consider how physical lymph drainage from tissues is directly connected to the activation of specific immune defenses.",
+        instructorLead: "Instructor homeostatic integration sequence tracing a localized infection to systemic adaptive defense.",
+        instructorContent: `
+          <p><strong>Systemic Defense and Fluid Return Integration Sequence:</strong></p>
+          <ol>
+            <li><strong>Pathogen Entry & Local Alarm:</strong> Bacteria breach the skin. Local mast cells degranulate, releasing histamine and prostaglandins to initiate localized <strong>inflammation</strong>.</li>
+            <li><strong>Vascular Responses:</strong> Vasodilation increases regional blood flow (heat/redness). Permeability allows plasma exudate to spill into the tissue (swelling/pain).</li>
+            <li><strong>Innate Cellular Recruitment:</strong> Neutrophils and macrophages migrate to the site via margination, diapedesis, and chemotaxis to begin phagocytosis.</li>
+            <li><strong>Fluid & Antigen Drainage:</strong> Rising tissue pressure opens lymphatic minivalves. Interstitial fluid carrying pathogens and dendritic cells enters lymphatic capillaries, forming <strong>lymph</strong>.</li>
+            <li><strong>Nodal Filtering:</strong> Lymph is pumped through afferent vessels to regional <strong>lymph nodes</strong>. Macrophages inside the node filter debris.</li>
+            <li><strong>Antigen Presentation:</strong> Migrating dendritic cells present processed bacterial antigen on MHC Class II molecules to naive Helper T cells.</li>
+            <li><strong>Clonal Selection:</strong> Activated Helper T cells secrete cytokines to stimulate antigen-challenged B cells (humoral) and CD8+ T cells (cellular).</li>
+            <li><strong>Antibody Secretion:</strong> B cells proliferate into plasma cells, secreting high-affinity IgG antibodies that enter the bloodstream to neutralize the tissue bacteria.</li>
+            <li><strong>Resolution & Memory:</strong> Pathogens are cleared; fluid balance is restored via venous return; memory B and T cells remain for long-term surveillance.</li>
+          </ol>
+        `
+      },
+      {
+        id: 16,
+        duration: "20 minutes",
+        title: "Lymphatic and Immune Disruption Case Conference",
+        objective: "L-05-07, L-06-02, L-08-02, L-08-07, L-10-01, L-11-01, L-12-01, L-12-02 - Predict changes, consequences, and causes of lymphatic or immune disruption",
+        blooms: "Analyze, Evaluate",
+        format: "Small Groups (4-6 students) -> Whole Class Discussion",
+        cardSummary: "Groups evaluate cases including radical mastectomies, helper T cell loss, antivenom memory checks, and autoimmune tolerance failures.",
+        studentLead: "Analyze five clinical cases of immune or lymphatic dysfunction, identify the specific failure points, and predict physiological consequences.",
+        studentDescription: "Groups analyze five brief clinical scenarios. For each, they identify the affected structure or process, predict consequences for fluid balance or defense, and infer potential causes. Groups present one case during debrief.",
+        studentFocus: "Look closely at the primary failure point in each case: is it a physical drainage blockade, helper cell loss, or a breakdown in self-tolerance?",
+        instructorLead: "Instructor diagnostic guide and pathophysiology breakdown for clinical immune/lymphatic cases.",
+        instructorContent: `
+          <p><strong>Case 1: Lymphedema following Radical Mastectomy</strong></p>
+          <ul>
+            <li><strong>Affected Process:</strong> Lymphatic drainage and fluid return.</li>
+            <li><strong>Pathophysiology:</strong> Surgical removal of axillary lymph nodes and vessels blocks fluid return. High interstitial fluid hydrostatic pressure builds up in the arm, causing severe localized <em>lymphedema</em>.</li>
+            <li><strong>Causes:</strong> Surgical disruption, tumor blockade, or parasitic infection (filariasis).</li>
+          </ul>
+          <p><strong>Case 2: Helper T (CD4+) Cell Destruction (HIV/AIDS)</strong></p>
+          <ul>
+            <li><strong>Affected Process:</strong> Adaptive immune coordination.</li>
+            <li><strong>Pathophysiology:</strong> Loss of CD4+ T cells prevents the cytokine signaling needed to stimulate B cell clonal expansion and CD8+ cytotoxic T cell activation, severely crippling both antibody and cell-mediated arms of adaptive immunity.</li>
+            <li><strong>Causes:</strong> Retroviral infection targeting CD4 receptors, or genetic immune disorders.</li>
+          </ul>
+          <p><strong>Case 3: Antivenom Treatment after Snakebite</strong></p>
+          <ul>
+            <li><strong>Affected Process:</strong> Humoral immunity without memory.</li>
+            <li><strong>Pathophysiology:</strong> Receiving anti-venom (exogenous antibodies) neutralizes the toxin rapidly. However, because the recipient's B cells were not actively challenged, no memory cells are formed. The patient remains vulnerable to future bites.</li>
+            <li><strong>Causes:</strong> Administration of artificial passive immunity.</li>
+          </ul>
+          <p><strong>Case 4: Severe Hypogammaglobulinemia (Inability to produce IgG)</strong></p>
+          <ul>
+            <li><strong>Affected Process:</strong> Humoral immune defense and long-term immune memory.</li>
+            <li><strong>Pathophysiology:</strong> Inability to class-switch or secrete IgG prevents effective pathogen neutralization, complement activation, and opsonization, resulting in recurrent, severe bacterial infections.</li>
+            <li><strong>Causes:</strong> Congenital B cell defects, or chemotherapy-related bone marrow suppression.</li>
+          </ul>
+          <p><strong>Case 5: Escape of Self-Reactive Lymphocytes (Myasthenia Gravis)</strong></p>
+          <ul>
+            <li><strong>Affected Process:</strong> Self-tolerance and clonal deletion.</li>
+            <li><strong>Pathophysiology:</strong> Self-reactive B and T lymphocytes escape negative selection in primary lymphoid organs. They attack self-antigens (such as acetylcholine receptors at neuromuscular junctions), causing autoimmune progressive tissue damage.</li>
+            <li><strong>Causes:</strong> Failed thymic negative selection, molecular mimicry, or regulatory T cell failure.</li>
+          </ul>
+        `
+      }
+    ];
+
+    const activityGrid = document.getElementById("activity-grid");
+    const homeNav = document.getElementById("home-nav");
+    const viewsRoot = document.getElementById("views-root");
+    const passwordModal = document.getElementById("password-modal");
+    const passwordError = document.getElementById("password-error");
+    const passwordInput = document.getElementById("gate-password-input");
+
+    let pendingHash = ""; // Stores target hash during password prompt
+
+    function renderCard(activity) {
+      return `
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity ${activity.id}</span>
+            <span class="pill time">${activity.duration}</span>
+          </div>
+          <h3>${activity.title}</h3>
+          <p class="objective">${activity.objective}</p>
+          <p>${activity.cardSummary}</p>
+          <div class="meta-row">
+            <span class="pill">${activity.format}</span>
+            <span class="pill">${activity.blooms}</span>
+          </div>
+          <button class="cta w-full" onclick="navigateToHash('#activity-${activity.id}-student')">Open Student Activity</button>
+        </article>
+      `;
+    }
+
+    function renderStudentView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-student">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <button class="back-btn" onclick="navigateToHash('#home')">← Back to Student Activities</button>
+              <button class="cta" onclick="handleInstructorAccess('#activity-${activity.id}-instructor')">Open Instructor Version →</button>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id}</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.studentLead}</p>
+            </div>
+            <div class="detail-block">
+              <h3>Student Activity Instructions</h3>
+              <p><strong>Learning Objective(s):</strong> ${activity.objective}</p>
+              <p><strong>Bloom's Level(s):</strong> ${activity.blooms}</p>
+              <p><strong>Format:</strong> ${activity.format}</p>
+              <p><strong>Duration:</strong> ${activity.duration}</p>
+              
+              <div class="focus-box">
+                <strong>Methodology Description:</strong>
+                <p style="margin:0; font-size:15px; font-weight:bold;">${activity.studentDescription}</p>
+              </div>
+
+              <div class="focus-box" style="background:var(--sky);">
+                <strong>Student Focus:</strong>
+                <p style="margin:0; font-size:15px; font-weight:bold;">${activity.studentFocus}</p>
+              </div>
+
+              <!-- Persistent Interactive Notepad -->
+              <div class="notebook-container">
+                <label style="display:block; font-size:13px; font-weight:bold; margin-bottom:6px; font-family:monospace; text-transform:uppercase;">
+                  Your Flipped Session Notes & Hypothesis (Saves Automatically):
+                </label>
+                <textarea id="notebook-${activity.id}" placeholder="Use this workspace to record your group findings, construct flow charts, and formulate physiological arguments..." oninput="saveNoteState(${activity.id})"></textarea>
+              </div>
+
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderInstructorView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-instructor">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <button class="back-btn" onclick="navigateToHash('#home')">← Back to Student Activities</button>
+              <button class="cta" onclick="navigateToHash('#activity-${activity.id}-student')">Back to Student Activity</button>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id} | Instructor Key</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.instructorLead}</p>
+            </div>
+            <div class="detail-block">
+              <h3>Instructor Key Snapshot</h3>
+              ${activity.instructorContent}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    homeNav.innerHTML = activities.map((activity) => `<button class="nav-chip" onclick="navigateToHash('#activity-${activity.id}-student')">${activity.id}</button>`).join("");
+    activityGrid.innerHTML = activities.map(renderCard).join("");
+    viewsRoot.innerHTML = activities.map((activity) => renderStudentView(activity) + renderInstructorView(activity)).join("");
+
+    const views = Array.from(document.querySelectorAll(".view"));
+
+    function navigateToHash(hash) {
+      window.location.hash = hash;
+    }
+
+    function showViewFromHash() {
+      const hash = window.location.hash || "#home";
+      
+      // Gate instructor pages behind password check
+      if (hash.includes("-instructor")) {
+        const isUnlocked = localStorage.getItem("BIOL2402_CH16_Unlocked") === "true";
+        if (!isUnlocked) {
+          pendingHash = hash;
+          openPasswordModal();
+          window.location.hash = hash.replace("-instructor", "-student");
+          return;
+        }
+      }
+
+      const target = document.querySelector(hash);
+      views.forEach((view) => view.classList.remove("active"));
+      if (target && target.classList.contains("view")) {
+        target.classList.add("active");
+      } else {
+        document.getElementById("home").classList.add("active");
+      }
+      
+      // Load saved notes if entering student detail view
+      if (hash.includes("-student")) {
+        const id = hash.split("-")[1];
+        const savedNote = localStorage.getItem(`BIOL2402_CH16_note_${id}`);
+        const textarea = document.getElementById(`notebook-${id}`);
+        if (textarea && savedNote) {
+          textarea.value = savedNote;
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    function handleInstructorAccess(targetInstructorHash) {
+      const isUnlocked = localStorage.getItem("BIOL2402_CH16_Unlocked") === "true";
+      if (isUnlocked) {
+        navigateToHash(targetInstructorHash);
+      } else {
+        pendingHash = targetInstructorHash;
+        openPasswordModal();
+      }
+    }
+
+    function openPasswordModal() {
+      passwordModal.classList.add("active");
+      passwordInput.value = "";
+      passwordError.style.display = "none";
+      setTimeout(() => passwordInput.focus(), 100);
+    }
+
+    function closePasswordModal() {
+      passwordModal.classList.remove("active");
+      pendingHash = "";
+    }
+
+    function handlePasswordKeydown(event) {
+      if (event.key === "Enter") {
+        verifyInstructorCode();
+      }
+    }
+
+    function verifyInstructorCode() {
+      const inputVal = passwordInput.value.trim().toLowerCase();
+      // Master keyword is "hypothalamus"
+      if (inputVal === "hypothalamus") {
+        localStorage.setItem("BIOL2402_CH16_Unlocked", "true");
+        passwordModal.classList.remove("active");
+        if (pendingHash) {
+          navigateToHash(pendingHash);
+        }
+      } else {
+        passwordError.style.display = "block";
+        passwordInput.value = "";
+        passwordInput.focus();
+      }
+    }
+
+    function saveNoteState(activityId) {
+      const textarea = document.getElementById(`notebook-${activityId}`);
+      if (textarea) {
+        localStorage.setItem(`BIOL2402_CH16_note_${activityId}`, textarea.value);
+      }
+    }
+
+    window.addEventListener("hashchange", showViewFromHash);
+    window.addEventListener("DOMContentLoaded", showViewFromHash);
+  </script>
+</body>
+</html>

@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIOL 2402 CH15 Cardiovascular System | Student Activities</title>
+  <style>
+    :root {
+      --ink: #111111;
+      --paper: #fffaf0;
+      --panel: #fffdf8;
+      --sky: #8ee3ef;
+      --lime: #d8f171;
+      --melon: #ffb997;
+      --rose: #ff8fab;
+      --sand: #f7e8d0;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 143, 171, 0.16), transparent 28%),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        var(--paper);
+      background-size: auto, 28px 28px, 28px 28px, auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .view {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .hero {
+      min-height: 72vh;
+      padding: 36px clamp(20px, 5vw, 72px);
+      display: grid;
+      align-content: center;
+      border-bottom: 5px solid var(--ink);
+      background: linear-gradient(135deg, var(--lime) 0 35%, var(--sky) 35% 68%, var(--rose) 68%);
+    }
+
+    .badge,
+    .pill,
+    .cta,
+    .back-btn,
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      box-shadow: 5px 5px 0 var(--ink);
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .back-btn { background: var(--lime); cursor: pointer; }
+    .cta { background: var(--rose); cursor: pointer; }
+    .nav-chip { min-width: 48px; background: var(--sky); cursor: pointer; }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 0.94;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin-top: 24px;
+      max-width: 980px;
+      font-size: clamp(40px, 8vw, 96px);
+    }
+
+    .hero-copy {
+      margin-top: 20px;
+      max-width: 780px;
+      padding: 20px;
+      border: 4px solid var(--ink);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 9px 9px 0 var(--ink);
+      font-size: clamp(16px, 2vw, 24px);
+      font-weight: 800;
+    }
+
+    .layout {
+      padding: clamp(18px, 4vw, 52px);
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .panel,
+    .activity-card,
+    .detail-shell,
+    .detail-block {
+      border: 4px solid var(--ink);
+      background: var(--panel);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .panel { padding: 18px; }
+    .panel h2 {
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .activity-card {
+      padding: 20px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .activity-card:nth-child(4n+1) { background: #fff8b8; }
+    .activity-card:nth-child(4n+2) { background: #dffbff; }
+    .activity-card:nth-child(4n+3) { background: #ffe0e8; }
+    .activity-card:nth-child(4n) { background: #f8efd7; }
+    
+    .activity-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 12px 12px 0 var(--ink);
+    }
+
+    .card-top,
+    .meta-row,
+    .detail-top,
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .card-top,
+    .detail-top {
+      justify-content: space-between;
+    }
+
+    .meta-row {
+      justify-content: flex-start;
+      margin: 14px 0;
+    }
+
+    .pill.time { background: var(--sky); }
+    .pill.num { background: var(--melon); }
+    .meta-row .pill {
+      font-size: 12px;
+      background: var(--lime);
+    }
+
+    .activity-card h3 {
+      margin: 18px 0 12px;
+      font-size: 26px;
+    }
+
+    .objective {
+      margin: 0;
+      padding-left: 12px;
+      border-left: 8px solid var(--ink);
+      font-weight: 900;
+    }
+
+    .detail-shell {
+      margin: clamp(18px, 4vw, 38px);
+      padding: clamp(20px, 4vw, 42px);
+      background:
+        linear-gradient(180deg, rgba(142, 227, 239, 0.25), transparent 160px),
+        var(--panel);
+    }
+
+    .detail-header {
+      margin: 26px 0 22px;
+      padding-bottom: 18px;
+      border-bottom: 4px solid var(--ink);
+    }
+
+    .detail-header h2 {
+      margin-top: 18px;
+      font-size: clamp(34px, 6vw, 64px);
+    }
+
+    .detail-lead {
+      max-width: 920px;
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .detail-block {
+      padding: 20px;
+    }
+
+    .detail-block h3 {
+      margin-bottom: 14px;
+      font-size: 24px;
+    }
+
+    .detail-block p,
+    .detail-block li {
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .detail-block ul,
+    .detail-block ol {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    .detail-block table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      margin: 16px 0;
+    }
+
+    .detail-block th,
+    .detail-block td {
+      border: 3px solid var(--ink);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 16px;
+    }
+
+    .detail-block th { background: var(--sand); font-weight: 900; }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(17,17,17,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: var(--panel);
+      border: 4px solid var(--ink);
+      box-shadow: 9px 9px 0 var(--ink);
+      padding: 30px;
+      width: 100%;
+      max-width: 480px;
+      transform: scale(0.9);
+      transition: transform 0.2s ease;
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-card h2 {
+      margin-bottom: 15px;
+      font-size: 26px;
+    }
+
+    .modal-card p {
+      font-size: 15px;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .modal-card input {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      margin-bottom: 10px;
+      font-family: inherit;
+    }
+
+    .modal-card .error-msg {
+      color: #df2020;
+      font-weight: 900;
+      margin-bottom: 15px;
+      display: none;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 24px clamp(18px, 4vw, 52px);
+      border-top: 5px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    @media (max-width: 860px) {
+      .detail-shell {
+        margin: 0;
+        border-left: 0;
+        border-right: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media print {
+      .panel,
+      .activity-card,
+      .detail-shell,
+      .detail-block {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="view active" id="home">
+    <header class="hero">
+      <span class="badge">BIOL 2402 | Chapter 15</span>
+      <h1>Cardiovascular System: Circulation, Heart, & Vessels</h1>
+      <p class="hero-copy">Student flipped classroom workbook analyzing myocardial action potentials, coordinated electrical conduction pathways, cardiac cycles, hemodynamic gradients, systemic loops, and baroreceptor feedback.</p>
+      <div class="nav-strip" id="home-nav" aria-label="Activity navigation"></div>
+    </header>
+
+    <main class="layout">
+      <section class="intro">
+        <div class="panel">
+          <h2>Session Flow</h2>
+          <p>Trace internal gross anatomy, map cardiac conduction, correlate mechanical phases to ECG and pressure markers, and evaluate short-term baroreceptor reflexes.</p>
+        </div>
+        <div class="panel">
+          <h2>Materials</h2>
+          <p>Mini whiteboards, blank paper sheets, pathway templates, index cards for conduction matches, and timing devices.</p>
+        </div>
+        <div class="panel">
+          <h2>Student Goal</h2>
+          <p>For every hemodynamic, cardiac cycle, or clinical pathway case, define blood volume/pressure shifts and identify homeostatic compensatory reflex inputs.</p>
+        </div>
+      </section>
+
+      <section class="activity-grid" id="activity-grid"></section>
+    </main>
+
+    <footer>BIOL 2402 - Human Anatomy &amp; Physiology II | CH15 Cardiovascular System | Student Version</footer>
+  </section>
+
+  <!-- Container for dynamically rendered views -->
+  <div id="views-root"></div>
+
+  <div class="modal-overlay" id="password-modal">
+    <div class="modal-card">
+      <h2>🔐 Instructor Keys Locked</h2>
+      <p>Enter the master clinical keyword (the neural brain region coordinating systemic homeostatic output) to reveal solutions.</p>
+      <input type="password" id="gate-password-input" placeholder="Enter keyword here..." onkeydown="handlePasswordKeydown(event)">
+      <div class="error-msg" id="password-error">Incorrect keyword! Pista: hypothalamus.</div>
+      <div class="modal-actions">
+        <button class="back-btn" onclick="closePasswordModal()">Cancel</button>
+        <button class="cta" onclick="verifyInstructorCode()">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const activities = [
+      {
+        id: 1,
+        duration: "12 minutes",
+        title: "Heart Position, Pericardium, and Wall Layers",
+        objective: "K-06-01, K-06-02, K-06-07 - Describe heart position, pericardium, and heart wall layers",
+        blooms: "Remember, Understand, Apply",
+        format: "Individual -> Pair Check",
+        cardSummary: "Students sketch thoracic mediastinum alignments and diagram heart walls from fibrous pericardium down to endocardium layers.",
+        studentLead: "Graphically map structural coverings, double-walled membranes, and protective cavities enclosing the thoracic pump.",
+        studentDescription: "Students individually sketch the thoracic cavity and locate the heart in the mediastinum (4 min). They draw a layer stack from fibrous pericardium to endocardium and label serous fluid and the pericardial cavity (4 min). Pairs check each other and add one function for each layer (4 min).",
+        studentFocus: "The pericardium supports heart movement by anchoring the organ while reducing friction.",
+        instructorLead: "Instructor reference key for pericardial layers, cavity compartments, and functional roles of cardiac tissue walls.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Structure / Layer</th><th>Composition / Description</th><th>Primary Function</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Fibrous Pericardium</strong></td><td>Tough, dense irregular connective tissue outer sac</td><td>Anchors the heart to the diaphragm/sternum; prevents acute overdistension</td></tr>
+              <tr><td><strong>Parietal Serous Layer</strong></td><td>Thin, simple squamous epithelium (mesothelium)</td><td>Lines the internal surface of the fibrous pericardium; secretes serous fluid</td></tr>
+              <tr><td><strong>Pericardial Cavity</strong></td><td>Fluid-filled space between visceral and parietal layers</td><td>Contains lubricating serous fluid to minimize friction during contraction cycle</td></tr>
+              <tr><td><strong>Visceral Serous Layer (Epicardium)</strong></td><td>Mesothelium combined with loose connective/adipose tissue</td><td>Adheres directly to heart surface; forms protective outer layer of heart wall</td></tr>
+              <tr><td><strong>Myocardium</strong></td><td>Cardiac muscle cells arranged spirally around fibrous skeleton</td><td>Generates the coordinated mechanical contractile pressure to propel blood</td></tr>
+              <tr><td><strong>Endocardium</strong></td><td>Simple squamous endothelium resting on delicate connective tissue</td><td>Provides a smooth, friction-free lining for chambers and valve leaflets</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 2,
+        duration: "16 minutes",
+        title: "External and Internal Heart Anatomy Build",
+        objective: "K-06-03, K-06-04, K-06-05 - Identify chambers, sulci, apex/base, valves, septa, papillary muscles, chordae tendineae, fibrous skeleton, and openings",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups construct dual anterior external and internal frontal maps detailing major anatomical anchors, valves, and chambers.",
+        studentLead: "Diagram the structural layout, septal borders, and valvular anchors that prevent mechanical regurgitation.",
+        studentDescription: "Groups draw anterior external and frontal-section internal heart diagrams. Required labels: four chambers, apex, base, coronary sulcus, interventricular sulci, interatrial/interventricular septa, AV valves, semilunar valves, chordae tendineae, papillary muscles, fibrous skeleton, venae cavae, pulmonary trunk/arteries, pulmonary veins, and aorta.",
+        studentFocus: "Recognize how left ventricular thickness relates to high systemic afterload resistance compared to thin-walled right chambers.",
+        instructorLead: "Instructor review guide for chamber differences, fibrous mechanical supports, and preventers of retrograde flow.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Structure Class</th><th>Anatomical Components Included</th><th>Functional Significance</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Receiving Chambers</strong></td><td>Right Atrium, Left Atrium, Pectinate muscles, Fossa ovalis</td><td>Receive venous blood under low pressure; transfer to ventricles</td></tr>
+              <tr><td><strong>Pumping Chambers</strong></td><td>Right Ventricle, Left Ventricle, Trabeculae carneae</td><td>Propel blood into pulmonary (RV) and systemic (LV) arterial circuits</td></tr>
+              <tr><td><strong>Atrioventricular (AV) Valves</strong></td><td>Tricuspid (Right), Bicuspid/Mitral (Left)</td><td>Close during ventricular systole to prevent retrograde flow into atria</td></tr>
+              <tr><td><strong>Semilunar Valves</strong></td><td>Pulmonary Valve, Aortic Valve (three crescent leaflets)</td><td>Close during ventricular diastole to prevent retrograde flow into ventricles</td></tr>
+              <tr><td><strong>Tension Regulators</strong></td><td>Chordae tendineae, Papillary muscles</td><td>Tense during systole to prevent AV valve eversion/prolapse into atria</td></tr>
+              <tr><td><strong>Fibrous Skeleton</strong></td><td>Dense collagen rings surrounding all four valvular ports</td><td>Mechanically anchors valves, provides point of insertion, and electrically insulates atria from ventricles</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 3,
+        duration: "12 minutes",
+        title: "Coronary Circulation and Myocardium Microanatomy",
+        objective: "K-06-06, K-06-08 - Describe coronary blood flow and myocardial microscopic anatomy",
+        blooms: "Remember, Understand, Analyze",
+        format: "Pairs",
+        cardSummary: "Pairs map the pathways of left/right coronary arteries and trace histologies of branched myocardial cells.",
+        studentLead: "Trace the cardiac wall's arterial blood supply and link intercellular junctions to rapid electrochemical conduction.",
+        studentDescription: "Pairs trace blood flow to and from the heart wall and annotate a cardiac muscle cell sketch. They identify coronary artery openings, major coronary branches, cardiac veins, coronary sinus, cardiac muscle branching, striations, and intercalated discs.",
+        studentFocus: "Desmosomes provide structural tensile strength, while gap junctions establish low-resistance electrical pathways.",
+        instructorLead: "Instructor guide for principal coronary routes, cardiac drainage structures, and intercalated disc components.",
+        instructorContent: `
+          <p><strong>Coronary Arterial Layout:</strong></p>
+          <ul>
+            <li><strong>Left Coronary Artery (LCA):</strong> Branches into the <em>Anterior Interventricular Artery</em> (LAD; supplies anterior ventricular walls) and the <em>Circumflex Artery</em> (supplies left atrium and posterior left ventricular wall).</li>
+            <li><strong>Right Coronary Artery (RCA):</strong> Branches into the <em>Marginal Artery</em> (supplies lateral right wall) and the <em>Posterior Interventricular Artery</em> (supplies posterior ventricular walls).</li>
+          </ul>
+          <p><strong>Venous Drainage Route:</strong> Capillaries drain into Great, Middle, and Small Cardiac Veins -> collect inside the large posterior <strong>Coronary Sinus</strong> -> empties directly into the Right Atrium.</p>
+          <p><strong>Microscopic Myocardium Indicators:</strong></p>
+          <ul>
+            <li><strong>Intercalated Discs:</strong> Anchor points containing <em>desmosomes</em> (prevent mechanical tearing during contraction) and <em>gap junctions</em> (allow rapid ionic movement for coordinated functional syncytium).</li>
+            <li><strong>Sarcoplasmic Reticulum & T-Tubules:</strong> Less abundant than in skeletal muscle; depend heavily on extracellular Ca2+ entering across sarcolemma during depolarization.</li>
+          </ul>
+        `
+      },
+      {
+        id: 4,
+        duration: "10 minutes",
+        title: "Blood Flow Through the Heart Relay",
+        objective: "K-08-01 - Trace blood through the heart and valves and indicate oxygen status",
+        blooms: "Remember, Understand, Apply",
+        format: "Whole Class Relay -> Pair Check",
+        cardSummary: "Interactive relay of blood routing from systemic veins, through pulmonary circuits, to final systemic ejection.",
+        studentLead: "Track the unidirectional pathway of red blood cells, indicating oxygen-saturation states at every step.",
+        studentDescription: "Students build a class relay path for one drop of blood from vena cava to aorta. Pairs then write the full sequence and mark each segment as oxygen-poor or oxygen-rich.",
+        studentFocus: "A drop of blood must cross two distinct valvular systems on each side of the heart to prevent pressure equalization.",
+        instructorLead: "Unabridged physiological tracking of oxygenation, chamber transits, and valvular crossings.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Order</th><th>Anatomical Landmark</th><th>Valve Crossed (If any)</th><th>Oxygenation Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Superior/Inferior Venae Cavae & Coronary Sinus</td><td>None (Entering Right Atrium)</td><td>Oxygen-Poor (Deoxygenated)</td></tr>
+              <tr><td>2</td><td>Right Atrium</td><td>Tricuspid Valve</td><td>Oxygen-Poor (Deoxygenated)</td></tr>
+              <tr><td>3</td><td>Right Ventricle</td><td>Pulmonary Semilunar Valve</td><td>Oxygen-Poor (Deoxygenated)</td></tr>
+              <tr><td>4</td><td>Pulmonary Trunk & Left/Right Pulmonary Arteries</td><td>None</td><td>Oxygen-Poor (Deoxygenated)</td></tr>
+              <tr><td>5</td><td>Pulmonary Capillaries (Lungs)</td><td>None (Gas exchange site)</td><td>Transition: Deoxygenated -> Oxygenated</td></tr>
+              <tr><td>6</td><td>Left/Right Pulmonary Veins (four openings)</td><td>None (Entering Left Atrium)</td><td>Oxygen-Rich (Oxygenated)</td></tr>
+              <tr><td>7</td><td>Left Atrium</td><td>Bicuspid / Mitral Valve</td><td>Oxygen-Rich (Oxygenated)</td></tr>
+              <tr><td>8</td><td>Left Ventricle</td><td>Aortic Semilunar Valve</td><td>Oxygen-Rich (Oxygenated)</td></tr>
+              <tr><td>9</td><td>Ascending Aorta & Systemic Circuits</td><td>None</td><td>Oxygen-Rich (Oxygenated)</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 5,
+        duration: "16 minutes",
+        title: "Cardiac Muscle Action Potential Comparison",
+        objective: "K-07-01 through K-07-07 - Compare cardiac action potentials, skeletal muscle, plateau phase, refractory periods, autonomic effects, and calcium/contractility",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups diagram pacemakers vs contractile action potential curves, plotting key ion channel opening events.",
+        studentLead: "Contrast depolarization mechanics of autorhythmic cells, contractile myocardial cells, and skeletal muscle cells.",
+        studentDescription: "Groups draw one autorhythmic cell action potential and one contractile cell action potential. They label major ions, phases, plateau, refractory period, and autonomic influences. Groups then compare cardiac and skeletal muscle contraction.",
+        studentFocus: "The plateau phase prevents summation and tetanus, allowing complete ventricular relaxation for filling.",
+        instructorLead: "Instructor key detailing ionic phases, voltage gates, and contractility influences.",
+        instructorContent: `
+          <p><strong>1. Pacemaker / Autorhythmic Cells (No Resting Potential):</strong></p>
+          <ul>
+            <li><strong>Prepotential (Pacemaker Potential):</strong> Gradual depolarization driven by slow sodium entry through <em>hyperpolarization-activated (funny) channels</em> (I_f) and transient Ca2+ entry (T-type channels).</li>
+            <li><strong>Depolarization Phase:</strong> Driven by rapid calcium entry through L-type Ca2+ channels once threshold (-40mV) is crossed.</li>
+            <li><strong>Repolarization Phase:</strong> Driven by closing Ca2+ channels and opening voltage-gated K+ channels (potassium efflux).</li>
+          </ul>
+          <p><strong>2. Myocardial Contractile Cells (Stable Resting Potential at -90mV):</strong></p>
+          <ul>
+            <li><strong>Phase 0 (Rapid Depolarization):</strong> Fast voltage-gated Na+ channels open, producing rapid sodium influx.</li>
+            <li><strong>Phase 1 (Initial Repolarization):</strong> Fast Na+ channels close; transient outward K+ channels open briefly.</li>
+            <li><strong>Phase 2 (Plateau Phase):</strong> Sustained depolarization due to slow Ca2+ influx (L-type channels) balanced by slow K+ efflux. This matches the muscle's absolute refractory period.</li>
+            <li><strong>Phase 3 (Rapid Repolarization):</strong> Ca2+ channels close; rapid voltage-gated K+ channels open, returning cell to rest.</li>
+            <li><strong>Phase 4 (Resting State):</strong> Stabilized by potassium leak channels and Na+/K+ pumps at -90mV.</li>
+          </ul>
+        `
+      },
+      {
+        id: 6,
+        duration: "14 minutes",
+        title: "Conduction System and ECG Match",
+        objective: "K-09-01 through K-09-04 - Describe conduction sequence, SA node pacing, coordinated contraction, and ECG waveforms",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups map intrinsic nodes to specific ECG deflections (P, QRS, T) and analyze AV nodal delay.",
+        studentLead: "Trace the pathway of depolarization waves through cardiac nodes and coordinate them with surface ECG readouts.",
+        studentDescription: "Groups place conduction cards in sequence, then match ECG waveforms to electrical events. Groups explain why the AV node delay matters for coordinated pumping.",
+        studentFocus: "The AV node delay (0.1 sec) ensures atria complete mechanical contraction before ventricles are depolarized.",
+        instructorLead: "Instructor reference for conduction sequence, node thresholds, and wave interpretations.",
+        instructorContent: `
+          <p><strong>Conduction Sequence Path:</strong></p>
+          <ol>
+            <li><strong>Sinoatrial (SA) Node:</strong> Primary pacemaker (intrinsic rate 70-80 bpm).</li>
+            <li><strong>Internodal Pathways & Bachmann's Bundle:</strong> Conducts depolarization across atria.</li>
+            <li><strong>Atrioventricular (AV) Node:</strong> Introduces 100ms delay to allow ventricular filling. Secondary pacemaker (intrinsic rate 40-60 bpm).</li>
+            <li><strong>AV Bundle (Bundle of His):</strong> Transits fibrous electrical skeleton.</li>
+            <li><strong>Left and Right Bundle Branches:</strong> Conduct impulses down interventricular septum toward apex.</li>
+            <li><strong>Purkinje Fibers:</strong> Distribute impulses upward through ventricular walls (intrinsic rate 20-40 bpm).</li>
+          </ol>
+          <p><strong>ECG Deflection Waveforms:</strong></p>
+          <ul>
+            <li><strong>P Wave:</strong> Atrial depolarization (triggers atrial systole).</li>
+            <li><strong>QRS Complex:</strong> Ventricular depolarization (triggers ventricular systole); masks atrial repolarization.</li>
+            <li><strong>T Wave:</strong> Ventricular repolarization (triggers ventricular diastole).</li>
+            <li><strong>PR Interval:</strong> Measure of conduction time from SA node through the AV node delay.</li>
+          </ul>
+        `
+      },
+      {
+        id: 7,
+        duration: "18 minutes",
+        title: "Cardiac Cycle Pressure-Valve Timeline",
+        objective: "K-10-01 through K-10-09 - Define and sequence cardiac cycle phases, relate ECG, valves, heart sounds, pressures, volumes, and cycle length",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Students construct a synchronized master timeline matching pressures, volumes, valve status, and heart sounds.",
+        studentLead: "Synthesize electrical, pressure, volume, and sound transitions across the five phases of the ventricular pump.",
+        studentDescription: "Groups create a timeline with ECG events, chamber systole/diastole, ventricular volume, valve status, heart sounds, and aortic pressure. They calculate cardiac cycle length for a heart rate of 75 beats/min.",
+        studentFocus: "All valvular openings and closings are passive events driven strictly by hydrostatic pressure gradients.",
+        instructorLead: "Master timeline reference for pressure values, volume thresholds, and mechanical phases.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Phase Name</th><th>Ventricular Volume Status</th><th>AV Valves</th><th>Semilunar Valves</th><th>Chamber Pressures & Sounds</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. Ventricular Filling (Mid-to-Late Diastole)</strong></td><td>Increases (reaches Max EDV ~130mL)</td><td>OPEN</td><td>CLOSED</td><td>Atrial Pressure > Ventricular Pressure. Atrial systole contributes final 20%.</td></tr>
+              <tr><td><strong>2. Isovolumic Contraction (Start of Systole)</strong></td><td>Constant (at EDV)</td><td>CLOSED</td><td>CLOSED</td><td>Ventricular pressure begins rising; closing AV valves produces <strong>First Heart Sound (S1 / Lubb)</strong>.</td></tr>
+              <tr><td><strong>3. Ventricular Ejection</strong></td><td>Decreases rapidly (to ESV ~60mL)</td><td>CLOSED</td><td>OPEN</td><td>Ventricular Pressure > Aortic/Pulmonary Pressure. Blood propelled into arteries.</td></tr>
+              <tr><td><strong>4. Isovolumic Relaxation (Start of Diastole)</strong></td><td>Constant (at Min ESV)</td><td>CLOSED</td><td>CLOSED</td><td>Ventricular pressure drops; backflow in aorta closes semilunar valves, producing <strong>Second Heart Sound (S2 / Dupp)</strong>.</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Cycle Duration Formula:</strong> 60 seconds / HR. At 75 bpm, one full cardiac cycle equals 0.8 seconds (0.3s in systole, 0.5s in diastole).</p>
+        `
+      },
+      {
+        id: 8,
+        duration: "13 minutes",
+        title: "Cardiac Output Equation Lab",
+        objective: "K-11-01 through K-11-05 - Define and calculate CO, SV, EDV, ESV, ejection fraction, and cardiac reserve",
+        blooms: "Remember, Apply, Analyze",
+        format: "Pairs",
+        cardSummary: "Pairs solve analytical cardiac parameter equations using CO = HR x SV and SV = EDV - ESV.",
+        studentLead: "Solve clinical mathematical equations to evaluate pumping efficiency, stroke volume, and ejection metrics.",
+        studentDescription: "Pairs solve calculation cards using CO = HR x SV and SV = EDV - ESV. They calculate ejection fraction and predict how changes in HR or SV affect CO.",
+        studentFocus: "Ejection Fraction is a vital clinical marker of contractility: EF% = (SV / EDV) * 100. Normal ranges are 55-70%.",
+        instructorLead: "Instructor calculation key, variables, and clinical range indicators.",
+        instructorContent: `
+          <p><strong>Core Mathematical Definitions:</strong></p>
+          <ul>
+            <li><strong>Stroke Volume (SV):</strong> SV = EDV - ESV. <br><em>Example:</em> 120mL (EDV) - 50mL (ESV) = 70mL/beat.</li>
+            <li><strong>Cardiac Output (CO):</strong> CO = HR * SV. <br><em>Example:</em> 72 bpm * 70 mL = 5,040 mL/min (5.04 L/min). Normal range is 4-6 L/min.</li>
+            <li><strong>Ejection Fraction (EF):</strong> (SV / EDV) * 100. <br><em>Example:</em> (70mL / 120mL) * 100 = 58.3% (Normal).</li>
+            <li><strong>Cardiac Reserve:</strong> Maximum possible CO minus resting CO. Highly trained athletes exhibit up to 4-7x resting values.</li>
+          </ul>
+        `
+      },
+      {
+        id: 9,
+        duration: "16 minutes",
+        title: "Preload, Afterload, Contractility, and Autonomic Regulation",
+        objective: "K-11-06 through K-11-12 - Explain venous return, preload, afterload, Frank-Starling Law, inotropic/chronotropic effects, filling time, and autonomic regulation",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups analyze systemic scenarios changing EDV, ESV, and SV via afterload or inotropic modifiers.",
+        studentLead: "Evaluate preload stretching, arterial resistance, and autonomic factors regulating ventricular volumes.",
+        studentDescription: "Groups analyze scenario cards that change venous return, preload, afterload, contractility, heart rate, or autonomic input. For each, they predict EDV, ESV, SV, and CO changes.",
+        studentFocus: "The Frank-Starling Law states that increased venous return stretches the myocardium, increasing contraction force and stroke volume.",
+        instructorLead: "Instructor evaluation key for volume determinants, chronotropic rates, and inotropic states.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Variable Modulated</th><th>Primary Mechanism</th><th>Effect on EDV</th><th>Effect on ESV</th><th>Effect on Stroke Volume (SV)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Increased Preload (EDV stretch)</strong></td><td>Skeletal muscle pump increases venous return</td><td>Rises</td><td>Unchanged or slightly lower</td><td><strong>Rises</strong> (Frank-Starling Law)</td></tr>
+              <tr><td><strong>Increased Afterload (Arterial resistance)</strong></td><td>Hypertension or valvular stenosis</td><td>Unchanged</td><td>Rises</td><td><strong>Decreases</strong></td></tr>
+              <tr><td><strong>Positive Inotropic Agent</strong></td><td>Sympathetic NE / Calcium infusion</td><td>Unchanged</td><td>Decreases (due to forceful ejection)</td><td><strong>Rises</strong></td></tr>
+              <tr><td><strong>Negative Inotropic Agent</strong></td><td>Calcium channel blockers / Parasympathetic excess</td><td>Unchanged</td><td>Rises (due to weak contraction)</td><td><strong>Decreases</strong></td></tr>
+              <tr><td><strong>Positive Chronotropy</strong></td><td>Sympathetic stimulation of SA node</td><td>May decrease (at extreme rates due to short filling time)</td><td>Unchanged</td><td><strong>Variable</strong> (CO rises due to HR multiplication)</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 10,
+        duration: "18 minutes",
+        title: "Blood Vessel Structure and Function Sort",
+        objective: "K-12-01 through K-12-08 - Define vessel types, tunics, vessel classes, vasoconstriction/vasodilation, capillary types, venous reservoir, and anastomosis",
+        blooms: "Remember, Understand, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Students classify vessels from elastic arteries to venous capacitance reservoirs, analyzing structural walls.",
+        studentLead: "Contrast histological walls (intima, media, adventitia) across arterial, capillary, and venous vascular classes.",
+        studentDescription: "Groups sort vessel cards into elastic arteries, muscular arteries, arterioles, capillaries, venules, and veins. They compare tunics, lumen size, pressure, and function, then match capillary types and anastomosis examples.",
+        studentFocus: "Arterioles are the primary site of total peripheral resistance (TPR) and systemic blood pressure control.",
+        instructorLead: "Instructor classification table for vascular tunics, capillary types, and venous capacity.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Vessel Class</th><th>Structural Wall Features</th><th>Principal Functional Role</th><th>Relative Blood Pressure</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Elastic Arteries</strong></td><td>Thick tunica media; abundant elastic fibers</td><td>Pressure reservoir; smooths out pulsatile cardiac pressures</td><td>High (120-80 mmHg)</td></tr>
+              <tr><td><strong>Muscular Arteries</strong></td><td>Dominant smooth muscle in tunica media</td><td>Active vasoconstriction/vasodilation to distribute organ flow</td><td>Medium-High (80-60 mmHg)</td></tr>
+              <tr><td><strong>Arterioles</strong></td><td>1-2 layers of smooth muscle; thin tunica externa</td><td>Primary resistance vessels; control systemic TPR</td><td>Medium (60-35 mmHg)</td></tr>
+              <tr><td><strong>Capillaries</strong></td><td>Endothelium only (tunica intima) on basal lamina</td><td>Permit solute/fluid exchange with interstitial fluid</td><td>Low (35-18 mmHg)</td></tr>
+              <tr><td><strong>Veins</strong></td><td>Thin tunica media; large lumen; contain one-way valves</td><td>Return low-pressure blood; act as venous reservoir (~64% of volume)</td><td>Lowest (18-2 mmHg)</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Capillary Classifications:</strong></p>
+          <ul>
+            <li><strong>Continuous:</strong> Standard tight junctions; intercellular clefts (e.g., muscle, skin, brain BBB).</li>
+            <li><strong>Fenestrated:</strong> Pores in endothelial cells; high solute permeability (e.g., kidneys, small intestine).</li>
+            <li><strong>Sinusoids:</strong> Large gaps, incomplete basement membrane; permits protein/cell transit (e.g., liver, red bone marrow).</li>
+          </ul>
+        `
+      },
+      {
+        id: 11,
+        duration: "20 minutes",
+        title: "Systemic, Pulmonary, Portal, and Fetal Circulation Maps",
+        objective: "K-13-01 through K-13-05, K-14-01 through K-14-03 - Describe systemic/pulmonary circuits, major vessels, portal systems, hepatic portal system, fetal circulation, and postnatal remnants",
+        blooms: "Remember, Understand, Apply",
+        format: "Rotating Stations",
+        cardSummary: "Interactive stations detailing liver portal filters, fetal bypasses (foramen ovale, ductus), and postnatal closures.",
+        studentLead: "Trace circulatory pathways, distinguishing vascular portal systems and temporary fetal cardiopulmonary bypass structures.",
+        studentDescription: "Set up four stations: pulmonary circuit, systemic circuit, hepatic portal system, and fetal circulation. Groups rotate and add flow arrows, major vessels, oxygen status, and functional significance to each map.",
+        studentFocus: "Fetal cardiopulmonary bypasses ensure blood avoids the non-ventilated lungs and is oxygenated by the placenta.",
+        instructorLead: "Instructor reference key for systemic loops, liver clearance portals, and fetal remnants.",
+        instructorContent: `
+          <p><strong>Hepatic Portal Layout:</strong></p>
+          <ul>
+            <li>GI capillaries -> Superior/Inferior Mesenteric & Splenic Veins -> <strong>Hepatic Portal Vein</strong> -> Liver Sinusoids (detoxification/processing) -> Hepatic Veins -> Inferior Vena Cava.</li>
+          </ul>
+          <p><strong>Fetal Bypasses and Postnatal Remnants:</strong></p>
+          <table>
+            <thead>
+              <tr><th>Fetal Structure</th><th>Pathway / Function in Fetus</th><th>Postnatal Remnant</th><th>Adult Functional Consequence</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Foramen Ovale</strong></td><td>Right atrium to Left atrium shunt (bypasses lungs)</td><td>Fossa Ovalis</td><td>Normal depression in interatrial septum</td></tr>
+              <tr><td><strong>Ductus Arteriosus</strong></td><td>Pulmonary trunk to Aorta shunt (bypasses lungs)</td><td>Ligamentum Arteriosum</td><td>Fibrous band stabilizing aortic arch</td></tr>
+              <tr><td><strong>Ductus Venosus</strong></td><td>Umbilical vein to Inferior Vena Cava shunt (bypasses liver)</td><td>Ligamentum Venosum</td><td>Fibrous cord within hepatic fissure</td></tr>
+              <tr><td><strong>Umbilical Vein</strong></td><td>Brings oxygen-rich blood from placenta to fetus</td><td>Ligamentum Teres (Round Ligament)</td><td>Suspends the liver from the anterior wall</td></tr>
+              <tr><td><strong>Umbilical Arteries (two)</strong></td><td>Return oxygen-poor, waste-laden blood to placenta</td><td>Medial Umbilical Ligaments</td><td>Fibrous structures along deep abdominal wall</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 12,
+        duration: "16 minutes",
+        title: "Hemodynamics Graph Interpretation",
+        objective: "K-15-01 through K-15-09 - Define flow, pressure, resistance, interpret equations/graphs, calculate PP and MAP, and predict effects of CO/TPR changes",
+        blooms: "Understand, Apply, Analyze",
+        format: "Pairs",
+        cardSummary: "Pairs interpret curves for cross-sectional area, blood velocity, and pressure across systemic vessel beds.",
+        studentLead: "Relate pressure gradients and peripheral resistance to mean arterial blood pressure and velocity profiles.",
+        studentDescription: "Pairs interpret simplified graphs of pressure, velocity, and cross-sectional area across the systemic circuit. They calculate pulse pressure and MAP from sample blood pressures and predict how changes in CO or TPR affect MAP.",
+        studentFocus: "Blood velocity is slowest in the capillaries because they have the greatest total cross-sectional area, maximizing exchange time.",
+        instructorLead: "Instructor mathematical reference and hemodynamics graph trends.",
+        instructorContent: `
+          <p><strong>Core Formulas and Definitions:</strong></p>
+          <ul>
+            <li><strong>Blood Flow (F):</strong> F = &Delta;P / R (Flow is directly proportional to pressure gradient and inversely proportional to resistance).</li>
+            <li><strong>Resistance (R):</strong> R = 8&eta;L / &pi;r^4 (Resistance depends on viscosity &eta;, vessel length L, and is inversely proportional to radius r raised to the fourth power).</li>
+            <li><strong>Pulse Pressure (PP):</strong> PP = Systolic - Diastolic. <br><em>Example:</em> 120 - 80 = 40 mmHg.</li>
+            <li><strong>Mean Arterial Pressure (MAP):</strong> MAP = Diastolic + (1/3 * PP) OR MAP = CO * TPR. <br><em>Example:</em> 80 + (1/3 * 40) = 93.3 mmHg.</li>
+          </ul>
+          <p><strong>Graph Trends Across the Systemic Circuit:</strong></p>
+          <ul>
+            <li><strong>Pressure:</strong> Highest in aorta, drops steadily through muscular arteries, falls most rapidly in arterioles, and reaches lowest levels (near 0 mmHg) in the venae cavae.</li>
+            <li><strong>Velocity:</strong> High in aorta, slows to a crawl in capillaries (greatest total surface area), then increases slightly in veins as they consolidate back to the heart.</li>
+          </ul>
+        `
+      },
+      {
+        id: 13,
+        duration: "15 minutes",
+        title: "Capillary Exchange and Edema Case Builder",
+        objective: "K-15-10, K-15-11, K-15-12 - Explain capillary exchange, filtration/reabsorption forces, NFP, edema, and lymphatic prevention",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups construct vector models of hydrostatic vs osmotic pressures across arterial and venous capillary ends.",
+        studentLead: "Analyze the Starling forces driving fluid filtration at the arterial end and reabsorption at the venous end.",
+        studentDescription: "Groups draw a capillary bed and label diffusion, transcytosis, filtration, and reabsorption. They add hydrostatic and colloid osmotic pressure forces, then analyze edema scenarios.",
+        studentFocus: "Net Filtration Pressure (NFP) = (HP_c + OP_if) - (HP_if + OP_c). Positive NFP drives filtration; negative drives reabsorption.",
+        instructorLead: "Instructor solutions for Starling pressure equations, lymphatic drainage, and clinical edema pathways.",
+        instructorContent: `
+          <p><strong>Starling Capillary Forces:</strong></p>
+          <ul>
+            <li><strong>Capillary Hydrostatic Pressure (HP_c):</strong> Declines from arterial end (~35 mmHg) to venous end (~16 mmHg). Drives filtration OUT of capillary.</li>
+            <li><strong>Blood Colloid Osmotic Pressure (OP_c):</strong> Stable (~26 mmHg) across capillary, driven by plasma albumins. Drives reabsorption INTO capillary.</li>
+            <li><strong>Interstitial Hydrostatic Pressure (HP_if):</strong> Near 0 mmHg under normal conditions.</li>
+            <li><strong>Interstitial Colloid Osmotic Pressure (OP_if):</strong> Low (~1 mmHg) under normal conditions.</li>
+          </ul>
+          <p><strong>Net Filtration Balance:</strong></p>
+          <ul>
+            <li><strong>Arterial End NFP:</strong> (35 + 0) - (0 + 26) = +9 mmHg (Net Filtration OUT).</li>
+            <li><strong>Venous End NFP:</strong> (16 + 0) - (0 + 26) = -10 mmHg (Net Reabsorption IN).</li>
+            <li><em>Note:</em> Excess filtered fluid (~10%) is returned to venous blood via lymphatic capillaries.</li>
+          </ul>
+          <p><strong>Clinical Edema Triggers:</strong></p>
+          <ol>
+            <li><strong>Increased HP_c:</strong> Heart failure or deep vein thrombosis (increases capillary backup and filtration).</li>
+            <li><strong>Decreased OP_c:</strong> Liver failure (cirrhosis) or severe proteinuria (reduces plasma albumin, lowering reabsorption).</li>
+            <li><strong>Increased Capillary Permeability:</strong> Inflammatory histamine release (allows proteins to escape, increasing OP_if).</li>
+            <li><strong>Lymphatic Obstruction:</strong> Surgical lymph node removal or filariasis infection (prevents fluid return).</li>
+          </ol>
+        `
+      },
+      {
+        id: 14,
+        duration: "14 minutes",
+        title: "Local Flow Control and Venous Return Challenge",
+        objective: "K-15-13 through K-15-16 - Explain venous return pumps, local control, myogenic autoregulation, precapillary sphincters, and vasoactive chemicals",
+        blooms: "Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Students analyze skeletal muscle pumps, respiratory pumps, and local metabolic factors modifying tissue flow.",
+        studentLead: "Predict local metabolic and myogenic responses to vascular stretch, and trace mechanical pumps supporting venous return.",
+        studentDescription: "Groups receive tissue scenarios such as active skeletal muscle, cold skin, hemorrhage, and inflamed tissue. They predict local vessel diameter, precapillary sphincter behavior, venous return support, and likely vasoactive chemicals.",
+        studentFocus: "Myogenic autoregulation ensures that high pressure causes vasoconstriction to prevent tissue damage, while low pressure triggers vasodilation to sustain flow.",
+        instructorLead: "Instructor reference key for tissue perfusion modifiers, venous pumps, and precapillary sphincter mechanisms.",
+        instructorContent: `
+          <p><strong>Venous Return Mechanical Supports:</strong></p>
+          <ul>
+            <li><strong>Skeletal Muscle Pump:</strong> Contraction of skeletal muscles squeezes veins, pushing blood through one-way semilunar valves toward the heart.</li>
+            <li><strong>Respiratory Pump:</strong> During inhalation, thoracic pressure decreases and abdominal pressure increases, drawing venous blood toward the right atrium.</li>
+          </ul>
+          <p><strong>Local Autoregulation Factors:</strong></p>
+          <table>
+            <thead>
+              <tr><th>Physiological Scenario</th><th>Metabolic / Myogenic Stimuli</th><th>Local Vessel Response</th><th>Precapillary Sphincters</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Active Skeletal Muscle</strong></td><td>Low O2, High CO2, High H+ (lactic acid), High K+</td><td><strong>Vasodilation</strong></td><td>Relax (open, increasing perfusion)</td></tr>
+              <tr><td><strong>Arterial Pressure Surge</strong></td><td>High vascular wall stretch</td><td><strong>Vasoconstriction</strong> (myogenic protection)</td><td>Constrict (limits capillary pressure)</td></tr>
+              <tr><td><strong>Cold Environmental Exposure</strong></td><td>Local thermal drop</td><td><strong>Vasoconstriction</strong> (shunts blood to core)</td><td>Constrict (reduces skin heat loss)</td></tr>
+              <tr><td><strong>Local Tissue Inflammation</strong></td><td>Histamine, Bradykinin, Nitric Oxide release</td><td><strong>Vasodilation</strong> & leaky walls</td><td>Relax (causes localized hyperemia)</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 15,
+        duration: "18 minutes",
+        title: "Baroreceptor Reflex and Blood Pressure Homeostasis",
+        objective: "K-15-17, K-15-18, K-16-01 - Explain baroreceptor reflex, autonomic regulation, and cardiovascular blood pressure homeostasis",
+        blooms: "Analyze, Evaluate",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups map immediate neural feedback loops correcting orthostatic hypotension and blood loss.",
+        studentLead: "Model the step-by-step neural arc that corrects sudden drops or spikes in systemic arterial pressure.",
+        studentDescription: "Groups map the baroreceptor reflex for two scenarios: standing quickly and acute blood pressure elevation. For each, they identify receptors, afferent pathways, control center, autonomic output, target organs, and effects on HR, contractility, arterioles, veins, CO, TPR, and MAP.",
+        studentFocus: "The baroreceptor reflex is a rapid-acting nervous reflex; long-term volume adjustments are controlled by the kidneys.",
+        instructorLead: "Instructor reference for baroreceptor sensory inputs, medullary centers, and autonomic outputs.",
+        instructorContent: `
+          <p><strong>Neural Reflex Pathway (Orthostatic Hypotension / Sudden Drop):</strong></p>
+          <ol>
+            <li><strong>Stimulus:</strong> Venous pooling in lower limbs reduces venous return, lowering EDV, SV, CO, and MAP.</li>
+            <li><strong>Sensors:</strong> Reduced stretch of mechanoreceptors in <strong>Carotid Sinus</strong> (Glossopharyngeal nerve / CN IX) and <strong>Aortic Arch</strong> (Vagus nerve / CN X).</li>
+            <li><strong>Control Center:</strong> Cardiovascular centers in the <strong>Medulla Oblongata</strong> register decreased firing rate.</li>
+            <li><strong>Autonomic Output Adjustments:</strong>
+              <ul>
+                <li><em>Cardioacceleratory center</em> increases sympathetic output.</li>
+                <li><em>Vasomotor center</em> increases sympathetic output.</li>
+                <li><em>Cardioinhibitory center</em> decreases parasympathetic output.</li>
+              </ul>
+            </li>
+            <li><strong>Effector Actions:</strong>
+              <ul>
+                <li>SA node: Sympathetic NE binds beta-1 receptors -> increases Heart Rate (chronotropic effect).</li>
+                <li>Ventricular Myocardium: Sympathetic NE increases calcium entry -> increases Contractility (inotropic effect).</li>
+                <li>Arterioles: Sympathetic output binds alpha-1 receptors -> vasoconstriction (increases TPR).</li>
+                <li>Veins: Sympathetic output triggers venoconstriction (increases venous return/preload).</li>
+              </ul>
+            </li>
+            <li><strong>Homeostatic Result:</strong> SV, CO, and TPR rise, elevating Mean Arterial Pressure (MAP) back to normal range.</li>
+          </ol>
+        `
+      },
+      {
+        id: 16,
+        duration: "20 minutes",
+        title: "Cardiovascular Disruption Case Conference",
+        objective: "K-06-05, K-08-01, K-10-05, K-11-03, K-11-07, K-12-04, K-15-09, K-15-12, K-17-01, K-17-02 - Predict cardiovascular consequences and possible causes",
+        blooms: "Analyze, Evaluate",
+        format: "Small Groups (4-6 students) -> Whole Class Discussion",
+        cardSummary: "Groups analyze cases including left heart failure, aortic stenosis, AV node blocks, dehydration, and hypoproteinemia.",
+        studentLead: "Locate the exact failure point (electrical, mechanical, or fluid) across five major clinical cardiovascular cases.",
+        studentDescription: "Groups analyze five cardiovascular disruption cases. For each, they identify the affected structure/process, predict effects on flow, pressure, CO, or tissue exchange, and infer possible causes. Groups share one case during debrief.",
+        studentFocus: "Systemic disruptions often trigger compensatory reflexes that can temporarily hide the primary anatomical failure.",
+        instructorLead: "Instructor diagnostic guide and pathophysiology breakdown for clinical cardiovascular cases.",
+        instructorContent: `
+          <p><strong>Case 1: Left Ventricular Failure with Pulmonary Backup</strong></p>
+          <ul>
+            <li><strong>Affected Process:</strong> Left ventricular contractility is impaired, reducing Stroke Volume (SV) and Cardiac Output (CO).</li>
+            <li><strong>Pathophysiology:</strong> Blood backs up into the left atrium, pulmonary veins, and pulmonary capillaries. This increases hydrostatic pressure (HP_c), leading to excess filtration and <em>pulmonary edema</em>.</li>
+            <li><strong>Causes:</strong> Coronary artery disease, myocardial infarction, chronic systemic hypertension.</li>
+          </ul>
+          <p><strong>Case 2: AV Nodal Block (Conduction Delay)</strong></p>
+          <ul>
+            <li><strong>Affected Process:</strong> Electrical transmission through the AV node is delayed or blocked.</li>
+            <li><strong>Pathophysiology:</strong> Prolonged PR interval (1st-degree block) or failure to conduct some depolarization waves (2nd or 3rd-degree block), disconnecting atrial rhythm from ventricular rhythm and reducing CO.</li>
+            <li><strong>Causes:</strong> Ischemia of the conduction system, calcium channel blocker overdose, age-related fibrosis of the cardiac skeleton.</li>
+          </ul>
+          <p><strong>Case 3: Aortic Stenosis (Valvular Narrowing)</strong></p>
+          <ul>
+            <li><strong>Affected Process:</strong> Valvular outflow resistance (Afterload) is significantly elevated.</li>
+            <li><strong>Pathophysiology:</strong> The left ventricle must generate excessive pressure to force blood through the stenotic aortic valve, increasing ESV and reducing SV. This leads to compensatory left ventricular hypertrophy.</li>
+            <li><strong>Causes:</strong> Congenital bicuspid valve, calcific degeneration, history of rheumatic fever.</li>
+          </ul>
+          <p><strong>Case 4: Severe Dehydration (Fluid Volume Deficit)</strong></p>
+          <ul>
+            <li><strong>Affected Process:</strong> Intravascular blood volume and venous return are reduced.</li>
+            <li><strong>Pathophysiology:</strong> Decreased venous return lowers preload (EDV), reducing SV (Frank-Starling law) and CO. Compensatory baroreceptor reflexes will trigger tachycardia and peripheral vasoconstriction to maintain MAP.</li>
+            <li><strong>Causes:</strong> Profuse sweating, vomiting, diarrhea, inadequate water intake.</li>
+          </ul>
+          <p><strong>Case 5: Hypoproteinemia (Low Plasma Albumin)</strong></p>
+          <ul>
+            <li><strong>Affected Process:</strong> Capillary blood colloid osmotic pressure (OP_c) is reduced.</li>
+            <li><strong>Pathophysiology:</strong> The force pulling fluid back into capillaries falls, causing a rise in net filtration pressure (NFP). Fluid accumulates in the interstitium, causing systemic <em>edema</em> or <em>ascites</em>.</li>
+            <li><strong>Causes:</strong> Liver failure (cirrhosis), renal protein loss (nephrotic syndrome), severe protein malnutrition (kwashiorkor).</li>
+          </ul>
+        `
+      }
+    ];
+
+    const activityGrid = document.getElementById("activity-grid");
+    const homeNav = document.getElementById("home-nav");
+    const viewsRoot = document.getElementById("views-root");
+    const passwordModal = document.getElementById("password-modal");
+    const passwordError = document.getElementById("password-error");
+    const passwordInput = document.getElementById("gate-password-input");
+
+    let pendingHash = ""; // Stores requested hash during password verification
+
+    function renderCard(activity) {
+      return `
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity ${activity.id}</span>
+            <span class="pill time">${activity.duration}</span>
+          </div>
+          <h3>${activity.title}</h3>
+          <p class="objective">${activity.objective}</p>
+          <p>${activity.cardSummary}</p>
+          <div class="meta-row">
+            <span class="pill">${activity.format}</span>
+            <span class="pill">${activity.blooms}</span>
+          </div>
+          <button class="cta w-full" onclick="navigateToHash('#activity-${activity.id}-student')">Open Student Activity</button>
+        </article>
+      `;
+    }
+
+    function renderStudentView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-student">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <button class="back-btn" onclick="navigateToHash('#home')">← Back to Student Activities</button>
+              <button class="cta" onclick="handleInstructorAccess('#activity-${activity.id}-instructor')">Open Instructor Version →</button>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id}</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.studentLead}</p>
+            </div>
+            <div class="detail-block">
+              <h3>Student Activity</h3>
+              <p><strong>Learning Objective(s):</strong> ${activity.objective}</p>
+              <p><strong>Bloom's Level(s):</strong> ${activity.blooms}</p>
+              <p><strong>Format:</strong> ${activity.format}</p>
+              <p><strong>Duration:</strong> ${activity.duration}</p>
+              <p><strong>Description:</strong> ${activity.studentDescription}</p>
+              ${activity.extraStudentHtml || ""}
+              <p><strong>Student Focus:</strong> ${activity.studentFocus}</p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderInstructorView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-instructor">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <button class="back-btn" onclick="navigateToHash('#home')">← Back to Student Activities</button>
+              <button class="cta" onclick="navigateToHash('#activity-${activity.id}-student')">Back to Student Activity</button>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id} | Instructor</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.instructorLead}</p>
+            </div>
+            <div class="detail-block">
+              <h3>Instructor Key Snapshot</h3>
+              ${activity.instructorContent}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    homeNav.innerHTML = activities.map((activity) => `<button class="nav-chip" onclick="navigateToHash('#activity-${activity.id}-student')">${activity.id}</button>`).join("");
+    activityGrid.innerHTML = activities.map(renderCard).join("");
+    viewsRoot.innerHTML = activities.map((activity) => renderStudentView(activity) + renderInstructorView(activity)).join("");
+
+    const views = Array.from(document.querySelectorAll(".view"));
+
+    function navigateToHash(hash) {
+      window.location.hash = hash;
+    }
+
+    function showViewFromHash() {
+      const hash = window.location.hash || "#home";
+      
+      // Intercept instructor routing to check unlock status
+      if (hash.includes("-instructor")) {
+        const isUnlocked = localStorage.getItem("BIOL2402_CH15_Unlocked") === "true";
+        if (!isUnlocked) {
+          pendingHash = hash;
+          openPasswordModal();
+          // Fallback location to prevent viewing prior to validation
+          window.location.hash = hash.replace("-instructor", "-student");
+          return;
+        }
+      }
+
+      const target = document.querySelector(hash);
+      views.forEach((view) => view.classList.remove("active"));
+      if (target && target.classList.contains("view")) {
+        target.classList.add("active");
+      } else {
+        document.getElementById("home").classList.add("active");
+      }
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    function handleInstructorAccess(targetInstructorHash) {
+      const isUnlocked = localStorage.getItem("BIOL2402_CH15_Unlocked") === "true";
+      if (isUnlocked) {
+        navigateToHash(targetInstructorHash);
+      } else {
+        pendingHash = targetInstructorHash;
+        openPasswordModal();
+      }
+    }
+
+    function openPasswordModal() {
+      passwordModal.classList.add("active");
+      passwordInput.value = "";
+      passwordError.style.display = "none";
+      setTimeout(() => passwordInput.focus(), 100);
+    }
+
+    function closePasswordModal() {
+      passwordModal.classList.remove("active");
+      pendingHash = "";
+    }
+
+    function handlePasswordKeydown(event) {
+      if (event.key === "Enter") {
+        verifyInstructorCode();
+      }
+    }
+
+    function verifyInstructorCode() {
+      const inputVal = passwordInput.value.trim().toLowerCase();
+      // Master keyword is "hypothalamus"
+      if (inputVal === "hypothalamus") {
+        localStorage.setItem("BIOL2402_CH15_Unlocked", "true");
+        passwordModal.classList.remove("active");
+        if (pendingHash) {
+          navigateToHash(pendingHash);
+        }
+      } else {
+        passwordError.style.display = "block";
+        passwordInput.value = "";
+        passwordInput.focus();
+      }
+    }
+
+    window.addEventListener("hashchange", showViewFromHash);
+    window.addEventListener("DOMContentLoaded", showViewFromHash);
+  </script>
+</body>
+</html>

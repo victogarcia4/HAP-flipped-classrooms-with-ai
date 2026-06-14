@@ -1,0 +1,1331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIOL 2402 CH24 Genetics | Student Activities</title>
+  <style>
+    :root {
+      --ink: #111111;
+      --paper: #fffaf0;
+      --panel: #fffdf8;
+      --sky: #8ee3ef;
+      --lime: #d8f171;
+      --melon: #ffb997;
+      --rose: #ff8fab;
+      --sand: #f7e8d0;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 143, 171, 0.16), transparent 28%),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        var(--paper);
+      background-size: auto, 28px 28px, 28px 28px, auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .view {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .hero {
+      min-height: 72vh;
+      padding: 36px clamp(20px, 5vw, 72px);
+      display: grid;
+      align-content: center;
+      border-bottom: 5px solid var(--ink);
+      background: linear-gradient(135deg, var(--lime) 0 35%, var(--sky) 35% 68%, var(--rose) 68%);
+    }
+
+    .badge,
+    .pill,
+    .cta,
+    .back-btn,
+    .nav-chip,
+    .pw-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      box-shadow: 5px 5px 0 var(--ink);
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .badge:active, .pill:active, .cta:active, .back-btn:active, .nav-chip:active, .pw-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .back-btn { background: var(--lime); }
+    .cta { background: var(--rose); }
+    .nav-chip { min-width: 48px; background: var(--sky); }
+    .pw-btn { background: var(--lime); }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 0.94;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin-top: 24px;
+      max-width: 980px;
+      font-size: clamp(46px, 10vw, 86px);
+    }
+
+    .hero-copy {
+      margin-top: 20px;
+      max-width: 780px;
+      padding: 20px;
+      border: 4px solid var(--ink);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 9px 9px 0 var(--ink);
+      font-size: clamp(18px, 2.2vw, 26px);
+      font-weight: 800;
+    }
+
+    .layout {
+      padding: clamp(18px, 4vw, 52px);
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .panel,
+    .activity-card,
+    .detail-shell,
+    .detail-block,
+    .lock-card {
+      border: 4px solid var(--ink);
+      background: var(--panel);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .panel { padding: 18px; }
+    .panel h2 {
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .activity-card {
+      padding: 20px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .activity-card:nth-child(4n+1) { background: #fff8b8; }
+    .activity-card:nth-child(4n+2) { background: #dffbff; }
+    .activity-card:nth-child(4n+3) { background: #ffe0e8; }
+    .activity-card:nth-child(4n) { background: #f8efd7; }
+    .activity-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 12px 12px 0 var(--ink);
+    }
+
+    .card-top,
+    .meta-row,
+    .detail-top,
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .card-top,
+    .detail-top {
+      justify-content: space-between;
+    }
+
+    .meta-row {
+      justify-content: flex-start;
+      margin: 14px 0;
+    }
+
+    .pill.time { background: var(--sky); }
+    .pill.num { background: var(--melon); }
+    .meta-row .pill {
+      font-size: 12px;
+      background: var(--lime);
+    }
+
+    .activity-card h3 {
+      margin: 18px 0 12px;
+      font-size: 29px;
+    }
+
+    .objective {
+      margin: 0;
+      padding-left: 12px;
+      border-left: 8px solid var(--ink);
+      font-weight: 900;
+    }
+
+    .detail-shell {
+      margin: clamp(18px, 4vw, 38px);
+      padding: clamp(20px, 4vw, 42px);
+      background:
+        linear-gradient(180deg, rgba(142, 227, 239, 0.25), transparent 160px),
+        var(--panel);
+    }
+
+    .detail-header {
+      margin: 26px 0 22px;
+      padding-bottom: 18px;
+      border-bottom: 4px solid var(--ink);
+    }
+
+    .detail-header h2 {
+      margin-top: 18px;
+      font-size: clamp(34px, 5vw, 64px);
+    }
+
+    .detail-lead {
+      max-width: 920px;
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .detail-block {
+      padding: 20px;
+    }
+
+    .detail-block h3 {
+      margin-bottom: 14px;
+      font-size: 24px;
+    }
+
+    .detail-block p,
+    .detail-block li {
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .detail-block ul,
+    .detail-block ol {
+      margin: 10px 0;
+      padding-left: 22px;
+    }
+
+    .detail-block li {
+      margin-bottom: 8px;
+    }
+
+    .detail-block table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      margin: 20px 0;
+    }
+
+    .detail-block th,
+    .detail-block td {
+      border: 3px solid var(--ink);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 16px;
+    }
+
+    .detail-block th { background: var(--sand); font-weight: 900; }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .warning-panel {
+      border: 3px solid var(--ink);
+      background: var(--melon);
+      padding: 16px;
+      font-weight: 700;
+      margin: 20px 0;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    /* Security Lock Style */
+    .lock-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+    }
+
+    .lock-card {
+      max-width: 450px;
+      width: 100%;
+      padding: 30px;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .lock-card h3 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .lock-card input {
+      width: 100%;
+      padding: 12px;
+      border: 3px solid var(--ink);
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 15px;
+      outline: none;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .lock-card input:focus {
+      background: var(--sky);
+    }
+
+    .error-msg {
+      color: #d9383a;
+      font-weight: 900;
+      margin-top: 10px;
+      display: none;
+      text-transform: uppercase;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 24px clamp(18px, 4vw, 52px);
+      border-top: 5px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    @media (max-width: 860px) {
+      .detail-shell {
+        margin: 0;
+        border-left: 0;
+        border-right: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media print {
+      .panel,
+      .activity-card,
+      .detail-shell,
+      .detail-block {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="view active" id="home">
+    <header class="hero">
+      <span class="badge">BIOL 2402 | Chapter 24</span>
+      <h1>Genetics</h1>
+      <p class="hero-copy">Student flipped lecture activities for chromosome structures, genetic alleles, meiosis reshuffling, Punnett-square probability models, non-Mendelian exceptions, family pedigrees, epigenetics, and diagnostic screening panels.</p>
+      <div class="nav-strip" id="home-nav" aria-label="Activity navigation"></div>
+    </header>
+
+    <main class="layout">
+      <section class="intro">
+        <div class="panel">
+          <h2>Session Flow</h2>
+          <p>Begin with core terminology maps, transition to meiosis-driven variability models, analyze dominant and recessive patterns, sort complex non-Mendelian crossings, evaluate environmental gene expression, and solve diagnostic counseling cases.</p>
+        </div>
+        <div class="panel">
+          <h2>Materials</h2>
+          <p>Blank paper or mini whiteboards, index cards for matching and sorting exercises, colored pens/pencils for mapping genotypes and chromatids, and a central counting visual timer.</p>
+        </div>
+        <div class="panel">
+          <h2>Student Goal</h2>
+          <p>Analyze biochemical, environmental, and pedigree parameters to isolate exactly which gene locus, inheritance pattern, or testing method is indicated in clinical genetic counseling cases.</p>
+        </div>
+      </section>
+
+      <section class="activity-grid" id="activity-grid"></section>
+    </main>
+
+    <footer>BIOL 2402 - Human Anatomy &amp; Physiology II | CH24 Genetics | Student Version</footer>
+  </section>
+
+  <div id="views-root"></div>
+
+  <script>
+    const activities = [
+      {
+        id: 1,
+        duration: "10 minutes",
+        title: "Genetics Vocabulary Concept Map",
+        objective: "S-02-01 - Define chromosome, gene, allele, homologous, homozygous, heterozygous, genotype, and phenotype",
+        blooms: "Remember, Understand",
+        format: "Think-Pair-Share -> Whole Class",
+        cardSummary: "Students compile primary genetics terms, trace structural hierarchies from DNA to phenotypes, and construct a shared concept map.",
+        studentLead: "Build a visual conceptual map separating inherited material structures from expressed traits.",
+        studentDescription: "Individually define as many core genetics terms as you can (3 min). In pairs, connect terms in a concept map showing how chromosomes contain genes, genes may have alleles, homologous chromosomes carry corresponding genes, genotypes describe allele combinations, and phenotypes describe observable traits (5 min). Contribute to a whole-class shared concept map during the debrief (2 min).",
+        studentFocus: "Remember: Genotypes describe the exact inherited genetic blueprint (alleles), while phenotypes represent the actual biological expression of those genes within a given cellular environment.",
+        instructorLead: "Direct mapping reference separating genetic blueprints from observable biological features.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Term</th>
+                <th>Core Biological Meaning</th>
+                <th>Representative Example / Analogy</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Chromosome</strong></td>
+                <td>DNA-protein structure carrying many genes; 23 homologous pairs in human diploid cells.</td>
+                <td>A massive volume/chapter in a master cell library.</td>
+              </tr>
+              <tr>
+                <td><strong>Gene</strong></td>
+                <td>DNA sequence at a specific locus contributing to a product or trait.</td>
+                <td>A specific recipe within a cookbook chapter.</td>
+              </tr>
+              <tr>
+                <td><strong>Allele</strong></td>
+                <td>Variant form of a gene located at the same chromosomal locus.</td>
+                <td>Alternative versions of a recipe (e.g., standard vs. gluten-free).</td>
+              </tr>
+              <tr>
+                <td><strong>Homologous</strong></td>
+                <td>Paired maternal and paternal chromosomes carrying corresponding genes.</td>
+                <td>Matching volumes of books from two different editions.</td>
+              </tr>
+              <tr>
+                <td><strong>Homozygous</strong></td>
+                <td>Two identical alleles for a given gene locus (e.g., BB or bb).</td>
+                <td>Inheriting a recipe for blue eyes from both parents.</td>
+              </tr>
+              <tr>
+                <td><strong>Heterozygous</strong></td>
+                <td>Two different alleles for a given gene locus (e.g., Bb).</td>
+                <td>Inheriting a brown-eye allele from mom and a blue-eye allele from dad.</td>
+              </tr>
+              <tr>
+                <td><strong>Genotype</strong></td>
+                <td>The specific combination of alleles inherited by an individual.</td>
+                <td>The written recipe code (e.g., "Aa").</td>
+              </tr>
+              <tr>
+                <td><strong>Phenotype</strong></td>
+                <td>The observable or measurable physical, physiological, or behavioral trait.</td>
+                <td>The actual baked cake (the physical brown eye color).</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 2,
+        duration: "13 minutes",
+        title: "Meiosis and Gamete Variability Relay",
+        objective: "S-01-01 - Describe events that lead to genetic variability of gametes",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups sequence meiosis events and analyze the physical mechanisms that shuffle maternal and paternal alleles during gametogenesis.",
+        studentLead: "Map the physical chromosomal transitions that maximize genetic diversity in human haploid cells.",
+        studentDescription: "Sort and sequence meiotic event cards. Identify exactly when crossing over and independent assortment occur, and explain how these processes, combined with random fertilization and mutation, ensure that no two gametes (or siblings) are identical.",
+        studentFocus: "Observe how crossing over physically cuts and swaps sister chromatid segments, creating brand-new combinations of alleles that have never existed before.",
+        instructorLead: "Meiotic recombination milestones and variability index.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Mechanism of Variation</th>
+                <th>Specific Meiotic Phase</th>
+                <th>Anatomical / Mechanical Action</th>
+                <th>Resulting Recombinant Outcome</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Crossing Over (Recombination)</strong></td>
+                <td>Prophase I</td>
+                <td>Homologous chromosomes pair up (synapsis) and form chiasmata, physically swapping non-sister chromatid segments.</td>
+                <td>Generates brand-new recombinant chromosomes with novel mixtures of maternal and paternal alleles.</td>
+              </tr>
+              <tr>
+                <td><strong>Independent Assortment</strong></td>
+                <td>Metaphase I</td>
+                <td>Homologous pairs align randomly along the equatorial plate; maternal/paternal orientations are completely random.</td>
+                <td>Randomly segregates maternal and paternal chromosomes into gametes ($2^{23}$ possible combinations in humans).</td>
+              </tr>
+              <tr>
+                <td><strong>Random Fertilization</strong></td>
+                <td>Post-Meiosis (Fertilization)</td>
+                <td>Any single sperm can randomly fuse with any single ovulated oocyte.</td>
+                <td>Produces over 70 trillion unique diploid zygotic combinations (excluding crossing over).</td>
+              </tr>
+              <tr>
+                <td><strong>Somatic Mutation</strong></td>
+                <td>S-Phase replication / Division</td>
+                <td>Spontaneous changes in nucleotide sequences.</td>
+                <td>Introduces entirely new alleles and sequences into the gene pool.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 3,
+        duration: "12 minutes",
+        title: "Homologous Chromosome and Allele Sketch",
+        objective: "S-02-01, S-01-01 - Define homologous/allele terms and connect them to gamete formation",
+        blooms: "Remember, Understand, Apply",
+        format: "Individual -> Pair Check",
+        cardSummary: "Students sketch a pair of homologous chromosomes, identify gene loci, and demonstrate how meiosis separates maternal and paternal alleles into separate gametes.",
+        studentLead: "Diagram physical gene loci on duplicated chromosomes and model segregation into haploid gametes.",
+        studentDescription: "Draw a pair of homologous chromosomes with two distinct gene loci. Illustrate heterozygous and homozygous states by writing alleles (e.g., A/a or B/B) at their correct loci. Show how meiosis separates these homologous chromosomes, resulting in haploid gametes.",
+        studentFocus: "Ensure your drawing clearly shows that alleles for the same gene reside at the exact same physical locus on both homologous chromosomes.",
+        instructorLead: "Standard chromosome mapping reference and allele segregation rules.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Drawing Element</th>
+                <th>Physical Representation</th>
+                <th>Genetic and Meiotic Logic</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Gene Locus</strong></td>
+                <td>Identical vertical position on both homologues</td>
+                <td>The physical address of the gene. Both paternal and maternal chromosomes have the exact same loci.</td>
+              </tr>
+              <tr>
+                <td><strong>Allele Variants</strong></td>
+                <td>Different letter representations (e.g., "A" vs "a")</td>
+                <td>Represents structural sequence differences of the same gene at that specific locus.</td>
+              </tr>
+              <tr>
+                <td><strong>Heterozygous Locus</strong></td>
+                <td>One capital and one lowercase letter (Aa)</td>
+                <td>Different alleles are present on the maternal and paternal chromosomes.</td>
+              </tr>
+              <tr>
+                <td><strong>Homozygous Locus</strong></td>
+                <td>Two identical letters (BB or bb)</td>
+                <td>Identical alleles are present on both homologous chromosomes.</td>
+              </tr>
+              <tr>
+                <td><strong>Meiotic Segregation</strong></td>
+                <td>Arrows showing separation into separate circles</td>
+                <td>Meiosis I separates the homologous pairs; Meiosis II separates sister chromatids. Each gamete receives exactly one allele per gene.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 4,
+        duration: "12 minutes",
+        title: "Genotype to Phenotype Translation",
+        objective: "S-02-01, S-02-02 - Connect genotype and phenotype using dominant and recessive alleles",
+        blooms: "Understand, Apply",
+        format: "Pairs",
+        cardSummary: "Pairs translate genotype configurations to phenotypic outcomes, evaluating the molecular mechanisms of dominance.",
+        studentLead: "Determine physical traits from allele combinations and analyze why carriers do not express recessive phenotypes.",
+        studentDescription: "Receive genotype cards and translate them to phenotypic outcomes under simple dominant/recessive rules. Analyze heterozygous individuals, and explain why a single copy of a dominant allele can be enough to produce the full physical trait.",
+        studentFocus: "Dominance describes the phenotype of the heterozygote—it does not imply that the dominant allele is more common, stronger, or 'better' in a population.",
+        instructorLead: "Biochemical translation patterns of dominant and recessive alleles.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Genotype</th>
+                <th>Genetic Classification</th>
+                <th>Resulting Phenotype</th>
+                <th>Molecular Mechanism &amp; Protein Output</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>AA</strong></td>
+                <td>Homozygous Dominant</td>
+                <td>Dominant Phenotype</td>
+                <td>Two copies of functional, active protein are synthesized.</td>
+              </tr>
+              <tr>
+                <td><strong>Aa</strong></td>
+                <td>Heterozygous</td>
+                <td>Dominant Phenotype</td>
+                <td>One functional allele produces enough active protein (50% threshold) to achieve the full physical trait. Recessive allele is silent or produces non-functional protein.</td>
+              </tr>
+              <tr>
+                <td><strong>aa</strong></td>
+                <td>Homozygous Recessive</td>
+                <td>Recessive Phenotype</td>
+                <td>No functional protein is synthesized. The alternate phenotype is revealed due to the absence of the dominant protein.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>Clinical Note on Carriers:</strong> Heterozygotes (Aa) are carriers for recessive genetic disorders (like Cystic Fibrosis). They remain healthy because the single "A" allele produces enough functional transport proteins to maintain normal cellular physiology.</p>
+        `
+      },
+      {
+        id: 5,
+        duration: "15 minutes",
+        title: "Punnett Square Probability Lab",
+        objective: "S-02-02 - Explain dominant and recessive inheritance patterns",
+        blooms: "Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups set up and solve monohybrid crosses, calculating genotypic and phenotypic ratios and analyzing probability versus real outcomes.",
+        studentLead: "Calculate genotypic and phenotypic probabilities for offspring using grid-based crosses.",
+        studentDescription: "Set up and solve Punnett squares for monohybrid crosses (homozygous dominant x homozygous recessive, heterozygous x heterozygous, heterozygous x homozygous recessive). Calculate exact ratio and percentage probabilities for both genotype and phenotype.",
+        studentFocus: "Remember: Punnett squares predict the probability of each individual fertilization event; they do not dictate the exact distribution of a small family.",
+        instructorLead: "Cross outcomes, mathematical ratios, and probability verification key.",
+        instructorContent: `
+          <strong>1. Monohybrid Heterozygous Cross (Aa x Aa):</strong>
+          <table>
+            <thead>
+              <tr>
+                <th>Crossing Metric</th>
+                <th>Calculated Ratios</th>
+                <th>Probability Percentages</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Genotypic Ratio</strong></td>
+                <td>1 AA : 2 Aa : 1 aa</td>
+                <td>25% Homozygous Dominant, 50% Heterozygous, 25% Homozygous Recessive</td>
+              </tr>
+              <tr>
+                <td><strong>Phenotypic Ratio</strong></td>
+                <td>3 Dominant : 1 Recessive</td>
+                <td>75% Dominant Phenotype, 25% Recessive Phenotype</td>
+              </tr>
+            </tbody>
+          </table>
+          <br>
+          <strong>2. Test Cross / Heterozygous Backcross (Aa x aa):</strong>
+          <table>
+            <thead>
+              <tr>
+                <th>Crossing Metric</th>
+                <th>Calculated Ratios</th>
+                <th>Probability Percentages</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Genotypic Ratio</strong></td>
+                <td>1 Aa : 1 aa</td>
+                <td>50% Heterozygous, 50% Homozygous Recessive</td>
+              </tr>
+              <tr>
+                <td><strong>Phenotypic Ratio</strong></td>
+                <td>1 Dominant : 1 Recessive</td>
+                <td>50% Dominant Phenotype, 50% Recessive Phenotype</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 6,
+        duration: "13 minutes",
+        title: "Incomplete Dominance and Codominance Sort",
+        objective: "S-02-02 - Explain dominant and recessive alleles, incomplete dominance, codominance, and multiple alleles",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups categorize non-Mendelian traits based on the physical appearance of heterozygotes, comparing blended vs. dual-expressed phenotypes.",
+        studentLead: "Differentiate incomplete dominance from codominance by analyzing heterozygous physical expression.",
+        studentDescription: "Sort trait cards into complete dominance, incomplete dominance, or codominance. Analyze heterozygotes to determine if the phenotype is intermediate (blended) or displays both homozygous traits fully and simultaneously.",
+        studentFocus: "In incomplete dominance, the heterozygote shows a unique blended trait; in codominance, both alleles are fully and independently expressed (no blending).",
+        instructorLead: "Heterozygote expression profiles and molecular mechanisms.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Inheritance Pattern</th>
+                <th>Heterozygote Phenotype Profile</th>
+                <th>Molecular Mechanism</th>
+                <th>Clinical / Biological Human Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Complete Dominance</strong></td>
+                <td>Identical to the homozygous dominant parent.</td>
+                <td>One allele provides sufficient functional protein; the recessive allele is completely masked.</td>
+                <td>Huntington's Disease (dominant) or Albinism (recessive).</td>
+              </tr>
+              <tr>
+                <td><strong>Incomplete Dominance</strong></td>
+                <td>Intermediate, blended phenotype between both homozygotes.</td>
+                <td>Neither allele is fully dominant; protein output is dosage-dependent, resulting in an intermediate trait.</td>
+                <td>Familial Hypercholesterolemia (LDLR gene): Heterozygotes have intermediate, elevated blood cholesterol.</td>
+              </tr>
+              <tr>
+                <td><strong>Codominance</strong></td>
+                <td>Both alleles are fully and independently expressed simultaneously.</td>
+                <td>Both alleles produce distinct, fully functional proteins that do not blend.</td>
+                <td>ABO Blood Group (AB Phenotype): Both A and B carbohydrate antigens are present on RBC membranes.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 7,
+        duration: "13 minutes",
+        title: "Multiple Alleles and ABO Blood Type Model",
+        objective: "S-02-02 - Explain multiple alleles",
+        blooms: "Understand, Apply, Analyze",
+        format: "Pairs",
+        cardSummary: "Pairs model ABO blood group genetics, evaluating how three alleles generate four blood type phenotypes.",
+        studentLead: "Map the genotypes and phenotypes of the ABO blood group system, tracing codominant and recessive dynamics.",
+        studentDescription: "Model multiple alleles using the I<sup>A</sup>, I<sup>B</sup>, and i alleles of the ABO blood system. Determine all possible genotypes for Blood Types A, B, AB, and O. Explain why AB is codominant and O is recessive.",
+        studentFocus: "Remember: Although a population has three possible alleles for this gene, any single diploid individual can inherit only two of them.",
+        instructorLead: "ABO blood group genotype-phenotype matrix.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Phenotype (Blood Type)</th>
+                <th>Possible Genotypes</th>
+                <th>RBC Membrane Antigens</th>
+                <th>Circulating Plasma Antibodies</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Type A</strong></td>
+                <td>I<sup>A</sup>I<sup>A</sup> or I<sup>A</sup>i</td>
+                <td>A antigen (glycoprotein)</td>
+                <td>Anti-B antibodies</td>
+              </tr>
+              <tr>
+                <td><strong>Type B</strong></td>
+                <td>I<sup>B</sup>I<sup>B</sup> or I<sup>B</sup>i</td>
+                <td>B antigen (glycoprotein)</td>
+                <td>Anti-A antibodies</td>
+              </tr>
+              <tr>
+                <td><strong>Type AB</strong></td>
+                <td>I<sup>A</sup>I<sup>B</sup></td>
+                <td>Both A and B antigens</td>
+                <td>None (universal recipient of packed RBCs)</td>
+              </tr>
+              <tr>
+                <td><strong>Type O</strong></td>
+                <td>ii</td>
+                <td>None (no A or B antigens)</td>
+                <td>Both Anti-A and Anti-B antibodies</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>Mechanisms at Play:</strong> The alleles I<sup>A</sup> and I<sup>B</sup> are codominant with each other, but both are completely dominant over the recessive i allele.</p>
+        `
+      },
+      {
+        id: 8,
+        duration: "12 minutes",
+        title: "Monogenic vs. Polygenic Trait Comparison",
+        objective: "S-02-03 - Compare and contrast monogenic and polygenic inheritance",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups compare single-gene traits to continuous traits, evaluating how multi-gene systems generate bell-curve distributions.",
+        studentLead: "Compare single-gene inheritance patterns with multi-genic continuous traits like height and skin tone.",
+        studentDescription: "Classify example human traits as monogenic (single gene) or polygenic (multiple genes). Compare the number of genes involved, continuous vs. discrete phenotypes, environmental susceptibility, and population distribution curves.",
+        studentFocus: "Polygenic traits typically show a smooth bell-curve distribution in a population because multiple genes add small, incremental effects to the final phenotype.",
+        instructorLead: "Comparative matrix of monogenic vs. polygenic traits.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Genetic Feature</th>
+                <th>Monogenic Inheritance (Single-Gene)</th>
+                <th>Polygenic Inheritance (Multi-Gene)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Number of Gene Loci</strong></td>
+                <td>Exactly one primary gene locus controls the trait.</td>
+                <td>Multiple independent gene loci contribute to the final trait.</td>
+              </tr>
+              <tr>
+                <td><strong>Phenotypic Distribution</strong></td>
+                <td>Discrete, categorical variations (e.g., hitchhiker's thumb vs. straight thumb).</td>
+                <td>Continuous, quantitative spectrum (e.g., skin color, height, blood pressure).</td>
+              </tr>
+              <tr>
+                <td><strong>Environmental Susceptibility</strong></td>
+                <td>Minimal direct impact on the primary genotype expression.</td>
+                <td>High susceptibility; nutrition, lifestyle, and environment strongly shape expression.</td>
+              </tr>
+              <tr>
+                <td><strong>Population Curve</strong></td>
+                <td>Step-wise or categorical bar charts.</td>
+                <td>Smooth, continuous Gaussian bell-shaped distribution curve.</td>
+              </tr>
+              <tr>
+                <td><strong>Human Examples</strong></td>
+                <td>Cystic Fibrosis, Huntington's Disease, ABO blood group.</td>
+                <td>Adult height, skin pigmentation, eye color, intelligence.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 9,
+        duration: "16 minutes",
+        title: "Pedigree Pattern Detective",
+        objective: "S-02-02, S-02-03, S-02-05 - Analyze inheritance patterns using family information",
+        blooms: "Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups inspect family trees to deduce the transmission modes of genetic conditions, identifying dominant, recessive, and sex-linked traits.",
+        studentLead: "Diagnose the mode of inheritance for clinical conditions by analyzing family pedigrees.",
+        studentDescription: "Review family pedigree charts to identify the mode of inheritance: autosomal dominant, autosomal recessive, or X-linked recessive. Trace individual genotypes, identify confirmed carriers, and list the exact clues that support your diagnosis.",
+        studentFocus: "If unaffected parents have an affected child, the condition is recessive, and both parents must be heterozygous carriers.",
+        instructorLead: "Pedigree key and diagnostic decision rules.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Inheritance Pattern</th>
+                <th>Key Pedigree Clues &amp; Exclusion Rules</th>
+                <th>Biological Explanation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Autosomal Dominant</strong></td>
+                <td>Affected individuals in every single generation; affected child must have at least one affected parent. Male-to-male transmission occurs.</td>
+                <td>The disease allele (A) is dominant; a single copy causes the phenotype. No carriers exist (anyone with the allele is affected).</td>
+              </tr>
+              <tr>
+                <td><strong>Autosomal Recessive</strong></td>
+                <td>Skips generations; unaffected parents can have affected offspring. Equal frequency in males and females.</td>
+                <td>The disease allele (a) is recessive. Unaffected parents of affected children are heterozygous carriers (Aa).</td>
+              </tr>
+              <tr>
+                <td><strong>X-Linked Recessive</strong></td>
+                <td>Skips generations; primarily affects males. Affected fathers never pass the trait to their sons (no male-to-male transmission).</td>
+                <td>Males are hemizygous (X<sup>d</sup>Y) and express the trait. Females require two copies of the recessive allele to be affected.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 10,
+        duration: "13 minutes",
+        title: "Epigenetics and Environment Map",
+        objective: "S-02-04 - Define epigenetics and explain the impact of environmental factors on gene expression",
+        blooms: "Understand, Apply, Analyze",
+        format: "Pairs -> Whole Class",
+        cardSummary: "Pairs map how environmental signals alter gene expression via chemical modifications, without changing the underlying DNA sequence.",
+        studentLead: "Distinguish structural DNA sequence mutations from chemical epigenetic modifications.",
+        studentDescription: "Define epigenetics as modifications to chromatin (like DNA methylation or histone acetylation) that alter gene transcription. Create a system map showing how environmental inputs (nutrition, stress, toxins) alter these chemical tags to turn genes 'on' or 'off'.",
+        studentFocus: "Epigenetics changes the *readability* of a gene, not the actual *nucleotide sequence* of the DNA itself.",
+        instructorLead: "Epigenetic mechanics and environmental factor classification.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Modification Level</th>
+                <th>Chemical / Physical Event</th>
+                <th>Effect on Chromatin State</th>
+                <th>Transcriptional Outcome</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>DNA Methylation</strong></td>
+                <td>Addition of methyl groups to CpG islands on DNA cytosine bases.</td>
+                <td>Condenses chromatin, preventing transcription factor access.</td>
+                <td><strong>Gene Silencing</strong> (turns gene off).</td>
+              </tr>
+              <tr>
+                <td><strong>Histone Acetylation</strong></td>
+                <td>Addition of acetyl groups to histone tail lysine residues.</td>
+                <td>Relaxes chromatin structure (euchromatin), exposing DNA.</td>
+                <td><strong>Gene Activation</strong> (turns gene on).</td>
+              </tr>
+              <tr>
+                <td><strong>Environmental Inputs</strong></td>
+                <td>Nutrition (folate), psychological stress, pollutants, exercise.</td>
+                <td>Directly modifies methyl donor availability and histone-modifying enzyme activities.</td>
+                <td>Altered tissue phenotypes without changing underlying DNA sequence.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 11,
+        duration: "14 minutes",
+        title: "Gene Expression Scenario Sort",
+        objective: "S-02-04 - Explain environmental effects on gene expression",
+        blooms: "Apply, Analyze, Evaluate",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups evaluate real-world case studies to determine the relative contributions of genotype, environment, and epigenetics to various phenotypes.",
+        studentLead: "Analyze complex clinical scenarios to isolate genetic predisposition from environmental triggers.",
+        studentDescription: "Evaluate scenario cards (e.g., identical twins with different health outcomes, diet-dependent metabolic states, smoking-induced tissue changes). Determine whether each phenotype is driven primarily by genotype, direct environmental modification, epigenetic changes, or an interaction.",
+        studentFocus: "Avoid the 'genetic determinism' trap—most human health outcomes reflect complex interactions between our genes, environment, and regulatory mechanisms.",
+        instructorLead: "Clinical scenario reasoning and multifactorial genetics key.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Clinical Scenario Case</th>
+                <th>Primary Physiological Driver</th>
+                <th>Underlying Biological Mechanism</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Identical Twins with Discordant Diseases</strong></td>
+                <td>Epigenetic Divergence</td>
+                <td>Different lifestyle exposures (diet, stress, toxins) accumulate different DNA methylation patterns over time, causing different gene expression profiles.</td>
+              </tr>
+              <tr>
+                <td><strong>Diet-Induced Phenylketonuria (PKU) Control</strong></td>
+                <td>Genotype-Environment Interaction</td>
+                <td>Genotype (homozygous recessive phenylalanine hydroxylase mutation) is completely controlled by adjusting the environmental input (restricting phenylalanine in the diet).</td>
+              </tr>
+              <tr>
+                <td><strong>Smoking-Induced Bronchial Metaplasia</strong></td>
+                <td>Environmental Damage &amp; Expression Shift</td>
+                <td>Carcinogens damage DNA structure directly and alter transcription factor signaling, changing the bronchial epithelial cell phenotype.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 12,
+        duration: "12 minutes",
+        title: "Sex Chromosomes and Sex Determination Model",
+        objective: "S-02-05 - Describe the role of sex chromosomes in sex determination and sex-linked inheritance",
+        blooms: "Remember, Understand, Apply",
+        format: "Individual -> Pair Check",
+        cardSummary: "Students model meiosis-based sex chromosome distribution, explaining how male gametes determine the chromosomal sex of offspring.",
+        studentLead: "Model the chromosomal mechanics of sex determination during fertilization.",
+        studentDescription: "Draw typical XX and XY chromosome pairings during gametogenesis. Use gamete cards to demonstrate that maternal eggs always contribute an X chromosome, while paternal sperm contribute either an X or Y, determining the chromosomal sex of the zygote.",
+        studentFocus: "Remember: The presence or absence of a functional SRY gene on the Y chromosome acts as the primary switch for male anatomical development.",
+        instructorLead: "Chromosomal sex determination guide and developmental switches.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Chromosomal Sex</th>
+                <th>Meiotic Segregation / Gametes</th>
+                <th>Target Gonadal Development</th>
+                <th>Primary Embryonic Molecular Switch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>XX (Typical Female)</strong></td>
+                <td>Oocytes: 100% carry X chromosome.</td>
+                <td>Cortex of indifferent gonad develops into ovaries.</td>
+                <td>Absence of SRY gene; female development genes (like WNT4) remain active.</td>
+              </tr>
+              <tr>
+                <td><strong>XY (Typical Male)</strong></td>
+                <td>Sperm: 50% carry X chromosome, 50% carry Y chromosome.</td>
+                <td>Medulla of indifferent gonad develops into testes.</td>
+                <td><strong>SRY Gene</strong> on Y chromosome encodes Testis-Determining Factor (TDF), driving male development.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 13,
+        duration: "16 minutes",
+        title: "Sex-Linked Inheritance Practice",
+        objective: "S-02-05 - Describe the role of sex chromosomes in sex determination and sex-linked inheritance",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups solve X-linked recessive inheritance cases, explaining why these conditions are expressed much more frequently in hemizygous males.",
+        studentLead: "Calculate probabilities for X-linked recessive conditions using allele-labeled sex chromosomes.",
+        studentDescription: "Set up and solve X-linked recessive crosses (e.g., carrier mother x typical father, unaffected mother x affected father). Calculate independent probabilities for sons and daughters inheriting the trait, and explain the concept of hemizygosity in males.",
+        studentFocus: "Males have only one X chromosome (hemizygous). Therefore, they express any recessive allele on that chromosome because there is no second X chromosome to carry a dominant masking allele.",
+        instructorLead: "X-linked recessive cross matrices and calculations.",
+        instructorContent: `
+          <strong>1. Cross: Carrier Mother (X<sup>D</sup>X<sup>d</sup>) x Typical Father (X<sup>D</sup>Y)</strong>
+          <table>
+            <thead>
+              <tr>
+                <th>Group Profile</th>
+                <th>Probability / Percentage</th>
+                <th>Expected Phenotype</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>All Children</strong></td>
+                <td>25% expected affected</td>
+                <td>Only the son who inherits the X<sup>d</sup> allele will express the condition.</td>
+              </tr>
+              <tr>
+                <td><strong>Daughters Only</strong></td>
+                <td>0% affected, 50% carriers</td>
+                <td>Daughters receive a dominant X<sup>D</sup> from father; they remain healthy but have a 50% chance of being carriers.</td>
+              </tr>
+              <tr>
+                <td><strong>Sons Only</strong></td>
+                <td>50% affected</td>
+                <td>Sons have a 50% chance of inheriting the maternal X<sup>d</sup>; they have no paternal X to cover it.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>Clinical Examples:</strong> Hemophilia A, Duchenne Muscular Dystrophy, Red-Green Color Blindness.</p>
+        `
+      },
+      {
+        id: 14,
+        duration: "15 minutes",
+        title: "Prenatal and Postnatal Genetic Testing Gallery",
+        objective: "S-03-01 - Describe examples of prenatal and postnatal genetic testing",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups evaluate different genetic testing methodologies, distinguishing screening risk assessments from diagnostic confirmations.",
+        studentLead: "Compare prenatal and postnatal genetic testing methods, evaluating their clinical indications and limits.",
+        studentDescription: "Rotate through case cards detailing different genetic tests (NIPS/NIPT, amniocentesis, CVS, newborn screening, carrier screening, diagnostic panels). Classify each test by timing, sample source, and clinical role.",
+        studentFocus: "Differentiate clearly between screenings (which estimate risk and probability) and diagnostic tests (which physically sample fetal cells to confirm a diagnosis).",
+        instructorLead: "Genetic testing clinical reference database.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Genetic Test Name</th>
+                <th>Clinical Timing</th>
+                <th>Sample Source</th>
+                <th>Primary Analysis Method</th>
+                <th>Clinical Use / Limitation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cell-Free Fetal DNA (NIPS)</strong></td>
+                <td>Prenatal (Week 10+)</td>
+                <td>Maternal venous blood</td>
+                <td>Sequences fragments of fetal DNA in maternal circulation.</td>
+                <td><strong>Screening:</strong> Evaluates risk for trisomies (21, 18, 13). Non-invasive, but not diagnostic.</td>
+              </tr>
+              <tr>
+                <td><strong>Chorionic Villus Sampling (CVS)</strong></td>
+                <td>Prenatal (Weeks 10 - 13)</td>
+                <td>Placental chorionic tissue</td>
+                <td>Karyotyping, FISH, chromosomal microarray of fetal cells.</td>
+                <td><strong>Diagnostic:</strong> Confirms chromosomal anomalies early. Carries a small risk of miscarriage (~0.22%).</td>
+              </tr>
+              <tr>
+                <td><strong>Amniocentesis</strong></td>
+                <td>Prenatal (Weeks 15 - 20)</td>
+                <td>Amniotic fluid</td>
+                <td>Karyotyping, biochemical analysis of sloughed fetal cells.</td>
+                <td><strong>Diagnostic:</strong> Confirms chromosomal and neural tube defects. Carries a small risk of miscarriage (~0.11%).</td>
+              </tr>
+              <tr>
+                <td><strong>Newborn Screening</strong></td>
+                <td>Postnatal (24-48h of life)</td>
+                <td>Neonatal heel-prick blood spot</td>
+                <td>Biochemical enzyme essays (tandem mass spectrometry).</td>
+                <td><strong>Screening:</strong> Mandated check for treatable metabolic conditions (PKU, Galactosemia, Sickle Cell).</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 15,
+        duration: "18 minutes",
+        title: "Genetics Counseling Reasoning Case (Synthesis 1)",
+        objective: "S-01-01, S-02-01 through S-02-05, S-03-01 - Integrate genetic variability, inheritance terms, inheritance patterns, epigenetics, sex-linked inheritance, and testing",
+        blooms: "Analyze, Evaluate",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups analyze a complex family-planning scenario, evaluating multiple genetic risks, calculating transmission probabilities, and recommending testing options.",
+        studentLead: "Synthesize multiple genetic risk profiles to provide comprehensive, evidence-based reproductive counseling.",
+        studentDescription: "Analyze a counseling case where one partner is an autosomal carrier, the family history suggests an X-linked condition, and the couple has questions about testing. Trace meiosis variations, calculate combined risk probabilities, and outline the indications for pre-pregnancy, prenatal, and postnatal testing.",
+        studentFocus: "Integrate all levels: calculate independent probabilities for each distinct trait first, then combine them to evaluate the overall clinical scenario.",
+        instructorLead: "Integrated genetic counseling resolution.",
+        instructorContent: `
+          <p><strong>Integrated Counseling Case Resolution Sequence:</strong></p>
+          <ol>
+            <li><strong>Autosomal Recessive Calculation:</strong>
+              <ul>
+                <li>If the mother is a carrier (Aa) and the father has a 1 in 30 chance of being an autosomal recessive carrier (Aa):</li>
+                <li>The probability of *both* passing the recessive allele is: <code>(Carrier Father Probability [1/30]) * (Mother passes "a" [1/2]) * (Father passes "a" [1/2]) = 1 in 120 (0.83%)</code>.</li>
+              </ul>
+            </li>
+            <li><strong>X-Linked Recessive Calculation:</strong>
+              <ul>
+                <li>If the mother is a carrier for Hemophilia A (X<sup>H</sup>X<sup>h</sup>) and the father is typical (X<sup>H</sup>Y):</li>
+                <li>Overall child risk is 25% (specifically affecting 50% of sons; daughters will be unaffected but have a 50% chance of carrier status).</li>
+              </ul>
+            </li>
+            <li><strong>Recommended Testing Protocols:</strong>
+              <ul>
+                <li><strong>Pre-Pregnancy:</strong> Carrier screening of the father to confirm or rule out carrier status.</li>
+                <li><strong>First Trimester:</strong> NIPS for chromosomal screening, followed by CVS if definitive diagnostics are required.</li>
+                <li><strong>Postnatal:</strong> Newborn heel-prick screening to check for metabolic conditions.</li>
+              </ul>
+            </li>
+          </ol>
+        `
+      },
+      {
+        id: 16,
+        duration: "20 minutes",
+        title: "Genetics Misconception Case Conference (Synthesis 2)",
+        objective: "S-01-01, S-02-01 through S-02-05, S-03-01 - Predict genetic reasoning errors, consequences, and corrected explanations",
+        blooms: "Analyze, Evaluate",
+        format: "Small Groups (4-6 students) -> Whole Class Discussion",
+        cardSummary: "Groups dissect five common genetic misconceptions, formulating physiologically accurate refutations to correct clinical reasoning errors.",
+        studentLead: "Refute common genetic misconceptions with clear, scientifically rigorous physiological explanations.",
+        studentDescription: "Review five classic genetic misconceptions (e.g., 'dominant alleles are always the most common', 'screening tests are diagnostic'). Formulate a structured, evidence-based correction for each misconception, explaining how the corrected concept changes clinical prediction.",
+        studentFocus: "Think like an educator and clinician: your corrections must explain the *why* of the biological mechanism, not just state the correct facts.",
+        extraStudentHtml: `
+          <h3>Common Genetics Misconceptions for Analysis</h3>
+          <ul>
+            <li><strong>Misconception 1:</strong> "A dominant allele is always the most common allele in a population."</li>
+            <li><strong>Misconception 2:</strong> "Two unaffected parents can never have a child with a genetic disease."</li>
+            <li><strong>Misconception 3:</strong> "A polygenic trait can be predicted perfectly using a single Monohybrid Punnett square."</li>
+            <li><strong>Misconception 4:</strong> "If your DNA sequence doesn't change, your physical traits cannot change."</li>
+            <li><strong>Misconception 5:</strong> "A positive result on a prenatal screening test (like NIPT) is a definitive diagnosis that the fetus has the condition."</li>
+          </ul>
+        `,
+        instructorLead: "Clinical misconception refutation reference key.",
+        instructorContent: `
+          <p><strong>Misconception Refutations &amp; Explanations:</strong></p>
+          
+          <p><strong>Case 1: Dominance vs. Frequency</strong><br>
+          - <em>Biological Reality:</em> Dominance describes how an allele is expressed in a heterozygote. It does not dictate how common that allele is in the population.<br>
+          - <em>Clinical Example:</em> Polydactyly (extra fingers) is caused by a dominant allele, yet is rare in the human population (~1 in 500 births).</p>
+
+          <p><strong>Case 2: Silent Carriers</strong><br>
+          - <em>Biological Reality:</em> Two healthy, unaffected individuals can easily have a child with a genetic disease if they are heterozygous carriers for an autosomal recessive condition.<br>
+          - <em>Probability:</em> Two carriers (Aa x Aa) have a 25% chance of passing the recessive "aa" genotype to each child.</p>
+
+          <p><strong>Case 3: Polygenic Trait Complexity</strong><br>
+          - <em>Biological Reality:</em> Polygenic traits involve multiple gene loci and are strongly influenced by the environment, creating a continuous spectrum rather than simple Mendelian categories.<br>
+          - <em>Correction:</em> Punnett squares are designed for single-gene crosses and cannot model polygenic spectrum traits like height.</p>
+
+          <p><strong>Case 4: Epigenetic Modification</strong><br>
+          - <em>Biological Reality:</em> Phenotypic expression can change dramatically without altering DNA sequence through epigenetic modifications (e.g., DNA methylation, histone modifications).<br>
+          - <em>Clinical Example:</em> Identical twins sharing a genome can accumulate different disease outcomes based on environmental exposures.</p>
+
+          <p><strong>Case 5: Screening vs. Diagnostics</strong><br>
+          - <em>Biological Reality:</em> Screenings (like NIPT) measure risk probabilities and do not sample fetal cells directly. A positive screening result must always be confirmed with a diagnostic test.<br>
+          - <em>Correction:</em> Diagnostic tests (like CVS or amniocentesis) sample fetal cells directly to provide a definitive diagnosis.</p>
+        `
+      }
+    ];
+
+    const activityGrid = document.getElementById("activity-grid");
+    const homeNav = document.getElementById("home-nav");
+    const viewsRoot = document.getElementById("views-root");
+
+    function renderCard(activity) {
+      return `
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity ${activity.id}</span>
+            <span class="pill time">${activity.duration}</span>
+          </div>
+          <h3>${activity.title}</h3>
+          <p class="objective">${activity.objective}</p>
+          <p>${activity.cardSummary}</p>
+          <div class="meta-row">
+            <span class="pill">${activity.format}</span>
+            <span class="pill">${activity.blooms}</span>
+          </div>
+          <a class="cta" href="#activity-${activity.id}-student">Open Student Activity</a>
+        </article>
+      `;
+    }
+
+    function renderStudentView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-student">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+              <a class="cta" href="#activity-${activity.id}-instructor">Open Instructor Version &rarr;</a>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id}</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.studentLead}</p>
+            </div>
+            <div class="detail-block">
+              <h3>Student Workspace Matrix</h3>
+              <p><strong>Learning Objective(s):</strong> ${activity.objective}</p>
+              <p><strong>Bloom's Level(s):</strong> ${activity.blooms}</p>
+              <p><strong>Format:</strong> ${activity.format}</p>
+              <p><strong>Duration:</strong> ${activity.duration}</p>
+              <p><strong>Task Description:</strong> ${activity.studentDescription}</p>
+              ${activity.extraStudentHtml || ""}
+              <div class="warning-panel">
+                <strong>Student Focus Target:</strong> ${activity.studentFocus}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderInstructorView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-instructor">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+              <a class="cta" href="#activity-${activity.id}-student">&larr; Back to Student Activity</a>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id} | Instructor Key</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.instructorLead}</p>
+            </div>
+            
+            <div class="instructor-gate" id="gate-container-${activity.id}">
+              <div class="lock-container">
+                <div class="lock-card">
+                  <h3>🔒 Instructor Core Key Locked</h3>
+                  <p>Enter the master password to view anatomical keys and solutions.</p>
+                  <input type="password" id="pw-input-${activity.id}" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, ${activity.id})">
+                  <button class="pw-btn" onclick="verifyAccess(${activity.id})">Unlock Key</button>
+                  <p class="error-msg" id="error-${activity.id}">Incorrect Password. Please try again.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-block" id="content-container-${activity.id}" style="display: none;">
+              <h3>Instructor Evaluation Reference</h3>
+              ${activity.instructorContent}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // Security Gate State Logic
+    function isUnlocked() {
+      return localStorage.getItem('instructor_unlocked') === 'true';
+    }
+
+    function verifyAccess(id) {
+      const inputVal = document.getElementById(`pw-input-${id}`).value;
+      if (inputVal.toLowerCase() === 'hypothalamus') {
+        localStorage.setItem('instructor_unlocked', 'true');
+        unlockAllGates();
+      } else {
+        const errorEl = document.getElementById(`error-${id}`);
+        errorEl.style.display = 'block';
+      }
+    }
+
+    function checkPasswordOnEnter(event, id) {
+      if (event.key === 'Enter') {
+        verifyAccess(id);
+      }
+    }
+
+    function unlockAllGates() {
+      activities.forEach(activity => {
+        const gate = document.getElementById(`gate-container-${activity.id}`);
+        const content = document.getElementById(`content-container-${activity.id}`);
+        if (gate && content) {
+          gate.style.display = 'none';
+          content.style.display = 'block';
+        }
+      });
+    }
+
+    function handleGateVisibilityOnRoute() {
+      if (isUnlocked()) {
+        unlockAllGates();
+      } else {
+        activities.forEach(activity => {
+          const gate = document.getElementById(`gate-container-${activity.id}`);
+          const content = document.getElementById(`content-container-${activity.id}`);
+          if (gate && content) {
+            gate.style.display = 'block';
+            content.style.display = 'none';
+            // Clear any error messages from previous attempts
+            const errorEl = document.getElementById(`error-${activity.id}`);
+            if (errorEl) errorEl.style.display = 'none';
+            // Clear inputs
+            const inputEl = document.getElementById(`pw-input-${activity.id}`);
+            if (inputEl) inputEl.value = '';
+          }
+        });
+      }
+    }
+
+    // Build DOM
+    homeNav.innerHTML = activities.map((activity) => `<a class="nav-chip" href="#activity-${activity.id}-student">${activity.id}</a>`).join("");
+    activityGrid.innerHTML = activities.map(renderCard).join("");
+    viewsRoot.innerHTML = activities.map((activity) => renderStudentView(activity) + renderInstructorView(activity)).join("");
+
+    const views = Array.from(document.querySelectorAll(".view"));
+
+    function showViewFromHash() {
+      const hash = window.location.hash || "#home";
+      const target = document.querySelector(hash);
+      
+      views.forEach((view) => view.classList.remove("active"));
+      
+      if (target && target.classList.contains("view")) {
+        target.classList.add("active");
+        if (hash.includes('instructor')) {
+          handleGateVisibilityOnRoute();
+        }
+      } else {
+        document.getElementById("home").classList.add("active");
+      }
+      
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    window.addEventListener("hashchange", showViewFromHash);
+    window.addEventListener("DOMContentLoaded", showViewFromHash);
+  </script>
+</body>
+</html>

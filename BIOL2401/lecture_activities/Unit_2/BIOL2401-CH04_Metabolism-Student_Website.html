@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIOL 2401 CH4 Metabolism | Student Activities</title>
+  <style>
+    :root {
+      --ink: #111111;
+      --paper: #fffaf0;
+      --panel: #fffdf8;
+      --sky: #8ee3ef;
+      --lime: #d8f171;
+      --melon: #ffb997;
+      --rose: #ff8fab;
+      --sand: #f7e8d0;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 143, 171, 0.16), transparent 28%),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        var(--paper);
+      background-size: auto, 28px 28px, 28px 28px, auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .view {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .hero {
+      min-height: 72vh;
+      padding: 36px clamp(20px, 5vw, 72px);
+      display: grid;
+      align-content: center;
+      border-bottom: 5px solid var(--ink);
+      background: linear-gradient(135deg, var(--lime) 0 35%, var(--sky) 35% 68%, var(--rose) 68%);
+    }
+
+    .badge,
+    .pill,
+    .cta,
+    .back-btn,
+    .nav-chip,
+    .pw-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      box-shadow: 5px 5px 0 var(--ink);
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .badge:active, .pill:active, .cta:active, .back-btn:active, .nav-chip:active, .pw-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .back-btn { background: var(--lime); }
+    .cta { background: var(--rose); }
+    .nav-chip { min-width: 48px; background: var(--sky); }
+    .pw-btn { background: var(--lime); }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 0.94;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin-top: 24px;
+      max-width: 1040px;
+      font-size: clamp(44px, 9vw, 86px);
+    }
+
+    .hero-copy {
+      margin-top: 20px;
+      max-width: 840px;
+      padding: 20px;
+      border: 4px solid var(--ink);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 9px 9px 0 var(--ink);
+      font-size: clamp(18px, 2.2vw, 26px);
+      font-weight: 800;
+    }
+
+    .layout {
+      padding: clamp(18px, 4vw, 52px);
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .panel,
+    .activity-card,
+    .detail-shell,
+    .detail-block,
+    .lock-card {
+      border: 4px solid var(--ink);
+      background: var(--panel);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .panel { padding: 18px; }
+    .panel h2 {
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .activity-card {
+      padding: 20px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .activity-card:nth-child(4n+1) { background: #fff8b8; }
+    .activity-card:nth-child(4n+2) { background: #dffbff; }
+    .activity-card:nth-child(4n+3) { background: #ffe0e8; }
+    .activity-card:nth-child(4n) { background: #f8efd7; }
+    .activity-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 12px 12px 0 var(--ink);
+    }
+
+    .card-top,
+    .meta-row,
+    .detail-top,
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .card-top,
+    .detail-top {
+      justify-content: space-between;
+    }
+
+    .meta-row {
+      justify-content: flex-start;
+      margin: 14px 0;
+    }
+
+    .pill.time { background: var(--sky); }
+    .pill.num { background: var(--melon); }
+    .meta-row .pill {
+      font-size: 12px;
+      background: var(--lime);
+    }
+
+    .activity-card h3 {
+      margin: 18px 0 12px;
+      font-size: 29px;
+    }
+
+    .objective {
+      margin: 0;
+      padding-left: 12px;
+      border-left: 8px solid var(--ink);
+      font-weight: 900;
+    }
+
+    .detail-shell {
+      margin: clamp(18px, 4vw, 38px);
+      padding: clamp(20px, 4vw, 42px);
+      background:
+        linear-gradient(180deg, rgba(142, 227, 239, 0.25), transparent 160px),
+        var(--panel);
+    }
+
+    .detail-header {
+      margin: 26px 0 22px;
+      padding-bottom: 18px;
+      border-bottom: 4px solid var(--ink);
+    }
+
+    .detail-header h2 {
+      margin-top: 18px;
+      font-size: clamp(34px, 5vw, 64px);
+    }
+
+    .detail-lead {
+      max-width: 920px;
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .detail-block {
+      padding: 20px;
+      overflow-x: auto;
+    }
+
+    .detail-block h3 {
+      margin-bottom: 14px;
+      font-size: 24px;
+    }
+
+    .detail-block p,
+    .detail-block li {
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .detail-block ul,
+    .detail-block ol {
+      margin: 10px 0;
+      padding-left: 22px;
+    }
+
+    .detail-block li {
+      margin-bottom: 8px;
+    }
+
+    .detail-block table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      margin: 20px 0;
+    }
+
+    .detail-block th,
+    .detail-block td {
+      border: 3px solid var(--ink);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 16px;
+    }
+
+    .detail-block th { background: var(--sand); font-weight: 900; }
+
+    code {
+      font-family: "Courier New", monospace;
+      font-weight: 900;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      padding: 1px 4px;
+    }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .warning-panel {
+      border: 3px solid var(--ink);
+      background: var(--melon);
+      padding: 16px;
+      font-weight: 700;
+      margin: 20px 0;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .lock-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+    }
+
+    .lock-card {
+      max-width: 450px;
+      width: 100%;
+      padding: 30px;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .lock-card h3 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .lock-card input {
+      width: 100%;
+      padding: 12px;
+      border: 3px solid var(--ink);
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 15px;
+      outline: none;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .lock-card input:focus {
+      background: var(--sky);
+    }
+
+    .error-msg {
+      color: #d9383a;
+      font-weight: 900;
+      margin-top: 10px;
+      display: none;
+      text-transform: uppercase;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 24px clamp(18px, 4vw, 52px);
+      border-top: 5px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    @media (max-width: 860px) {
+      .detail-shell {
+        margin: 0;
+        border-left: 0;
+        border-right: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media print {
+      .panel,
+      .activity-card,
+      .detail-shell,
+      .detail-block {
+        box-shadow: none;
+      }
+    }
+  
+    pre { white-space: pre-wrap; overflow-x: auto; padding: 16px; border: 3px solid var(--ink); background: #fff; box-shadow: 4px 4px 0 var(--ink); }
+    code { font-family: "Courier New", monospace; font-weight: 800; background: #ffffff; padding: 2px 5px; border: 2px solid var(--ink); }
+    blockquote { margin: 16px 0; padding: 14px; border-left: 8px solid var(--ink); background: var(--sand); font-weight: 800; }
+</style>
+</head>
+<body>
+  <section class="view active" id="home">
+    <header class="hero">
+      <span class="badge">BIOL 2401 | Chapter 4</span>
+      <h1>Metabolism</h1>
+      <p class="hero-copy">Student flipped lecture activities for ATP structure, metabolic vocabulary, redox reactions, enzymes and coenzymes, glycolysis, Krebs cycle, electron transport, anaerobic metabolism, fuel integration, fed and fasting states, basal metabolic rate, and clinical metabolic case reasoning.</p>
+      <div class="nav-strip" id="home-nav" aria-label="Activity navigation"></div>
+    </header>
+
+    <main class="layout">
+      <section class="intro">
+        <div class="panel">
+          <h2>Session Flow</h2>
+          <p>Begin with ATP and metabolism language, move through redox and enzyme logic, build cellular respiration pathway maps, compare aerobic and anaerobic yield, then integrate fuel-state regulation and clinical metabolic disease cases.</p>
+        </div>
+        <div class="panel">
+          <h2>Materials</h2>
+          <p>Large paper, blank paper, markers or colored pencils, index cards for sorting, timer, and pre-made scenario cards for fed/fasting and disease investigations.</p>
+        </div>
+        <div class="panel">
+          <h2>Student Goal</h2>
+          <p>Trace how chemical energy is transferred from fuels to ATP, identify where each metabolic pathway occurs, predict consequences of pathway failure, and justify fuel-use shifts across fed, fasting, and starvation states.</p>
+        </div>
+      </section>
+
+      <section class="activity-grid" id="activity-grid"></section>
+    </main>
+
+    <footer>BIOL 2401 - Human Anatomy &amp; Physiology I | CH4 Metabolism | Student Version</footer>
+  </section>
+
+  <div id="views-root"></div>
+
+  <script>
+    const activities = [{"id": 1, "duration": "8 minutes", "title": "ATP: The Energy Currency Molecule", "objective": "D-01-01 — Describe the structure of ATP and explain how it functions as the universal energy currency for cells", "blooms": "Remember, Understand", "format": "Individual → Think-Pair-Share", "cardSummary": "Students individually draw and label the structure of ATP on paper (3 min): adenine base, ribose sugar, and three phosphate groups.", "studentLead": "Use collaborative, device-free reasoning to connect atp: the energy currency molecule to core metabolic physiology.", "studentDescription": "Students individually draw and label the structure of ATP on paper (3 min): adenine base, ribose sugar, and three phosphate groups. They must label the high-energy bonds between phosphates and write the equation for ATP hydrolysis (ATP → ADP + Pi + energy). Pairs then discuss (3 min): \"Why is ATP called 'universal energy currency' instead of just storing energy in one large molecule like a triglyceride?\" Selected pairs share answers with the class (2 min).", "studentFocus": "Track the pathway, location, energy requirement, and physiological consequence rather than memorizing isolated terms.", "instructorLead": "Resolved instructor key for atp: the energy currency molecule, including pathway logic, expected answers, and clinical/physiological interpretation.", "instructorContent": "<p><strong>ATP Structure:</strong></p>\n<ul>\n<li><strong>Adenine:</strong> Nitrogenous base (purine)</li>\n<li><strong>Ribose:</strong> 5-carbon sugar</li>\n<li><strong>Three phosphate groups:</strong> &alpha;, &beta;, &gamma; (gamma is the terminal phosphate)</li>\n<li>High-energy bonds between phosphate groups (shown as ~P)</li>\n</ul>", "extraStudentHtml": ""}, {"id": 2, "duration": "7 minutes", "title": "Metabolism Vocabulary Web", "objective": "D-01-02 — Define metabolism, anabolism, and catabolism", "blooms": "Remember, Understand", "format": "Small Groups (4-6 students)", "cardSummary": "Each group creates a concept map on paper with \"METABOLISM\" at the center.", "studentLead": "Use collaborative, device-free reasoning to connect metabolism vocabulary web to core metabolic physiology.", "studentDescription": "Each group creates a concept map on paper with \"METABOLISM\" at the center. They must branch out to define and connect: anabolism, catabolism, dehydration synthesis, hydrolysis, exergonic, endergonic, and provide 2 biological examples for anabolism and 2 for catabolism. Groups have 5 minutes to construct their web, then post their papers on the wall. Class does a 2-minute \"gallery walk\" (standing, viewing others' work) to identify similarities and differences.", "studentFocus": "Track the pathway, location, energy requirement, and physiological consequence rather than memorizing isolated terms.", "instructorLead": "Resolved instructor key for metabolism vocabulary web, including pathway logic, expected answers, and clinical/physiological interpretation.", "instructorContent": "<p><strong>Metabolism:</strong> The sum of all chemical reactions in the body; includes both building up (anabolism) and breaking down (catabolism) processes</p>", "extraStudentHtml": ""}, {"id": 3, "duration": "10 minutes", "title": "Redox Relay: Follow the Electrons", "objective": "D-01-03 — Define oxidation-reduction (redox) reactions and explain their role in cellular metabolism", "blooms": "Understand, Apply", "format": "Whole Class Kinesthetic Activity", "cardSummary": "Six student volunteers represent molecules in cellular respiration.", "studentLead": "Use collaborative, device-free reasoning to connect redox relay: follow the electrons to core metabolic physiology.", "studentDescription": "Six student volunteers represent molecules in cellular respiration. Give each a sign: Glucose, NAD⁺, NADH, O₂, H₂O, CO₂. Place two paper \"electron tokens\" with the Glucose student. Demonstrate the electron flow: Glucose gives electrons to NAD⁺ (glucose is oxidized, NAD⁺ is reduced to NADH); NADH carries electrons to O₂ (NADH is oxidized back to NAD⁺, O₂ is reduced to H₂O). Remaining students write the oxidation-reduction definitions and the mnemonic \"OIL RIG\" (Oxidation Is Loss, Reduction Is Gain) on paper. Debrief as whole class: Why does cellular respiration require oxygen?", "studentFocus": "Track the pathway, location, energy requirement, and physiological consequence rather than memorizing isolated terms.", "instructorLead": "Resolved instructor key for redox relay: follow the electrons, including pathway logic, expected answers, and clinical/physiological interpretation.", "instructorContent": "<p><strong>Oxidation-Reduction (Redox) Reactions:</strong></p>\n<ul>\n<li><strong>Oxidation:</strong> Loss of electrons (or loss of hydrogen, or gain of oxygen)</li>\n<li>The molecule that loses electrons is oxidized</li>\n<li>Example: Glucose (C₆H₁₂O₆) &rarr; CO<sub>2</sub> (glucose loses electrons/hydrogen)</li>\n<li><strong>Reduction:</strong> Gain of electrons (or gain of hydrogen, or loss of oxygen)</li>\n<li>The molecule that gains electrons is reduced</li>\n<li>Example: NAD<sup>+</sup> + 2e⁻ + H<sup>+</sup> &rarr; NADH (NAD<sup>+</sup> gains electrons and hydrogen)</li>\n</ul>", "extraStudentHtml": ""}, {"id": 4, "duration": "8 minutes", "title": "Enzyme and Coenzyme Partner Matching", "objective": "D-01-04 — Describe the role of enzymes and coenzymes (NAD+, FAD) in cellular metabolism", "blooms": "Understand, Analyze", "format": "Pairs", "cardSummary": "Distribute 10 statement cards (see below) to pairs.", "studentLead": "Use collaborative, device-free reasoning to connect enzyme and coenzyme partner matching to core metabolic physiology.", "studentDescription": "Distribute 10 statement cards (see below) to pairs. Pairs must sort statements into three categories: (1) Enzymes Only, (2) Coenzymes Only (NAD⁺/FAD), (3) Both. After 5 minutes, pairs compare answers with a neighboring pair and resolve disagreements (2 min). Instructor reveals correct answers and clarifies the enzyme-coenzyme partnership (1 min).", "studentFocus": "Track the pathway, location, energy requirement, and physiological consequence rather than memorizing isolated terms.", "instructorLead": "Resolved instructor key for enzyme and coenzyme partner matching, including pathway logic, expected answers, and clinical/physiological interpretation.", "instructorContent": "<table><thead><tr><th>Statement</th><th>Category</th></tr></thead><tbody><tr><td>1. Protein molecules that speed up chemical reactions</td><td>Enzymes Only</td></tr><tr><td>2. Accept and carry electrons during redox reactions</td><td>Coenzymes Only</td></tr><tr><td>3. Are not consumed in the reaction (can be reused)</td><td>Both</td></tr><tr><td>4. Include NAD<sup>+</sup> and FAD</td><td>Coenzymes Only</td></tr><tr><td>5. Lower the activation energy needed for a reaction</td><td>Enzymes Only</td></tr><tr><td>6. Get reduced to NADH and FADH₂ when they accept electrons</td><td>Coenzymes Only</td></tr><tr><td>7. Have an active site where substrate binds</td><td>Enzymes Only</td></tr><tr><td>8. Deliver electrons to the electron transport chain</td><td>Coenzymes Only</td></tr><tr><td>9. Can be denatured by extreme pH or temperature</td><td>Enzymes Only (coenzymes are not proteins)</td></tr><tr><td>10. Derive from B vitamins (niacin for NAD<sup>+</sup>, riboflavin for FAD)</td><td>Coenzymes Only</td></tr></tbody></table>", "extraStudentHtml": "<p><strong>Statement Cards:</strong></p>\n<ol>\n<li>Protein molecules that speed up chemical reactions</li>\n<li>Accept and carry electrons during redox reactions</li>\n<li>Are not consumed in the reaction (can be reused)</li>\n<li>Include NAD<sup>+</sup> and FAD</li>\n<li>Lower the activation energy needed for a reaction</li>\n<li>Get reduced to NADH and FADH₂ when they accept electrons</li>\n<li>Have an active site where substrate binds</li>\n<li>Deliver electrons to the electron transport chain</li>\n<li>Can be denatured by extreme pH or temperature</li>\n<li>Derive from B vitamins (niacin for NAD<sup>+</sup>, riboflavin for FAD)</li>\n</ol>"}, {"id": 5, "duration": "12 minutes", "title": "Glycolysis Step-by-Step Build", "objective": "D-01-05 — Describe the overall function and products of glycolysis, including ATP yield and location", "blooms": "Remember, Understand, Apply", "format": "Small Groups (4-6 students)", "cardSummary": "Groups receive a blank glycolysis flowchart with 10 boxes.", "studentLead": "Use collaborative, device-free reasoning to connect glycolysis step-by-step build to core metabolic physiology.", "studentDescription": "Groups receive a blank glycolysis flowchart with 10 boxes. They must fill in: (1) starting molecule, (2) ending molecules, (3) location in the cell, (4) ATP invested (energy investment phase), (5) ATP produced (energy payoff phase), (6) NET ATP yield, (7) NADH produced, (8) whether O₂ is required (yes/no). Groups work for 8 minutes, then the instructor projects the correct flowchart and groups self-assess (4 min).", "studentFocus": "Track the pathway, location, energy requirement, and physiological consequence rather than memorizing isolated terms.", "instructorLead": "Resolved instructor key for glycolysis step-by-step build, including pathway logic, expected answers, and clinical/physiological interpretation.", "instructorContent": "<p><strong>Glycolysis Overview:</strong></p>\n<ul>\n<li><strong>Function:</strong> Break down one glucose (6-carbon) into two pyruvate molecules (3-carbon each)</li>\n<li><strong>Location:</strong> Cytoplasm (cytosol)</li>\n<li><strong>Oxygen required?</strong> No — glycolysis is anaerobic</li>\n</ul>", "extraStudentHtml": ""}, {"id": 6, "duration": "10 minutes", "title": "Krebs Cycle Treasure Hunt", "objective": "D-01-06 — Describe the overall function and products of the Krebs cycle (citric acid cycle), including ATP yield and location", "blooms": "Remember, Understand, Analyze", "format": "Small Groups (4-6 students)", "cardSummary": "Post 8 \"clue stations\" around the room (written on large paper).", "studentLead": "Use collaborative, device-free reasoning to connect krebs cycle treasure hunt to core metabolic physiology.", "studentDescription": "Post 8 \"clue stations\" around the room (written on large paper). Each clue gives partial information about the Krebs cycle. Groups rotate through stations, collecting information on their answer sheet: location, starting molecule, products per turn, total ATP/NADH/FADH₂ per glucose, CO₂ release, number of turns per glucose. After visiting all stations (7 min), groups compile their findings into a summary (2 min). Class debriefs together (1 min).", "studentFocus": "Track the pathway, location, energy requirement, and physiological consequence rather than memorizing isolated terms.", "instructorLead": "Resolved instructor key for krebs cycle treasure hunt, including pathway logic, expected answers, and clinical/physiological interpretation.", "instructorContent": "<p><strong>Krebs Cycle Summary:</strong></p>\n<ul>\n<li><strong>Location:</strong> Mitochondrial matrix</li>\n<li><strong>Starting molecule:</strong> Acetyl-CoA (2-carbon) + oxaloacetate (4-carbon) &rarr; citrate (6-carbon)</li>\n<li><strong>Products per turn (per acetyl-CoA):</strong></li>\n<li>1 ATP (via GTP)</li>\n<li>3 NADH</li>\n<li>1 FADH₂</li>\n<li>2 CO<sub>2</sub> (released as waste)</li>\n<li>Oxaloacetate regenerated</li>\n</ul>", "extraStudentHtml": "<p><strong>Clue Stations (Instructor creates 8 separate papers):</strong></p>\n<p><strong>Station 1:</strong> &quot;I occur in the mitochondrial matrix, the innermost compartment of the mitochondrion.&quot;</p>\n<p><strong>Station 2:</strong> &quot;I begin when a 2-carbon molecule (acetyl-CoA) combines with a 4-carbon molecule (oxaloacetate) to form a 6-carbon molecule (citrate).&quot;</p>\n<p><strong>Station 3:</strong> &quot;For every turn of the cycle, I produce 1 ATP (via GTP), 3 NADH, and 1 FADH₂.&quot;</p>\n<p><strong>Station 4:</strong> &quot;I release 2 CO<sub>2</sub> molecules per turn as waste products from oxidation reactions.&quot;</p>\n<p><strong>Station 5:</strong> &quot;Because one glucose produces 2 pyruvate molecules, and each pyruvate becomes 1 acetyl-CoA, I must run TWICE per glucose molecule.&quot;</p>\n<p><strong>Station 6:</strong> &quot;I regenerate oxaloacetate at the end of the cycle, so it can accept another acetyl-CoA. This is why I&#x27;m called a &#x27;cycle.&#x27;&quot;</p>\n<p><strong>Station 7:</strong> &quot;My main function is NOT to produce ATP directly, but to generate high-energy electron carriers (NADH and FADH₂) for the electron transport chain.&quot;</p>\n<p><strong>Station 8:</strong> &quot;I am also called the citric acid cycle (because citrate is the first product) or the TCA cycle (tricarboxylic acid cycle).&quot;</p>"}, {"id": 7, "duration": "12 minutes", "title": "Electron Transport Chain: The ATP Factory", "objective": "D-01-07 — Describe the overall function and products of the electron transport chain and chemiosmosis, including ATP yield and location", "blooms": "Understand, Apply, Analyze", "format": "Small Groups (4-6 students) with Paper Diagrams", "cardSummary": "Groups draw a simplified diagram of the inner mitochondrial membrane on paper.", "studentLead": "Use collaborative, device-free reasoning to connect electron transport chain: the atp factory to core metabolic physiology.", "studentDescription": "Groups draw a simplified diagram of the inner mitochondrial membrane on paper. They must label: (1) electron transport chain (Complexes I–IV), (2) ATP synthase, (3) matrix and intermembrane space, (4) H⁺ gradient, (5) electron flow from NADH/FADH₂ to O₂, (6) where ATP is produced. Groups annotate their diagram with the ATP yield from NADH vs. FADH₂ and explain chemiosmosis in one sentence. After 9 minutes, groups display diagrams and the instructor corrects common errors (3 min).", "studentFocus": "Track the pathway, location, energy requirement, and physiological consequence rather than memorizing isolated terms.", "instructorLead": "Resolved instructor key for electron transport chain: the atp factory, including pathway logic, expected answers, and clinical/physiological interpretation.", "instructorContent": "<p><strong>Electron Transport Chain (ETC) Overview:</strong></p>\n<ul>\n<li><strong>Location:</strong> Inner mitochondrial membrane (cristae)</li>\n<li><strong>Function:</strong> Use energy from electrons (carried by NADH and FADH₂) to pump H<sup>+</sup> ions across the membrane, creating a concentration gradient; gradient drives ATP synthesis</li>\n</ul>", "extraStudentHtml": ""}, {"id": 8, "duration": "8 minutes", "title": "Aerobic vs. Anaerobic Showdown", "objective": "D-01-08 — Explain the difference between aerobic and anaerobic cellular respiration, including products and ATP yield", "blooms": "Understand, Analyze", "format": "Think-Pair-Share", "cardSummary": "Present this scenario: \"You're sprinting to catch a bus.", "studentLead": "Use collaborative, device-free reasoning to connect aerobic vs. anaerobic showdown to core metabolic physiology.", "studentDescription": "Present this scenario: \"You're sprinting to catch a bus. Your leg muscles are working hard. Initially they use aerobic respiration, but as O₂ runs low, they switch to anaerobic respiration. What changes in terms of ATP production and metabolic waste?\" Students individually create a comparison table (4 min): Aerobic vs. Anaerobic (oxygen requirement, location, ATP yield, end products, speed). Pairs discuss (2 min), then selected pairs share with the class (2 min).", "studentFocus": "Track the pathway, location, energy requirement, and physiological consequence rather than memorizing isolated terms.", "instructorLead": "Resolved instructor key for aerobic vs. anaerobic showdown, including pathway logic, expected answers, and clinical/physiological interpretation.", "instructorContent": "<table><thead><tr><th>Feature</th><th>Aerobic Respiration</th><th>Anaerobic Respiration (Lactic Acid Fermentation in Humans)</th></tr></thead><tbody><tr><td><strong>Oxygen required?</strong></td><td>Yes</td><td>No</td></tr><tr><td><strong>Location</strong></td><td>Cytoplasm (glycolysis) + mitochondria (Krebs, ETC)</td><td>Cytoplasm only</td></tr><tr><td><strong>Pathways included</strong></td><td>Glycolysis + Krebs cycle + ETC</td><td>Glycolysis + fermentation</td></tr><tr><td><strong>ATP yield per glucose</strong></td><td>~30–32 ATP</td><td>2 ATP (only from glycolysis)</td></tr><tr><td><strong>End products</strong></td><td>CO<sub>2</sub> + H<sub>2</sub>O</td><td>Lactate (lactic acid) + NAD<sup>+</sup> (regenerated)</td></tr><tr><td><strong>Speed</strong></td><td>Slower (multi-step process)</td><td>Faster (fewer steps)</td></tr><tr><td><strong>Sustainability</strong></td><td>Sustainable as long as O<sub>2</sub> and fuel available</td><td>Not sustainable — lactate buildup causes muscle fatigue and pain</td></tr></tbody></table>", "extraStudentHtml": ""}, {"id": 9, "duration": "12 minutes", "title": "Metabolic Pathways Integration Map", "objective": "D-01-09 — Describe the metabolic pathways for lipid and protein catabolism and how they connect to cellular respiration", "blooms": "Understand, Analyze, Apply", "format": "Small Groups (4-6 students)", "cardSummary": "Groups draw a large metabolic integration map on paper showing how carbohydrates, lipids, and proteins enter cellular respiration.", "studentLead": "Use collaborative, device-free reasoning to connect metabolic pathways integration map to core metabolic physiology.", "studentDescription": "Groups draw a large metabolic integration map on paper showing how carbohydrates, lipids, and proteins enter cellular respiration. They must include: (1) starting macromolecule, (2) breakdown products, (3) entry point into glycolysis/Krebs cycle, (4) relative ATP yield. Provide the following scenarios: (a) fasting state — body breaks down triglycerides, (b) high-protein diet — excess amino acids are catabolized, (c) normal carbohydrate intake. Groups work 9 min, then post maps. Instructor leads 3-min discussion of which fuel is most efficient.", "studentFocus": "Track the pathway, location, energy requirement, and physiological consequence rather than memorizing isolated terms.", "instructorLead": "Resolved instructor key for metabolic pathways integration map, including pathway logic, expected answers, and clinical/physiological interpretation.", "instructorContent": "<p><strong>Carbohydrate Catabolism:</strong></p>\n<ul>\n<li><strong>Starting molecule:</strong> Polysaccharides (glycogen, starch) or disaccharides (sucrose, lactose)</li>\n<li><strong>Breakdown:</strong></li>\n<li>Polysaccharides &rarr; glucose (via hydrolysis)</li>\n<li>Disaccharides &rarr; monosaccharides</li>\n<li><strong>Entry point:</strong> Glucose enters glycolysis directly</li>\n<li><strong>ATP yield:</strong> ~30–32 ATP per glucose (most efficient per step)</li>\n</ul>", "extraStudentHtml": ""}, {"id": 10, "duration": "10 minutes", "title": "Fed vs. Fasting: Metabolic State Sorting", "objective": "D-01-10 — Compare and contrast absorptive (fed) and postabsorptive (fasting) metabolic states", "blooms": "Understand, Analyze, Apply", "format": "Pairs", "cardSummary": "Provide pairs with 16 metabolic event cards (see below).", "studentLead": "Use collaborative, device-free reasoning to connect fed vs. fasting: metabolic state sorting to core metabolic physiology.", "studentDescription": "Provide pairs with 16 metabolic event cards (see below). Pairs sort cards into two columns on paper: \"Absorptive State (Fed)\" vs. \"Postabsorptive State (Fasting).\" After 7 minutes, pairs check answers with a neighboring pair and resolve discrepancies (2 min). Instructor reveals answers and explains the hormonal control (insulin vs. glucagon) for 1 minute.", "studentFocus": "Track the pathway, location, energy requirement, and physiological consequence rather than memorizing isolated terms.", "instructorLead": "Resolved instructor key for fed vs. fasting: metabolic state sorting, including pathway logic, expected answers, and clinical/physiological interpretation.", "instructorContent": "<p><strong>Absorptive State (Fed State):</strong> Occurs during and shortly after eating (~4 hours postprandial)</p>\n<ul>\n<li>Cards: 1, 2, 3, 4, 5, 6, 7</li>\n<li><strong>Primary hormone:</strong> Insulin (anabolic hormone)</li>\n<li><strong>Metabolic goals:</strong> Store excess nutrients; build up glycogen, fat, and protein reserves</li>\n<li><strong>Key processes:</strong></li>\n<li>Glycogenesis (glucose &rarr; glycogen storage)</li>\n<li>Lipogenesis (glucose &rarr; triglycerides)</li>\n<li>Protein synthesis</li>\n<li>Cellular uptake of glucose, amino acids, fatty acids</li>\n</ul>", "extraStudentHtml": "<p><strong>Metabolic Event Cards:</strong></p>\n<ol>\n<li>Glucose is absorbed from the small intestine</li>\n<li>Blood glucose levels are rising</li>\n<li>Insulin is secreted by pancreatic beta cells</li>\n<li>Cells take up glucose from blood</li>\n<li>Excess glucose is converted to glycogen (glycogenesis) in liver and muscle</li>\n<li>Excess glucose is converted to triglycerides (lipogenesis) in adipose tissue</li>\n<li>Amino acids are used to build proteins</li>\n<li>Blood glucose levels are falling</li>\n<li>Glucagon is secreted by pancreatic alpha cells</li>\n<li>Glycogen is broken down to glucose (glycogenolysis) in liver</li>\n<li>Triglycerides are broken down to fatty acids and glycerol (lipolysis) in adipose tissue</li>\n<li>Liver synthesizes glucose from non-carbohydrate sources (gluconeogenesis)</li>\n<li>Proteins are broken down to amino acids for energy (muscle catabolism)</li>\n<li>Brain and RBCs rely on glucose from bloodstream</li>\n<li>Ketone bodies are produced from fatty acids (ketogenesis) in liver</li>\n<li>Most cells switch from glucose to fatty acids for fuel</li>\n</ol>"}, {"id": 11, "duration": "10 minutes", "title": "BMR Detective: What Affects Your Metabolic Rate?", "objective": "D-01-11 — Define basal metabolic rate (BMR) and describe factors that affect it", "blooms": "Remember, Understand, Analyze", "format": "Small Groups (4-6 students)", "cardSummary": "Present 6 individual profiles (see below).", "studentLead": "Use collaborative, device-free reasoning to connect bmr detective: what affects your metabolic rate? to core metabolic physiology.", "studentDescription": "Present 6 individual profiles (see below). Each profile describes a person and one factor that affects their BMR. Groups must: (1) define BMR in one sentence, (2) for each profile, identify the factor and predict whether BMR is higher or lower than average, with justification. Groups work 7 minutes, then class debriefs (3 min) with instructor clarifying common misconceptions.", "studentFocus": "Track the pathway, location, energy requirement, and physiological consequence rather than memorizing isolated terms.", "instructorLead": "Resolved instructor key for bmr detective: what affects your metabolic rate?, including pathway logic, expected answers, and clinical/physiological interpretation.", "instructorContent": "<p><strong>BMR Definition:</strong> Basal metabolic rate (BMR) is the rate of energy expenditure (calories burned) at rest under standardized conditions (awake, lying down, fasted, thermoneutral environment). It represents the minimum energy needed to maintain vital functions: breathing, heartbeat, cellular metabolism, body temperature.</p>", "extraStudentHtml": "<p><strong>Profiles:</strong></p>\n<p><strong>Profile 1:</strong> Sarah, age 25, 5&#x27;6&quot;, 140 lbs, office worker, sedentary lifestyle</p>\n<p><strong>Profile 2:</strong> Michael, age 25, 5&#x27;6&quot;, 200 lbs (30% body fat), office worker, sedentary lifestyle</p>\n<p><strong>Profile 3:</strong> David, age 25, 5&#x27;6&quot;, 200 lbs (10% body fat — bodybuilder with high muscle mass)</p>\n<p><strong>Profile 4:</strong> Emily, age 60, 5&#x27;6&quot;, 140 lbs, recently retired, same activity level as Sarah</p>\n<p><strong>Profile 5:</strong> Jessica, age 25, 5&#x27;6&quot;, 140 lbs, currently has hyperthyroidism (overactive thyroid)</p>\n<p><strong>Profile 6:</strong> Mark, age 25, 5&#x27;6&quot;, 140 lbs, currently has a fever of 102°F</p>"}, {"id": 12, "duration": "14 minutes", "title": "Metabolic Pathway Disease Investigation *(Synthesis Activity 1)*", "objective": "D-01-04, D-01-05, D-01-06, D-01-07, D-01-08 — Integrate understanding of glycolysis, Krebs cycle, ETC, anaerobic metabolism, and enzyme function to analyze metabolic diseases", "blooms": "Analyze, Evaluate", "format": "Small Groups (4-6 students)", "cardSummary": "Present 3 metabolic disease scenarios.", "studentLead": "Use collaborative, device-free reasoning to connect metabolic pathway disease investigation *(synthesis activity 1)* to core metabolic physiology.", "studentDescription": "Present 3 metabolic disease scenarios. Groups analyze each (10 min total): identify which metabolic pathway is disrupted, predict the physiological consequences, and explain why specific symptoms occur at the cellular level. Groups write their analyses, then class debriefs (4 min) with instructor providing medical context.", "studentFocus": "Track the pathway, location, energy requirement, and physiological consequence rather than memorizing isolated terms.", "instructorLead": "Resolved instructor key for metabolic pathway disease investigation *(synthesis activity 1)*, including pathway logic, expected answers, and clinical/physiological interpretation.", "instructorContent": "<p><strong>Disease 1: Pyruvate Dehydrogenase Deficiency</strong> A 6-month-old infant presents with developmental delays, muscle weakness, and lactic acidosis (elevated blood lactate). Genetic testing reveals a mutation in pyruvate dehydrogenase (PDH), the enzyme that converts pyruvate to acetyl-CoA.</p>\n<ul>\n<li><strong>Pathway disrupted:</strong> Transition between glycolysis and Krebs cycle</li>\n<li><strong>What happens:</strong></li>\n<li>Pyruvate cannot be converted to acetyl-CoA &rarr; cannot enter Krebs cycle</li>\n<li>Pyruvate accumulates and is shunted to lactate (via fermentation) &rarr; lactic acidosis</li>\n<li>Krebs cycle and ETC are starved of acetyl-CoA &rarr; severely reduced ATP production</li>\n<li>Brain is especially affected (high energy demand, relies heavily on glucose)</li>\n<li><strong>Symptoms explained:</strong></li>\n<li>Lactic acidosis: Excess pyruvate &rarr; lactate buildup</li>\n<li>Developmental delays/neurological problems: Brain cells don&#x27;t get enough ATP</li>\n<li>Muscle weakness: Muscles cannot generate sufficient ATP for contraction</li>\n<li><strong>Treatment considerations:</strong> High-fat ketogenic diet (fatty acids can bypass glycolysis and form acetyl-CoA via beta-oxidation)</li>\n</ul>", "extraStudentHtml": ""}, {"id": 13, "duration": "14 minutes", "title": "Whole-Body Metabolism Case Study *(Synthesis Activity 2)*", "objective": "D-01-02, D-01-08, D-01-09, D-01-10, D-01-11 — Integrate metabolism, fuel utilization, fed/fasting states, and BMR into clinical problem-solving", "blooms": "Analyze, Evaluate", "format": "Small Groups (4-6 students) → Whole Class Discussion", "cardSummary": "Present the following clinical case.", "studentLead": "Use collaborative, device-free reasoning to connect whole-body metabolism case study *(synthesis activity 2)* to core metabolic physiology.", "studentDescription": "Present the following clinical case. Groups analyze (10 min): identify the metabolic state at each time point, explain which fuels are being used and why, predict hormone levels (insulin/glucagon), and explain the physiological adaptations. Whole-class debrief (4 min).", "studentFocus": "Track the pathway, location, energy requirement, and physiological consequence rather than memorizing isolated terms.", "instructorLead": "Resolved instructor key for whole-body metabolism case study *(synthesis activity 2)*, including pathway logic, expected answers, and clinical/physiological interpretation.", "instructorContent": "<p><strong>Hour 0 (Immediately After Breakfast):</strong></p>\n<ul>\n<li><strong>Metabolic state:</strong> Absorptive state (fed)</li>\n<li><strong>Blood glucose:</strong> Elevated</li>\n<li><strong>Hormones:</strong> Insulin HIGH, glucagon LOW</li>\n<li><strong>Fuel utilization:</strong></li>\n<li>Glucose absorbed from small intestine &rarr; enters bloodstream</li>\n<li>All cells using glucose as primary fuel</li>\n<li>Liver and muscles storing excess glucose as glycogen (glycogenesis)</li>\n<li>Excess glucose converted to triglycerides (lipogenesis) in adipose tissue</li>\n<li>Amino acids from eggs used for protein synthesis</li>\n<li><strong>Metabolic pathways active:</strong> Glycolysis, Krebs cycle, ETC running at high capacity; anabolic pathways dominant</li>\n</ul>", "extraStudentHtml": "<p><strong>Case Study: The Stranded Hiker</strong></p>\n<p>Day 1 (Hour 0): Maria, a healthy 28-year-old hiker, eats a large breakfast (pancakes, eggs, orange juice) at 7 AM before starting a hike. She becomes lost.</p>\n<p>Day 1 (Hour 4): Maria has been hiking for 4 hours without food. She&#x27;s starting to feel hungry.</p>\n<p>Day 2 (Hour 24): Maria has been without food for 24 hours. She&#x27;s weak and dizzy but still alert.</p>\n<p>Day 5 (Hour 120): Maria has been without food for 5 days. She&#x27;s very weak, losing muscle mass, and her breath has a fruity smell.</p>"}];
+
+    const activityGrid = document.getElementById("activity-grid");
+    const homeNav = document.getElementById("home-nav");
+    const viewsRoot = document.getElementById("views-root");
+
+    function renderCard(activity) {
+      return `
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity ${activity.id}</span>
+            <span class="pill time">${activity.duration}</span>
+          </div>
+          <h3>${activity.title}</h3>
+          <p class="objective">${activity.objective}</p>
+          <p>${activity.cardSummary}</p>
+          <div class="meta-row">
+            <span class="pill">${activity.format}</span>
+            <span class="pill">${activity.blooms}</span>
+          </div>
+          <a class="cta" href="#activity-${activity.id}-student">Open Student Activity</a>
+        </article>
+      `;
+    }
+
+    function renderStudentView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-student">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+              <a class="cta" href="#activity-${activity.id}-instructor">Open Instructor Version &rarr;</a>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id}</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.studentLead}</p>
+            </div>
+            <div class="detail-block">
+              <h3>Student Workspace Matrix</h3>
+              <p><strong>Learning Objective(s):</strong> ${activity.objective}</p>
+              <p><strong>Bloom's Level(s):</strong> ${activity.blooms}</p>
+              <p><strong>Format:</strong> ${activity.format}</p>
+              <p><strong>Duration:</strong> ${activity.duration}</p>
+              <p><strong>Task Description:</strong> ${activity.studentDescription}</p>
+              ${activity.extraStudentHtml || ""}
+              <div class="warning-panel">
+                <strong>Student Focus Target:</strong> ${activity.studentFocus}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderInstructorView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-instructor">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+              <a class="cta" href="#activity-${activity.id}-student">&larr; Back to Student Activity</a>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id} | Instructor Key</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.instructorLead}</p>
+            </div>
+            <div class="instructor-gate" id="gate-container-${activity.id}">
+              <div class="lock-container">
+                <div class="lock-card">
+                  <h3>🔒 Instructor Core Key Locked</h3>
+                  <p>Enter the master password to view metabolic keys and solutions.</p>
+                  <input type="password" id="pw-input-${activity.id}" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, ${activity.id})">
+                  <button class="pw-btn" onclick="verifyAccess(${activity.id})">Unlock Key</button>
+                  <p class="error-msg" id="error-${activity.id}">Incorrect Password. Please try again.</p>
+                </div>
+              </div>
+            </div>
+            <div class="detail-block" id="content-container-${activity.id}" style="display: none;">
+              <h3>Instructor Evaluation Reference</h3>
+              ${activity.instructorContent}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function isUnlocked() {
+      return localStorage.getItem('instructor_unlocked') === 'true';
+    }
+
+    function verifyAccess(id) {
+      const inputVal = document.getElementById(`pw-input-${id}`).value;
+      if (inputVal.toLowerCase() === 'hypothalamus') {
+        localStorage.setItem('instructor_unlocked', 'true');
+        unlockAllGates();
+      } else {
+        const errorEl = document.getElementById(`error-${id}`);
+        errorEl.style.display = 'block';
+      }
+    }
+
+    function checkPasswordOnEnter(event, id) {
+      if (event.key === 'Enter') { verifyAccess(id); }
+    }
+
+    function unlockAllGates() {
+      activities.forEach(activity => {
+        const gate = document.getElementById(`gate-container-${activity.id}`);
+        const content = document.getElementById(`content-container-${activity.id}`);
+        if (gate && content) {
+          gate.style.display = 'none';
+          content.style.display = 'block';
+        }
+      });
+    }
+
+    function handleGateVisibilityOnRoute() {
+      if (isUnlocked()) {
+        unlockAllGates();
+      } else {
+        activities.forEach(activity => {
+          const gate = document.getElementById(`gate-container-${activity.id}`);
+          const content = document.getElementById(`content-container-${activity.id}`);
+          if (gate && content) {
+            gate.style.display = 'block';
+            content.style.display = 'none';
+            const errorEl = document.getElementById(`error-${activity.id}`);
+            if (errorEl) errorEl.style.display = 'none';
+            const inputEl = document.getElementById(`pw-input-${activity.id}`);
+            if (inputEl) inputEl.value = '';
+          }
+        });
+      }
+    }
+
+    homeNav.innerHTML = activities.map((activity) => `<a class="nav-chip" href="#activity-${activity.id}-student">${activity.id}</a>`).join("");
+    activityGrid.innerHTML = activities.map(renderCard).join("");
+    viewsRoot.innerHTML = activities.map((activity) => renderStudentView(activity) + renderInstructorView(activity)).join("");
+
+    const views = Array.from(document.querySelectorAll(".view"));
+
+    function showViewFromHash() {
+      const hash = window.location.hash || "#home";
+      const target = document.querySelector(hash);
+      views.forEach((view) => view.classList.remove("active"));
+      if (target && target.classList.contains("view")) {
+        target.classList.add("active");
+        if (hash.includes('instructor')) { handleGateVisibilityOnRoute(); }
+      } else {
+        document.getElementById("home").classList.add("active");
+      }
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    window.addEventListener("hashchange", showViewFromHash);
+    window.addEventListener("DOMContentLoaded", showViewFromHash);
+  </script>
+</body>
+</html>

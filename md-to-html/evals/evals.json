@@ -1,0 +1,97 @@
+{
+  "skill_name": "md-to-html",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Here's my flipped classroom lesson plan for Chapter 15, the Cardiovascular System. Can you convert it to the student website HTML?\n\n# BIOL2402 — Chapter 15: Cardiovascular System\n## Flipped Classroom Activities\n\n### Activity 1 — Heart Anatomy Review (15 min)\n**Format:** Small Group | **Bloom's:** Remember, Understand\n**HAPS Outcomes:** C.2.1, C.2.2\n**Summary:** Students identify and label the four chambers, major vessels, and valves of the heart using a whiteboard diagram.\n**Student Focus:** Pay attention to the directionality of blood flow — oxygenated vs. deoxygenated.\n**Student Instructions:** Working in groups of 3, sketch the heart on your whiteboard. Label: right atrium, left atrium, right ventricle, left ventricle, aorta, pulmonary artery, pulmonary veins, vena cava (superior and inferior). Draw arrows showing blood flow direction.\n**Instructor Key:** Right side → deoxygenated blood from body → lungs. Left side → oxygenated blood from lungs → body. Valves: tricuspid (R AV), bicuspid/mitral (L AV), pulmonary semilunar, aortic semilunar.\n\n### Activity 2 — Cardiac Cycle Sequence (20 min)\n**Format:** Individual then Pair | **Bloom's:** Understand, Apply\n**HAPS Outcomes:** C.3.1\n**Summary:** Students arrange index cards representing each phase of the cardiac cycle in correct order and identify corresponding ECG deflections.\n**Student Focus:** Remember that the P wave, QRS complex, and T wave each correspond to specific electrical and mechanical events — don't mix up depolarization and contraction.\n**Student Instructions:** You'll receive 6 index cards. Arrange them in the correct order of the cardiac cycle: atrial depolarization, atrial contraction, ventricular depolarization, ventricular contraction, ventricular repolarization, atrial filling. Then match each to its ECG wave.\n**Instructor Key:** P wave = atrial depolarization → triggers atrial contraction. QRS = ventricular depolarization → triggers ventricular contraction (systole). T wave = ventricular repolarization → diastole begins. Atrial repolarization hidden inside QRS complex.",
+      "expected_output": "A single self-contained HTML file named BIOL2402-CH15-Cardiovascular_System-Student_Website.html with Neo-Brutalist styling, hash-based SPA routing, a dashboard with 2 activity cards in alternating colors, student detail views, and password-locked instructor keys.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "correct_filename",
+          "description": "Output file is named BIOL2402-CH15-Cardiovascular_System-Student_Website.html",
+          "type": "file_exists"
+        },
+        {
+          "name": "single_html_file",
+          "description": "Only one HTML file is produced (not separate CSS/JS files)",
+          "type": "manual"
+        },
+        {
+          "name": "css_color_tokens_present",
+          "description": "HTML contains all required CSS custom properties: --ink, --paper, --sky, --lime, --melon, --rose, --sand",
+          "type": "string_match",
+          "values": ["--ink", "--paper", "--sky", "--lime", "--melon", "--rose", "--sand"]
+        },
+        {
+          "name": "no_blurred_shadows",
+          "description": "No soft box-shadow with blur radius (e.g., 'box-shadow: 0 4px 8px') — only solid offset shadows",
+          "type": "manual"
+        },
+        {
+          "name": "hash_routing",
+          "description": "HTML contains hash-based routing (window.location.hash or hashchange listener)",
+          "type": "string_match",
+          "values": ["hashchange", "location.hash"]
+        },
+        {
+          "name": "password_gate",
+          "description": "HTML contains password check for 'hypothalamus' for instructor views",
+          "type": "string_match",
+          "values": ["hypothalamus"]
+        },
+        {
+          "name": "two_activity_cards",
+          "description": "Dashboard shows 2 activity cards (one per activity in the input)",
+          "type": "manual"
+        },
+        {
+          "name": "no_external_libraries",
+          "description": "HTML does not import external CSS or JS frameworks (no CDN links to Bootstrap, Tailwind, etc.)",
+          "type": "manual"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Convert my Chapter 13 Nervous System lesson plan to an HTML student website.\n\n# BIOL2402 — Chapter 13: Nervous System\n## Flipped Classroom Session\n\n### Activity 1 — Neuron Anatomy Labeling (10 min)\n**Format:** Individual | **Bloom's:** Remember\n**HAPS Outcomes:** A.5.1\n**Summary:** Students label the parts of a motor neuron from memory.\n**Student Focus:** Distinguish the axon (carries signal AWAY from soma) from dendrites (carry signal TOWARD soma).\n**Student Instructions:** On your index card, draw and label a motor neuron. Include: cell body (soma), dendrites, axon hillock, axon, myelin sheath, nodes of Ranvier, axon terminals, Schwann cells.\n**Instructor Key:** Key distinction — dendrites = afferent to the neuron; axon = efferent from the neuron. Axon hillock = trigger zone where action potential is initiated. Myelin = formed by Schwann cells (PNS) or oligodendrocytes (CNS).\n\n### Activity 2 — Action Potential Steps (25 min)\n**Format:** Small Group | **Bloom's:** Understand, Apply\n**HAPS Outcomes:** A.5.3\n**Summary:** Groups sequence the steps of an action potential and explain the role of Na+/K+ channels at each phase.\n**Student Focus:** The refractory period is critical — understand why a neuron cannot fire again immediately (absolute refractory) versus firing with more stimulation (relative refractory).\n**Student Instructions:** Your group will receive a graph of a neuron's membrane potential over time. Label: resting potential, threshold, depolarization, repolarization, hyperpolarization/undershoot, absolute refractory period, relative refractory period. For each phase, write which ion channels are open and what ions are moving.\n**Instructor Key:** Resting: -70 mV, K+ leak channels open. Threshold: -55 mV. Depolarization: voltage-gated Na+ channels open, Na+ rushes in → membrane to +30mV. Repolarization: Na+ channels inactivate, K+ channels open, K+ leaves. Hyperpolarization: K+ channels slow to close, slight undershoot below -70mV. Absolute refractory: Na+ channels inactivated — no AP possible. Relative refractory: K+ channels still open — stronger stimulus needed.\n\n### Activity 3 — Synapse Simulation (20 min)\n**Format:** Pair | **Bloom's:** Apply, Analyze\n**HAPS Outcomes:** A.5.4\n**Summary:** Partners role-play presynaptic and postsynaptic neurons to trace neurotransmitter release and receptor binding.\n**Student Focus:** Distinguish excitatory (EPSPs) from inhibitory (IPSPs) postsynaptic potentials and how they sum.\n**Student Instructions:** Partner A = presynaptic neuron, Partner B = postsynaptic neuron. Trace the complete sequence: action potential arrives → Ca2+ channels open → vesicle fusion → neurotransmitter release into synapse → binding to receptor → EPSP or IPSP generated. Then discuss: what happens if multiple EPSPs arrive at once (temporal summation)? What if multiple synapses fire at the same time (spatial summation)?\n**Instructor Key:** EPSP = depolarization of postsynaptic membrane (e.g., ACh at nicotinic receptor). IPSP = hyperpolarization (e.g., GABA opens Cl- channels). Temporal summation = same synapse fires rapidly. Spatial summation = multiple synapses fire simultaneously. If combined EPSPs reach -55 mV threshold → action potential in postsynaptic neuron.",
+      "expected_output": "A single self-contained HTML file named BIOL2402-CH13-Nervous_System-Student_Website.html with 3 activity cards on the dashboard, student views, and instructor keys behind password 'hypothalamus'.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "correct_filename",
+          "description": "Output file is named BIOL2402-CH13-Nervous_System-Student_Website.html",
+          "type": "file_exists"
+        },
+        {
+          "name": "three_activity_cards",
+          "description": "Dashboard shows 3 activity cards",
+          "type": "manual"
+        },
+        {
+          "name": "alternating_card_colors",
+          "description": "Activity cards use alternating background colors in correct order (#fff8b8, #dffbff, #ffe0e8)",
+          "type": "string_match",
+          "values": ["#fff8b8", "#dffbff", "#ffe0e8"]
+        },
+        {
+          "name": "instructor_password_hypothalamus",
+          "description": "Instructor key uses password 'hypothalamus'",
+          "type": "string_match",
+          "values": ["hypothalamus"]
+        },
+        {
+          "name": "no_placeholder_content",
+          "description": "All three activities are fully written out — no lorem ipsum or placeholder text",
+          "type": "manual"
+        },
+        {
+          "name": "css_variables_present",
+          "description": "All 8 CSS color tokens are present",
+          "type": "string_match",
+          "values": ["--ink", "--paper", "--panel", "--sky", "--lime", "--melon", "--rose", "--sand"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIOL2401 CH12 General and Special Senses | Student Activities</title>
+  <style>
+    :root { --ink:#111111; --paper:#fffaf0; --panel:#fffdf8; --sky:#8ee3ef; --lime:#d8f171; --melon:#ffb997; --rose:#ff8fab; --sand:#f7e8d0; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); font-family:"Trebuchet MS", Verdana, sans-serif; background: radial-gradient(circle at top left, rgba(255,143,171,.16), transparent 28%), linear-gradient(90deg, rgba(17,17,17,.06) 1px, transparent 1px), linear-gradient(rgba(17,17,17,.06) 1px, transparent 1px), var(--paper); background-size:auto, 28px 28px, 28px 28px, auto; }
+    a { color:inherit; text-decoration:none; }
+    .view { display:none; min-height:100vh; } .view.active { display:block; }
+    .hero { min-height:72vh; padding:36px clamp(20px,5vw,72px); display:grid; align-content:center; border-bottom:5px solid var(--ink); background:linear-gradient(135deg,var(--lime) 0 35%,var(--sky) 35% 68%,var(--rose) 68%); }
+    .badge,.pill,.cta,.back-btn,.nav-chip,.pw-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 14px; border:3px solid var(--ink); background:#fff; box-shadow:5px 5px 0 var(--ink); font-weight:900; text-transform:uppercase; cursor:pointer; transition:transform .1s, box-shadow .1s; }
+    .badge:active,.pill:active,.cta:active,.back-btn:active,.nav-chip:active,.pw-btn:active { transform:translate(2px,2px); box-shadow:3px 3px 0 var(--ink); }
+    .back-btn { background:var(--lime); } .cta { background:var(--rose); } .nav-chip { min-width:48px; background:var(--sky); } .pw-btn { background:var(--lime); }
+    h1,h2,h3 { margin:0; line-height:.94; text-transform:uppercase; }
+    .hero h1 { margin-top:24px; max-width:1100px; font-size:clamp(46px,10vw,86px); }
+    .hero-copy { margin-top:20px; max-width:920px; padding:20px; border:4px solid var(--ink); background:rgba(255,255,255,.95); box-shadow:9px 9px 0 var(--ink); font-size:clamp(18px,2.2vw,26px); font-weight:800; }
+    .layout { padding:clamp(18px,4vw,52px); }
+    .intro,.resource-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin-bottom:30px; }
+    .panel,.activity-card,.detail-shell,.detail-block,.lock-card,.resource-card { border:4px solid var(--ink); background:var(--panel); box-shadow:8px 8px 0 var(--ink); }
+    .panel,.resource-card { padding:18px; } .panel h2,.resource-card h3 { margin-bottom:10px; font-size:28px; }
+    .resource-card:nth-child(1) { background:#fff8b8; } .resource-card:nth-child(2) { background:#dffbff; } .resource-card:nth-child(3) { background:#ffe0e8; }
+    .section-title { font-size:clamp(30px,4vw,52px); margin:34px 0 18px; }
+    .activity-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:24px; }
+    .activity-card { padding:20px; transition:transform .16s ease, box-shadow .16s ease; }
+    .activity-card:nth-child(4n+1) { background:#fff8b8; } .activity-card:nth-child(4n+2) { background:#dffbff; } .activity-card:nth-child(4n+3) { background:#ffe0e8; } .activity-card:nth-child(4n) { background:#f8efd7; }
+    .activity-card:hover { transform:translate(-3px,-3px); box-shadow:12px 12px 0 var(--ink); }
+    .card-top,.meta-row,.detail-top { display:flex; flex-wrap:wrap; gap:10px; align-items:center; } .card-top,.detail-top { justify-content:space-between; } .meta-row { justify-content:flex-start; margin:14px 0; }
+    .pill.time { background:var(--sky); } .pill.num { background:var(--melon); } .meta-row .pill { font-size:12px; background:var(--lime); }
+    .activity-card h3 { margin:18px 0 12px; font-size:29px; } .objective { margin:0; padding-left:12px; border-left:8px solid var(--ink); font-weight:900; }
+    .detail-shell { margin:clamp(18px,4vw,38px); padding:clamp(20px,4vw,42px); background:linear-gradient(180deg,rgba(142,227,239,.25),transparent 160px),var(--panel); }
+    .detail-header { margin:26px 0 22px; padding-bottom:18px; border-bottom:4px solid var(--ink); } .detail-header h2 { margin-top:18px; font-size:clamp(34px,5vw,64px); } .detail-lead { max-width:920px; margin-top:14px; font-size:20px; font-weight:700; }
+    .detail-block { padding:20px; overflow-x:auto; } .detail-block h3 { margin:20px 0 14px; font-size:24px; } .detail-block h4,.detail-block h5,.detail-block h6 { margin:18px 0 8px; font-size:20px; text-transform:uppercase; }
+    .detail-block p,.detail-block li,.resource-card p,.panel p { font-size:17px; line-height:1.5; } .detail-block ul,.detail-block ol { margin:10px 0; padding-left:22px; } .detail-block li { margin-bottom:8px; }
+    .detail-block table { width:100%; border-collapse:collapse; background:#fff; margin:20px 0; } .detail-block th,.detail-block td { border:3px solid var(--ink); padding:12px; text-align:left; vertical-align:top; font-size:16px; } .detail-block th { background:var(--sand); font-weight:900; }
+    .detail-block pre { border:3px solid var(--ink); background:#fff; padding:14px; overflow-x:auto; box-shadow:4px 4px 0 var(--ink); } .detail-block code { font-family:"Courier New",monospace; font-weight:800; background:#fff8b8; padding:2px 4px; border:1px solid var(--ink); }
+    .nav-strip { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; } .warning-panel { border:3px solid var(--ink); background:var(--melon); padding:16px; font-weight:700; margin:20px 0; box-shadow:4px 4px 0 var(--ink); }
+    .lock-container { display:flex; justify-content:center; align-items:center; padding:60px 20px; } .lock-card { max-width:450px; width:100%; padding:30px; background:#fff; text-align:center; } .lock-card h3 { font-size:28px; margin-bottom:15px; }
+    .lock-card input { width:100%; padding:12px; border:3px solid var(--ink); font-size:18px; font-weight:bold; text-align:center; margin-bottom:15px; outline:none; box-shadow:4px 4px 0 var(--ink); } .lock-card input:focus { background:var(--sky); } .error-msg { color:#d9383a; font-weight:900; margin-top:10px; display:none; text-transform:uppercase; }
+    footer { margin-top:40px; padding:24px clamp(18px,4vw,52px); border-top:5px solid var(--ink); background:var(--ink); color:#fff; font-weight:800; }
+    @media (max-width:860px) { .detail-shell { margin:0; border-left:0; border-right:0; box-shadow:none; } }
+    @media print { .panel,.activity-card,.detail-shell,.detail-block,.resource-card { box-shadow:none; } }
+  </style>
+</head>
+<body>
+  <section class="view active" id="home">
+    <header class="hero">
+      <span class="badge">BIOL2401 | Chapter 12</span>
+      <h1>General and Special Senses</h1>
+      <p class="hero-copy">Student and instructor resource site for sensory receptor physiology, tactile receptors, eye anatomy, visual pathways, olfaction, gustation, ear anatomy, auditory transduction, equilibrium, homeostasis, and sensory-disruption cases.</p>
+      <div class="nav-strip" aria-label="Activity navigation"><a class="nav-chip" href="#activity-1-student">1</a>
+<a class="nav-chip" href="#activity-2-student">2</a>
+<a class="nav-chip" href="#activity-3-student">3</a>
+<a class="nav-chip" href="#activity-4-student">4</a>
+<a class="nav-chip" href="#activity-5-student">5</a>
+<a class="nav-chip" href="#activity-6-student">6</a>
+<a class="nav-chip" href="#activity-7-student">7</a>
+<a class="nav-chip" href="#activity-8-student">8</a>
+<a class="nav-chip" href="#activity-9-student">9</a>
+<a class="nav-chip" href="#activity-10-student">10</a>
+<a class="nav-chip" href="#activity-11-student">11</a>
+<a class="nav-chip" href="#activity-12-student">12</a>
+<a class="nav-chip" href="#activity-13-student">13</a>
+<a class="nav-chip" href="#activity-14-student">14</a>
+<a class="nav-chip" href="#activity-15-student">15</a><a class="nav-chip" href="#instructor-resources">Instructor</a></div>
+    </header>
+    <main class="layout">
+      <section class="intro">
+        <div class="panel"><h2>Session Flow</h2><p>Build sensory vocabulary first, then tactile receptor logic, vision and visual pathways, olfaction, gustation, hearing, equilibrium, multi-sense homeostasis, and clinical sensory-disruption prediction.</p></div>
+        <div class="panel"><h2>Materials</h2><p>Blank paper or mini whiteboards Index cards for receptor and pathway sorts Optional colored pencils or markers Optional printed eye/ear diagrams Timer</p></div>
+        <div class="panel"><h2>Student Goal</h2><p>Explain how sensory receptors transduce stimuli, how sensory pathways reach the CNS, and how sense-organ structure predicts perception, homeostatic function, and clinical disruption.</p></div>
+      </section>
+      <h2 class="section-title">Student Resources Check</h2>
+      <section class="resource-grid">
+<div class="resource-card"><h3>Student Tasking</h3><p>Each activity view preserves the student-facing description plus scenario lists, receptor cards, required labels, pathway tracing prompts, cases, and prediction tasks that appear before the instructor key.</p></div>
+<div class="resource-card"><h3>Diagram Support</h3><p>Chapter 12 includes student resources for sensory vocabulary chains, receptor classification, eye diagrams, light pathways, retinal pathways, olfaction and gustation maps, ear anatomy, auditory pathways, and equilibrium structures.</p></div>
+<div class="resource-card"><h3>Practice Materials</h3><p>Blank paper or mini whiteboards Index cards for receptor and pathway sorts Optional colored pencils or markers Optional printed eye/ear diagrams Timer</p></div></section>
+      <h2 class="section-title">Instructor Resources Check</h2>
+      <section class="resource-grid">
+<div class="resource-card"><h3>Instructor Keys</h3><p>Each instructor version is password-gated and preserves the full key, tables, sequences, expected answers, clinical mechanisms, and common corrections.</p></div>
+<div class="resource-card"><h3>Planning Resources</h3><p>A separate locked Instructor Resources route includes Pedagogical Conclusions and Implementation Recommendations from the markdown.</p></div>
+<div class="resource-card"><h3>Facilitation Focus</h3><p>The conversion keeps pacing, group-dynamics guidance, common student difficulties, and materials as instructor planning assets.</p></div></section>
+      <h2 class="section-title">Activities</h2>
+      <section class="activity-grid">
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 1</span>
+            <span class="pill time">9 minutes</span>
+          </div>
+          <h3>Sensory Vocabulary Chain</h3>
+          <p class="objective">I-01-01, I-01-02 - Define sensory receptor, transduction, sensation, perception, and adaptation</p>
+          <p>Students individually write a one-sentence definition for receptor, transduction, sensation, perception, and adaptation (3 min).</p>
+          <div class="meta-row">
+            <span class="pill">Think-Pair-Share</span>
+            <span class="pill">Remember, Understand</span>
+          </div>
+          <a class="cta" href="#activity-1-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 2</span>
+            <span class="pill time">13 minutes</span>
+          </div>
+          <h3>Receptor Classification Triple Sort</h3>
+          <p class="objective">I-01-03, I-01-04, I-01-05, I-01-06 - Classify receptors by adaptation, stimulus origin, stimulus modality, and general/special sense</p>
+          <p>Groups sort receptor cards three ways: tonic vs.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Remember, Understand, Apply</span>
+          </div>
+          <a class="cta" href="#activity-2-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 3</span>
+            <span class="pill time">10 minutes</span>
+          </div>
+          <h3>Tactile Receptor Location and Function Match</h3>
+          <p class="objective">I-02-01 - Compare tactile receptor location, structure, and function</p>
+          <p>Pairs match tactile receptor names to location, structure, and stimulus.</p>
+          <div class="meta-row">
+            <span class="pill">Pairs</span>
+            <span class="pill">Remember, Understand, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-3-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 4</span>
+            <span class="pill time">14 minutes</span>
+          </div>
+          <h3>Eye Tunics and Chambers Build-a-Diagram</h3>
+          <p class="objective">I-03-01, I-03-02, I-03-03, I-03-05 - Identify eye tunics, cavities/humors, lens, and accessory structures</p>
+          <p>Students draw a sagittal eye diagram and label fibrous, vascular, and neural tunics; cornea, sclera, choroid, ciliary body, iris, pupil, retina, lens, anterior cavity, anterior/posterior chambers, aqueous humor, posterior cavity, vitreous humor, conjunctiva, a...</p>
+          <div class="meta-row">
+            <span class="pill">Individual -&gt; Pair Check</span>
+            <span class="pill">Remember, Understand, Apply</span>
+          </div>
+          <a class="cta" href="#activity-4-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 5</span>
+            <span class="pill time">10 minutes</span>
+          </div>
+          <h3>Extrinsic Eye Muscle Action Challenge</h3>
+          <p class="objective">I-03-04 - Identify and describe actions of extrinsic eye muscles</p>
+          <p>Groups complete an eye muscle action table.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Remember, Apply</span>
+          </div>
+          <a class="cta" href="#activity-5-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 6</span>
+            <span class="pill time">12 minutes</span>
+          </div>
+          <h3>Light Path, Refraction, and Image Formation</h3>
+          <p class="objective">I-04-01, I-04-03, I-04-06 - Trace light through the eye and explain image formation and vision changes</p>
+          <p>Pairs trace light through the eye from cornea to retina and identify refractive structures.</p>
+          <div class="meta-row">
+            <span class="pill">Pairs</span>
+            <span class="pill">Understand, Apply, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-6-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 7</span>
+            <span class="pill time">14 minutes</span>
+          </div>
+          <h3>Retina, Phototransduction, Rods, and Cones</h3>
+          <p class="objective">I-04-04, I-04-05 - Describe phototransduction, adaptation, and compare rods/cones</p>
+          <p>Groups create a two-part poster: one side compares rods and cones; the other side sequences phototransduction and light/dark adaptation in simplified terms.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Understand, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-7-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 8</span>
+            <span class="pill time">14 minutes</span>
+          </div>
+          <h3>Visual Signal Pathway and Field Loss Cases</h3>
+          <p class="objective">I-04-02 - Trace visual pathway from retina through optic nerve/chiasm/tract to brain</p>
+          <p>Groups draw the visual pathway from retina to optic nerve, optic chiasm, optic tract, thalamus/lateral geniculate nucleus, optic radiations, and primary visual cortex.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Apply, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-8-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 9</span>
+            <span class="pill time">10 minutes</span>
+          </div>
+          <h3>Olfaction Pathway and Odorant Activation</h3>
+          <p class="objective">I-05-01, I-05-02, I-05-03, I-05-04 - Describe olfactory epithelium, chemoreceptors, odorant activation, and pathway</p>
+          <p>Pairs draw the olfactory epithelium and pathway.</p>
+          <div class="meta-row">
+            <span class="pill">Pairs</span>
+            <span class="pill">Remember, Understand, Apply</span>
+          </div>
+          <a class="cta" href="#activity-9-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 10</span>
+            <span class="pill time">13 minutes</span>
+          </div>
+          <h3>Gustation Taste Bud and Cranial Nerve Map</h3>
+          <p class="objective">I-06-01 through I-06-05 - Describe taste buds, tastant activation, taste modalities, and gustatory pathways</p>
+          <p>Groups draw a taste bud and label gustatory receptor cells, supporting cells, basal cells, taste pore, and gustatory hairs/microvilli.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Remember, Understand, Apply</span>
+          </div>
+          <a class="cta" href="#activity-10-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 11</span>
+            <span class="pill time">14 minutes</span>
+          </div>
+          <h3>Ear Anatomy: Outer, Middle, and Inner Ear</h3>
+          <p class="objective">I-07-01, I-07-02 - Identify ear structures and inner ear microscopic structures</p>
+          <p>Students draw the ear and label outer ear, auricle, external acoustic meatus, tympanic membrane, auditory ossicles, malleus, incus, stapes, oval window, round window, auditory/pharyngotympanic tube, cochlea, vestibule, semicircular canals, maculae, cristae amp...</p>
+          <div class="meta-row">
+            <span class="pill">Individual -&gt; Pair Check</span>
+            <span class="pill">Remember, Understand, Apply</span>
+          </div>
+          <a class="cta" href="#activity-11-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 12</span>
+            <span class="pill time">16 minutes</span>
+          </div>
+          <h3>Auditory Pathway and Sound Feature Analysis</h3>
+          <p class="objective">I-08-01 through I-08-05 - Classify hearing receptors, trace sound/auditory pathway, explain transduction, pitch, loudness, and localization</p>
+          <p>Groups trace the path of sound from outer ear to inner ear and the signal pathway to the brain.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Understand, Apply, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-12-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 13</span>
+            <span class="pill time">13 minutes</span>
+          </div>
+          <h3>Equilibrium: Static vs. Dynamic</h3>
+          <p class="objective">I-09-01 through I-09-05 - Classify equilibrium receptors, compare static/dynamic equilibrium, describe maculae/cristae, and trace pathway</p>
+          <p>Pairs create a comparison table for static and dynamic equilibrium.</p>
+          <div class="meta-row">
+            <span class="pill">Pairs</span>
+            <span class="pill">Understand, Apply, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-13-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 14</span>
+            <span class="pill time">15 minutes</span>
+          </div>
+          <h3>Multi-Sense Homeostasis Challenge *(Synthesis Activity 1)*</h3>
+          <p class="objective">I-01-04, I-01-05, I-04-02, I-08-04, I-09-05, I-10-01 - Explain how sense organs interact with other systems to maintain homeostasis</p>
+          <p>Groups analyze how multiple senses maintain balance and safety while walking down stairs in a dim room.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Analyze, Evaluate</span>
+          </div>
+          <a class="cta" href="#activity-14-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 15</span>
+            <span class="pill time">18 minutes</span>
+          </div>
+          <h3>Sensory Disruption Case Studies *(Synthesis Activity 2)*</h3>
+          <p class="objective">I-04-06, I-08-05, I-09-02, I-10-01, I-11-01, I-11-02 - Predict sensory changes, consequences, and possible causes</p>
+          <p>Groups analyze five sensory disruption cases.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students) -&gt; Whole Class Discussion</span>
+            <span class="pill">Analyze, Evaluate</span>
+          </div>
+          <a class="cta" href="#activity-15-student">Open Student Activity</a>
+        </article>
+    </section>
+    </main>
+    <footer>BIOL2401 - Human Anatomy &amp; Physiology I | CH12 General and Special Senses | Student and Instructor Resource Website</footer>
+  </section>
+  <section class="view" id="instructor-resources">
+    <div class="detail-shell">
+      <div class="detail-top"><a class="back-btn" href="#home">&larr; Back to Dashboard</a></div>
+      <div class="detail-header"><span class="badge">Instructor Planning Resources</span><h2>Chapter 12 Facilitation Notes</h2><p class="detail-lead">Locked planning notes preserved from the markdown: pedagogical conclusions, pacing, group management, common student difficulties, and materials.</p></div>
+      <div class="instructor-gate" id="gate-container-resources"><div class="lock-container"><div class="lock-card"><h3>Instructor Resources Locked</h3><p>Enter the master password to view planning resources.</p><input type="password" id="pw-input-resources" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 'resources')"><button class="pw-btn" onclick="verifyAccess('resources')">Unlock Resources</button><p class="error-msg" id="error-resources">Incorrect Password. Please try again.</p></div></div></div>
+      <div class="detail-block instructor-resource" id="content-container-resources" style="display:none;"><h3>Pedagogical and Implementation Resources</h3><h4>Pedagogical Conclusions</h4>
+<p>These 15 activities build general and special senses literacy through four progressive phases:</p>
+<ol>
+<li>1. <strong>Sensory foundations</strong> (Activities 1-3): Students define sensory processes, classify receptors, and connect tactile receptor structure to function.</li>
+</ol>
+<ol>
+<li>2. <strong>Vision</strong> (Activities 4-8): Students map eye anatomy, extrinsic eye muscles, light refraction, phototransduction, rods/cones, visual pathways, and visual field loss.</li>
+</ol>
+<ol>
+<li>3. <strong>Chemical and auditory-vestibular senses</strong> (Activities 9-13): Students trace olfaction, gustation, ear anatomy, auditory transduction, sound pathways, and equilibrium mechanisms.</li>
+</ol>
+<ol>
+<li>4. <strong>Homeostasis and clinical synthesis</strong> (Activities 14-15): Students integrate multiple sensory systems for balance/safety and reason through sensory disruption cases.</li>
+</ol>
+<p>Activity formats avoid repetition: vocabulary sequencing (Activity 1), card sorting (Activity 2), matching (Activity 3), diagrams (Activities 4, 9, 10, 11, 13), action tables (Activity 5), pathway tracing (Activities 6, 8, 12), poster building (Activity 7), multi-system analysis (Activity 14), and clinical cases (Activity 15).</p>
+<p>---</p>
+<h4>Implementation Recommendations</h4>
+<h5>Timing and Pacing</h5>
+<ul>
+<li>Activities 1-3 (~32 min) establish sensory receptor vocabulary.</li>
+<li>Activities 4-8 (~64 min) cover the eye and visual pathways.</li>
+<li>Activities 9-13 (~66 min) cover smell, taste, hearing, and equilibrium.</li>
+<li>Activities 14-15 (~33 min) work best as synthesis or exam review.</li>
+</ul>
+<h5>Managing Group Dynamics</h5>
+<ul>
+<li>For pathway activities, require arrows and sequence numbers; senses are pathway-heavy.</li>
+<li>For vision, ask students to separate optical events from neural events.</li>
+<li>For hearing/equilibrium, keep receptor modality front and center: hair cells are mechanoreceptors.</li>
+<li>For clinical cases, require students to name the affected structure before naming the condition.</li>
+</ul>
+<h5>Common Student Difficulties</h5>
+<ul>
+<li><strong>Sensation vs. perception:</strong> Sensation is awareness of input; perception is interpretation.</li>
+<li><strong>Adaptation:</strong> Adaptation may happen at receptors or in CNS processing.</li>
+<li><strong>Rods vs. cones:</strong> Rods are dim-light and peripheral; cones are color and high-acuity central vision.</li>
+<li><strong>Optic chiasm:</strong> Nasal retina fibers cross; temporal retina fibers do not.</li>
+<li><strong>Taste vs. flavor:</strong> Flavor is strongly influenced by smell.</li>
+<li><strong>Hearing vs. equilibrium:</strong> Both use hair cells, but cochlear hair cells detect sound and vestibular hair cells detect head movement/position.</li>
+<li><strong>Static vs. dynamic equilibrium:</strong> Maculae detect gravity/linear acceleration; cristae detect rotation.</li>
+</ul>
+<h5>Materials Needed</h5>
+<ul>
+<li>Blank paper or mini whiteboards</li>
+<li>Index cards for receptor and pathway sorts</li>
+<li>Optional colored pencils or markers</li>
+<li>Optional printed eye/ear diagrams</li>
+<li>Timer</li>
+</ul>
+<p>---</p></div>
+    </div>
+  </section>
+  <div id="views-root">
+      <section class="view" id="activity-1-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-1-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 1</span>
+            <h2>Sensory Vocabulary Chain</h2>
+            <p class="detail-lead">Use receptor modality, stimulus pathway, sensory transduction, and structure-function logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> I-01-01, I-01-02 - Define sensory receptor, transduction, sensation, perception, and adaptation</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand</p>
+            <p><strong>Format:</strong> Think-Pair-Share</p>
+            <p><strong>Duration:</strong> 9 minutes</p>
+            <div class="student-task-html"><p>Students individually write a one-sentence definition for receptor, transduction, sensation, perception, and adaptation (3 min). Pairs arrange the terms into a logical sequence using a real example such as smelling coffee or touching ice (4 min). Whole class debriefs the sequence (2 min).</p></div>
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Keep receptor, transduction, sensation, perception, and adaptation in correct stimulus-to-CNS order.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="activity-1-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-1-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 1 | Instructor Key</span>
+            <h2>Sensory Vocabulary Chain</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting sensory anatomy, receptor physiology, pathway tracing, and clinical prediction.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-1">
+            <div class="lock-container"><div class="lock-card"><h3>Instructor Core Key Locked</h3><p>Enter the master password to view instructor-only resources.</p><input type="password" id="pw-input-1" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 1)"><button class="pw-btn" onclick="verifyAccess(1)">Unlock Key</button><p class="error-msg" id="error-1">Incorrect Password. Please try again.</p></div></div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-1" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Example sequence:</strong></p>
+<p>Stimulus -&gt; sensory receptor detects stimulus -&gt; transduction converts stimulus energy into electrical signal -&gt; sensory pathway carries signal -&gt; sensation is conscious or unconscious awareness of stimulus -&gt; perception is interpretation of the sensation -&gt; adaptation reduces receptor response during continued stimulus.</p>
+<p><strong>Definitions:</strong></p>
+<ul>
+<li><strong>Sensory receptor:</strong> Specialized cell or nerve ending that detects a stimulus</li>
+<li><strong>Transduction:</strong> Conversion of stimulus energy into a change in membrane potential</li>
+<li><strong>Sensation:</strong> Awareness of sensory input</li>
+<li><strong>Perception:</strong> Interpretation of sensory information by the CNS</li>
+<li><strong>Adaptation:</strong> Decreased receptor sensitivity or perception during sustained stimulation</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-2-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-2-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 2</span>
+            <h2>Receptor Classification Triple Sort</h2>
+            <p class="detail-lead">Use receptor modality, stimulus pathway, sensory transduction, and structure-function logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> I-01-03, I-01-04, I-01-05, I-01-06 - Classify receptors by adaptation, stimulus origin, stimulus modality, and general/special sense</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Apply</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 13 minutes</p>
+            <div class="student-task-html"><p>Groups sort receptor cards three ways: tonic vs. phasic, stimulus origin, and stimulus modality. Then they label each as general sense or special sense where appropriate.</p>
+<p><strong>Cards:</strong></p>
+<p>Pain receptor in skin, muscle spindle, carotid baroreceptor, retinal rod, taste receptor, olfactory receptor, cold receptor, Pacinian corpuscle, Merkel/tactile disc, vestibular hair cell, cochlear hair cell, visceral stretch receptor.</p></div>
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Classify each receptor by adaptation, stimulus origin, stimulus modality, and general versus special sense.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="activity-2-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-2-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 2 | Instructor Key</span>
+            <h2>Receptor Classification Triple Sort</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting sensory anatomy, receptor physiology, pathway tracing, and clinical prediction.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-2">
+            <div class="lock-container"><div class="lock-card"><h3>Instructor Core Key Locked</h3><p>Enter the master password to view instructor-only resources.</p><input type="password" id="pw-input-2" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 2)"><button class="pw-btn" onclick="verifyAccess(2)">Unlock Key</button><p class="error-msg" id="error-2">Incorrect Password. Please try again.</p></div></div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-2" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Classification</th><th>Categories</th><th>Examples</th></tr></thead><tbody>
+<tr><td><strong>Adaptation</strong></td><td>Tonic, phasic</td><td>Pain receptors and proprioceptors are often tonic; Pacinian corpuscles are phasic</td></tr>
+<tr><td><strong>Stimulus origin</strong></td><td>Exteroceptor, interoceptor, proprioceptor</td><td>Skin touch = exteroceptor; carotid baroreceptor = interoceptor; muscle spindle = proprioceptor</td></tr>
+<tr><td><strong>Stimulus modality</strong></td><td>Mechanoreceptor, thermoreceptor, photoreceptor, chemoreceptor, baroreceptor, nociceptor</td><td>Rods/cones = photoreceptors; taste/smell = chemoreceptors; hair cells = mechanoreceptors</td></tr>
+<tr><td><strong>General vs. special</strong></td><td>General sense, special sense</td><td>Touch/pain/temp/proprioception = general; vision/smell/taste/hearing/equilibrium = special</td></tr>
+</tbody></table>
+<p><strong>Key Distinction:</strong></p>
+<p>General sense receptors are widely distributed and often simpler in structure. Special senses use complex organs or specialized receptor structures localized to the head.</p>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-3-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-3-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 3</span>
+            <h2>Tactile Receptor Location and Function Match</h2>
+            <p class="detail-lead">Use receptor modality, stimulus pathway, sensory transduction, and structure-function logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> I-02-01 - Compare tactile receptor location, structure, and function</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Analyze</p>
+            <p><strong>Format:</strong> Pairs</p>
+            <p><strong>Duration:</strong> 10 minutes</p>
+            <div class="student-task-html"><p>Pairs match tactile receptor names to location, structure, and stimulus. Then they explain why fingertips are better than the back for fine tactile discrimination.</p></div>
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Match receptor location and capsule/ending structure to the type of touch, pressure, vibration, stretch, or pain detected.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="activity-3-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-3-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 3 | Instructor Key</span>
+            <h2>Tactile Receptor Location and Function Match</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting sensory anatomy, receptor physiology, pathway tracing, and clinical prediction.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-3">
+            <div class="lock-container"><div class="lock-card"><h3>Instructor Core Key Locked</h3><p>Enter the master password to view instructor-only resources.</p><input type="password" id="pw-input-3" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 3)"><button class="pw-btn" onclick="verifyAccess(3)">Unlock Key</button><p class="error-msg" id="error-3">Incorrect Password. Please try again.</p></div></div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-3" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Receptor</th><th>Location/Structure</th><th>Detects</th></tr></thead><tbody>
+<tr><td><strong>Tactile/Merkel discs</strong></td><td>Basal epidermis; associated with tactile cells</td><td>Fine touch, edges, texture; sustained pressure</td></tr>
+<tr><td><strong>Tactile/Meissner corpuscles</strong></td><td>Dermal papillae in hairless skin</td><td>Light touch, flutter, low-frequency vibration</td></tr>
+<tr><td><strong>Lamellated/Pacinian corpuscles</strong></td><td>Deep dermis/hypodermis; onion-like capsule</td><td>Deep pressure, high-frequency vibration</td></tr>
+<tr><td><strong>Bulbous/Ruffini endings</strong></td><td>Deep dermis and joint capsules</td><td>Skin stretch, sustained pressure</td></tr>
+<tr><td><strong>Hair follicle receptors</strong></td><td>Wrapped around hair follicles</td><td>Hair movement/light touch</td></tr>
+<tr><td><strong>Free nerve endings</strong></td><td>Epidermis/dermis</td><td>Pain, temperature, itch, crude touch</td></tr>
+</tbody></table>
+<p><strong>Fingertip explanation:</strong></p>
+<p>Fingertips have high receptor density, small receptive fields, and extensive cortical representation, improving two-point discrimination and fine touch.</p>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-4-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-4-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 4</span>
+            <h2>Eye Tunics and Chambers Build-a-Diagram</h2>
+            <p class="detail-lead">Use receptor modality, stimulus pathway, sensory transduction, and structure-function logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> I-03-01, I-03-02, I-03-03, I-03-05 - Identify eye tunics, cavities/humors, lens, and accessory structures</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Apply</p>
+            <p><strong>Format:</strong> Individual -&gt; Pair Check</p>
+            <p><strong>Duration:</strong> 14 minutes</p>
+            <div class="student-task-html"><p>Students draw a sagittal eye diagram and label fibrous, vascular, and neural tunics; cornea, sclera, choroid, ciliary body, iris, pupil, retina, lens, anterior cavity, anterior/posterior chambers, aqueous humor, posterior cavity, vitreous humor, conjunctiva, and lacrimal apparatus. Pairs check labels and add one function for each major structure.</p></div>
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Separate optical events from neural events: refraction/focusing first, retinal transduction and visual pathway second.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="activity-4-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-4-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 4 | Instructor Key</span>
+            <h2>Eye Tunics and Chambers Build-a-Diagram</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting sensory anatomy, receptor physiology, pathway tracing, and clinical prediction.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-4">
+            <div class="lock-container"><div class="lock-card"><h3>Instructor Core Key Locked</h3><p>Enter the master password to view instructor-only resources.</p><input type="password" id="pw-input-4" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 4)"><button class="pw-btn" onclick="verifyAccess(4)">Unlock Key</button><p class="error-msg" id="error-4">Incorrect Password. Please try again.</p></div></div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-4" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Structure</th><th>Function</th></tr></thead><tbody>
+<tr><td><strong>Cornea</strong></td><td>Transparent anterior fibrous tunic; major refraction</td></tr>
+<tr><td><strong>Sclera</strong></td><td>White protective outer layer; muscle attachment</td></tr>
+<tr><td><strong>Choroid</strong></td><td>Vascular pigmented layer; nourishes retina and absorbs stray light</td></tr>
+<tr><td><strong>Ciliary body</strong></td><td>Produces aqueous humor; changes lens shape</td></tr>
+<tr><td><strong>Iris/pupil</strong></td><td>Regulates light entry</td></tr>
+<tr><td><strong>Lens</strong></td><td>Fine-tunes focus by changing shape</td></tr>
+<tr><td><strong>Retina</strong></td><td>Neural tunic with photoreceptors</td></tr>
+<tr><td><strong>Aqueous humor</strong></td><td>Nourishes cornea/lens; maintains anterior pressure</td></tr>
+<tr><td><strong>Vitreous humor</strong></td><td>Maintains eye shape and supports retina</td></tr>
+<tr><td><strong>Conjunctiva</strong></td><td>Protects/lubricates anterior eye surface</td></tr>
+<tr><td><strong>Lacrimal apparatus</strong></td><td>Produces/drains tears; cleans and moistens eye</td></tr>
+</tbody></table>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-5-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-5-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 5</span>
+            <h2>Extrinsic Eye Muscle Action Challenge</h2>
+            <p class="detail-lead">Use receptor modality, stimulus pathway, sensory transduction, and structure-function logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> I-03-04 - Identify and describe actions of extrinsic eye muscles</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Apply</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 10 minutes</p>
+            <div class="student-task-html"><p>Groups complete an eye muscle action table. They must identify the main action of each muscle and the cranial nerve that innervates it. Then groups apply the mnemonic &quot;LR6 SO4, all the rest 3.&quot;</p></div>
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Separate optical events from neural events: refraction/focusing first, retinal transduction and visual pathway second.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="activity-5-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-5-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 5 | Instructor Key</span>
+            <h2>Extrinsic Eye Muscle Action Challenge</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting sensory anatomy, receptor physiology, pathway tracing, and clinical prediction.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-5">
+            <div class="lock-container"><div class="lock-card"><h3>Instructor Core Key Locked</h3><p>Enter the master password to view instructor-only resources.</p><input type="password" id="pw-input-5" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 5)"><button class="pw-btn" onclick="verifyAccess(5)">Unlock Key</button><p class="error-msg" id="error-5">Incorrect Password. Please try again.</p></div></div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-5" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Muscle</th><th>Main Action</th><th>Cranial Nerve</th></tr></thead><tbody>
+<tr><td><strong>Superior rectus</strong></td><td>Elevates eye; also adducts/intorts</td><td>CN III</td></tr>
+<tr><td><strong>Inferior rectus</strong></td><td>Depresses eye; also adducts/extorts</td><td>CN III</td></tr>
+<tr><td><strong>Medial rectus</strong></td><td>Adducts eye</td><td>CN III</td></tr>
+<tr><td><strong>Lateral rectus</strong></td><td>Abducts eye</td><td>CN VI</td></tr>
+<tr><td><strong>Superior oblique</strong></td><td>Depresses/intorts abducted eye</td><td>CN IV</td></tr>
+<tr><td><strong>Inferior oblique</strong></td><td>Elevates/extorts abducted eye</td><td>CN III</td></tr>
+</tbody></table>
+<p><strong>Mnemonic:</strong></p>
+<p>LR6 SO4, all the rest 3 = lateral rectus CN VI, superior oblique CN IV, all other extrinsic eye muscles CN III.</p>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-6-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-6-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 6</span>
+            <h2>Light Path, Refraction, and Image Formation</h2>
+            <p class="detail-lead">Use receptor modality, stimulus pathway, sensory transduction, and structure-function logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> I-04-01, I-04-03, I-04-06 - Trace light through the eye and explain image formation and vision changes</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Apply, Analyze</p>
+            <p><strong>Format:</strong> Pairs</p>
+            <p><strong>Duration:</strong> 12 minutes</p>
+            <div class="student-task-html"><p>Pairs trace light through the eye from cornea to retina and identify refractive structures. Then they explain how an image is focused and predict what happens in myopia, hyperopia, presbyopia, cataracts, and glaucoma.</p></div>
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Separate optical events from neural events: refraction/focusing first, retinal transduction and visual pathway second.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="activity-6-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-6-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 6 | Instructor Key</span>
+            <h2>Light Path, Refraction, and Image Formation</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting sensory anatomy, receptor physiology, pathway tracing, and clinical prediction.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-6">
+            <div class="lock-container"><div class="lock-card"><h3>Instructor Core Key Locked</h3><p>Enter the master password to view instructor-only resources.</p><input type="password" id="pw-input-6" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 6)"><button class="pw-btn" onclick="verifyAccess(6)">Unlock Key</button><p class="error-msg" id="error-6">Incorrect Password. Please try again.</p></div></div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-6" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Light pathway:</strong></p>
+<p>Cornea -&gt; aqueous humor -&gt; pupil -&gt; lens -&gt; vitreous humor -&gt; retina.</p>
+<p><strong>Refraction:</strong></p>
+<ul>
+<li>Cornea provides most refraction because light moves from air into curved corneal tissue.</li>
+<li>Lens fine-tunes focus through accommodation.</li>
+<li>Image on retina is inverted and reversed; brain interprets it.</li>
+</ul>
+<p><strong>Vision changes:</strong></p>
+<table><thead><tr><th>Condition</th><th>Anatomical/Functional Change</th><th>Consequence</th></tr></thead><tbody>
+<tr><td><strong>Myopia</strong></td><td>Image focuses in front of retina</td><td>Distant objects blurry</td></tr>
+<tr><td><strong>Hyperopia</strong></td><td>Image focuses behind retina</td><td>Near objects blurry</td></tr>
+<tr><td><strong>Presbyopia</strong></td><td>Lens loses elasticity with age</td><td>Reduced accommodation</td></tr>
+<tr><td><strong>Cataract</strong></td><td>Lens becomes cloudy</td><td>Blurred/dim vision</td></tr>
+<tr><td><strong>Glaucoma</strong></td><td>Increased intraocular pressure can damage optic nerve</td><td>Peripheral vision loss, blindness if untreated</td></tr>
+</tbody></table>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-7-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-7-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 7</span>
+            <h2>Retina, Phototransduction, Rods, and Cones</h2>
+            <p class="detail-lead">Use receptor modality, stimulus pathway, sensory transduction, and structure-function logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> I-04-04, I-04-05 - Describe phototransduction, adaptation, and compare rods/cones</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Analyze</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 14 minutes</p>
+            <div class="student-task-html"><p>Groups create a two-part poster: one side compares rods and cones; the other side sequences phototransduction and light/dark adaptation in simplified terms. Groups must include why dim rooms and bright sunlight feel different when entering suddenly.</p></div>
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Separate optical events from neural events: refraction/focusing first, retinal transduction and visual pathway second.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="activity-7-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-7-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 7 | Instructor Key</span>
+            <h2>Retina, Phototransduction, Rods, and Cones</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting sensory anatomy, receptor physiology, pathway tracing, and clinical prediction.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-7">
+            <div class="lock-container"><div class="lock-card"><h3>Instructor Core Key Locked</h3><p>Enter the master password to view instructor-only resources.</p><input type="password" id="pw-input-7" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 7)"><button class="pw-btn" onclick="verifyAccess(7)">Unlock Key</button><p class="error-msg" id="error-7">Incorrect Password. Please try again.</p></div></div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-7" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Feature</th><th>Rods</th><th>Cones</th></tr></thead><tbody>
+<tr><td><strong>Light sensitivity</strong></td><td>High; dim light</td><td>Lower; bright light</td></tr>
+<tr><td><strong>Color vision</strong></td><td>No</td><td>Yes</td></tr>
+<tr><td><strong>Acuity</strong></td><td>Lower</td><td>Higher</td></tr>
+<tr><td><strong>Location</strong></td><td>More peripheral retina</td><td>Concentrated in fovea centralis</td></tr>
+<tr><td><strong>Function</strong></td><td>Night/peripheral vision</td><td>Color and sharp central vision</td></tr>
+</tbody></table>
+<p><strong>Phototransduction simplified:</strong></p>
+<p>Light changes photopigment shape -&gt; photoreceptor membrane potential changes -&gt; neurotransmitter release changes -&gt; bipolar/ganglion cell signaling changes -&gt; optic nerve action potentials carry visual information.</p>
+<p><strong>Adaptation:</strong></p>
+<ul>
+<li><strong>Dark adaptation:</strong> Sensitivity increases as photopigments regenerate and rods become more useful.</li>
+<li><strong>Light adaptation:</strong> Sensitivity decreases in bright light, allowing vision without overload.</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-8-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-8-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 8</span>
+            <h2>Visual Signal Pathway and Field Loss Cases</h2>
+            <p class="detail-lead">Use receptor modality, stimulus pathway, sensory transduction, and structure-function logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> I-04-02 - Trace visual pathway from retina through optic nerve/chiasm/tract to brain</p>
+            <p><strong>Bloom's Level(s):</strong> Apply, Analyze</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 14 minutes</p>
+            <div class="student-task-html"><p>Groups draw the visual pathway from retina to optic nerve, optic chiasm, optic tract, thalamus/lateral geniculate nucleus, optic radiations, and primary visual cortex. Then they analyze simple lesion cases.</p></div>
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Separate optical events from neural events: refraction/focusing first, retinal transduction and visual pathway second.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="activity-8-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-8-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 8 | Instructor Key</span>
+            <h2>Visual Signal Pathway and Field Loss Cases</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting sensory anatomy, receptor physiology, pathway tracing, and clinical prediction.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-8">
+            <div class="lock-container"><div class="lock-card"><h3>Instructor Core Key Locked</h3><p>Enter the master password to view instructor-only resources.</p><input type="password" id="pw-input-8" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 8)"><button class="pw-btn" onclick="verifyAccess(8)">Unlock Key</button><p class="error-msg" id="error-8">Incorrect Password. Please try again.</p></div></div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-8" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Visual pathway:</strong></p>
+<p>Photoreceptors -&gt; bipolar cells -&gt; ganglion cells -&gt; optic nerve -&gt; optic chiasm -&gt; optic tract -&gt; lateral geniculate nucleus of thalamus -&gt; optic radiations -&gt; primary visual cortex in occipital lobe.</p>
+<p><strong>Chiasm rule:</strong></p>
+<p>Fibers from nasal retina cross at the optic chiasm; temporal retina fibers stay ipsilateral.</p>
+<p><strong>Basic lesion examples:</strong></p>
+<ul>
+<li>Right optic nerve lesion: blindness in right eye</li>
+<li>Optic chiasm lesion: loss of peripheral visual fields in both eyes</li>
+<li>Right optic tract lesion: loss of left visual field from both eyes</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-9-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-9-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 9</span>
+            <h2>Olfaction Pathway and Odorant Activation</h2>
+            <p class="detail-lead">Use receptor modality, stimulus pathway, sensory transduction, and structure-function logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> I-05-01, I-05-02, I-05-03, I-05-04 - Describe olfactory epithelium, chemoreceptors, odorant activation, and pathway</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Apply</p>
+            <p><strong>Format:</strong> Pairs</p>
+            <p><strong>Duration:</strong> 10 minutes</p>
+            <div class="student-task-html"><p>Pairs draw the olfactory epithelium and pathway. They label olfactory receptor cells, supporting cells, basal cells, mucus, olfactory nerves, olfactory bulb, olfactory tract, and brain destinations. They classify olfactory receptors by modality and explain why smell adapts quickly.</p></div>
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Trace odorant access, chemoreceptor activation, olfactory nerve, bulb, tract, and cortical/limbic destinations.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="activity-9-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-9-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 9 | Instructor Key</span>
+            <h2>Olfaction Pathway and Odorant Activation</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting sensory anatomy, receptor physiology, pathway tracing, and clinical prediction.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-9">
+            <div class="lock-container"><div class="lock-card"><h3>Instructor Core Key Locked</h3><p>Enter the master password to view instructor-only resources.</p><input type="password" id="pw-input-9" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 9)"><button class="pw-btn" onclick="verifyAccess(9)">Unlock Key</button><p class="error-msg" id="error-9">Incorrect Password. Please try again.</p></div></div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-9" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Olfactory epithelium:</strong></p>
+<p>Located in superior nasal cavity; contains olfactory receptor neurons, supporting cells, basal stem cells, and mucus.</p>
+<p><strong>Modality:</strong></p>
+<p>Olfactory receptors are chemoreceptors because odorant chemicals bind receptor proteins.</p>
+<p><strong>Pathway:</strong></p>
+<p>Odorants dissolve in mucus -&gt; bind receptors on olfactory cilia -&gt; receptor potentials trigger action potentials -&gt; olfactory nerves pass through cribriform plate -&gt; olfactory bulb -&gt; olfactory tract -&gt; olfactory cortex, limbic system, and related brain areas.</p>
+<p><strong>Adaptation:</strong></p>
+<p>Olfaction adapts quickly, which is why persistent odors become less noticeable over time.</p>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-10-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-10-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 10</span>
+            <h2>Gustation Taste Bud and Cranial Nerve Map</h2>
+            <p class="detail-lead">Use receptor modality, stimulus pathway, sensory transduction, and structure-function logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> I-06-01 through I-06-05 - Describe taste buds, tastant activation, taste modalities, and gustatory pathways</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Apply</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 13 minutes</p>
+            <div class="student-task-html"><p>Groups draw a taste bud and label gustatory receptor cells, supporting cells, basal cells, taste pore, and gustatory hairs/microvilli. They classify taste cells by modality, list primary taste sensations, and trace signals through cranial nerves.</p></div>
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Connect tastants, taste-bud structure, cranial nerves VII/IX/X, brainstem, thalamus, and gustatory cortex.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="activity-10-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-10-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 10 | Instructor Key</span>
+            <h2>Gustation Taste Bud and Cranial Nerve Map</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting sensory anatomy, receptor physiology, pathway tracing, and clinical prediction.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-10">
+            <div class="lock-container"><div class="lock-card"><h3>Instructor Core Key Locked</h3><p>Enter the master password to view instructor-only resources.</p><input type="password" id="pw-input-10" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 10)"><button class="pw-btn" onclick="verifyAccess(10)">Unlock Key</button><p class="error-msg" id="error-10">Incorrect Password. Please try again.</p></div></div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-10" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Taste bud structure:</strong></p>
+<p>Taste buds are located primarily in papillae of the tongue and contain gustatory receptor cells with microvilli projecting into a taste pore.</p>
+<p><strong>Modality:</strong></p>
+<p>Gustatory receptor cells are chemoreceptors; tastants dissolve in saliva and interact with receptors or ion channels.</p>
+<p><strong>Primary taste sensations:</strong></p>
+<p>Sweet, sour, salty, bitter, umami.</p>
+<p><strong>Cranial nerve pathway:</strong></p>
+<ul>
+<li>CN VII facial: anterior two-thirds of tongue</li>
+<li>CN IX glossopharyngeal: posterior one-third of tongue</li>
+<li>CN X vagus: epiglottis/pharyngeal region</li>
+</ul>
+<p>Signals project to brainstem, thalamus, and gustatory cortex.</p>
+<p><strong>Clinical connection:</strong></p>
+<p>Taste depends heavily on olfaction; nasal congestion can reduce flavor perception.</p>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-11-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-11-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 11</span>
+            <h2>Ear Anatomy: Outer, Middle, and Inner Ear</h2>
+            <p class="detail-lead">Use receptor modality, stimulus pathway, sensory transduction, and structure-function logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> I-07-01, I-07-02 - Identify ear structures and inner ear microscopic structures</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Apply</p>
+            <p><strong>Format:</strong> Individual -&gt; Pair Check</p>
+            <p><strong>Duration:</strong> 14 minutes</p>
+            <div class="student-task-html"><p>Students draw the ear and label outer ear, auricle, external acoustic meatus, tympanic membrane, auditory ossicles, malleus, incus, stapes, oval window, round window, auditory/pharyngotympanic tube, cochlea, vestibule, semicircular canals, maculae, cristae ampullares, and spiral organ. Pairs add functions for each region.</p></div>
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Track sound vibrations through outer, middle, and inner ear before explaining cochlear hair-cell mechanotransduction.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="activity-11-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-11-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 11 | Instructor Key</span>
+            <h2>Ear Anatomy: Outer, Middle, and Inner Ear</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting sensory anatomy, receptor physiology, pathway tracing, and clinical prediction.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-11">
+            <div class="lock-container"><div class="lock-card"><h3>Instructor Core Key Locked</h3><p>Enter the master password to view instructor-only resources.</p><input type="password" id="pw-input-11" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 11)"><button class="pw-btn" onclick="verifyAccess(11)">Unlock Key</button><p class="error-msg" id="error-11">Incorrect Password. Please try again.</p></div></div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-11" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Region</th><th>Structures</th><th>Functions</th></tr></thead><tbody>
+<tr><td><strong>Outer ear</strong></td><td>Auricle, external acoustic meatus, tympanic membrane</td><td>Collects and directs sound; tympanic membrane vibrates</td></tr>
+<tr><td><strong>Middle ear</strong></td><td>Ossicles, oval window, round window, auditory tube</td><td>Amplifies/transmits vibrations; equalizes pressure</td></tr>
+<tr><td><strong>Inner ear</strong></td><td>Cochlea, vestibule, semicircular canals</td><td>Hearing and equilibrium</td></tr>
+<tr><td><strong>Spiral organ</strong></td><td>Hair cells on basilar membrane in cochlea</td><td>Hearing transduction</td></tr>
+<tr><td><strong>Maculae</strong></td><td>Utricle and saccule</td><td>Static equilibrium and linear acceleration</td></tr>
+<tr><td><strong>Cristae ampullares</strong></td><td>Ampullae of semicircular ducts</td><td>Dynamic equilibrium/angular acceleration</td></tr>
+</tbody></table>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-12-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-12-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 12</span>
+            <h2>Auditory Pathway and Sound Feature Analysis</h2>
+            <p class="detail-lead">Use receptor modality, stimulus pathway, sensory transduction, and structure-function logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> I-08-01 through I-08-05 - Classify hearing receptors, trace sound/auditory pathway, explain transduction, pitch, loudness, and localization</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Apply, Analyze</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 16 minutes</p>
+            <div class="student-task-html"><p>Groups trace the path of sound from outer ear to inner ear and the signal pathway to the brain. Then groups explain how pitch, loudness, and localization are encoded.</p></div>
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Track sound vibrations through outer, middle, and inner ear before explaining cochlear hair-cell mechanotransduction.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="activity-12-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-12-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 12 | Instructor Key</span>
+            <h2>Auditory Pathway and Sound Feature Analysis</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting sensory anatomy, receptor physiology, pathway tracing, and clinical prediction.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-12">
+            <div class="lock-container"><div class="lock-card"><h3>Instructor Core Key Locked</h3><p>Enter the master password to view instructor-only resources.</p><input type="password" id="pw-input-12" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 12)"><button class="pw-btn" onclick="verifyAccess(12)">Unlock Key</button><p class="error-msg" id="error-12">Incorrect Password. Please try again.</p></div></div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-12" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Sound pathway:</strong></p>
+<p>Auricle -&gt; external acoustic meatus -&gt; tympanic membrane -&gt; malleus -&gt; incus -&gt; stapes -&gt; oval window -&gt; cochlear fluid movement -&gt; basilar membrane movement -&gt; spiral organ hair cell bending.</p>
+<p><strong>Where sound is amplified:</strong></p>
+<p>Middle ear ossicles amplify vibrations from tympanic membrane to oval window.</p>
+<p><strong>Receptor modality:</strong></p>
+<p>Cochlear hair cells are mechanoreceptors.</p>
+<p><strong>Transduction:</strong></p>
+<p>Basilar membrane movement bends stereocilia -&gt; mechanically gated channels open/close -&gt; hair cell receptor potential changes -&gt; neurotransmitter release changes -&gt; cochlear branch of CN VIII carries signals.</p>
+<p><strong>Auditory pathway:</strong></p>
+<p>Spiral organ -&gt; cochlear branch of vestibulocochlear nerve (CN VIII) -&gt; brainstem nuclei -&gt; midbrain/inferior colliculus -&gt; thalamus/medial geniculate nucleus -&gt; primary auditory cortex.</p>
+<p><strong>Sound features:</strong></p>
+<ul>
+<li>Pitch: location of basilar membrane vibration; high pitch near base, low pitch near apex</li>
+<li>Loudness: amplitude of vibration and number/frequency of activated hair cells</li>
+<li>Localization: timing and intensity differences between ears</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-13-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-13-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 13</span>
+            <h2>Equilibrium: Static vs. Dynamic</h2>
+            <p class="detail-lead">Use receptor modality, stimulus pathway, sensory transduction, and structure-function logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> I-09-01 through I-09-05 - Classify equilibrium receptors, compare static/dynamic equilibrium, describe maculae/cristae, and trace pathway</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Apply, Analyze</p>
+            <p><strong>Format:</strong> Pairs</p>
+            <p><strong>Duration:</strong> 13 minutes</p>
+            <div class="student-task-html"><p>Pairs create a comparison table for static and dynamic equilibrium. They draw a macula and a crista ampullaris and describe what happens when the head tilts, accelerates linearly, or rotates.</p></div>
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Distinguish maculae for static/linear acceleration from cristae ampullares for angular acceleration.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="activity-13-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-13-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 13 | Instructor Key</span>
+            <h2>Equilibrium: Static vs. Dynamic</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting sensory anatomy, receptor physiology, pathway tracing, and clinical prediction.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-13">
+            <div class="lock-container"><div class="lock-card"><h3>Instructor Core Key Locked</h3><p>Enter the master password to view instructor-only resources.</p><input type="password" id="pw-input-13" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 13)"><button class="pw-btn" onclick="verifyAccess(13)">Unlock Key</button><p class="error-msg" id="error-13">Incorrect Password. Please try again.</p></div></div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-13" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Feature</th><th>Static Equilibrium</th><th>Dynamic Equilibrium</th></tr></thead><tbody>
+<tr><td><strong>Structures</strong></td><td>Maculae in utricle and saccule</td><td>Cristae ampullares in semicircular ducts</td></tr>
+<tr><td><strong>Detects</strong></td><td>Head position, gravity, linear acceleration</td><td>Angular/rotational acceleration</td></tr>
+<tr><td><strong>Receptor type</strong></td><td>Hair cell mechanoreceptors</td><td>Hair cell mechanoreceptors</td></tr>
+<tr><td><strong>Key structures</strong></td><td>Otolithic membrane, otoliths, hair cells</td><td>Cupula, hair cells</td></tr>
+</tbody></table>
+<p><strong>Signal pathway:</strong></p>
+<p>Maculae/cristae -&gt; vestibular branch of CN VIII -&gt; vestibular nuclei in brainstem and cerebellum -&gt; pathways for eye movement, posture, balance, and perception.</p>
+<p><strong>Clinical connection:</strong></p>
+<p>Conflicting vestibular, visual, and proprioceptive input can contribute to motion sickness or vertigo.</p>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-14-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-14-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 14</span>
+            <h2>Multi-Sense Homeostasis Challenge *(Synthesis Activity 1)*</h2>
+            <p class="detail-lead">Use receptor modality, stimulus pathway, sensory transduction, and structure-function logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> I-01-04, I-01-05, I-04-02, I-08-04, I-09-05, I-10-01 - Explain how sense organs interact with other systems to maintain homeostasis</p>
+            <p><strong>Bloom's Level(s):</strong> Analyze, Evaluate</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 15 minutes</p>
+            <div class="student-task-html"><p>Groups analyze how multiple senses maintain balance and safety while walking down stairs in a dim room. They must identify receptor types, sensory pathways, brain regions, and motor/homeostatic outputs.</p></div>
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Integrate visual, vestibular, proprioceptive, tactile, motor, and autonomic responses for safety and posture.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="activity-14-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-14-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 14 | Instructor Key</span>
+            <h2>Multi-Sense Homeostasis Challenge *(Synthesis Activity 1)*</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting sensory anatomy, receptor physiology, pathway tracing, and clinical prediction.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-14">
+            <div class="lock-container"><div class="lock-card"><h3>Instructor Core Key Locked</h3><p>Enter the master password to view instructor-only resources.</p><input type="password" id="pw-input-14" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 14)"><button class="pw-btn" onclick="verifyAccess(14)">Unlock Key</button><p class="error-msg" id="error-14">Incorrect Password. Please try again.</p></div></div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-14" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Sensory inputs:</strong></p>
+<ul>
+<li>Vision: photoreceptors provide visual information about stairs and depth</li>
+<li>Vestibular system: hair cell mechanoreceptors detect head position and movement</li>
+<li>Proprioception: muscle/joint receptors detect limb position</li>
+<li>Tactile receptors: feet detect pressure and surface changes</li>
+</ul>
+<p><strong>Integration:</strong></p>
+<p>Cerebellum, brainstem, cerebral cortex, and spinal cord integrate sensory input to coordinate posture, balance, and movement.</p>
+<p><strong>Outputs:</strong></p>
+<p>Somatic motor pathways adjust skeletal muscle activity; autonomic responses may adjust pupil diameter, heart rate, and arousal.</p>
+<p><strong>Homeostatic importance:</strong></p>
+<p>Sensory systems prevent falls, maintain posture, guide movement, and help the body respond to environmental hazards.</p>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-15-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-15-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 15</span>
+            <h2>Sensory Disruption Case Studies *(Synthesis Activity 2)*</h2>
+            <p class="detail-lead">Use receptor modality, stimulus pathway, sensory transduction, and structure-function logic to support your answer.</p>
+          </div>
+          <div class="detail-block student-resource">
+            <h3>Student Workspace and Resources</h3>
+            <p><strong>Learning Objective(s):</strong> I-04-06, I-08-05, I-09-02, I-10-01, I-11-01, I-11-02 - Predict sensory changes, consequences, and possible causes</p>
+            <p><strong>Bloom's Level(s):</strong> Analyze, Evaluate</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students) -&gt; Whole Class Discussion</p>
+            <p><strong>Duration:</strong> 18 minutes</p>
+            <div class="student-task-html"><p>Groups analyze five sensory disruption cases. For each, they identify the affected structure, predict consequences, and infer possible causes. Groups share one case during debrief.</p>
+<p><strong>Cases:</strong></p>
+<ol>
+<li>1. An older adult loses central vision but keeps some peripheral vision.</li>
+<li>2. A patient has cloudy lenses and reports blurry, dim vision.</li>
+<li>3. A person has ringing in the ears and difficulty hearing high-pitched sounds after years of loud noise exposure.</li>
+<li>4. A patient feels spinning vertigo when turning over in bed.</li>
+<li>5. A person has reduced flavor perception during severe nasal congestion.</li>
+</ol></div>
+            <div class="warning-panel"><strong>Student Focus Target:</strong> Identify affected sensory structure first, then infer the likely cause and functional consequence.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="activity-15-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-15-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 15 | Instructor Key</span>
+            <h2>Sensory Disruption Case Studies *(Synthesis Activity 2)*</h2>
+            <p class="detail-lead">Resolved instructor reference for correcting sensory anatomy, receptor physiology, pathway tracing, and clinical prediction.</p>
+          </div>
+          <div class="instructor-gate" id="gate-container-15">
+            <div class="lock-container"><div class="lock-card"><h3>Instructor Core Key Locked</h3><p>Enter the master password to view instructor-only resources.</p><input type="password" id="pw-input-15" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 15)"><button class="pw-btn" onclick="verifyAccess(15)">Unlock Key</button><p class="error-msg" id="error-15">Incorrect Password. Please try again.</p></div></div>
+          </div>
+          <div class="detail-block instructor-resource" id="content-container-15" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Case 1: Central vision loss</strong></p>
+<ul>
+<li><strong>Likely structure:</strong> Macula/fovea region of retina</li>
+<li><strong>Possible cause:</strong> Macular degeneration pattern</li>
+<li><strong>Consequence:</strong> Loss of sharp central vision; reading and face recognition impaired</li>
+</ul>
+<p><strong>Case 2: Cloudy lens</strong></p>
+<ul>
+<li><strong>Likely structure:</strong> Lens</li>
+<li><strong>Possible cause:</strong> Cataract</li>
+<li><strong>Consequence:</strong> Blurred, dim, glare-sensitive vision</li>
+</ul>
+<p><strong>Case 3: High-pitch hearing loss/tinnitus</strong></p>
+<ul>
+<li><strong>Likely structure:</strong> Cochlear hair cells near base of cochlea</li>
+<li><strong>Possible cause:</strong> Noise-induced sensorineural hearing loss</li>
+<li><strong>Consequence:</strong> Difficulty hearing high frequencies; tinnitus possible</li>
+</ul>
+<p><strong>Case 4: Positional vertigo</strong></p>
+<ul>
+<li><strong>Likely structure:</strong> Vestibular apparatus, often displaced otoliths affecting semicircular canals</li>
+<li><strong>Possible cause:</strong> Benign paroxysmal positional vertigo pattern</li>
+<li><strong>Consequence:</strong> False sensation of spinning with head position changes</li>
+</ul>
+<p><strong>Case 5: Reduced flavor with congestion</strong></p>
+<ul>
+<li><strong>Likely structure:</strong> Olfactory epithelium access is reduced because odorants cannot reach receptors well</li>
+<li><strong>Possible cause:</strong> Nasal congestion/inflammation</li>
+<li><strong>Consequence:</strong> Taste buds may still detect primary tastes, but flavor perception is reduced because smell contributes strongly to flavor</li>
+</ul>
+<p><strong>Integration Point:</strong></p>
+<p>Sensory symptoms can arise from receptor damage, pathway disruption, accessory structure changes, fluid/pressure changes, or altered access of stimulus to receptors.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  <script>
+    const activityIds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
+    const gateIds = activityIds.concat(['resources']);
+    function isUnlocked() { return localStorage.getItem('instructor_unlocked') === 'true'; }
+    function verifyAccess(id) {
+      const inputVal = document.getElementById(`pw-input-${id}`).value;
+      if (inputVal.toLowerCase() === 'hypothalamus') { localStorage.setItem('instructor_unlocked','true'); unlockAllGates(); }
+      else { const errorEl=document.getElementById(`error-${id}`); if(errorEl) errorEl.style.display='block'; }
+    }
+    function checkPasswordOnEnter(event,id) { if(event.key==='Enter') verifyAccess(id); }
+    function unlockAllGates() { gateIds.forEach(id=>{ const gate=document.getElementById(`gate-container-${id}`); const content=document.getElementById(`content-container-${id}`); if(gate&&content){ gate.style.display='none'; content.style.display='block'; } }); }
+    function handleGateVisibilityOnRoute() {
+      if (isUnlocked()) { unlockAllGates(); } else { gateIds.forEach(id=>{ const gate=document.getElementById(`gate-container-${id}`); const content=document.getElementById(`content-container-${id}`); if(gate&&content){ gate.style.display='block'; content.style.display='none'; const errorEl=document.getElementById(`error-${id}`); if(errorEl) errorEl.style.display='none'; const inputEl=document.getElementById(`pw-input-${id}`); if(inputEl) inputEl.value=''; } }); }
+    }
+    const views = Array.from(document.querySelectorAll('.view'));
+    function showViewFromHash() {
+      const hash = window.location.hash || '#home';
+      const target = document.querySelector(hash);
+      views.forEach(view=>view.classList.remove('active'));
+      if(target && target.classList.contains('view')) { target.classList.add('active'); if(hash.includes('instructor') || hash.includes('resources')) handleGateVisibilityOnRoute(); }
+      else { document.getElementById('home').classList.add('active'); }
+      window.scrollTo({top:0, behavior:'auto'});
+    }
+    window.addEventListener('hashchange', showViewFromHash);
+    window.addEventListener('DOMContentLoaded', showViewFromHash);
+  </script>
+</body>
+</html>

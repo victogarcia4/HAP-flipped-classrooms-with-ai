@@ -1,0 +1,1603 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIOL2401 CH11 CNS and PNS Details | Student Activities</title>
+  <style>
+:root { --ink:#111111; --paper:#fffaf0; --panel:#fffdf8; --sky:#8ee3ef; --lime:#d8f171; --melon:#ffb997; --rose:#ff8fab; --sand:#f7e8d0; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); font-family:"Trebuchet MS", Verdana, sans-serif; background: radial-gradient(circle at top left, rgba(255,143,171,.16), transparent 28%), linear-gradient(90deg, rgba(17,17,17,.06) 1px, transparent 1px), linear-gradient(rgba(17,17,17,.06) 1px, transparent 1px), var(--paper); background-size:auto, 28px 28px, 28px 28px, auto; }
+    a { color:inherit; text-decoration:none; }
+    .view { display:none; min-height:100vh; } .view.active { display:block; }
+    .hero { min-height:72vh; padding:36px clamp(20px,5vw,72px); display:grid; align-content:center; border-bottom:5px solid var(--ink); background:linear-gradient(135deg,var(--lime) 0 35%,var(--sky) 35% 68%,var(--rose) 68%); }
+    .badge,.pill,.cta,.back-btn,.nav-chip,.pw-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 14px; border:3px solid var(--ink); background:#fff; box-shadow:5px 5px 0 var(--ink); font-weight:900; text-transform:uppercase; cursor:pointer; transition:transform .1s, box-shadow .1s; }
+    .badge:active,.pill:active,.cta:active,.back-btn:active,.nav-chip:active,.pw-btn:active { transform:translate(2px,2px); box-shadow:3px 3px 0 var(--ink); }
+    .back-btn { background:var(--lime); } .cta { background:var(--rose); } .nav-chip { min-width:48px; background:var(--sky); } .pw-btn { background:var(--lime); }
+    h1,h2,h3 { margin:0; line-height:.94; text-transform:uppercase; }
+    .hero h1 { margin-top:24px; max-width:1100px; font-size:clamp(46px,10vw,86px); }
+    .hero-copy { margin-top:20px; max-width:920px; padding:20px; border:4px solid var(--ink); background:rgba(255,255,255,.95); box-shadow:9px 9px 0 var(--ink); font-size:clamp(18px,2.2vw,26px); font-weight:800; }
+    .layout { padding:clamp(18px,4vw,52px); }
+    .intro,.resource-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin-bottom:30px; }
+    .panel,.activity-card,.detail-shell,.detail-block,.lock-card,.resource-card { border:4px solid var(--ink); background:var(--panel); box-shadow:8px 8px 0 var(--ink); }
+    .panel,.resource-card { padding:18px; } .panel h2,.resource-card h3 { margin-bottom:10px; font-size:28px; }
+    .resource-card:nth-child(1) { background:#fff8b8; } .resource-card:nth-child(2) { background:#dffbff; } .resource-card:nth-child(3) { background:#ffe0e8; }
+    .section-title { font-size:clamp(30px,4vw,52px); margin:34px 0 18px; }
+    .activity-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:24px; }
+    .activity-card { padding:20px; transition:transform .16s ease, box-shadow .16s ease; }
+    .activity-card:nth-child(4n+1) { background:#fff8b8; } .activity-card:nth-child(4n+2) { background:#dffbff; } .activity-card:nth-child(4n+3) { background:#ffe0e8; } .activity-card:nth-child(4n) { background:#f8efd7; }
+    .activity-card:hover { transform:translate(-3px,-3px); box-shadow:12px 12px 0 var(--ink); }
+    .card-top,.meta-row,.detail-top { display:flex; flex-wrap:wrap; gap:10px; align-items:center; } .card-top,.detail-top { justify-content:space-between; } .meta-row { justify-content:flex-start; margin:14px 0; }
+    .pill.time { background:var(--sky); } .pill.num { background:var(--melon); } .meta-row .pill { font-size:12px; background:var(--lime); }
+    .activity-card h3 { margin:18px 0 12px; font-size:29px; } .objective { margin:0; padding-left:12px; border-left:8px solid var(--ink); font-weight:900; }
+    .detail-shell { margin:clamp(18px,4vw,38px); padding:clamp(20px,4vw,42px); background:linear-gradient(180deg,rgba(142,227,239,.25),transparent 160px),var(--panel); }
+    .detail-header { margin:26px 0 22px; padding-bottom:18px; border-bottom:4px solid var(--ink); } .detail-header h2 { margin-top:18px; font-size:clamp(34px,5vw,64px); } .detail-lead { max-width:920px; margin-top:14px; font-size:20px; font-weight:700; }
+    .detail-block { padding:20px; overflow-x:auto; } .detail-block h3 { margin:20px 0 14px; font-size:24px; } .detail-block h4,.detail-block h5,.detail-block h6 { margin:18px 0 8px; font-size:20px; text-transform:uppercase; }
+    .detail-block p,.detail-block li,.resource-card p,.panel p { font-size:17px; line-height:1.5; } .detail-block ul,.detail-block ol { margin:10px 0; padding-left:22px; } .detail-block li { margin-bottom:8px; }
+    .detail-block table { width:100%; border-collapse:collapse; background:#fff; margin:20px 0; } .detail-block th,.detail-block td { border:3px solid var(--ink); padding:12px; text-align:left; vertical-align:top; font-size:16px; } .detail-block th { background:var(--sand); font-weight:900; }
+    .detail-block pre { border:3px solid var(--ink); background:#fff; padding:14px; overflow-x:auto; box-shadow:4px 4px 0 var(--ink); } .detail-block code { font-family:"Courier New",monospace; font-weight:800; background:#fff8b8; padding:2px 4px; border:1px solid var(--ink); }
+    .nav-strip { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; } .warning-panel { border:3px solid var(--ink); background:var(--melon); padding:16px; font-weight:700; margin:20px 0; box-shadow:4px 4px 0 var(--ink); }
+    .lock-container { display:flex; justify-content:center; align-items:center; padding:60px 20px; } .lock-card { max-width:450px; width:100%; padding:30px; background:#fff; text-align:center; } .lock-card h3 { font-size:28px; margin-bottom:15px; }
+    .lock-card input { width:100%; padding:12px; border:3px solid var(--ink); font-size:18px; font-weight:bold; text-align:center; margin-bottom:15px; outline:none; box-shadow:4px 4px 0 var(--ink); } .lock-card input:focus { background:var(--sky); } .error-msg { color:#d9383a; font-weight:900; margin-top:10px; display:none; text-transform:uppercase; }
+    footer { margin-top:40px; padding:24px clamp(18px,4vw,52px); border-top:5px solid var(--ink); background:var(--ink); color:#fff; font-weight:800; }
+    @media (max-width:860px) { .detail-shell { margin:0; border-left:0; border-right:0; box-shadow:none; } }
+    @media print { .panel,.activity-card,.detail-shell,.detail-block,.resource-card { box-shadow:none; } }
+  </style>
+</head>
+<body>
+  <section class="view active" id="home">
+    <header class="hero">
+      <span class="badge">BIOL2401 | Chapter 11</span>
+      <h1>CNS and PNS Details</h1>
+      <p class="hero-copy">Student and instructor resource site for brain development, adult brain regions, cerebral landmarks, cortical function, diencephalon, brainstem, cerebellum, cranial nerves, spinal cord anatomy, plexuses, reflexes, sensory/motor pathways, ANS pathways, lesion localization, and homeostasis.</p>
+      <div class="nav-strip" aria-label="Activity navigation"><a class="nav-chip" href="#activity-1-student">1</a>
+<a class="nav-chip" href="#activity-2-student">2</a>
+<a class="nav-chip" href="#activity-3-student">3</a>
+<a class="nav-chip" href="#activity-4-student">4</a>
+<a class="nav-chip" href="#activity-5-student">5</a>
+<a class="nav-chip" href="#activity-6-student">6</a>
+<a class="nav-chip" href="#activity-7-student">7</a>
+<a class="nav-chip" href="#activity-8-student">8</a>
+<a class="nav-chip" href="#activity-9-student">9</a>
+<a class="nav-chip" href="#activity-10-student">10</a>
+<a class="nav-chip" href="#activity-11-student">11</a>
+<a class="nav-chip" href="#activity-12-student">12</a>
+<a class="nav-chip" href="#activity-13-student">13</a>
+<a class="nav-chip" href="#activity-14-student">14</a>
+<a class="nav-chip" href="#activity-15-student">15</a>
+<a class="nav-chip" href="#activity-16-student">16</a><a class="nav-chip" href="#instructor-resources">Instructor</a></div>
+    </header>
+
+    <main class="layout">
+      <section class="intro">
+        <div class="panel"><h2>Session Flow</h2><p>Map detailed brain organization first, then build cranial nerve and spinal nerve anatomy, reflexes, sensory/motor pathways, autonomic pathways, lesion localization, and homeostatic integration.</p></div>
+        <div class="panel"><h2>Materials</h2><p>Blank paper or mini whiteboards Index cards for cranial nerve, pathway, and ANS sorting Optional colored pencils or markers Optional brain/spinal cord models or printed diagrams Timer</p></div>
+        <div class="panel"><h2>Student Goal</h2><p>Explain how CNS and PNS structures organize information flow, support movement and sensation, coordinate autonomic output, and predict deficits from pathway disruption.</p></div>
+      </section>
+
+      <h2 class="section-title">Student Resources Check</h2>
+      <section class="resource-grid">
+<div class="resource-card"><h3>Student Tasking</h3><p>Each activity view preserves the student-facing description plus any scenario lists, required labels, cases, prompts, station tasks, or pathway instructions before the instructor key.</p></div>
+<div class="resource-card"><h3>Diagram Support</h3><p>Chapter 11 includes student resources for brain development maps, midsagittal brain diagrams, cerebral landmark sketches, ventricular tracing, spinal cord cross-sections, reflex arcs, sensory/motor pathways, and ANS pathways.</p></div>
+<div class="resource-card"><h3>Practice Materials</h3><p>Blank paper or mini whiteboards Index cards for cranial nerve, pathway, and ANS sorting Optional colored pencils or markers Optional brain/spinal cord models or printed diagrams Timer</p></div>
+</section>
+
+      <h2 class="section-title">Instructor Resources Check</h2>
+      <section class="resource-grid">
+<div class="resource-card"><h3>Instructor Keys</h3><p>Each instructor version is password-gated and preserves the full key, tables, sequences, expected answers, clinical mechanisms, and correction points.</p></div>
+<div class="resource-card"><h3>Planning Resources</h3><p>A separate locked Instructor Resources route includes Pedagogical Conclusions and Implementation Recommendations from the markdown.</p></div>
+<div class="resource-card"><h3>Facilitation Focus</h3><p>The conversion keeps pacing, group-dynamics guidance, common student difficulties, and materials as instructor planning assets.</p></div>
+</section>
+
+      <h2 class="section-title">Activities</h2>
+      <section class="activity-grid">
+<article class="activity-card">
+  <div class="card-top">
+    <span class="pill num">Activity 1</span>
+    <span class="pill time">10 minutes</span>
+  </div>
+  <h3>Brain Vesicle Development Map</h3>
+  <p class="objective">H-10-01, H-10-02 - Identify primary and secondary brain vesicles and adult derivatives</p>
+  <p>Pairs create a branching developmental map from neural tube to three primary vesicles, then to five secondary vesicles, then to adult brain derivatives.</p>
+  <div class="meta-row">
+    <span class="pill">Pairs</span>
+    <span class="pill">Remember, Understand</span>
+  </div>
+  <a class="cta" href="#activity-1-student">Open Student Activity</a>
+</article>
+
+
+<article class="activity-card">
+  <div class="card-top">
+    <span class="pill num">Activity 2</span>
+    <span class="pill time">12 minutes</span>
+  </div>
+  <h3>Adult Brain Four-Part Overview</h3>
+  <p class="objective">H-10-04, H-10-13, H-10-17, H-10-21 - Identify major adult brain parts and subdivisions</p>
+  <p>Groups draw a midsagittal brain overview and label cerebrum, diencephalon, brainstem, and cerebellum.</p>
+  <div class="meta-row">
+    <span class="pill">Small Groups (4-6 students)</span>
+    <span class="pill">Remember, Understand, Apply</span>
+  </div>
+  <a class="cta" href="#activity-2-student">Open Student Activity</a>
+</article>
+
+
+<article class="activity-card">
+  <div class="card-top">
+    <span class="pill num">Activity 3</span>
+    <span class="pill time">12 minutes</span>
+  </div>
+  <h3>Cerebral Surface Landmark Challenge</h3>
+  <p class="objective">H-10-03, H-10-07, H-10-08 - Identify gyri, sulci, fissures, lobes, and cerebral landmarks</p>
+  <p>Students sketch a lateral cerebral hemisphere and label frontal, parietal, temporal, occipital, and insula; longitudinal fissure, lateral sulcus, central sulcus, transverse fissure, precentral gyrus, and postcentral gyrus.</p>
+  <div class="meta-row">
+    <span class="pill">Individual -&gt; Pair Check</span>
+    <span class="pill">Remember, Apply</span>
+  </div>
+  <a class="cta" href="#activity-3-student">Open Student Activity</a>
+</article>
+
+
+<article class="activity-card">
+  <div class="card-top">
+    <span class="pill num">Activity 4</span>
+    <span class="pill time">10 minutes</span>
+  </div>
+  <h3>Cerebral Regions and White Matter Tracts</h3>
+  <p class="objective">H-10-09, H-10-12 - Identify cerebral cortex, white matter, cerebral nuclei, and white matter tract types</p>
+  <p>Groups create a three-layer cerebrum model: cortex, white matter, and cerebral nuclei.</p>
+  <div class="meta-row">
+    <span class="pill">Small Groups (4-6 students)</span>
+    <span class="pill">Understand, Analyze</span>
+  </div>
+  <a class="cta" href="#activity-4-student">Open Student Activity</a>
+</article>
+
+
+<article class="activity-card">
+  <div class="card-top">
+    <span class="pill num">Activity 5</span>
+    <span class="pill time">12 minutes</span>
+  </div>
+  <h3>Functional Cortex Case Match</h3>
+  <p class="objective">H-10-10, H-10-11 - Identify primary functional cortical areas and compare Broca and Wernicke areas</p>
+  <p>Pairs match symptom cases to cortical areas.</p>
+  <div class="meta-row">
+    <span class="pill">Pairs</span>
+    <span class="pill">Apply, Analyze</span>
+  </div>
+  <a class="cta" href="#activity-5-student">Open Student Activity</a>
+</article>
+
+
+<article class="activity-card">
+  <div class="card-top">
+    <span class="pill num">Activity 6</span>
+    <span class="pill time">18 minutes</span>
+  </div>
+  <h3>Diencephalon, Brainstem, Cerebellum, Limbic, and RAS Stations</h3>
+  <p class="objective">H-10-14 through H-10-24 - Describe diencephalon, brainstem, cerebellum, limbic system, and RAS structures/functions</p>
+  <p>Set up five stations: Diencephalon, Midbrain/Pons/Medulla, Cerebellum, Limbic System, Reticular Activating System.</p>
+  <div class="meta-row">
+    <span class="pill">Rotating Stations</span>
+    <span class="pill">Remember, Understand, Apply</span>
+  </div>
+  <a class="cta" href="#activity-6-student">Open Student Activity</a>
+</article>
+
+
+<article class="activity-card">
+  <div class="card-top">
+    <span class="pill num">Activity 7</span>
+    <span class="pill time">10 minutes</span>
+  </div>
+  <h3>Ventricular System and Blood-Brain Barrier</h3>
+  <p class="objective">H-10-05, H-10-06 - Identify ventricles and describe the blood-brain barrier</p>
+  <p>Pairs draw the ventricular system and trace CSF from lateral ventricles to third ventricle, cerebral aqueduct, fourth ventricle, and subarachnoid space.</p>
+  <div class="meta-row">
+    <span class="pill">Pairs</span>
+    <span class="pill">Understand, Apply</span>
+  </div>
+  <a class="cta" href="#activity-7-student">Open Student Activity</a>
+</article>
+
+
+<article class="activity-card">
+  <div class="card-top">
+    <span class="pill num">Activity 8</span>
+    <span class="pill time">16 minutes</span>
+  </div>
+  <h3>Cranial Nerve Sorting and Function Match</h3>
+  <p class="objective">H-11-01, H-11-02, H-11-03 - Identify cranial nerves, functions, sensory/motor/mixed status, and parasympathetic components</p>
+  <p>Groups create a cranial nerve chart with number, name, sensory/motor/mixed classification, one major function, and whether it carries parasympathetic fibers.</p>
+  <div class="meta-row">
+    <span class="pill">Small Groups (4-6 students)</span>
+    <span class="pill">Remember, Understand, Apply</span>
+  </div>
+  <a class="cta" href="#activity-8-student">Open Student Activity</a>
+</article>
+
+
+<article class="activity-card">
+  <div class="card-top">
+    <span class="pill num">Activity 9</span>
+    <span class="pill time">15 minutes</span>
+  </div>
+  <h3>Spinal Cord Gross and Cross-Section Map</h3>
+  <p class="objective">H-12-01, H-12-02, H-12-03, H-12-04 - Identify spinal cord gross anatomy, roots, ganglia, horns, columns, and tracts</p>
+  <p>Students draw spinal cord gross anatomy and one cross-section.</p>
+  <div class="meta-row">
+    <span class="pill">Individual -&gt; Pair Check</span>
+    <span class="pill">Remember, Understand, Apply</span>
+  </div>
+  <a class="cta" href="#activity-9-student">Open Student Activity</a>
+</article>
+
+
+<article class="activity-card">
+  <div class="card-top">
+    <span class="pill num">Activity 10</span>
+    <span class="pill time">16 minutes</span>
+  </div>
+  <h3>Spinal Nerves, Rami, Plexuses, and Dermatomes</h3>
+  <p class="objective">H-13-01 through H-13-05 - Describe spinal nerve formation, pairs, branches, dermatomes, and plexuses</p>
+  <p>Groups build a spinal nerve flowchart from roots to spinal nerve to rami.</p>
+  <div class="meta-row">
+    <span class="pill">Small Groups (4-6 students)</span>
+    <span class="pill">Remember, Understand, Analyze</span>
+  </div>
+  <a class="cta" href="#activity-10-student">Open Student Activity</a>
+</article>
+
+
+<article class="activity-card">
+  <div class="card-top">
+    <span class="pill num">Activity 11</span>
+    <span class="pill time">15 minutes</span>
+  </div>
+  <h3>Reflex Arc Build and Classify</h3>
+  <p class="objective">H-14-01, H-14-02, H-14-03, H-14-04 - Define reflexes, reflex arcs, reflex classes, and major reflexes</p>
+  <p>Groups draw a reflex arc and label receptor, sensory neuron, integration center, motor neuron, and effector.</p>
+  <div class="meta-row">
+    <span class="pill">Small Groups (4-6 students)</span>
+    <span class="pill">Understand, Apply, Analyze</span>
+  </div>
+  <a class="cta" href="#activity-11-student">Open Student Activity</a>
+</article>
+
+
+<article class="activity-card">
+  <div class="card-top">
+    <span class="pill num">Activity 12</span>
+    <span class="pill time">13 minutes</span>
+  </div>
+  <h3>Sensory and Motor Pathway Case Mapping</h3>
+  <p class="objective">H-15-01, H-15-02, H-15-03 - Describe sensory pathway neurons, motor pathway neurons, and decussation</p>
+  <p>Pairs map a sensory pathway and a motor pathway.</p>
+  <div class="meta-row">
+    <span class="pill">Pairs</span>
+    <span class="pill">Apply, Analyze</span>
+  </div>
+  <a class="cta" href="#activity-12-student">Open Student Activity</a>
+</article>
+
+
+<article class="activity-card">
+  <div class="card-top">
+    <span class="pill num">Activity 13</span>
+    <span class="pill time">16 minutes</span>
+  </div>
+  <h3>ANS vs. Somatic Pathways</h3>
+  <p class="objective">H-16-01, H-16-02, H-16-03, H-16-04 - Compare somatic, sympathetic, and parasympathetic pathways</p>
+  <p>Groups draw three pathways: somatic motor, sympathetic, and parasympathetic.</p>
+  <div class="meta-row">
+    <span class="pill">Small Groups (4-6 students)</span>
+    <span class="pill">Understand, Apply, Analyze</span>
+  </div>
+  <a class="cta" href="#activity-13-student">Open Student Activity</a>
+</article>
+
+
+<article class="activity-card">
+  <div class="card-top">
+    <span class="pill num">Activity 14</span>
+    <span class="pill time">14 minutes</span>
+  </div>
+  <h3>ANS Effector and Receptor Case Sort</h3>
+  <p class="objective">H-16-05, H-16-06, H-16-07, H-16-08 - Compare ANS effects, adrenal medulla, visceral reflexes, and receptors</p>
+  <p>Pairs sort target effects into sympathetic, parasympathetic, or both.</p>
+  <div class="meta-row">
+    <span class="pill">Pairs</span>
+    <span class="pill">Apply, Analyze</span>
+  </div>
+  <a class="cta" href="#activity-14-student">Open Student Activity</a>
+</article>
+
+
+<article class="activity-card">
+  <div class="card-top">
+    <span class="pill num">Activity 15</span>
+    <span class="pill time">18 minutes</span>
+  </div>
+  <h3>CNS/PNS Lesion Localization *(Synthesis Activity 1)*</h3>
+  <p class="objective">H-10-10, H-11-02, H-12-02, H-12-03, H-13-03, H-15-01, H-15-02, H-15-03, H-18-02 - Use nervous system structure/function to infer lesion location</p>
+  <p>Groups analyze four deficit patterns.</p>
+  <div class="meta-row">
+    <span class="pill">Small Groups (4-6 students)</span>
+    <span class="pill">Analyze, Evaluate</span>
+  </div>
+  <a class="cta" href="#activity-15-student">Open Student Activity</a>
+</article>
+
+
+<article class="activity-card">
+  <div class="card-top">
+    <span class="pill num">Activity 16</span>
+    <span class="pill time">18 minutes</span>
+  </div>
+  <h3>Homeostasis and ANS Integration Case *(Synthesis Activity 2)*</h3>
+  <p class="objective">H-16-01 through H-16-08, H-17-01, H-18-01 - Integrate ANS pathways, homeostasis, and disruption prediction</p>
+  <p>Groups analyze the case below.</p>
+  <div class="meta-row">
+    <span class="pill">Small Groups (4-6 students) -&gt; Whole Class Discussion</span>
+    <span class="pill">Analyze, Evaluate</span>
+  </div>
+  <a class="cta" href="#activity-16-student">Open Student Activity</a>
+</article>
+</section>
+    </main>
+
+    <footer>BIOL2401 - Human Anatomy &amp; Physiology I | CH11 CNS and PNS Details | Student and Instructor Resource Website</footer>
+  </section>
+
+  
+<section class="view" id="instructor-resources">
+  <div class="detail-shell">
+    <div class="detail-top"><a class="back-btn" href="#home">&larr; Back to Dashboard</a></div>
+    <div class="detail-header">
+      <span class="badge">Instructor Planning Resources</span>
+      <h2>Chapter 11 Facilitation Notes</h2>
+      <p class="detail-lead">Locked planning notes preserved from the markdown: pedagogical conclusions, pacing, group management, common student difficulties, and materials.</p>
+    </div>
+    <div class="instructor-gate" id="gate-container-resources">
+      <div class="lock-container">
+        <div class="lock-card">
+          <h3>Instructor Resources Locked</h3>
+          <p>Enter the master password to view planning resources.</p>
+          <input type="password" id="pw-input-resources" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 'resources')">
+          <button class="pw-btn" onclick="verifyAccess('resources')">Unlock Resources</button>
+          <p class="error-msg" id="error-resources">Incorrect Password. Please try again.</p>
+        </div>
+      </div>
+    </div>
+    <div class="detail-block instructor-resource" id="content-container-resources" style="display:none;">
+      <h3>Pedagogical and Implementation Resources</h3>
+      <h4>Pedagogical Conclusions</h4>
+<p>These 16 activities build detailed CNS/PNS literacy through five progressive phases:</p>
+<ol>
+<li>1. <strong>Brain organization</strong> (Activities 1-7): Students map development, adult brain regions, cerebral landmarks, functional areas, diencephalon, brainstem, cerebellum, limbic system, RAS, ventricles, and BBB.</li>
+</ol>
+<ol>
+<li>2. <strong>Cranial and spinal nerve anatomy</strong> (Activities 8-10): Students identify cranial nerves, spinal cord structures, spinal nerve formation, plexuses, and dermatomes.</li>
+</ol>
+<ol>
+<li>3. <strong>Reflexes and pathways</strong> (Activities 11-12): Students build reflex arcs and trace sensory/motor pathways with decussation.</li>
+</ol>
+<ol>
+<li>4. <strong>Autonomic nervous system</strong> (Activities 13-14): Students compare somatic, sympathetic, and parasympathetic pathways, effects, adrenal medulla, visceral reflexes, and receptor types.</li>
+</ol>
+<ol>
+<li>5. <strong>Clinical and homeostatic synthesis</strong> (Activities 15-16): Students localize lesions and apply ANS pathways to blood pressure homeostasis.</li>
+</ol>
+<p>Activity formats avoid repetition: developmental mapping (Activity 1), brain diagrams (Activities 2-3), model building (Activity 4), case matching (Activity 5), stations (Activity 6), flow tracing (Activity 7), charts (Activity 8), cross-section mapping (Activity 9), pathway flowcharts (Activities 10, 12, 13), reflex modeling (Activity 11), sorting (Activity 14), and synthesis cases (Activities 15-16).</p>
+<p>---</p>
+<h4>Implementation Recommendations</h4>
+<h5>Timing and Pacing</h5>
+<ul>
+<li>Activities 1-7 (~84 min) cover detailed brain anatomy and are best paired with brain models or diagrams.</li>
+<li>Activities 8-10 (~47 min) support cranial nerve, spinal cord, spinal nerve, plexus, and dermatome learning.</li>
+<li>Activities 11-12 (~28 min) bridge structure to pathway function.</li>
+<li>Activities 13-16 (~66 min) cover ANS and integrated clinical reasoning.</li>
+</ul>
+<h5>Managing Group Dynamics</h5>
+<ul>
+<li>For brain activities, assign each student a region to teach back to the group.</li>
+<li>For cranial nerves, keep recall paired with function; memorizing names alone is not enough.</li>
+<li>For lesion cases, require students to name the pattern first: cortical, cranial nerve, spinal root, tract, peripheral nerve, or autonomic.</li>
+<li>For ANS work, require a complete pathway: CNS origin, ganglion, neurotransmitter, receptor, effector, response.</li>
+</ul>
+<h5>Common Student Difficulties</h5>
+<ul>
+<li><strong>Brainstem subdivisions:</strong> Students often mix midbrain, pons, and medulla. Use location plus one landmark/function for each.</li>
+<li><strong>Broca vs. Wernicke:</strong> Broca is speech production; Wernicke is language comprehension.</li>
+<li><strong>Roots vs. rami:</strong> Roots connect to the spinal cord; rami are branches after the mixed spinal nerve forms.</li>
+<li><strong>Dermatome vs. peripheral nerve field:</strong> Dermatomes reflect spinal nerve roots; peripheral nerve distributions reflect named nerves after plexus mixing.</li>
+<li><strong>Upper vs. lower motor neurons:</strong> UMNs are in CNS pathways; LMNs directly innervate skeletal muscle.</li>
+<li><strong>Sympathetic vs. parasympathetic:</strong> Compare pathway anatomy, not just &quot;fight or flight&quot; vs. &quot;rest and digest.&quot;</li>
+<li><strong>ANS receptors:</strong> The same neurotransmitter can excite or inhibit depending on receptor subtype and target tissue.</li>
+</ul>
+<h5>Materials Needed</h5>
+<ul>
+<li>Blank paper or mini whiteboards</li>
+<li>Index cards for cranial nerve, pathway, and ANS sorting</li>
+<li>Optional colored pencils or markers</li>
+<li>Optional brain/spinal cord models or printed diagrams</li>
+<li>Timer</li>
+</ul>
+<p>---</p>
+    </div>
+  </div>
+</section>
+
+
+  <div id="views-root">
+    
+<section class="view" id="activity-1-student">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-1-instructor">Open Instructor Version &rarr;</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 1</span>
+      <h2>Brain Vesicle Development Map</h2>
+      <p class="detail-lead">Use CNS/PNS anatomy, pathway direction, regional function, and clinical logic to support your answer.</p>
+    </div>
+    <div class="detail-block student-resource">
+      <h3>Student Workspace and Resources</h3>
+      <p><strong>Learning Objective(s):</strong> H-10-01, H-10-02 - Identify primary and secondary brain vesicles and adult derivatives</p>
+      <p><strong>Bloom's Level(s):</strong> Remember, Understand</p>
+      <p><strong>Format:</strong> Pairs</p>
+      <p><strong>Duration:</strong> 10 minutes</p>
+      <p><strong>Task Description:</strong> Pairs create a branching developmental map from neural tube to three primary vesicles, then to five secondary vesicles, then to adult brain derivatives. Pairs add one major adult function for each derivative.</p>
+      
+      <div class="warning-panel"><strong>Student Resources Detected:</strong> diagrams / maps</div>
+      <div class="warning-panel"><strong>Student Focus Target:</strong> Trace primary vesicle to secondary vesicle to adult derivative, then add one adult function.</div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="activity-1-instructor">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-1-student">&larr; Back to Student Activity</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 1 | Instructor Key</span>
+      <h2>Brain Vesicle Development Map</h2>
+      <p class="detail-lead">Resolved instructor reference for correcting CNS/PNS structure, pathway logic, autonomic reasoning, and clinical mechanisms.</p>
+    </div>
+    <div class="instructor-gate" id="gate-container-1">
+      <div class="lock-container">
+        <div class="lock-card">
+          <h3>Instructor Core Key Locked</h3>
+          <p>Enter the master password to view instructor-only resources.</p>
+          <input type="password" id="pw-input-1" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 1)">
+          <button class="pw-btn" onclick="verifyAccess(1)">Unlock Key</button>
+          <p class="error-msg" id="error-1">Incorrect Password. Please try again.</p>
+        </div>
+      </div>
+    </div>
+    <div class="detail-block instructor-resource" id="content-container-1" style="display:none;">
+      <h3>Instructor Evaluation Reference</h3>
+      <table><thead><tr><th>Primary Vesicle</th><th>Secondary Vesicle</th><th>Adult Derivatives</th></tr></thead><tbody>
+<tr><td><strong>Prosencephalon</strong></td><td>Telencephalon</td><td>Cerebrum: cerebral hemispheres, cortex, cerebral white matter, basal/cerebral nuclei</td></tr>
+<tr><td><strong>Prosencephalon</strong></td><td>Diencephalon</td><td>Thalamus, hypothalamus, epithalamus, retina</td></tr>
+<tr><td><strong>Mesencephalon</strong></td><td>Mesencephalon</td><td>Midbrain</td></tr>
+<tr><td><strong>Rhombencephalon</strong></td><td>Metencephalon</td><td>Pons and cerebellum</td></tr>
+<tr><td><strong>Rhombencephalon</strong></td><td>Myelencephalon</td><td>Medulla oblongata</td></tr>
+</tbody></table>
+<p><strong>Key Concept:</strong></p>
+<p>Developmental origin helps explain adult brain organization; Chapter 11 details are easier when students can place each structure into a larger map.</p>
+<p>---</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="view" id="activity-2-student">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-2-instructor">Open Instructor Version &rarr;</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 2</span>
+      <h2>Adult Brain Four-Part Overview</h2>
+      <p class="detail-lead">Use CNS/PNS anatomy, pathway direction, regional function, and clinical logic to support your answer.</p>
+    </div>
+    <div class="detail-block student-resource">
+      <h3>Student Workspace and Resources</h3>
+      <p><strong>Learning Objective(s):</strong> H-10-04, H-10-13, H-10-17, H-10-21 - Identify major adult brain parts and subdivisions</p>
+      <p><strong>Bloom's Level(s):</strong> Remember, Understand, Apply</p>
+      <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+      <p><strong>Duration:</strong> 12 minutes</p>
+      <p><strong>Task Description:</strong> Groups draw a midsagittal brain overview and label cerebrum, diencephalon, brainstem, and cerebellum. They add subdivisions: thalamus, hypothalamus, epithalamus, midbrain, pons, medulla. Each label must include one core function.</p>
+      
+      <div class="warning-panel"><strong>Student Resources Detected:</strong> diagrams / maps</div>
+      <div class="warning-panel"><strong>Student Focus Target:</strong> Place cerebrum, diencephalon, brainstem, and cerebellum in a midsagittal overview with core functions.</div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="activity-2-instructor">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-2-student">&larr; Back to Student Activity</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 2 | Instructor Key</span>
+      <h2>Adult Brain Four-Part Overview</h2>
+      <p class="detail-lead">Resolved instructor reference for correcting CNS/PNS structure, pathway logic, autonomic reasoning, and clinical mechanisms.</p>
+    </div>
+    <div class="instructor-gate" id="gate-container-2">
+      <div class="lock-container">
+        <div class="lock-card">
+          <h3>Instructor Core Key Locked</h3>
+          <p>Enter the master password to view instructor-only resources.</p>
+          <input type="password" id="pw-input-2" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 2)">
+          <button class="pw-btn" onclick="verifyAccess(2)">Unlock Key</button>
+          <p class="error-msg" id="error-2">Incorrect Password. Please try again.</p>
+        </div>
+      </div>
+    </div>
+    <div class="detail-block instructor-resource" id="content-container-2" style="display:none;">
+      <h3>Instructor Evaluation Reference</h3>
+      <table><thead><tr><th>Brain Region</th><th>Major Components</th><th>Core Functions</th></tr></thead><tbody>
+<tr><td><strong>Cerebrum</strong></td><td>Hemispheres, cortex, white matter, cerebral nuclei</td><td>Conscious perception, voluntary movement, language, memory, cognition</td></tr>
+<tr><td><strong>Diencephalon</strong></td><td>Thalamus, hypothalamus, epithalamus</td><td>Sensory relay, homeostasis, endocrine/autonomic control, circadian signaling</td></tr>
+<tr><td><strong>Brainstem</strong></td><td>Midbrain, pons, medulla</td><td>Pathways, cranial nerve nuclei, autonomic centers, arousal</td></tr>
+<tr><td><strong>Cerebellum</strong></td><td>Hemispheres, vermis, cortex, arbor vitae</td><td>Coordination, balance, motor learning, error correction</td></tr>
+</tbody></table>
+<p>---</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="view" id="activity-3-student">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-3-instructor">Open Instructor Version &rarr;</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 3</span>
+      <h2>Cerebral Surface Landmark Challenge</h2>
+      <p class="detail-lead">Use CNS/PNS anatomy, pathway direction, regional function, and clinical logic to support your answer.</p>
+    </div>
+    <div class="detail-block student-resource">
+      <h3>Student Workspace and Resources</h3>
+      <p><strong>Learning Objective(s):</strong> H-10-03, H-10-07, H-10-08 - Identify gyri, sulci, fissures, lobes, and cerebral landmarks</p>
+      <p><strong>Bloom's Level(s):</strong> Remember, Apply</p>
+      <p><strong>Format:</strong> Individual -&gt; Pair Check</p>
+      <p><strong>Duration:</strong> 12 minutes</p>
+      <p><strong>Task Description:</strong> Students sketch a lateral cerebral hemisphere and label frontal, parietal, temporal, occipital, and insula; longitudinal fissure, lateral sulcus, central sulcus, transverse fissure, precentral gyrus, and postcentral gyrus. Pairs check placement and define gyrus, sulcus, and fissure.</p>
+      
+      <div class="warning-panel"><strong>Student Resources Detected:</strong> diagrams / maps</div>
+      <div class="warning-panel"><strong>Student Focus Target:</strong> Separate gyri, sulci, fissures, lobes, and cortical landmarks by location and definition.</div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="activity-3-instructor">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-3-student">&larr; Back to Student Activity</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 3 | Instructor Key</span>
+      <h2>Cerebral Surface Landmark Challenge</h2>
+      <p class="detail-lead">Resolved instructor reference for correcting CNS/PNS structure, pathway logic, autonomic reasoning, and clinical mechanisms.</p>
+    </div>
+    <div class="instructor-gate" id="gate-container-3">
+      <div class="lock-container">
+        <div class="lock-card">
+          <h3>Instructor Core Key Locked</h3>
+          <p>Enter the master password to view instructor-only resources.</p>
+          <input type="password" id="pw-input-3" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 3)">
+          <button class="pw-btn" onclick="verifyAccess(3)">Unlock Key</button>
+          <p class="error-msg" id="error-3">Incorrect Password. Please try again.</p>
+        </div>
+      </div>
+    </div>
+    <div class="detail-block instructor-resource" id="content-container-3" style="display:none;">
+      <h3>Instructor Evaluation Reference</h3>
+      <table><thead><tr><th>Term/Landmark</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><strong>Gyrus</strong></td><td>Elevated ridge/fold of cerebral cortex</td></tr>
+<tr><td><strong>Sulcus</strong></td><td>Shallow groove</td></tr>
+<tr><td><strong>Fissure</strong></td><td>Deep groove separating major regions</td></tr>
+<tr><td><strong>Central sulcus</strong></td><td>Separates frontal and parietal lobes</td></tr>
+<tr><td><strong>Precentral gyrus</strong></td><td>Primary motor cortex</td></tr>
+<tr><td><strong>Postcentral gyrus</strong></td><td>Primary somatosensory cortex</td></tr>
+<tr><td><strong>Lateral sulcus</strong></td><td>Separates temporal lobe from frontal/parietal regions</td></tr>
+<tr><td><strong>Transverse fissure</strong></td><td>Separates cerebrum from cerebellum</td></tr>
+</tbody></table>
+<p>---</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="view" id="activity-4-student">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-4-instructor">Open Instructor Version &rarr;</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 4</span>
+      <h2>Cerebral Regions and White Matter Tracts</h2>
+      <p class="detail-lead">Use CNS/PNS anatomy, pathway direction, regional function, and clinical logic to support your answer.</p>
+    </div>
+    <div class="detail-block student-resource">
+      <h3>Student Workspace and Resources</h3>
+      <p><strong>Learning Objective(s):</strong> H-10-09, H-10-12 - Identify cerebral cortex, white matter, cerebral nuclei, and white matter tract types</p>
+      <p><strong>Bloom's Level(s):</strong> Understand, Analyze</p>
+      <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+      <p><strong>Duration:</strong> 10 minutes</p>
+      <p><strong>Task Description:</strong> Groups create a three-layer cerebrum model: cortex, white matter, and cerebral nuclei. They then classify white matter tracts as association, commissural, or projection using pathway descriptions.</p>
+      
+      <div class="warning-panel"><strong>Student Resources Detected:</strong> pathway / sequencing</div>
+      <div class="warning-panel"><strong>Student Focus Target:</strong> Use precise CNS/PNS vocabulary and link each structure to function, pathway direction, or predicted deficit.</div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="activity-4-instructor">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-4-student">&larr; Back to Student Activity</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 4 | Instructor Key</span>
+      <h2>Cerebral Regions and White Matter Tracts</h2>
+      <p class="detail-lead">Resolved instructor reference for correcting CNS/PNS structure, pathway logic, autonomic reasoning, and clinical mechanisms.</p>
+    </div>
+    <div class="instructor-gate" id="gate-container-4">
+      <div class="lock-container">
+        <div class="lock-card">
+          <h3>Instructor Core Key Locked</h3>
+          <p>Enter the master password to view instructor-only resources.</p>
+          <input type="password" id="pw-input-4" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 4)">
+          <button class="pw-btn" onclick="verifyAccess(4)">Unlock Key</button>
+          <p class="error-msg" id="error-4">Incorrect Password. Please try again.</p>
+        </div>
+      </div>
+    </div>
+    <div class="detail-block instructor-resource" id="content-container-4" style="display:none;">
+      <h3>Instructor Evaluation Reference</h3>
+      <table><thead><tr><th>Cerebral Region</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>Cerebral cortex</strong></td><td>Outer gray matter; conscious processing, motor planning, sensation, cognition</td></tr>
+<tr><td><strong>Cerebral white matter</strong></td><td>Myelinated axon bundles connecting brain regions</td></tr>
+<tr><td><strong>Cerebral nuclei/basal nuclei</strong></td><td>Deep gray matter involved in motor control and procedural learning</td></tr>
+</tbody></table>
+<table><thead><tr><th>Tract Type</th><th>Connects</th></tr></thead><tbody>
+<tr><td><strong>Association</strong></td><td>Areas within the same hemisphere</td></tr>
+<tr><td><strong>Commissural</strong></td><td>Left and right hemispheres; corpus callosum is major example</td></tr>
+<tr><td><strong>Projection</strong></td><td>Cerebral cortex with lower CNS regions</td></tr>
+</tbody></table>
+<p>---</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="view" id="activity-5-student">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-5-instructor">Open Instructor Version &rarr;</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 5</span>
+      <h2>Functional Cortex Case Match</h2>
+      <p class="detail-lead">Use CNS/PNS anatomy, pathway direction, regional function, and clinical logic to support your answer.</p>
+    </div>
+    <div class="detail-block student-resource">
+      <h3>Student Workspace and Resources</h3>
+      <p><strong>Learning Objective(s):</strong> H-10-10, H-10-11 - Identify primary functional cortical areas and compare Broca and Wernicke areas</p>
+      <p><strong>Bloom's Level(s):</strong> Apply, Analyze</p>
+      <p><strong>Format:</strong> Pairs</p>
+      <p><strong>Duration:</strong> 12 minutes</p>
+      <p><strong>Task Description:</strong> Pairs match symptom cases to cortical areas. They identify the lobe, region, expected deficit, and whether the area is sensory, motor, or association.
+
+**Cases:**
+1. Weak voluntary movement of the right hand
+2. Loss of conscious touch perception from the left arm
+3. Difficulty producing fluent speech, but comprehension is relatively preserved
+4. Fluent speech that lacks meaning, with impaired comprehension
+5. Loss of primary visual processing
+6. Impaired primary auditory processing</p>
+      
+      <div class="warning-panel"><strong>Student Resources Detected:</strong> case prompts, sorting / matching</div>
+      <div class="warning-panel"><strong>Student Focus Target:</strong> Match deficit to cortical region, lobe, side, and sensory/motor/association category.</div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="activity-5-instructor">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-5-student">&larr; Back to Student Activity</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 5 | Instructor Key</span>
+      <h2>Functional Cortex Case Match</h2>
+      <p class="detail-lead">Resolved instructor reference for correcting CNS/PNS structure, pathway logic, autonomic reasoning, and clinical mechanisms.</p>
+    </div>
+    <div class="instructor-gate" id="gate-container-5">
+      <div class="lock-container">
+        <div class="lock-card">
+          <h3>Instructor Core Key Locked</h3>
+          <p>Enter the master password to view instructor-only resources.</p>
+          <input type="password" id="pw-input-5" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 5)">
+          <button class="pw-btn" onclick="verifyAccess(5)">Unlock Key</button>
+          <p class="error-msg" id="error-5">Incorrect Password. Please try again.</p>
+        </div>
+      </div>
+    </div>
+    <div class="detail-block instructor-resource" id="content-container-5" style="display:none;">
+      <h3>Instructor Evaluation Reference</h3>
+      <table><thead><tr><th>Case</th><th>Cortical Area</th><th>Location/Notes</th></tr></thead><tbody>
+<tr><td>Right hand weakness</td><td>Left primary motor cortex</td><td>Precentral gyrus; contralateral control</td></tr>
+<tr><td>Left arm somatic sensation loss</td><td>Right primary somatosensory cortex</td><td>Postcentral gyrus; contralateral sensation</td></tr>
+<tr><td>Nonfluent speech</td><td>Broca area</td><td>Motor speech area, usually left frontal lobe</td></tr>
+<tr><td>Fluent but nonsensical speech</td><td>Wernicke area</td><td>Language comprehension, usually left temporal/parietal region</td></tr>
+<tr><td>Visual processing loss</td><td>Primary visual cortex</td><td>Occipital lobe</td></tr>
+<tr><td>Auditory processing loss</td><td>Primary auditory cortex</td><td>Temporal lobe</td></tr>
+</tbody></table>
+<p>---</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="view" id="activity-6-student">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-6-instructor">Open Instructor Version &rarr;</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 6</span>
+      <h2>Diencephalon, Brainstem, Cerebellum, Limbic, and RAS Stations</h2>
+      <p class="detail-lead">Use CNS/PNS anatomy, pathway direction, regional function, and clinical logic to support your answer.</p>
+    </div>
+    <div class="detail-block student-resource">
+      <h3>Student Workspace and Resources</h3>
+      <p><strong>Learning Objective(s):</strong> H-10-14 through H-10-24 - Describe diencephalon, brainstem, cerebellum, limbic system, and RAS structures/functions</p>
+      <p><strong>Bloom's Level(s):</strong> Remember, Understand, Apply</p>
+      <p><strong>Format:</strong> Rotating Stations</p>
+      <p><strong>Duration:</strong> 18 minutes</p>
+      <p><strong>Task Description:</strong> Set up five stations: Diencephalon, Midbrain/Pons/Medulla, Cerebellum, Limbic System, Reticular Activating System. Groups rotate every 3 minutes and add structure-function details to each station chart. Final 3 minutes: instructor corrects and consolidates.</p>
+      
+      <div class="warning-panel"><strong>Student Resources Detected:</strong> charts / tables, station rotation</div>
+      <div class="warning-panel"><strong>Student Focus Target:</strong> Use precise CNS/PNS vocabulary and link each structure to function, pathway direction, or predicted deficit.</div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="activity-6-instructor">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-6-student">&larr; Back to Student Activity</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 6 | Instructor Key</span>
+      <h2>Diencephalon, Brainstem, Cerebellum, Limbic, and RAS Stations</h2>
+      <p class="detail-lead">Resolved instructor reference for correcting CNS/PNS structure, pathway logic, autonomic reasoning, and clinical mechanisms.</p>
+    </div>
+    <div class="instructor-gate" id="gate-container-6">
+      <div class="lock-container">
+        <div class="lock-card">
+          <h3>Instructor Core Key Locked</h3>
+          <p>Enter the master password to view instructor-only resources.</p>
+          <input type="password" id="pw-input-6" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 6)">
+          <button class="pw-btn" onclick="verifyAccess(6)">Unlock Key</button>
+          <p class="error-msg" id="error-6">Incorrect Password. Please try again.</p>
+        </div>
+      </div>
+    </div>
+    <div class="detail-block instructor-resource" id="content-container-6" style="display:none;">
+      <h3>Instructor Evaluation Reference</h3>
+      <p><strong>Diencephalon:</strong></p>
+<ul>
+<li>Thalamus: major sensory relay and processing center</li>
+<li>Hypothalamus: homeostasis, autonomic control, endocrine regulation through pituitary, temperature, hunger, thirst, circadian rhythms</li>
+<li>Epithalamus/pineal gland: melatonin and circadian rhythms</li>
+</ul>
+<p><strong>Brainstem:</strong></p>
+<ul>
+<li>Midbrain: cerebral peduncles, superior/inferior colliculi, visual/auditory reflexes, motor pathways</li>
+<li>Pons: bridge between brain regions, respiratory modulation, cranial nerve nuclei</li>
+<li>Medulla: autonomic centers for cardiovascular/respiratory control; pyramids and decussation</li>
+</ul>
+<p><strong>Cerebellum:</strong></p>
+<ul>
+<li>Coordinates movement, balance, posture, motor learning</li>
+<li>Hemispheres, vermis, arbor vitae, cerebellar peduncles, folia/cortex</li>
+</ul>
+<p><strong>Limbic system:</strong></p>
+<ul>
+<li>Emotion, motivation, memory; includes hippocampus, amygdala, cingulate gyrus, hypothalamic connections</li>
+</ul>
+<p><strong>RAS:</strong></p>
+<ul>
+<li>Arousal, consciousness, sleep-wake regulation, attention filtering</li>
+</ul>
+<p>---</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="view" id="activity-7-student">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-7-instructor">Open Instructor Version &rarr;</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 7</span>
+      <h2>Ventricular System and Blood-Brain Barrier</h2>
+      <p class="detail-lead">Use CNS/PNS anatomy, pathway direction, regional function, and clinical logic to support your answer.</p>
+    </div>
+    <div class="detail-block student-resource">
+      <h3>Student Workspace and Resources</h3>
+      <p><strong>Learning Objective(s):</strong> H-10-05, H-10-06 - Identify ventricles and describe the blood-brain barrier</p>
+      <p><strong>Bloom's Level(s):</strong> Understand, Apply</p>
+      <p><strong>Format:</strong> Pairs</p>
+      <p><strong>Duration:</strong> 10 minutes</p>
+      <p><strong>Task Description:</strong> Pairs draw the ventricular system and trace CSF from lateral ventricles to third ventricle, cerebral aqueduct, fourth ventricle, and subarachnoid space. They then write a short explanation of the BBB and why it is both protective and limiting.</p>
+      
+      <div class="warning-panel"><strong>Student Resources Detected:</strong> diagrams / maps, pathway / sequencing</div>
+      <div class="warning-panel"><strong>Student Focus Target:</strong> Use precise CNS/PNS vocabulary and link each structure to function, pathway direction, or predicted deficit.</div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="activity-7-instructor">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-7-student">&larr; Back to Student Activity</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 7 | Instructor Key</span>
+      <h2>Ventricular System and Blood-Brain Barrier</h2>
+      <p class="detail-lead">Resolved instructor reference for correcting CNS/PNS structure, pathway logic, autonomic reasoning, and clinical mechanisms.</p>
+    </div>
+    <div class="instructor-gate" id="gate-container-7">
+      <div class="lock-container">
+        <div class="lock-card">
+          <h3>Instructor Core Key Locked</h3>
+          <p>Enter the master password to view instructor-only resources.</p>
+          <input type="password" id="pw-input-7" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 7)">
+          <button class="pw-btn" onclick="verifyAccess(7)">Unlock Key</button>
+          <p class="error-msg" id="error-7">Incorrect Password. Please try again.</p>
+        </div>
+      </div>
+    </div>
+    <div class="detail-block instructor-resource" id="content-container-7" style="display:none;">
+      <h3>Instructor Evaluation Reference</h3>
+      <p><strong>Ventricular components:</strong></p>
+<p>Lateral ventricles -&gt; interventricular foramina -&gt; third ventricle -&gt; cerebral aqueduct -&gt; fourth ventricle -&gt; apertures -&gt; subarachnoid space.</p>
+<p><strong>Blood-brain barrier:</strong></p>
+<ul>
+<li>Formed primarily by tight junctions of CNS capillary endothelial cells, supported by astrocyte end-feet and basement membrane</li>
+<li>Protects brain from toxins, pathogens, and fluctuations in blood chemistry</li>
+<li>Limits entry of many drugs and immune components, which can complicate treatment of CNS disease</li>
+</ul>
+<p>---</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="view" id="activity-8-student">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-8-instructor">Open Instructor Version &rarr;</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 8</span>
+      <h2>Cranial Nerve Sorting and Function Match</h2>
+      <p class="detail-lead">Use CNS/PNS anatomy, pathway direction, regional function, and clinical logic to support your answer.</p>
+    </div>
+    <div class="detail-block student-resource">
+      <h3>Student Workspace and Resources</h3>
+      <p><strong>Learning Objective(s):</strong> H-11-01, H-11-02, H-11-03 - Identify cranial nerves, functions, sensory/motor/mixed status, and parasympathetic components</p>
+      <p><strong>Bloom's Level(s):</strong> Remember, Understand, Apply</p>
+      <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+      <p><strong>Duration:</strong> 16 minutes</p>
+      <p><strong>Task Description:</strong> Groups create a cranial nerve chart with number, name, sensory/motor/mixed classification, one major function, and whether it carries parasympathetic fibers. Groups then match clinical clues to cranial nerves.</p>
+      
+      <div class="warning-panel"><strong>Student Resources Detected:</strong> case prompts, charts / tables, sorting / matching</div>
+      <div class="warning-panel"><strong>Student Focus Target:</strong> Pair cranial nerve number/name with function, sensory/motor/mixed status, and parasympathetic component.</div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="activity-8-instructor">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-8-student">&larr; Back to Student Activity</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 8 | Instructor Key</span>
+      <h2>Cranial Nerve Sorting and Function Match</h2>
+      <p class="detail-lead">Resolved instructor reference for correcting CNS/PNS structure, pathway logic, autonomic reasoning, and clinical mechanisms.</p>
+    </div>
+    <div class="instructor-gate" id="gate-container-8">
+      <div class="lock-container">
+        <div class="lock-card">
+          <h3>Instructor Core Key Locked</h3>
+          <p>Enter the master password to view instructor-only resources.</p>
+          <input type="password" id="pw-input-8" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 8)">
+          <button class="pw-btn" onclick="verifyAccess(8)">Unlock Key</button>
+          <p class="error-msg" id="error-8">Incorrect Password. Please try again.</p>
+        </div>
+      </div>
+    </div>
+    <div class="detail-block instructor-resource" id="content-container-8" style="display:none;">
+      <h3>Instructor Evaluation Reference</h3>
+      <table><thead><tr><th>CN</th><th>Name</th><th>Type</th><th>Key Function(s)</th><th>Parasympathetic?</th></tr></thead><tbody>
+<tr><td>I</td><td>Olfactory</td><td>Sensory</td><td>Smell</td><td>No</td></tr>
+<tr><td>II</td><td>Optic</td><td>Sensory</td><td>Vision</td><td>No</td></tr>
+<tr><td>III</td><td>Oculomotor</td><td>Motor</td><td>Eye movement, pupil constriction, lens shape</td><td>Yes</td></tr>
+<tr><td>IV</td><td>Trochlear</td><td>Motor</td><td>Superior oblique eye muscle</td><td>No</td></tr>
+<tr><td>V</td><td>Trigeminal</td><td>Mixed</td><td>Facial sensation, chewing</td><td>No</td></tr>
+<tr><td>VI</td><td>Abducens</td><td>Motor</td><td>Lateral rectus eye muscle</td><td>No</td></tr>
+<tr><td>VII</td><td>Facial</td><td>Mixed</td><td>Facial expression, taste anterior tongue, lacrimal/salivary glands</td><td>Yes</td></tr>
+<tr><td>VIII</td><td>Vestibulocochlear</td><td>Sensory</td><td>Hearing and balance</td><td>No</td></tr>
+<tr><td>IX</td><td>Glossopharyngeal</td><td>Mixed</td><td>Taste posterior tongue, swallowing, carotid body/sinus, parotid gland</td><td>Yes</td></tr>
+<tr><td>X</td><td>Vagus</td><td>Mixed</td><td>Visceral sensory/motor, voice, swallowing, thoracoabdominal parasympathetic</td><td>Yes</td></tr>
+<tr><td>XI</td><td>Accessory</td><td>Motor</td><td>Sternocleidomastoid and trapezius</td><td>No</td></tr>
+<tr><td>XII</td><td>Hypoglossal</td><td>Motor</td><td>Tongue movement</td><td>No</td></tr>
+</tbody></table>
+<p><strong>Parasympathetic cranial nerves:</strong> III, VII, IX, X.</p>
+<p>---</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="view" id="activity-9-student">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-9-instructor">Open Instructor Version &rarr;</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 9</span>
+      <h2>Spinal Cord Gross and Cross-Section Map</h2>
+      <p class="detail-lead">Use CNS/PNS anatomy, pathway direction, regional function, and clinical logic to support your answer.</p>
+    </div>
+    <div class="detail-block student-resource">
+      <h3>Student Workspace and Resources</h3>
+      <p><strong>Learning Objective(s):</strong> H-12-01, H-12-02, H-12-03, H-12-04 - Identify spinal cord gross anatomy, roots, ganglia, horns, columns, and tracts</p>
+      <p><strong>Bloom's Level(s):</strong> Remember, Understand, Apply</p>
+      <p><strong>Format:</strong> Individual -&gt; Pair Check</p>
+      <p><strong>Duration:</strong> 15 minutes</p>
+      <p><strong>Task Description:</strong> Students draw spinal cord gross anatomy and one cross-section. Required labels: cervical enlargement, lumbar enlargement, conus medullaris, cauda equina, filum terminale, posterior root, anterior root, posterior root ganglion, spinal nerve, posterior/anterior/lateral horns, gray commissure, central canal, and posterior/lateral/anterior funiculi.</p>
+      
+      <div class="warning-panel"><strong>Student Resources Detected:</strong> diagrams / maps</div>
+      <div class="warning-panel"><strong>Student Focus Target:</strong> Distinguish roots, ganglia, horns, funiculi, and ascending/descending tract direction.</div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="activity-9-instructor">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-9-student">&larr; Back to Student Activity</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 9 | Instructor Key</span>
+      <h2>Spinal Cord Gross and Cross-Section Map</h2>
+      <p class="detail-lead">Resolved instructor reference for correcting CNS/PNS structure, pathway logic, autonomic reasoning, and clinical mechanisms.</p>
+    </div>
+    <div class="instructor-gate" id="gate-container-9">
+      <div class="lock-container">
+        <div class="lock-card">
+          <h3>Instructor Core Key Locked</h3>
+          <p>Enter the master password to view instructor-only resources.</p>
+          <input type="password" id="pw-input-9" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 9)">
+          <button class="pw-btn" onclick="verifyAccess(9)">Unlock Key</button>
+          <p class="error-msg" id="error-9">Incorrect Password. Please try again.</p>
+        </div>
+      </div>
+    </div>
+    <div class="detail-block instructor-resource" id="content-container-9" style="display:none;">
+      <h3>Instructor Evaluation Reference</h3>
+      <table><thead><tr><th>Structure</th><th>Function/Meaning</th></tr></thead><tbody>
+<tr><td><strong>Posterior root</strong></td><td>Sensory axons entering spinal cord</td></tr>
+<tr><td><strong>Posterior root ganglion</strong></td><td>Sensory neuron cell bodies</td></tr>
+<tr><td><strong>Anterior root</strong></td><td>Motor axons leaving spinal cord</td></tr>
+<tr><td><strong>Spinal nerve</strong></td><td>Mixed nerve formed by union of roots</td></tr>
+<tr><td><strong>Posterior horn</strong></td><td>Sensory processing</td></tr>
+<tr><td><strong>Anterior horn</strong></td><td>Somatic motor neuron cell bodies</td></tr>
+<tr><td><strong>Lateral horn</strong></td><td>Autonomic motor neurons in relevant levels</td></tr>
+<tr><td><strong>Funiculi/columns</strong></td><td>White matter regions containing ascending and descending tracts</td></tr>
+<tr><td><strong>Ascending tracts</strong></td><td>Carry sensory information toward brain</td></tr>
+<tr><td><strong>Descending tracts</strong></td><td>Carry motor commands from brain</td></tr>
+</tbody></table>
+<p>---</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="view" id="activity-10-student">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-10-instructor">Open Instructor Version &rarr;</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 10</span>
+      <h2>Spinal Nerves, Rami, Plexuses, and Dermatomes</h2>
+      <p class="detail-lead">Use CNS/PNS anatomy, pathway direction, regional function, and clinical logic to support your answer.</p>
+    </div>
+    <div class="detail-block student-resource">
+      <h3>Student Workspace and Resources</h3>
+      <p><strong>Learning Objective(s):</strong> H-13-01 through H-13-05 - Describe spinal nerve formation, pairs, branches, dermatomes, and plexuses</p>
+      <p><strong>Bloom's Level(s):</strong> Remember, Understand, Analyze</p>
+      <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+      <p><strong>Duration:</strong> 16 minutes</p>
+      <p><strong>Task Description:</strong> Groups build a spinal nerve flowchart from roots to spinal nerve to rami. Then they complete a plexus table and use a dermatome scenario to predict lesion level.</p>
+      
+      <div class="warning-panel"><strong>Student Resources Detected:</strong> case prompts, charts / tables, pathway / sequencing</div>
+      <div class="warning-panel"><strong>Student Focus Target:</strong> Separate root, mixed spinal nerve, ramus, plexus, dermatome, and named peripheral nerve fields.</div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="activity-10-instructor">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-10-student">&larr; Back to Student Activity</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 10 | Instructor Key</span>
+      <h2>Spinal Nerves, Rami, Plexuses, and Dermatomes</h2>
+      <p class="detail-lead">Resolved instructor reference for correcting CNS/PNS structure, pathway logic, autonomic reasoning, and clinical mechanisms.</p>
+    </div>
+    <div class="instructor-gate" id="gate-container-10">
+      <div class="lock-container">
+        <div class="lock-card">
+          <h3>Instructor Core Key Locked</h3>
+          <p>Enter the master password to view instructor-only resources.</p>
+          <input type="password" id="pw-input-10" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 10)">
+          <button class="pw-btn" onclick="verifyAccess(10)">Unlock Key</button>
+          <p class="error-msg" id="error-10">Incorrect Password. Please try again.</p>
+        </div>
+      </div>
+    </div>
+    <div class="detail-block instructor-resource" id="content-container-10" style="display:none;">
+      <h3>Instructor Evaluation Reference</h3>
+      <p><strong>Spinal nerve pairs:</strong></p>
+<p>31 pairs total: 8 cervical, 12 thoracic, 5 lumbar, 5 sacral, 1 coccygeal.</p>
+<p><strong>Typical spinal nerve:</strong></p>
+<p>Posterior root + anterior root -&gt; mixed spinal nerve -&gt; posterior ramus, anterior ramus, meningeal branch, rami communicantes.</p>
+<p><strong>Plexuses:</strong></p>
+<table><thead><tr><th>Plexus</th><th>Roots</th><th>Major Distribution/Named Nerves</th></tr></thead><tbody>
+<tr><td><strong>Cervical</strong></td><td>C1-C4</td><td>Neck; phrenic nerve to diaphragm</td></tr>
+<tr><td><strong>Brachial</strong></td><td>C5-T1</td><td>Upper limb; axillary, musculocutaneous, median, ulnar, radial nerves</td></tr>
+<tr><td><strong>Lumbar</strong></td><td>L1-L4</td><td>Anterior/medial thigh; femoral and obturator nerves</td></tr>
+<tr><td><strong>Sacral</strong></td><td>L4-S4</td><td>Posterior thigh, leg, foot; sciatic, tibial, common fibular nerves</td></tr>
+</tbody></table>
+<p><strong>Dermatome:</strong></p>
+<p>Area of skin supplied by sensory fibers from a single spinal nerve root. Clinically useful for locating spinal nerve or spinal cord lesions.</p>
+<p>---</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="view" id="activity-11-student">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-11-instructor">Open Instructor Version &rarr;</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 11</span>
+      <h2>Reflex Arc Build and Classify</h2>
+      <p class="detail-lead">Use CNS/PNS anatomy, pathway direction, regional function, and clinical logic to support your answer.</p>
+    </div>
+    <div class="detail-block student-resource">
+      <h3>Student Workspace and Resources</h3>
+      <p><strong>Learning Objective(s):</strong> H-14-01, H-14-02, H-14-03, H-14-04 - Define reflexes, reflex arcs, reflex classes, and major reflexes</p>
+      <p><strong>Bloom's Level(s):</strong> Understand, Apply, Analyze</p>
+      <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+      <p><strong>Duration:</strong> 15 minutes</p>
+      <p><strong>Task Description:</strong> Groups draw a reflex arc and label receptor, sensory neuron, integration center, motor neuron, and effector. Then they classify stretch, Golgi tendon, flexor withdrawal, and crossed-extensor reflexes using paired categories.</p>
+      
+      <div class="warning-panel"><strong>Student Resources Detected:</strong> diagrams / maps</div>
+      <div class="warning-panel"><strong>Student Focus Target:</strong> Build the reflex arc in order: receptor, sensory neuron, integration center, motor neuron, effector.</div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="activity-11-instructor">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-11-student">&larr; Back to Student Activity</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 11 | Instructor Key</span>
+      <h2>Reflex Arc Build and Classify</h2>
+      <p class="detail-lead">Resolved instructor reference for correcting CNS/PNS structure, pathway logic, autonomic reasoning, and clinical mechanisms.</p>
+    </div>
+    <div class="instructor-gate" id="gate-container-11">
+      <div class="lock-container">
+        <div class="lock-card">
+          <h3>Instructor Core Key Locked</h3>
+          <p>Enter the master password to view instructor-only resources.</p>
+          <input type="password" id="pw-input-11" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 11)">
+          <button class="pw-btn" onclick="verifyAccess(11)">Unlock Key</button>
+          <p class="error-msg" id="error-11">Incorrect Password. Please try again.</p>
+        </div>
+      </div>
+    </div>
+    <div class="detail-block instructor-resource" id="content-container-11" style="display:none;">
+      <h3>Instructor Evaluation Reference</h3>
+      <table><thead><tr><th>Reflex</th><th>Key Features</th></tr></thead><tbody>
+<tr><td><strong>Stretch reflex</strong></td><td>Muscle spindle detects stretch; monosynaptic; somatic; intrinsic; ipsilateral; resists muscle lengthening</td></tr>
+<tr><td><strong>Golgi tendon reflex</strong></td><td>Tendon organ detects tension; polysynaptic; inhibits overly tense muscle</td></tr>
+<tr><td><strong>Flexor withdrawal reflex</strong></td><td>Painful stimulus causes withdrawal; polysynaptic; somatic; ipsilateral</td></tr>
+<tr><td><strong>Crossed-extensor reflex</strong></td><td>Opposite limb extends during withdrawal; polysynaptic; contralateral component</td></tr>
+</tbody></table>
+<p><strong>Reflex arc components:</strong></p>
+<p>Receptor -&gt; sensory neuron -&gt; integration center -&gt; motor neuron -&gt; effector.</p>
+<p>---</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="view" id="activity-12-student">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-12-instructor">Open Instructor Version &rarr;</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 12</span>
+      <h2>Sensory and Motor Pathway Case Mapping</h2>
+      <p class="detail-lead">Use CNS/PNS anatomy, pathway direction, regional function, and clinical logic to support your answer.</p>
+    </div>
+    <div class="detail-block student-resource">
+      <h3>Student Workspace and Resources</h3>
+      <p><strong>Learning Objective(s):</strong> H-15-01, H-15-02, H-15-03 - Describe sensory pathway neurons, motor pathway neurons, and decussation</p>
+      <p><strong>Bloom's Level(s):</strong> Apply, Analyze</p>
+      <p><strong>Format:</strong> Pairs</p>
+      <p><strong>Duration:</strong> 13 minutes</p>
+      <p><strong>Task Description:</strong> Pairs map a sensory pathway and a motor pathway. They label first-, second-, and third-order sensory neurons; upper and lower motor neurons; and where decussation occurs. Then they predict why a left brain lesion can affect right body movement.</p>
+      
+      <div class="warning-panel"><strong>Student Resources Detected:</strong> diagrams / maps, case prompts, pathway / sequencing</div>
+      <div class="warning-panel"><strong>Student Focus Target:</strong> Track sensory neuron order, UMN/LMN distinction, and where decussation changes body-side logic.</div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="activity-12-instructor">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-12-student">&larr; Back to Student Activity</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 12 | Instructor Key</span>
+      <h2>Sensory and Motor Pathway Case Mapping</h2>
+      <p class="detail-lead">Resolved instructor reference for correcting CNS/PNS structure, pathway logic, autonomic reasoning, and clinical mechanisms.</p>
+    </div>
+    <div class="instructor-gate" id="gate-container-12">
+      <div class="lock-container">
+        <div class="lock-card">
+          <h3>Instructor Core Key Locked</h3>
+          <p>Enter the master password to view instructor-only resources.</p>
+          <input type="password" id="pw-input-12" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 12)">
+          <button class="pw-btn" onclick="verifyAccess(12)">Unlock Key</button>
+          <p class="error-msg" id="error-12">Incorrect Password. Please try again.</p>
+        </div>
+      </div>
+    </div>
+    <div class="detail-block instructor-resource" id="content-container-12" style="display:none;">
+      <h3>Instructor Evaluation Reference</h3>
+      <p><strong>Sensory pathway framework:</strong></p>
+<ul>
+<li><strong>First-order neuron:</strong> Sensory receptor to CNS, often cell body in posterior root ganglion</li>
+<li><strong>Second-order neuron:</strong> CNS relay neuron; often crosses/decussates</li>
+<li><strong>Third-order neuron:</strong> Thalamus to primary somatosensory cortex</li>
+</ul>
+<p><strong>Motor pathway framework:</strong></p>
+<ul>
+<li><strong>Upper motor neuron:</strong> CNS neuron with cell body in cortex/brainstem; projects toward lower motor neuron</li>
+<li><strong>Lower motor neuron:</strong> Cell body in brainstem motor nucleus or anterior horn; axon exits to skeletal muscle</li>
+</ul>
+<p><strong>Decussation:</strong></p>
+<p>Crossing from one side of CNS to the other. Because many motor pathways decussate, one cerebral hemisphere often controls the opposite side of the body.</p>
+<p>---</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="view" id="activity-13-student">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-13-instructor">Open Instructor Version &rarr;</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 13</span>
+      <h2>ANS vs. Somatic Pathways</h2>
+      <p class="detail-lead">Use CNS/PNS anatomy, pathway direction, regional function, and clinical logic to support your answer.</p>
+    </div>
+    <div class="detail-block student-resource">
+      <h3>Student Workspace and Resources</h3>
+      <p><strong>Learning Objective(s):</strong> H-16-01, H-16-02, H-16-03, H-16-04 - Compare somatic, sympathetic, and parasympathetic pathways</p>
+      <p><strong>Bloom's Level(s):</strong> Understand, Apply, Analyze</p>
+      <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+      <p><strong>Duration:</strong> 16 minutes</p>
+      <p><strong>Task Description:</strong> Groups draw three pathways: somatic motor, sympathetic, and parasympathetic. They must include CNS origin, number of neurons, ganglion location, axon length, neurotransmitters, receptors, and target effectors.</p>
+      
+      <div class="warning-panel"><strong>Student Resources Detected:</strong> diagrams / maps, pathway / sequencing</div>
+      <div class="warning-panel"><strong>Student Focus Target:</strong> Track sensory neuron order, UMN/LMN distinction, and where decussation changes body-side logic.</div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="activity-13-instructor">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-13-student">&larr; Back to Student Activity</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 13 | Instructor Key</span>
+      <h2>ANS vs. Somatic Pathways</h2>
+      <p class="detail-lead">Resolved instructor reference for correcting CNS/PNS structure, pathway logic, autonomic reasoning, and clinical mechanisms.</p>
+    </div>
+    <div class="instructor-gate" id="gate-container-13">
+      <div class="lock-container">
+        <div class="lock-card">
+          <h3>Instructor Core Key Locked</h3>
+          <p>Enter the master password to view instructor-only resources.</p>
+          <input type="password" id="pw-input-13" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 13)">
+          <button class="pw-btn" onclick="verifyAccess(13)">Unlock Key</button>
+          <p class="error-msg" id="error-13">Incorrect Password. Please try again.</p>
+        </div>
+      </div>
+    </div>
+    <div class="detail-block instructor-resource" id="content-container-13" style="display:none;">
+      <h3>Instructor Evaluation Reference</h3>
+      <table><thead><tr><th>Feature</th><th>Somatic Motor</th><th>Sympathetic</th><th>Parasympathetic</th></tr></thead><tbody>
+<tr><td><strong>Neurons from CNS to effector</strong></td><td>One</td><td>Two</td><td>Two</td></tr>
+<tr><td><strong>Effectors</strong></td><td>Skeletal muscle</td><td>Smooth muscle, cardiac muscle, glands, adipose, adrenal medulla</td><td>Smooth muscle, cardiac muscle, glands</td></tr>
+<tr><td><strong>CNS origin</strong></td><td>Brain/spinal cord motor pathways</td><td>Thoracolumbar</td><td>Craniosacral</td></tr>
+<tr><td><strong>Ganglia</strong></td><td>None</td><td>Sympathetic trunk or prevertebral ganglia</td><td>Terminal/intramural near or in target</td></tr>
+<tr><td><strong>Preganglionic length</strong></td><td>N/A</td><td>Short</td><td>Long</td></tr>
+<tr><td><strong>Postganglionic length</strong></td><td>N/A</td><td>Long</td><td>Short</td></tr>
+<tr><td><strong>Main neurotransmitters</strong></td><td>ACh at NMJ</td><td>ACh preganglionic; usually NE postganglionic</td><td>ACh preganglionic and postganglionic</td></tr>
+</tbody></table>
+<p><strong>Major sympathetic components:</strong> sympathetic trunk, white/gray rami communicantes, splanchnic nerves, prevertebral ganglia, adrenal medulla.</p>
+<p><strong>Major parasympathetic components:</strong> CN III, VII, IX, X; pelvic splanchnic nerves; terminal/intramural ganglia.</p>
+<p>---</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="view" id="activity-14-student">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-14-instructor">Open Instructor Version &rarr;</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 14</span>
+      <h2>ANS Effector and Receptor Case Sort</h2>
+      <p class="detail-lead">Use CNS/PNS anatomy, pathway direction, regional function, and clinical logic to support your answer.</p>
+    </div>
+    <div class="detail-block student-resource">
+      <h3>Student Workspace and Resources</h3>
+      <p><strong>Learning Objective(s):</strong> H-16-05, H-16-06, H-16-07, H-16-08 - Compare ANS effects, adrenal medulla, visceral reflexes, and receptors</p>
+      <p><strong>Bloom's Level(s):</strong> Apply, Analyze</p>
+      <p><strong>Format:</strong> Pairs</p>
+      <p><strong>Duration:</strong> 14 minutes</p>
+      <p><strong>Task Description:</strong> Pairs sort target effects into sympathetic, parasympathetic, or both. Then they classify receptors as cholinergic or adrenergic and explain how the same neurotransmitter can have different effects in different tissues.</p>
+      
+      <div class="warning-panel"><strong>Student Resources Detected:</strong> case prompts, sorting / matching</div>
+      <div class="warning-panel"><strong>Student Focus Target:</strong> Complete each autonomic pathway with CNS origin, ganglion, neurotransmitter, receptor, target, and response.</div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="activity-14-instructor">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-14-student">&larr; Back to Student Activity</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 14 | Instructor Key</span>
+      <h2>ANS Effector and Receptor Case Sort</h2>
+      <p class="detail-lead">Resolved instructor reference for correcting CNS/PNS structure, pathway logic, autonomic reasoning, and clinical mechanisms.</p>
+    </div>
+    <div class="instructor-gate" id="gate-container-14">
+      <div class="lock-container">
+        <div class="lock-card">
+          <h3>Instructor Core Key Locked</h3>
+          <p>Enter the master password to view instructor-only resources.</p>
+          <input type="password" id="pw-input-14" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 14)">
+          <button class="pw-btn" onclick="verifyAccess(14)">Unlock Key</button>
+          <p class="error-msg" id="error-14">Incorrect Password. Please try again.</p>
+        </div>
+      </div>
+    </div>
+    <div class="detail-block instructor-resource" id="content-container-14" style="display:none;">
+      <h3>Instructor Evaluation Reference</h3>
+      <table><thead><tr><th>Target</th><th>Sympathetic Effect</th><th>Parasympathetic Effect</th></tr></thead><tbody>
+<tr><td><strong>Heart</strong></td><td>Increases rate/force</td><td>Decreases rate</td></tr>
+<tr><td><strong>Airways</strong></td><td>Bronchodilation</td><td>Bronchoconstriction/secretions</td></tr>
+<tr><td><strong>GI tract</strong></td><td>Decreases motility/secretions</td><td>Increases motility/secretions</td></tr>
+<tr><td><strong>Iris</strong></td><td>Pupil dilation</td><td>Pupil constriction</td></tr>
+<tr><td><strong>Most blood vessels</strong></td><td>Vasoconstriction or vasodilation depending receptor</td><td>Little direct effect in most vessels</td></tr>
+<tr><td><strong>Sweat glands</strong></td><td>Stimulates sweating</td><td>No major effect</td></tr>
+<tr><td><strong>Arrector pili</strong></td><td>Contracts</td><td>No major effect</td></tr>
+</tbody></table>
+<p><strong>Adrenal medulla:</strong></p>
+<p>Chromaffin cells act like modified sympathetic postganglionic neurons. They release epinephrine and norepinephrine into blood during sympathetic activation.</p>
+<p><strong>Receptors:</strong></p>
+<ul>
+<li><strong>Cholinergic receptors:</strong> bind acetylcholine; nicotinic or muscarinic</li>
+<li><strong>Adrenergic receptors:</strong> bind norepinephrine/epinephrine; alpha and beta subtypes</li>
+<li>Target response depends on receptor subtype, not only neurotransmitter.</li>
+</ul>
+<p>---</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="view" id="activity-15-student">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-15-instructor">Open Instructor Version &rarr;</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 15</span>
+      <h2>CNS/PNS Lesion Localization *(Synthesis Activity 1)*</h2>
+      <p class="detail-lead">Use CNS/PNS anatomy, pathway direction, regional function, and clinical logic to support your answer.</p>
+    </div>
+    <div class="detail-block student-resource">
+      <h3>Student Workspace and Resources</h3>
+      <p><strong>Learning Objective(s):</strong> H-10-10, H-11-02, H-12-02, H-12-03, H-13-03, H-15-01, H-15-02, H-15-03, H-18-02 - Use nervous system structure/function to infer lesion location</p>
+      <p><strong>Bloom's Level(s):</strong> Analyze, Evaluate</p>
+      <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+      <p><strong>Duration:</strong> 18 minutes</p>
+      <p><strong>Task Description:</strong> Groups analyze four deficit patterns. For each, they identify likely affected region, explain the pathway logic, and list one alternative cause that could produce a similar deficit.
+
+**Cases:**
+1. Loss of pain and temperature sensation in one dermatome on the right side.
+2. Weakness of right lower facial muscles and right arm after a left cerebral lesion.
+3. Loss of tongue movement toward one side after damage to CN XII.
+4. Loss of sensation and motor function in a peripheral nerve distribution after a deep arm injury.</p>
+      
+      <div class="warning-panel"><strong>Student Resources Detected:</strong> case prompts, pathway / sequencing</div>
+      <div class="warning-panel"><strong>Student Focus Target:</strong> Localize by pattern before naming a cause: cortical, cranial nerve, spinal root, tract, peripheral nerve, or autonomic.</div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="activity-15-instructor">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-15-student">&larr; Back to Student Activity</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 15 | Instructor Key</span>
+      <h2>CNS/PNS Lesion Localization *(Synthesis Activity 1)*</h2>
+      <p class="detail-lead">Resolved instructor reference for correcting CNS/PNS structure, pathway logic, autonomic reasoning, and clinical mechanisms.</p>
+    </div>
+    <div class="instructor-gate" id="gate-container-15">
+      <div class="lock-container">
+        <div class="lock-card">
+          <h3>Instructor Core Key Locked</h3>
+          <p>Enter the master password to view instructor-only resources.</p>
+          <input type="password" id="pw-input-15" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 15)">
+          <button class="pw-btn" onclick="verifyAccess(15)">Unlock Key</button>
+          <p class="error-msg" id="error-15">Incorrect Password. Please try again.</p>
+        </div>
+      </div>
+    </div>
+    <div class="detail-block instructor-resource" id="content-container-15" style="display:none;">
+      <h3>Instructor Evaluation Reference</h3>
+      <p><strong>Case 1:</strong> Likely spinal nerve root/dermatome involvement. Dermatomes map sensory input to spinal nerve levels.</p>
+<p><strong>Case 2:</strong> Upper motor pathway lesion in left cerebral motor regions or descending tract above decussation. Contralateral weakness occurs because many motor pathways cross.</p>
+<p><strong>Case 3:</strong> Hypoglossal nerve involvement. CN XII controls tongue movement; lower motor neuron lesions affect ipsilateral tongue muscles.</p>
+<p><strong>Case 4:</strong> Peripheral nerve injury. A mixed peripheral nerve can affect both sensory and motor fibers distal to injury.</p>
+<p><strong>Key Reasoning:</strong></p>
+<p>Lesion localization depends on whether the pattern follows a cortical map, cranial nerve, spinal nerve root/dermatome, spinal cord tract, or peripheral nerve distribution.</p>
+<p>---</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="view" id="activity-16-student">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-16-instructor">Open Instructor Version &rarr;</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 16</span>
+      <h2>Homeostasis and ANS Integration Case *(Synthesis Activity 2)*</h2>
+      <p class="detail-lead">Use CNS/PNS anatomy, pathway direction, regional function, and clinical logic to support your answer.</p>
+    </div>
+    <div class="detail-block student-resource">
+      <h3>Student Workspace and Resources</h3>
+      <p><strong>Learning Objective(s):</strong> H-16-01 through H-16-08, H-17-01, H-18-01 - Integrate ANS pathways, homeostasis, and disruption prediction</p>
+      <p><strong>Bloom's Level(s):</strong> Analyze, Evaluate</p>
+      <p><strong>Format:</strong> Small Groups (4-6 students) -&gt; Whole Class Discussion</p>
+      <p><strong>Duration:</strong> 18 minutes</p>
+      <p><strong>Task Description:</strong> Groups analyze the case below. They identify sensory input, CNS integration, sympathetic and parasympathetic outputs, target organs, receptors where appropriate, and consequences if one part of the pathway is disrupted.
+
+**Case: Standing Up Quickly**
+
+Jordan stands quickly after lying down. For a moment, blood pressure at the brain drops. Within seconds, heart rate increases, blood vessels constrict, and dizziness improves.
+
+**Group Questions:**
+1. What sensory information alerts the nervous system to the change?
+2. Which division of the ANS becomes more active?
+3. Which effectors respond?
+4. Why does heart rate increase?
+5. Why do many blood vessels constrict?
+6. What could happen if autonomic reflexes were impaired?</p>
+      
+      <div class="warning-panel"><strong>Student Resources Detected:</strong> case prompts, pathway / sequencing</div>
+      <div class="warning-panel"><strong>Student Focus Target:</strong> Complete each autonomic pathway with CNS origin, ganglion, neurotransmitter, receptor, target, and response.</div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="activity-16-instructor">
+  <div class="detail-shell">
+    <div class="detail-top">
+      <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+      <a class="cta" href="#activity-16-student">&larr; Back to Student Activity</a>
+    </div>
+    <div class="detail-header">
+      <span class="badge">Activity 16 | Instructor Key</span>
+      <h2>Homeostasis and ANS Integration Case *(Synthesis Activity 2)*</h2>
+      <p class="detail-lead">Resolved instructor reference for correcting CNS/PNS structure, pathway logic, autonomic reasoning, and clinical mechanisms.</p>
+    </div>
+    <div class="instructor-gate" id="gate-container-16">
+      <div class="lock-container">
+        <div class="lock-card">
+          <h3>Instructor Core Key Locked</h3>
+          <p>Enter the master password to view instructor-only resources.</p>
+          <input type="password" id="pw-input-16" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 16)">
+          <button class="pw-btn" onclick="verifyAccess(16)">Unlock Key</button>
+          <p class="error-msg" id="error-16">Incorrect Password. Please try again.</p>
+        </div>
+      </div>
+    </div>
+    <div class="detail-block instructor-resource" id="content-container-16" style="display:none;">
+      <h3>Instructor Evaluation Reference</h3>
+      <p><strong>Sensory input:</strong></p>
+<p>Baroreceptors detect stretch changes in major arteries and send visceral sensory information to the CNS.</p>
+<p><strong>Integration:</strong></p>
+<p>Brainstem cardiovascular centers integrate the input and adjust autonomic output.</p>
+<p><strong>Motor output:</strong></p>
+<p>Sympathetic activity increases and parasympathetic influence to the heart decreases.</p>
+<p><strong>Effectors:</strong></p>
+<ul>
+<li>Heart: increased rate and contractility</li>
+<li>Blood vessels: vasoconstriction in many vascular beds</li>
+<li>Adrenal medulla may contribute circulating epinephrine/norepinephrine during stronger sympathetic activation</li>
+</ul>
+<p><strong>Functional result:</strong></p>
+<p>Blood pressure is restored so brain perfusion improves.</p>
+<p><strong>If impaired:</strong></p>
+<p>Orthostatic hypotension, dizziness, fainting, falls, and poor compensation during posture changes.</p>
+<p><strong>Integration Point:</strong></p>
+<p>Nervous system homeostasis depends on sensory detection, CNS integration, autonomic pathways, target receptors, and coordinated cardiovascular responses.</p>
+    </div>
+  </div>
+</section>
+
+  </div>
+
+  <script>
+    const activityIds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
+    const gateIds = activityIds.concat(['resources']);
+
+    function isUnlocked() { return localStorage.getItem('instructor_unlocked') === 'true'; }
+
+    function verifyAccess(id) {
+      const input = document.getElementById(`pw-input-${id}`);
+      const inputVal = input ? input.value : '';
+      if (inputVal.toLowerCase() === 'hypothalamus') {
+        localStorage.setItem('instructor_unlocked', 'true');
+        unlockAllGates();
+      } else {
+        const errorEl = document.getElementById(`error-${id}`);
+        if (errorEl) errorEl.style.display = 'block';
+      }
+    }
+
+    function checkPasswordOnEnter(event, id) {
+      if (event.key === 'Enter') verifyAccess(id);
+    }
+
+    function unlockAllGates() {
+      gateIds.forEach(id => {
+        const gate = document.getElementById(`gate-container-${id}`);
+        const content = document.getElementById(`content-container-${id}`);
+        if (gate && content) {
+          gate.style.display = 'none';
+          content.style.display = 'block';
+        }
+      });
+    }
+
+    function handleGateVisibilityOnRoute() {
+      if (isUnlocked()) {
+        unlockAllGates();
+      } else {
+        gateIds.forEach(id => {
+          const gate = document.getElementById(`gate-container-${id}`);
+          const content = document.getElementById(`content-container-${id}`);
+          if (gate && content) {
+            gate.style.display = 'block';
+            content.style.display = 'none';
+            const errorEl = document.getElementById(`error-${id}`);
+            if (errorEl) errorEl.style.display = 'none';
+            const inputEl = document.getElementById(`pw-input-${id}`);
+            if (inputEl) inputEl.value = '';
+          }
+        });
+      }
+    }
+
+    const views = Array.from(document.querySelectorAll('.view'));
+
+    function showViewFromHash() {
+      const hash = window.location.hash || '#home';
+      const target = document.querySelector(hash);
+      views.forEach(view => view.classList.remove('active'));
+      if (target && target.classList.contains('view')) {
+        target.classList.add('active');
+        if (hash.includes('instructor') || hash.includes('resources')) handleGateVisibilityOnRoute();
+      } else {
+        document.getElementById('home').classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    window.addEventListener('hashchange', showViewFromHash);
+    window.addEventListener('DOMContentLoaded', showViewFromHash);
+  </script>
+</body>
+</html>

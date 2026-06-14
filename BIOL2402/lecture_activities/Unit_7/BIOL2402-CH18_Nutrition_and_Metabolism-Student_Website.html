@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIOL 2402 CH18 Nutrition and Metabolism | Student Activities</title>
+  <style>
+    /* Design Tokens */
+    :root {
+      --ink: #111111;
+      --paper: #fffaf0;
+      --panel: #fffdf8;
+      --sky: #8ee3ef;
+      --lime: #d8f171;
+      --melon: #ffb997;
+      --rose: #ff8fab;
+      --sand: #f7e8d0;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 143, 171, 0.16), transparent 28%),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        var(--paper);
+      background-size: auto, 28px 28px, 28px 28px, auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Views and Structural Elements */
+    .view {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .hero {
+      min-height: 72vh;
+      padding: 36px clamp(20px, 5vw, 72px);
+      display: grid;
+      align-content: center;
+      border-bottom: 5px solid var(--ink);
+      background: linear-gradient(135deg, var(--lime) 0 35%, var(--sky) 35% 68%, var(--rose) 68%);
+    }
+
+    .badge,
+    .pill,
+    .cta,
+    .back-btn,
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      box-shadow: 5px 5px 0 var(--ink);
+      font-weight: 900;
+      text-transform: uppercase;
+      font-family: monospace;
+    }
+
+    .back-btn { background: var(--lime); cursor: pointer; }
+    .cta { background: var(--rose); cursor: pointer; }
+    .nav-chip { min-width: 48px; background: var(--sky); cursor: pointer; }
+    .nav-chip:hover, .back-btn:hover, .cta:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 0.94;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin-top: 24px;
+      max-width: 980px;
+      font-size: clamp(40px, 8vw, 84px);
+    }
+
+    .hero-copy {
+      margin-top: 20px;
+      max-width: 780px;
+      padding: 20px;
+      border: 4px solid var(--ink);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 9px 9px 0 var(--ink);
+      font-size: clamp(16px, 2vw, 22px);
+      font-weight: 800;
+    }
+
+    .layout {
+      padding: clamp(18px, 4vw, 52px);
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .panel,
+    .activity-card,
+    .detail-shell,
+    .detail-block {
+      border: 4px solid var(--ink);
+      background: var(--panel);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .panel { padding: 18px; }
+    .panel h2 {
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    /* Cards */
+    .activity-card {
+      padding: 20px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .activity-card:nth-child(4n+1) { background: #fff8b8; }
+    .activity-card:nth-child(4n+2) { background: #dffbff; }
+    .activity-card:nth-child(4n+3) { background: #ffe0e8; }
+    .activity-card:nth-child(4n) { background: #f8efd7; }
+    
+    .activity-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 12px 12px 0 var(--ink);
+    }
+
+    .card-top,
+    .meta-row,
+    .detail-top,
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .card-top,
+    .detail-top {
+      justify-content: space-between;
+    }
+
+    .meta-row {
+      justify-content: flex-start;
+      margin: 14px 0;
+    }
+
+    .pill.time { background: var(--sky); }
+    .pill.num { background: var(--melon); }
+    .meta-row .pill {
+      font-size: 12px;
+      background: var(--lime);
+    }
+
+    .activity-card h3 {
+      margin: 18px 0 12px;
+      font-size: 24px;
+      word-wrap: break-word;
+    }
+
+    .objective {
+      margin: 0;
+      padding-left: 12px;
+      border-left: 8px solid var(--ink);
+      font-weight: 900;
+      font-family: monospace;
+      font-size: 13px;
+    }
+
+    /* Detail Shells */
+    .detail-shell {
+      margin: clamp(18px, 4vw, 38px);
+      padding: clamp(20px, 4vw, 42px);
+      background:
+        linear-gradient(180deg, rgba(142, 227, 239, 0.25), transparent 160px),
+        var(--panel);
+    }
+
+    .detail-header {
+      margin: 26px 0 22px;
+      padding-bottom: 18px;
+      border-bottom: 4px solid var(--ink);
+    }
+
+    .detail-header h2 {
+      margin-top: 18px;
+      font-size: clamp(30px, 5vw, 54px);
+    }
+
+    .detail-lead {
+      max-width: 920px;
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .detail-block {
+      padding: 24px;
+      background: #ffffff;
+    }
+
+    .detail-block h3 {
+      margin-bottom: 14px;
+      font-size: 24px;
+    }
+
+    .detail-block p,
+    .detail-block li {
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .detail-block ul,
+    .detail-block ol {
+      margin: 12px 0;
+      padding-left: 22px;
+    }
+
+    .detail-block table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      margin: 20px 0;
+    }
+
+    .detail-block th,
+    .detail-block td {
+      border: 3px solid var(--ink);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 16px;
+    }
+
+    .detail-block th { background: var(--sand); font-weight: 900; }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .notebook-container {
+      margin-top: 24px;
+    }
+
+    .notebook-container textarea {
+      width: 100%;
+      height: 150px;
+      border: 3px solid var(--ink);
+      padding: 12px;
+      font-family: monospace;
+      font-size: 14px;
+      background: #ffffff;
+      box-shadow: 5px 5px 0 var(--ink);
+      resize: vertical;
+    }
+
+    /* Modal Overlay */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(17,17,17,0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: var(--panel);
+      border: 4px solid var(--ink);
+      box-shadow: 9px 9px 0 var(--ink);
+      padding: 30px;
+      width: 100%;
+      max-width: 480px;
+      transform: scale(0.9);
+      transition: transform 0.2s ease;
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-card h2 {
+      margin-bottom: 15px;
+      font-size: 26px;
+    }
+
+    .modal-card p {
+      font-size: 15px;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .modal-card input {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      margin-bottom: 10px;
+      font-family: inherit;
+    }
+
+    .modal-card .error-msg {
+      color: #df2020;
+      font-weight: 900;
+      margin-bottom: 15px;
+      display: none;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 24px clamp(18px, 4vw, 52px);
+      border-top: 5px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .focus-box {
+      border: 3px solid var(--ink);
+      background: var(--melon);
+      padding: 16px;
+      margin-top: 20px;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .focus-box strong {
+      display: block;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      font-size: 14px;
+      font-family: monospace;
+    }
+
+    @media (max-width: 860px) {
+      .detail-shell {
+        margin: 0;
+        border-left: 0;
+        border-right: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media print {
+      .panel,
+      .activity-card,
+      .detail-shell,
+      .detail-block {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================== -->
+  <!-- SCREEN 1: ALL ACTIVITIES DASHBOARD -->
+  <!-- ========================================== -->
+  <section class="view active" id="home">
+    <header class="hero">
+      <span class="badge">BIOL 2402 | Chapter 18</span>
+      <h1>Nutrition and Metabolism</h1>
+      <p class="hero-copy">Student flipped classroom workbook analyzing nutrient classes, vitamin and mineral actions, metabolic pathways, cellular respiration processes, post-absorptive regulation loops, and body-system temperature homeostatic balancing.</p>
+      <div class="nav-strip" id="home-nav" aria-label="Activity navigation"></div>
+    </header>
+
+    <main class="layout">
+      <!-- Intro Context Cards -->
+      <section class="intro">
+        <div class="panel">
+          <h2>Session Flow</h2>
+          <p>Classify key dietary elements, trace biochemical pathways of glycolysis and cellular respiration, compare post-absorptive regulatory states, and evaluate thermoregulatory control loops.</p>
+        </div>
+        <div class="panel">
+          <h2>Materials</h2>
+          <p>Blank sheets or mini whiteboards, index cards for biochemical matches, pathways templates, and a timer.</p>
+        </div>
+        <div class="panel">
+          <h2>Student Goal</h2>
+          <p>For every clinical case, map the active metabolic pathways, hormone priorities, ATP yields, and the neurochemical or homeostatic feedback structures involved.</p>
+        </div>
+      </section>
+
+      <section class="activity-grid" id="activity-grid"></section>
+    </main>
+
+    <footer>BIOL 2402 - Human Anatomy &amp; Physiology II | CH18 Nutrition and Metabolism | Student Version</footer>
+  </section>
+
+  <!-- Container for dynamically rendered views -->
+  <div id="views-root"></div>
+
+  <!-- Instructor Key Password Modal -->
+  <div class="modal-overlay" id="password-modal">
+    <div class="modal-card">
+      <h2>🔐 Instructor Keys Locked</h2>
+      <p>Enter the master clinical keyword (the neural brain region coordinating systemic homeostatic output) to reveal solutions.</p>
+      <input type="password" id="gate-password-input" placeholder="Enter keyword here..." onkeydown="handlePasswordKeydown(event)">
+      <div class="error-msg" id="password-error">Incorrect keyword! Hint: hypothalamus.</div>
+      <div class="modal-actions">
+        <button class="back-btn" onclick="closePasswordModal()">Cancel</button>
+        <button class="cta" onclick="verifyInstructorCode()">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT DEFINING ACTIVITIES AND ROUTING -->
+  <script>
+    const activities = [
+      {
+        id: 1,
+        duration: "10 minutes",
+        title: "Nutrient Category and Body Use Sort",
+        objective: "O-01-01, O-01-02 - Define nutrient types and describe carbohydrate, fat, and protein uses",
+        blooms: "Remember, Understand",
+        format: "Think-Pair-Share -> Whole Class",
+        cardSummary: "Students sort nutrient cards into macromolecules, water, and essential categories, connecting them to metabolic roles.",
+        studentLead: "Students classify macronutrients and explain their major structural and chemical uses in the body.",
+        studentDescription: "Students individually list examples of nutrients (2 min). Pairs sort cards into carbohydrates, fats, proteins, vitamins, minerals, water, essential nutrients, and non-essential nutrients (5 min). Whole class links carbohydrates, fats, and proteins to major body uses (3 min).",
+        studentFocus: "Endocrine signals, metabolic waste, nutrients, and respiratory gases are transported concurrently through systemic circuits.",
+        instructorLead: "Instructor reference key mapping primary nutrient divisions and structural usages.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Nutrient Category</th><th>Primary Structural & Chemical Uses</th><th>Key Examples</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Carbohydrates</strong></td><td>Primary fuel for ATP generation; structural carbon skeletons</td><td>Glucose, glycogen, fiber</td></tr>
+              <tr><td><strong>Fats</strong></td><td>Long-term energy storage; myelin sheath/membranes; steroid hormone synthesis</td><td>Triglycerides, phospholipids, cholesterol</td></tr>
+              <tr><td><strong>Proteins</strong></td><td>Enzymatic machinery; structural collagen; muscle contractions; transport</td><td>Amino acids, structural proteins</td></tr>
+              <tr><td><strong>Essential Nutrients</strong></td><td>Molecules the body cannot synthesize on demand; must be ingested</td><td>Essential amino acids, essential fatty acids</td></tr>
+              <tr><td><strong>Non-Essential Nutrients</strong></td><td>Nutrients the body can manufacture via metabolic conversion</td><td>Non-essential amino acids</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 2,
+        duration: "13 minutes",
+        title: "Vitamins, Minerals, and Trace Elements Grid",
+        objective: "O-01-03, O-01-04 - Classify vitamins and describe vitamin/mineral roles",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups structure grids comparing water-soluble and fat-soluble vitamin kinetics with mineral pathways.",
+        studentLead: "Classify vitamins by plasma solubility and map vital inorganic minerals to physiological processes.",
+        studentDescription: "Groups create a grid classifying vitamins as fat-soluble or water-soluble and matching major minerals/trace elements to functions. Groups identify one risk difference between fat-soluble and water-soluble vitamins.",
+        studentFocus: "Fat-soluble vitamins can accumulate in adipose tissue, posing a toxicity risk, while water-soluble vitamins are readily excreted.",
+        instructorLead: "Instructor reference key for vitamin classifications and mineral functional matches.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Category / Ion</th><th>Specific Examples</th><th>Primary Physiological Role</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Fat-Soluble Vitamins</strong></td><td>Vitamins A, D, E, K</td><td>Stored in lipids; critical for vision, calcium absorption (D), antioxidant protection (E), clotting factor synthesis (K)</td></tr>
+              <tr><td><strong>Water-Soluble Vitamins</strong></td><td>B Vitamins, Vitamin C</td><td>Coenzymes in energy metabolism; collagen synthesis; readily lost in urine</td></tr>
+              <tr><td><strong>Major Minerals</strong></td><td>Calcium, Sodium, Potassium, Magnesium, Phosphorus</td><td>Bone structure (Ca/P), resting membrane potentials (Na/K), enzymatic cofactors</td></tr>
+              <tr><td><strong>Trace Elements</strong></td><td>Iron, Iodine, Zinc, Copper, Selenium</td><td>Hemoglobin oxygen binding (Fe), thyroid hormone synthesis (I)</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 3,
+        duration: "9 minutes",
+        title: "Nitrogen Balance Case Sort",
+        objective: "O-01-05 - Explain protein intake and nitrogen balance",
+        blooms: "Understand, Apply, Analyze",
+        format: "Pairs",
+        cardSummary: "Pairs analyze growth, disease, and starvation cases to classify cellular nitrogen balance dynamics.",
+        studentLead: "Assess nitrogen balance shifts across different physiological, growth, and starvation scenarios.",
+        studentDescription: "Pairs sort scenarios into positive, negative, or equilibrium nitrogen balance: growth, pregnancy, wound healing, starvation, severe illness, inadequate protein intake, and stable adult maintenance. They explain what nitrogen balance reveals about protein metabolism.",
+        studentFocus: "Positive balance means synthesis exceeds degradation (building tissue); negative balance signifies catabolic destruction of proteins.",
+        instructorLead: "Instructor nitrogen balance and clinical case classification key.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Nitrogen Balance State</th><th>Underlying Metabolic Condition</th><th>A&P Scenario Examples</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Positive Nitrogen Balance</strong></td><td>Protein synthesis exceeds breakdown (nitrogen intake > excretion)</td><td>Growth in children, pregnancy, active muscle building, wound healing</td></tr>
+              <tr><td><strong>Negative Nitrogen Balance</strong></td><td>Protein breakdown exceeds synthesis (nitrogen excretion > intake)</td><td>Starvation, muscle wasting, severe infections, burns, clinical cachexia</td></tr>
+              <tr><td><strong>Nitrogen Equilibrium</strong></td><td>Protein synthesis matches breakdown (intake matches excretion)</td><td>Healthy, stable adult in non-stress state</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 4,
+        duration: "12 minutes",
+        title: "Metabolism Vocabulary and Reaction Type Match",
+        objective: "O-02-01, O-02-04 - Define metabolism/anabolism/catabolism and describe key reaction types",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups align essential biochemical vocabulary to target oxidation, reduction, and deamination pathways.",
+        studentLead: "Match metabolic reactions to target processes and classify them as catabolic or anabolic pathways.",
+        studentDescription: "Groups match metabolic terms to examples: glycogenesis, glycogenolysis, protein synthesis, lipolysis, oxidation, reduction, decarboxylation, deamination, and phosphorylation. Groups classify each as anabolic, catabolic, or a specific reaction type.",
+        studentFocus: "Look closely at electron movements: oxidation always results in electron loss, while reduction represents electron gain.",
+        instructorLead: "Instructor metabolic vocabulary and biochemical reaction type reference.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Reaction Type</th><th>Chemical Transformation Process</th><th>A&P Metabolic Example</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Anabolism</strong></td><td>Synthesis of complex molecules from simpler inputs; consumes ATP</td><td>Glycogenesis, protein synthesis, lipogenesis</td></tr>
+              <tr><td><strong>Catabolism</strong></td><td>Breakdown of complex molecules into simpler inputs; releases ATP</td><td>Glycolysis, lipolysis, glycogenolysis</td></tr>
+              <tr><td><strong>Oxidation</strong></td><td>Loss of electrons or hydrogen atoms from a molecule</td><td>Glucose oxidation inside glycolysis/citric acid cycle</td></tr>
+              <tr><td><strong>Reduction</strong></td><td>Gain of electrons or hydrogen atoms by a molecule</td><td>NAD+ conversion to NADH; FAD conversion to FADH2</td></tr>
+              <tr><td><strong>Deamination</strong></td><td>Removal of the amino group (-NH2) from an amino acid</td><td>Amino acid breakdown in the liver producing toxic ammonia</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 5,
+        duration: "10 minutes",
+        title: "Enzymes, Cofactors, and Energy Carriers",
+        objective: "O-02-02, O-02-03 - Compare enzymes/cofactors and explain CoA, NAD, and FAD",
+        blooms: "Understand, Apply",
+        format: "Pairs",
+        cardSummary: "Pairs map the functional roles of enzymatic machinery, trace elements, and metabolic coenzymes.",
+        studentLead: "Model the biochemical helpers and coenzymes that carry high-energy electrons throughout cell pathways.",
+        studentDescription: "Pairs build a metabolic toolkit table. They identify enzymes, cofactors, coenzymes, coenzyme A, NAD, and FAD and explain what each helps move or transform in metabolism.",
+        studentFocus: "Enzymes catalyze, but coenzymes like NAD+ and FAD serve as 'taxicabs' carrying electrons to the ETC.",
+        instructorLead: "Instructor coenzyme carrying states and electron transport key.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Metabolic Component</th><th>Chemical Identity</th><th>Primary Physiological Transport Role</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Enzyme</strong></td><td>Protein catalyst with a specific active site</td><td>Lowers activation energy required to initiate biochemical reactions</td></tr>
+              <tr><td><strong>Cofactor / Coenzyme</strong></td><td>Inorganic ion (mineral) or organic nonprotein helper (vitamin)</td><td>Assists enzyme conformation or participates directly in transfer chemistry</td></tr>
+              <tr><td><strong>Coenzyme A (CoA)</strong></td><td>Derived from pantothenic acid (Vitamin B5)</td><td>Transports high-energy acetyl groups directly into the Citric Acid Cycle</td></tr>
+              <tr><td><strong>NAD+ / NADH</strong></td><td>Derived from niacin (Vitamin B3)</td><td>Transports high-energy electrons (and H+) to Complex I of the ETC</td></tr>
+              <tr><td><strong>FAD / FADH2</strong></td><td>Derived from riboflavin (Vitamin B2)</td><td>Transports high-energy electrons to Complex II of the ETC</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 6,
+        duration: "15 minutes",
+        title: "Glucose Oxidation Pathway Map",
+        objective: "O-03-01, O-03-02 - Describe anaerobic glycolysis and aerobic respiration pathways",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups construct full pathways tracking the oxidation of glucose through glycolysis to aerobic ETC complexes.",
+        studentLead: "Model the cellular pathways converting a molecule of glucose into metabolic water, CO2, and ATP.",
+        studentDescription: "Groups draw the pathway from glucose to ATP. They label glycolysis, pyruvate, acetyl-CoA, citric acid cycle, electron transport chain, oxygen, CO2, NADH/FADH2, and ATP yield patterns. They compare anaerobic and aerobic conditions.",
+        studentFocus: "Anaerobic glycolysis yields only 2 ATP per glucose, while aerobic respiration nets up to 30-32 ATP.",
+        instructorLead: "Instructor cellular respiration stages, oxygen dependencies, and ATP outputs.",
+        instructorContent: `
+          <p><strong>The Four Stages of Cellular Respiration:</strong></p>
+          <ol>
+            <li><strong>Glycolysis (Cytosol - Anaerobic):</strong> 1 Glucose &rarr; 2 Pyruvate + 2 Net ATP + 2 NADH.</li>
+            <li><strong>Transition / Prep Step (Mitochondrial Matrix - Aerobic):</strong> 2 Pyruvate &rarr; 2 Acetyl-CoA + 2 CO2 + 2 NADH.</li>
+            <li><strong>Citric Acid (Krebs) Cycle (Matrix - Aerobic):</strong> 2 Acetyl-CoA &rarr; 4 CO2 + 2 ATP + 6 NADH + 2 FADH2.</li>
+            <li><strong>Electron Transport Chain (Inner Membrane - Aerobic):</strong> NADH/FADH2 drop off electrons &rarr; fuel proton pumps &rarr; ATP Synthase creates ~28 ATP. <strong>Oxygen</strong> serves as the final electron acceptor, forming H2O.</li>
+          </ol>
+          <p><em>Anaerobic pathway:</em> If oxygen is absent, ETC halts. Pyruvate is reduced to lactate to regenerate NAD+ for glycolysis to continue at low ATP efficiency.</p>
+        `
+      },
+      {
+        id: 7,
+        duration: "10 minutes",
+        title: "Glucose Storage and Production Pathways",
+        objective: "O-03-03 - Describe glycogenesis, glycogenolysis, and gluconeogenesis",
+        blooms: "Remember, Understand, Apply",
+        format: "Pairs",
+        cardSummary: "Pairs align hepatic glycogenolysis, cellular glycogenesis, and gluconeogenesis pathways to fasting intervals.",
+        studentLead: "Trace the pathways that store and manufacture glucose to maintain systemic blood glucose homeostasis.",
+        studentDescription: "Pairs match blood glucose scenarios to pathways. After a meal, during short fasting, and during prolonged fasting, students identify whether glycogenesis, glycogenolysis, or gluconeogenesis is most active and where it occurs.",
+        studentFocus: "Look closely at the substrate differences: gluconeogenesis builds glucose from scratch using non-carbohydrate inputs like glycerol or amino acids.",
+        instructorLead: "Instructor pathway definition, cell location, and regulatory control reference.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Glucose Pathway</th><th>Reactants & Products</th><th>Major Tissue Site</th><th>Underlying Hormonal Command</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Glycogenesis</strong></td><td>Glucose &rarr; Glycogen (storage polymer)</td><td>Hepatocytes & skeletal muscle fibers</td><td>Stimulated by <strong>Insulin</strong> in the absorptive (fed) state</td></tr>
+              <tr><td><strong>Glycogenolysis</strong></td><td>Glycogen &rarr; Glucose (released into blood)</td><td>Hepatocytes (primarily) & muscle</td><td>Stimulated by <strong>Glucagon</strong> and Epinephrine</td></tr>
+              <tr><td><strong>Gluconeogenesis</strong></td><td>Glycerol/Lactate/Amino Acids &rarr; Glucose</td><td>Hepatocytes (liver)</td><td>Stimulated by <strong>Glucagon</strong> and Cortisol in prolonged fasting</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 8,
+        duration: "12 minutes",
+        title: "Fat Metabolism and Carbohydrate Interaction",
+        objective: "O-03-04 - Describe lipolysis, lipogenesis, and fat-carbohydrate interactions",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups diagram beta-oxidation and ketogenesis pathways, evaluating systemic triggers for ketoacidosis.",
+        studentLead: "Model the anabolic and catabolic fates of lipid molecules, tracing ketone production under low-carb conditions.",
+        studentDescription: "Groups map triglyceride storage and breakdown. They connect dietary excess, lipogenesis, adipose storage, lipolysis, fatty acid oxidation, acetyl-CoA, and ketone body formation during low carbohydrate availability.",
+        studentFocus: "When glucose is scarce, hepatocytes perform excessive beta-oxidation, producing an abundance of acetyl-CoA that is converted to acidic ketone bodies.",
+        instructorLead: "Instructor lipid metabolism biochemical junctions and ketosis path key.",
+        instructorContent: `
+          <p><strong>Triglyceride Metabolism Cycles:</strong></p>
+          <ul>
+            <li><strong>Lipogenesis (Anabolism):</strong> Excess carbohydrates or amino acids are converted to glycerol and fatty acids, then stored as triglycerides in adipocytes. Promoted by insulin.</li>
+            <li><strong>Lipolysis (Catabolism):</strong> Triglycerides are broken down by hormone-sensitive lipases into glycerol and three fatty acids.</li>
+            <li><strong>Beta-Oxidation:</strong> Mitochondria chop fatty acids into 2-carbon <strong>Acetyl-CoA</strong> units to enter the Citric Acid Cycle.</li>
+            <li><strong>Ketogenesis:</strong> In the absence of glucose, oxaloacetate is diverted to gluconeogenesis. The resulting build-up of acetyl-CoA is converted to ketone bodies (acetoacetate, beta-hydroxybutyrate, acetone).</li>
+          </ul>
+        `
+      },
+      {
+        id: 9,
+        duration: "12 minutes",
+        title: "Protein Metabolism and Amino Acid Fate",
+        objective: "O-03-05 - Describe protein metabolism, deamination, transamination, and carbohydrate interactions",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups trace the transamination and deamination of amino acids, mapping toxic ammonia clearance paths.",
+        studentLead: "Analyze how the body utilizes amino acids, tracing transamination, deamination, and urea cycle operations.",
+        studentDescription: "Groups trace amino acid fates after digestion. They identify protein synthesis, transamination, deamination, urea formation, carbon skeleton use for ATP, glucose, fat, or ketone production.",
+        studentFocus: "Deamination removes the nitrogen-containing amino group, converting it to toxic ammonia. The liver must convert this directly to urea.",
+        instructorLead: "Instructor protein transformation pathway and urea clearing reference.",
+        instructorContent: `
+          <p><strong>Three Chemical Paths of Amino Acid Utilization:</strong></p>
+          <ol>
+            <li><strong>Transamination:</strong> Transfer of an amine group (-NH2) from an amino acid to a keto acid, synthesizing a new amino acid. Allows cells to balance essential amino acid inventories.</li>
+            <li><strong>Deamination:</strong> Removal of an amine group, producing ammonia (NH3) and a carbon skeleton (keto acid). Occurs in hepatocytes.</li>
+            <li><strong>The Urea Cycle:</strong> The liver combines highly toxic ammonia (NH3) with CO2 to produce water-soluble, less toxic <strong>urea</strong>, which is excreted by the kidneys.</li>
+          </ol>
+          <p><em>Metabolic Entry:</em> Deaminated carbon skeletons can enter cellular respiration at glycolysis, transition step, or Citric Acid Cycle points.</p>
+        `
+      },
+      {
+        id: 10,
+        duration: "14 minutes",
+        title: "Fed vs. Fasted State Fuel Strategy",
+        objective: "O-03-06 - Compare carbohydrate, fat, and protein metabolism in fed and fasted states",
+        blooms: "Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups compare the absorptive state with the post-absorptive glucose-maintenance state.",
+        studentLead: "Contrast the body's fuel priorities, tissue dynamics, and organ operations during fed and fasted states.",
+        studentDescription: "Groups compare absorptive and post-absorptive states. They identify major fuel sources, storage pathways, tissue priorities, liver roles, adipose roles, and skeletal muscle roles.",
+        studentFocus: "The post-absorptive state is focused entirely on maintaining homeostatic blood glucose levels (~70-110 mg/dL) to support the brain.",
+        instructorLead: "Instructor comparative fed/fasted state tissue-usage guide.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Physiological Parameter</th><th>Absorptive (Fed) State</th><th>Post-Absorptive (Fasted) State</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Primary Hormonal Driver</strong></td><td><strong>Insulin</strong> (secreted by pancreatic beta cells)</td><td><strong>Glucagon</strong> (alpha cells) and Epinephrine</td></tr>
+              <tr><td><strong>Primary Glucose Source</strong></td><td>Absorbed dietary carbohydrates</td><td>Liver glycogenolysis and gluconeogenesis</td></tr>
+              <tr><td><strong>Liver Metabolism</strong></td><td>Glycogenesis; lipogenesis; protein synthesis</td><td>Glycogenolysis; gluconeogenesis; ketogenesis</td></tr>
+              <tr><td><strong>Adipose Tissue</strong></td><td>Lipogenesis (triglyceride storage)</td><td>Lipolysis (fatty acid release into blood)</td></tr>
+              <tr><td><strong>Skeletal Muscle</strong></td><td>Glycogenesis; protein synthesis</td><td>Glycogenolysis (used locally); protein catabolism</td></tr>
+              <tr><td><strong>Brain Fuel Priority</strong></td><td>Glucose (circulating in blood)</td><td>Glucose (spared by body tissues using fatty acids)</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 11,
+        duration: "13 minutes",
+        title: "Hormonal Regulation of Metabolism",
+        objective: "O-03-07, O-05-01 - Describe hormonal effects on metabolism and blood glucose homeostasis",
+        blooms: "Understand, Apply, Analyze",
+        format: "Pairs",
+        cardSummary: "Pairs map metabolic targets of insulin, glucagon, cortisol, GH, thyroid, and epinephrine.",
+        studentLead: "Model how the primary endocrine signals of the body alter cellular metabolic enzyme activities.",
+        studentDescription: "Pairs complete a hormone effects table for insulin, glucagon, cortisol, growth hormone, thyroid hormone, and epinephrine. They predict effects on glucose uptake, glycogen, gluconeogenesis, lipolysis, protein metabolism, and metabolic rate.",
+        studentFocus: "Insulin is the ONLY hormone that lowers blood glucose. All counter-regulatory hormones (glucagon, cortisol, epinephrine, GH) act to raise blood glucose.",
+        instructorLead: "Instructor metabolic hormone target and cellular outcome key.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Hormone</th><th>Primary Metabolic Stimuli</th><th>Primary Targeted Actions & Cellular Outcomes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Insulin</strong></td><td>High blood glucose; amino acids</td><td>Increases glucose transport (GLUT-4 translocation); promotes glycogenesis, lipogenesis, and protein translation</td></tr>
+              <tr><td><strong>Glucagon</strong></td><td>Low blood glucose; sympathetic drive</td><td>Hepatocytes: stimulates glycogenolysis, gluconeogenesis, and urea formation; adipocytes: lipolysis</td></tr>
+              <tr><td><strong>Cortisol</strong></td><td>ACTH; chronic physical/mental stress</td><td>Increases gluconeogenesis; stimulates systemic protein and lipid catabolism; inhibits non-essential cells</td></tr>
+              <tr><td><strong>Thyroid (T3/T4)</strong></td><td>TSH; environmental cold</td><td>Increases Na+/K+ ATPase synthesis; elevates BMR and calorigenic heat output; mobilizes lipid/glucose fuels</td></tr>
+              <tr><td><strong>Epinephrine</strong></td><td>Sympathetic fight-or-flight drive</td><td>Acute, rapid glycogenolysis in liver and skeletal muscle; stimulates lipolysis and raises heart rate</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 12,
+        duration: "14 minutes",
+        title: "Metabolic Rate and Energy Yield Lab",
+        objective: "O-04-01 through O-04-05 - Define metabolic rate/BMR, factors affecting metabolic rate, tissue roles, calorie/kilocalorie, and energy yields",
+        blooms: "Remember, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups calculate ATP energy yields per gram and list standard BMR measurement constraints.",
+        studentLead: "Perform physiological yield calculations and analyze the clinical constraints needed to measure Basal Metabolic Rate (BMR).",
+        studentDescription: "Groups solve energy-yield cards from grams of carbohydrate, fat, and protein. They identify BMR measurement conditions and factors that raise or lower metabolic rate.",
+        studentFocus: "Keep the math clear: Lipids provide more than double the energy density per gram (9 kcal/g) compared to carbs and proteins (4 kcal/g).",
+        instructorLead: "Instructor BMR diagnostic requirements and energy yield calculation reference.",
+        instructorContent: `
+          <p><strong>Energy Yield Profiles:</strong></p>
+          <ul>
+            <li><strong>Carbohydrates:</strong> ~4 kcal per gram.</li>
+            <li><strong>Proteins:</strong> ~4 kcal per gram.</li>
+            <li><strong>Lipids:</strong> ~9 kcal per gram.</li>
+          </ul>
+          <p><strong>Basal Metabolic Rate (BMR) Strict Diagnostic Criteria:</strong></p>
+          <ol>
+            <li><strong>Post-absorptive state:</strong> Fasting for at least 12 hours (prevents digestive energy expenditure, or diet-induced thermogenesis).</li>
+            <li><strong>Physical rest:</strong> Completely reclined and physically inactive for at least 30-60 minutes before testing.</li>
+            <li><strong>Mental relaxation:</strong> Calm environment to minimize sympathetic skeletal muscle and cardiovascular tone.</li>
+            <li><strong>Thermoneutral zone:</strong> Ambient air temperature must be comfortable (approx. 68-80&deg;F) to prevent active shivering or sweating.</li>
+          </ol>
+        `
+      },
+      {
+        id: 13,
+        duration: "14 minutes",
+        title: "Appetite and Thermoregulation Control Map",
+        objective: "O-04-06, O-04-07, O-04-08 - Describe appetite control and thermoregulation",
+        blooms: "Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups map hypothalamic thermostat adjustments to balance heat loss and heat conservation.",
+        studentLead: "Model the neural and chemical pathways coordinating appetite control and thermoregulatory reflexes.",
+        studentDescription: "Groups build two control maps: appetite/food intake and body temperature regulation. They include hypothalamus, neural signals, chemical signals, behaviors, skeletal muscle, skin blood vessels, sweat glands, endocrine signals, and metabolic heat production.",
+        studentFocus: "Remember: Leptin (secreted by adipocytes) is a long-term satiety signal, while Ghrelin (secreted by empty gastric mucosa) stimulates acute hunger.",
+        instructorLead: "Instructor appetite regulatory hormones and thermoregulation loops.",
+        instructorContent: `
+          <p><strong>Appetite Regulation Signals (Hypothalamic Arcuate Nucleus):</strong></p>
+          <ul>
+            <li><strong>Orexigenic (Stimulates Hunger):</strong> <em>Ghrelin</em> (stomach), Neuropeptide Y (NPY), and Agouti-related peptide (AgRP).</li>
+            <li><strong>Anorexigenic (Satiety/Fullness):</strong> <em>Leptin</em> (adipose), <em>Insulin</em> (pancreas), CCK (duodenum), and Melanocortins (POMC/alpha-MSH).</li>
+          </ul>
+          <p><strong>Hypothalamic Thermoregulation Loops:</strong></p>
+          <table>
+            <thead>
+              <tr><th>Environmental State</th><th>Sensed Variable</th><th>Autonomic / Motor Response</th><th>Target Effectors & Outcome</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Hyperthermia (Hot)</strong></td><td>Warm core temp sensed by preoptic area</td><td>Sympathetic cholinergic stimulation; inhibition of adrenergic tone</td><td>Skin cutaneous vasodilation (radiates heat); sweat gland activation; behavioral cooling</td></tr>
+              <tr><td><strong>Hypothermia (Cold)</strong></td><td>Cold core temp sensed by preoptic area</td><td>Sympathetic adrenergic activation; somatic motor signals</td><td>Skin cutaneous vasoconstriction (conserves core heat); skeletal muscle <strong>shivering</strong>; thyroxine/epi secretion raises metabolic rate</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 14,
+        duration: "18 minutes",
+        title: "Blood Glucose and Temperature Homeostasis Case",
+        objective: "O-03-03, O-03-06, O-03-07, O-04-03, O-04-08, O-05-01 - Integrate metabolic pathways with blood glucose and body temperature homeostasis",
+        blooms: "Analyze, Evaluate",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups trace metabolic fuel transitions during a transition from feeding to fasting and environmental cold.",
+        studentLead: "Trace the physiological pathways that maintain blood glucose levels and stable core body temperatures under changing metabolic demands.",
+        studentDescription: "Groups analyze two scenarios: a high-carbohydrate meal followed by several hours of fasting, and sitting outside in cold weather. For each, they identify sensors/signals, hormones, liver/adipose/skeletal muscle roles, metabolic pathways, and homeostatic outcomes.",
+        studentFocus: "Integrate both loops: trace how cells adapt their primary fuel source to conserve blood glucose for the brain.",
+        instructorLead: "Instructor homeostatic integration sequence for fuel transition and cold-weather adaptation.",
+        instructorContent: `
+          <p><strong>Scenario A: High-Carbohydrate Feeding to Fasting Sequence</strong></p>
+          <ol>
+            <li><strong>Absorptive Phase (0-4 hours post-meal):</strong> Elevated blood glucose stimulates pancreatic beta cells &rarr; <strong>Insulin</strong> release. Systemic cells take up glucose via GLUT-4 transporters. Hepatocytes convert excess glucose to glycogen (<em>glycogenesis</em>) and triglycerides (<em>lipogenesis</em>).</li>
+            <li><strong>Early Post-Absorptive Phase:</strong> As blood glucose falls, insulin drops and <strong>Glucagon</strong> rises. Hepatocytes perform <em>glycogenolysis</em> to release glucose into the blood.</li>
+            <li><strong>Prolonged Fasting Phase:</strong> Hepatic glycogen stores are depleted (~12-24 hours). Hepatocytes initiate <em>gluconeogenesis</em> (using lactic acid, glycerol, and deaminated amino acids) and <em>ketogenesis</em>. Non-neural tissues shift to fatty acid beta-oxidation, sparing glucose for the brain.</li>
+          </ol>
+          <p><strong>Scenario B: Cold-Weather Adaptation Sequence</strong></p>
+          <ol>
+            <li><strong>Hypothalamic Detection:</strong> Skin thermoreceptors and central preoptic sensors detect a drop in temperature.</li>
+            <li><strong>Vasomotor Conservation:</strong> Sympathetic signals trigger cutaneous vasoconstriction, shunting warm blood away from skin to the deep core.</li>
+            <li><strong>Somatic Shivering:</strong> Hypothalamus stimulates motor centers to initiate involuntary, rapid skeletal muscle contractions (shivering), converting ATP hydrolysis into heat.</li>
+            <li><strong>Endocrine Basal Elevation:</strong> Hypothalamus releases TRH &rarr; anterior pituitary releases TSH &rarr; thyroid releases T3/T4, which elevates systemic metabolic rates over longer time scales.</li>
+          </ol>
+        `
+      },
+      {
+        id: 15,
+        duration: "20 minutes",
+        title: "Metabolic Disruption Case Conference",
+        objective: "O-01-05, O-03-01 through O-03-07, O-04-02, O-04-03, O-05-01, O-06-01, O-06-02 - Predict metabolic changes, consequences, and possible causes",
+        blooms: "Analyze, Evaluate",
+        format: "Small Groups (4-6 students) -> Whole Class Discussion",
+        cardSummary: "Groups analyze cases of hepatic failure, anemia-induced hypoxia, extreme starvation, and insulin deficiency.",
+        studentLead: "Analyze five clinical cases of metabolic dysfunction, identify the specific failure points, and predict physiological consequences.",
+        studentDescription: "Groups analyze five metabolic disruption cases. For each, they identify the affected nutrient, organ, hormone, or pathway; predict consequences; and infer possible causes. Groups share one case during debrief.",
+        studentFocus: "Determine the primary failure point in each case: is it a transport block, an enzyme deficit, or an endocrine signaling failure?",
+        instructorLead: "Instructor diagnostic guide and pathophysiology breakdown for clinical metabolic cases.",
+        instructorContent: `
+          <p><strong>Case 1: Hepatic Failure (Severe Cirrhosis)</strong></p>
+          <ul>
+            <li><strong>Affected Process:</strong> Liver-centered nutrient interconversion, detoxification, and protein synthesis.</li>
+            <li><strong>Pathophysiology:</strong> Loss of hepatocytes prevents glycogenesis and gluconeogenesis, causing severe hypoglycemia during fasting. Additionally, failed deamination and urea synthesis lead to toxic ammonia buildup in the blood, causing hepatic encephalopathy.</li>
+            <li><strong>Causes:</strong> Chronic alcoholism, hepatitis B/C, or non-alcoholic fatty liver disease.</li>
+          </ul>
+          <p><strong>Case 2: Severe Iron-Deficiency Anemia</strong></p>
+          <ul>
+            <li><strong>Affected Process:</strong> Oxygen delivery for aerobic cellular respiration.</li>
+            <li><strong>Pathophysiology:</strong> Insufficient iron limits hemoglobin synthesis, reducing systemic oxygen transport. This stalls the mitochondrial Electron Transport Chain (Complex IV lacks oxygen), forcing tissues to rely heavily on anaerobic glycolysis, producing excessive lactic acid and causing chronic fatigue.</li>
+            <li><strong>Causes:</strong> Chronic blood loss, poor dietary iron intake, or malabsorption.</li>
+          </ul>
+          <p><strong>Case 3: Severe Protein Malnutrition (Kwashiorkor)</strong></p>
+          <ul>
+            <li><strong>Affected Process:</strong> Amino acid availability and nitrogen balance.</li>
+            <li><strong>Pathophysiology:</strong> Inadequate dietary protein intake forces a negative nitrogen balance. The body catabolizes skeletal muscle proteins to obtain essential amino acids, reducing liver synthesis of crucial plasma proteins like albumin. This lowers plasma colloid osmotic pressure, leading to ascites and abdominal edema.</li>
+            <li><strong>Causes:</strong> Starvation or famine conditions.</li>
+          </ul>
+          <p><strong>Case 4: Severe Hypothyroidism (Myxedema)</strong></p>
+          <ul>
+            <li><strong>Affected Process:</strong> Basal metabolic rate and thermogenesis.</li>
+            <li><strong>Pathophysiology:</strong> Low circulating T3/T4 levels reduce cellular Na+/K+ ATPase synthesis. This lowers the basal metabolic rate, causing cold intolerance, weight gain, bradycardia, and lethargy.</li>
+            <li><strong>Causes:</strong> Hashimoto's thyroiditis or dietary iodine deficiency.</li>
+          </ul>
+          <p><strong>Case 5: Uncontrolled Insulin Deficiency (Type 1 Diabetes Mellitus)</strong></p>
+          <ul>
+            <li><strong>Affected Process:</strong> Absorptive-state glucose storage and cellular fuel uptake.</li>
+            <li><strong>Pathophysiology:</strong> Absence of insulin prevents cellular glucose uptake via GLUT-4 transporters, causing severe hyperglycemia. The body responds as if in starvation: unchecked lipolysis releases fatty acids, which the liver converts into acidic ketone bodies, causing life-threatening Diabetic Ketoacidosis (DKA).</li>
+            <li><strong>Causes:</strong> Autoimmune destruction of pancreatic beta cells.</li>
+          </ul>
+        `
+      }
+    ];
+
+    const activityGrid = document.getElementById("activity-grid");
+    const homeNav = document.getElementById("home-nav");
+    const viewsRoot = document.getElementById("views-root");
+    const passwordModal = document.getElementById("password-modal");
+    const passwordError = document.getElementById("password-error");
+    const passwordInput = document.getElementById("gate-password-input");
+
+    let pendingHash = ""; // Stores requested hash during password verification
+
+    function renderCard(activity) {
+      return `
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity ${activity.id}</span>
+            <span class="pill time">${activity.duration}</span>
+          </div>
+          <h3>${activity.title}</h3>
+          <p class="objective">${activity.objective}</p>
+          <p>${activity.cardSummary}</p>
+          <div class="meta-row">
+            <span class="pill">${activity.format}</span>
+            <span class="pill">${activity.blooms}</span>
+          </div>
+          <button class="cta w-full" onclick="navigateToHash('#activity-${activity.id}-student')">Open Student Activity</button>
+        </article>
+      `;
+    }
+
+    function renderStudentView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-student">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <button class="back-btn" onclick="navigateToHash('#home')">← Back to Student Activities</button>
+              <button class="cta" onclick="handleInstructorAccess('#activity-${activity.id}-instructor')">Open Instructor Version →</button>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id}</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.studentLead}</p>
+            </div>
+            <div class="detail-block">
+              <h3>Student Activity Instructions</h3>
+              <p><strong>Learning Objective(s):</strong> ${activity.objective}</p>
+              <p><strong>Bloom's Level(s):</strong> ${activity.blooms}</p>
+              <p><strong>Format:</strong> ${activity.format}</p>
+              <p><strong>Duration:</strong> ${activity.duration}</p>
+              
+              <div class="focus-box">
+                <strong>Methodology Description:</strong>
+                <p style="margin:0; font-size:15px; font-weight:bold;">${activity.studentDescription}</p>
+              </div>
+
+              <div class="focus-box" style="background:var(--sky);">
+                <strong>Student Focus:</strong>
+                <p style="margin:0; font-size:15px; font-weight:bold;">${activity.studentFocus}</p>
+              </div>
+
+              <!-- Persistent Interactive Notebook -->
+              <div class="notebook-container">
+                <label style="display:block; font-size:13px; font-weight:bold; margin-bottom:6px; font-family:monospace; text-transform:uppercase;">
+                  Your Flipped Session Notes & Hypothesis (Saves Automatically):
+                </label>
+                <textarea id="notebook-${activity.id}" placeholder="Use this workspace to record your group findings, construct metabolic pathways, and formulate physiological arguments..." oninput="saveNoteState(${activity.id})"></textarea>
+              </div>
+
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderInstructorView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-instructor">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <button class="back-btn" onclick="navigateToHash('#home')">← Back to Student Activities</button>
+              <button class="cta" onclick="navigateToHash('#activity-${activity.id}-student')">Back to Student Activity</button>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id} | Instructor Key</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.instructorLead}</p>
+            </div>
+            <div class="detail-block">
+              <h3>Instructor Key Snapshot</h3>
+              ${activity.instructorContent}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    homeNav.innerHTML = activities.map((activity) => `<button class="nav-chip" onclick="navigateToHash('#activity-${activity.id}-student')">${activity.id}</button>`).join("");
+    activityGrid.innerHTML = activities.map(renderCard).join("");
+    viewsRoot.innerHTML = activities.map((activity) => renderStudentView(activity) + renderInstructorView(activity)).join("");
+
+    const views = Array.from(document.querySelectorAll(".view"));
+
+    function navigateToHash(hash) {
+      window.location.hash = hash;
+    }
+
+    function showViewFromHash() {
+      const hash = window.location.hash || "#home";
+      
+      // Gate instructor pages behind password check
+      if (hash.includes("-instructor")) {
+        const isUnlocked = localStorage.getItem("BIOL2402_CH18_Unlocked") === "true";
+        if (!isUnlocked) {
+          pendingHash = hash;
+          openPasswordModal();
+          window.location.hash = hash.replace("-instructor", "-student");
+          return;
+        }
+      }
+
+      const target = document.querySelector(hash);
+      views.forEach((view) => view.classList.remove("active"));
+      if (target && target.classList.contains("view")) {
+        target.classList.add("active");
+      } else {
+        document.getElementById("home").classList.add("active");
+      }
+      
+      // Load saved notes if entering student detail view
+      if (hash.includes("-student")) {
+        const id = hash.split("-")[1];
+        const savedNote = localStorage.getItem(`BIOL2402_CH18_note_${id}`);
+        const textarea = document.getElementById(`notebook-${id}`);
+        if (textarea && savedNote) {
+          textarea.value = savedNote;
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    function handleInstructorAccess(targetInstructorHash) {
+      const isUnlocked = localStorage.getItem("BIOL2402_CH18_Unlocked") === "true";
+      if (isUnlocked) {
+        navigateToHash(targetInstructorHash);
+      } else {
+        pendingHash = targetInstructorHash;
+        openPasswordModal();
+      }
+    }
+
+    function openPasswordModal() {
+      passwordModal.classList.add("active");
+      passwordInput.value = "";
+      passwordError.style.display = "none";
+      setTimeout(() => passwordInput.focus(), 100);
+    }
+
+    function closePasswordModal() {
+      passwordModal.classList.remove("active");
+      pendingHash = "";
+    }
+
+    function handlePasswordKeydown(event) {
+      if (event.key === "Enter") {
+        verifyInstructorCode();
+      }
+    }
+
+    function verifyInstructorCode() {
+      const inputVal = passwordInput.value.trim().toLowerCase();
+      // Master keyword is "hypothalamus"
+      if (inputVal === "hypothalamus") {
+        localStorage.setItem("BIOL2402_CH18_Unlocked", "true");
+        passwordModal.classList.remove("active");
+        if (pendingHash) {
+          navigateToHash(pendingHash);
+        }
+      } else {
+        passwordError.style.display = "block";
+        passwordInput.value = "";
+        passwordInput.focus();
+      }
+    }
+
+    function saveNoteState(activityId) {
+      const textarea = document.getElementById(`notebook-${activityId}`);
+      if (textarea) {
+        localStorage.setItem(`BIOL2402_CH18_note_${activityId}`, textarea.value);
+      }
+    }
+
+    window.addEventListener("hashchange", showViewFromHash);
+    window.addEventListener("DOMContentLoaded", showViewFromHash);
+  </script>
+</body>
+</html>

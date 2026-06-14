@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIOL 2402 CH{{XX}} {{ChapterName}} | Student Activities</title>
+  <style>
+    :root {
+      --ink: #111111;
+      --paper: #fffaf0;
+      --panel: #fffdf8;
+      --sky: #8ee3ef;
+      --lime: #d8f171;
+      --melon: #ffb997;
+      --rose: #ff8fab;
+      --sand: #f7e8d0;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 143, 171, 0.16), transparent 28%),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        var(--paper);
+      background-size: auto, 28px 28px, 28px 28px, auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .view {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .hero {
+      min-height: 72vh;
+      padding: 36px clamp(20px, 5vw, 72px);
+      display: grid;
+      align-content: center;
+      border-bottom: 5px solid var(--ink);
+      background: linear-gradient(135deg, var(--lime) 0 35%, var(--sky) 35% 68%, var(--rose) 68%);
+    }
+
+    .badge,
+    .pill,
+    .cta,
+    .back-btn,
+    .nav-chip,
+    .pw-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      box-shadow: 5px 5px 0 var(--ink);
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .badge:active, .pill:active, .cta:active, .back-btn:active, .nav-chip:active, .pw-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .back-btn { background: var(--lime); }
+    .cta { background: var(--rose); }
+    .nav-chip { min-width: 48px; background: var(--sky); }
+    .pw-btn { background: var(--lime); }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 0.94;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin-top: 24px;
+      max-width: 980px;
+      font-size: clamp(46px, 10vw, 86px);
+    }
+
+    .hero-copy {
+      margin-top: 20px;
+      max-width: 780px;
+      padding: 20px;
+      border: 4px solid var(--ink);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 9px 9px 0 var(--ink);
+      font-size: clamp(18px, 2.2vw, 26px);
+      font-weight: 800;
+    }
+
+    .layout {
+      padding: clamp(18px, 4vw, 52px);
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .panel,
+    .activity-card,
+    .detail-shell,
+    .detail-block,
+    .lock-card {
+      border: 4px solid var(--ink);
+      background: var(--panel);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .panel { padding: 18px; }
+    .panel h2 {
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .activity-card {
+      padding: 20px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .activity-card:nth-child(4n+1) { background: #fff8b8; }
+    .activity-card:nth-child(4n+2) { background: #dffbff; }
+    .activity-card:nth-child(4n+3) { background: #ffe0e8; }
+    .activity-card:nth-child(4n) { background: #f8efd7; }
+    .activity-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 12px 12px 0 var(--ink);
+    }
+
+    .card-top,
+    .meta-row,
+    .detail-top,
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .card-top,
+    .detail-top {
+      justify-content: space-between;
+    }
+
+    .meta-row {
+      justify-content: flex-start;
+      margin: 14px 0;
+    }
+
+    .pill.time { background: var(--sky); }
+    .pill.num { background: var(--melon); }
+    .meta-row .pill {
+      font-size: 12px;
+      background: var(--lime);
+    }
+
+    .activity-card h3 {
+      margin: 18px 0 12px;
+      font-size: 29px;
+    }
+
+    .objective {
+      margin: 0;
+      padding-left: 12px;
+      border-left: 8px solid var(--ink);
+      font-weight: 900;
+    }
+
+    .detail-shell {
+      margin: clamp(18px, 4vw, 38px);
+      padding: clamp(20px, 4vw, 42px);
+      background:
+        linear-gradient(180deg, rgba(142, 227, 239, 0.25), transparent 160px),
+        var(--panel);
+    }
+
+    .detail-header {
+      margin: 26px 0 22px;
+      padding-bottom: 18px;
+      border-bottom: 4px solid var(--ink);
+    }
+
+    .detail-header h2 {
+      margin-top: 18px;
+      font-size: clamp(34px, 5vw, 64px);
+    }
+
+    .detail-lead {
+      max-width: 920px;
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .detail-block {
+      padding: 20px;
+    }
+
+    .detail-block h3 {
+      margin-bottom: 14px;
+      font-size: 24px;
+    }
+
+    .detail-block p,
+    .detail-block li {
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .detail-block ul,
+    .detail-block ol {
+      margin: 10px 0;
+      padding-left: 22px;
+    }
+
+    .detail-block li {
+      margin-bottom: 8px;
+    }
+
+    .detail-block table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      margin: 20px 0;
+    }
+
+    .detail-block th,
+    .detail-block td {
+      border: 3px solid var(--ink);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 16px;
+    }
+
+    .detail-block th { background: var(--sand); font-weight: 900; }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .warning-panel {
+      border: 3px solid var(--ink);
+      background: var(--melon);
+      padding: 16px;
+      font-weight: 700;
+      margin: 20px 0;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .lock-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+    }
+
+    .lock-card {
+      max-width: 450px;
+      width: 100%;
+      padding: 30px;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .lock-card h3 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .lock-card input {
+      width: 100%;
+      padding: 12px;
+      border: 3px solid var(--ink);
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 15px;
+      outline: none;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .lock-card input:focus {
+      background: var(--sky);
+    }
+
+    .error-msg {
+      color: #d9383a;
+      font-weight: 900;
+      margin-top: 10px;
+      display: none;
+      text-transform: uppercase;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 24px clamp(18px, 4vw, 52px);
+      border-top: 5px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    @media (max-width: 860px) {
+      .detail-shell {
+        margin: 0;
+        border-left: 0;
+        border-right: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media print {
+      .panel,
+      .activity-card,
+      .detail-shell,
+      .detail-block {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="view active" id="home">
+    <header class="hero">
+      <span class="badge">BIOL 2402 | Chapter {{XX}}</span>
+      <h1>{{ChapterName}}</h1>
+      <p class="hero-copy">{{HeroCopy}}</p>
+      <div class="nav-strip" id="home-nav" aria-label="Activity navigation"></div>
+    </header>
+
+    <main class="layout">
+      <section class="intro">
+        <div class="panel">
+          <h2>Session Flow</h2>
+          <p>{{SessionFlow}}</p>
+        </div>
+        <div class="panel">
+          <h2>Materials</h2>
+          <p>{{Materials}}</p>
+        </div>
+        <div class="panel">
+          <h2>Student Goal</h2>
+          <p>{{StudentGoal}}</p>
+        </div>
+      </section>
+
+      <section class="activity-grid" id="activity-grid"></section>
+    </main>
+
+    <footer>BIOL 2402 - Human Anatomy &amp; Physiology II | CH{{XX}} {{ChapterName}} | Student Version</footer>
+  </section>
+
+  <div id="views-root"></div>
+
+  <script>
+    const activities = [
+      /* FILL IN ACTIVITY OBJECTS HERE */
+      /*
+      {
+        id: 1,
+        duration: "10 minutes",
+        title: "Activity Title",
+        objective: "HAPS Outcome code - Description",
+        blooms: "Remember, Understand",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Short overview paragraph for the dashboard card.",
+        studentLead: "Brief heading sentence shown in the student detail view.",
+        studentDescription: "Full student-facing task instructions — complete, no truncation.",
+        studentFocus: "The key thing students must watch out for or remember.",
+        extraStudentHtml: ``, // Optional: extra HTML rendered after the focus panel in student view
+        instructorLead: "Brief heading sentence for the instructor key.",
+        instructorContent: `
+          <!-- Tables, lists, paragraphs for the answer key — complete, no truncation -->
+          <table>
+            <thead><tr><th>Col 1</th><th>Col 2</th></tr></thead>
+            <tbody><tr><td>...</td><td>...</td></tr></tbody>
+          </table>
+        `
+      }
+      */
+    ];
+
+    const activityGrid = document.getElementById("activity-grid");
+    const homeNav = document.getElementById("home-nav");
+    const viewsRoot = document.getElementById("views-root");
+
+    function renderCard(activity) {
+      return `
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity ${activity.id}</span>
+            <span class="pill time">${activity.duration}</span>
+          </div>
+          <h3>${activity.title}</h3>
+          <p class="objective">${activity.objective}</p>
+          <p>${activity.cardSummary}</p>
+          <div class="meta-row">
+            <span class="pill">${activity.format}</span>
+            <span class="pill">${activity.blooms}</span>
+          </div>
+          <a class="cta" href="#activity-${activity.id}-student">Open Student Activity</a>
+        </article>
+      `;
+    }
+
+    function renderStudentView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-student">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+              <a class="cta" href="#activity-${activity.id}-instructor">Open Instructor Version &rarr;</a>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id}</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.studentLead}</p>
+            </div>
+            <div class="detail-block">
+              <h3>Student Workspace Matrix</h3>
+              <p><strong>Learning Objective(s):</strong> ${activity.objective}</p>
+              <p><strong>Bloom's Level(s):</strong> ${activity.blooms}</p>
+              <p><strong>Format:</strong> ${activity.format}</p>
+              <p><strong>Duration:</strong> ${activity.duration}</p>
+              <p><strong>Task Description:</strong> ${activity.studentDescription}</p>
+              ${activity.extraStudentHtml || ""}
+              <div class="warning-panel">
+                <strong>Student Focus Target:</strong> ${activity.studentFocus}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderInstructorView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-instructor">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+              <a class="cta" href="#activity-${activity.id}-student">&larr; Back to Student Activity</a>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id} | Instructor Key</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.instructorLead}</p>
+            </div>
+
+            <div class="instructor-gate" id="gate-container-${activity.id}">
+              <div class="lock-container">
+                <div class="lock-card">
+                  <h3>🔒 Instructor Core Key Locked</h3>
+                  <p>Enter the master password to view anatomical keys and solutions.</p>
+                  <input type="password" id="pw-input-${activity.id}" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, ${activity.id})">
+                  <button class="pw-btn" onclick="verifyAccess(${activity.id})">Unlock Key</button>
+                  <p class="error-msg" id="error-${activity.id}">Incorrect Password. Please try again.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-block" id="content-container-${activity.id}" style="display: none;">
+              <h3>Instructor Evaluation Reference</h3>
+              ${activity.instructorContent}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function isUnlocked() {
+      return localStorage.getItem('instructor_unlocked') === 'true';
+    }
+
+    function verifyAccess(id) {
+      const inputVal = document.getElementById(`pw-input-${id}`).value;
+      if (inputVal.toLowerCase() === 'hypothalamus') {
+        localStorage.setItem('instructor_unlocked', 'true');
+        unlockAllGates();
+      } else {
+        const errorEl = document.getElementById(`error-${id}`);
+        errorEl.style.display = 'block';
+      }
+    }
+
+    function checkPasswordOnEnter(event, id) {
+      if (event.key === 'Enter') {
+        verifyAccess(id);
+      }
+    }
+
+    function unlockAllGates() {
+      activities.forEach(activity => {
+        const gate = document.getElementById(`gate-container-${activity.id}`);
+        const content = document.getElementById(`content-container-${activity.id}`);
+        if (gate && content) {
+          gate.style.display = 'none';
+          content.style.display = 'block';
+        }
+      });
+    }
+
+    function handleGateVisibilityOnRoute() {
+      if (isUnlocked()) {
+        unlockAllGates();
+      } else {
+        activities.forEach(activity => {
+          const gate = document.getElementById(`gate-container-${activity.id}`);
+          const content = document.getElementById(`content-container-${activity.id}`);
+          if (gate && content) {
+            gate.style.display = 'block';
+            content.style.display = 'none';
+            const errorEl = document.getElementById(`error-${activity.id}`);
+            if (errorEl) errorEl.style.display = 'none';
+            const inputEl = document.getElementById(`pw-input-${activity.id}`);
+            if (inputEl) inputEl.value = '';
+          }
+        });
+      }
+    }
+
+    // Build DOM
+    homeNav.innerHTML = activities.map((activity) => `<a class="nav-chip" href="#activity-${activity.id}-student">${activity.id}</a>`).join("");
+    activityGrid.innerHTML = activities.map(renderCard).join("");
+    viewsRoot.innerHTML = activities.map((activity) => renderStudentView(activity) + renderInstructorView(activity)).join("");
+
+    const views = Array.from(document.querySelectorAll(".view"));
+
+    function showViewFromHash() {
+      const hash = window.location.hash || "#home";
+      const target = document.querySelector(hash);
+
+      views.forEach((view) => view.classList.remove("active"));
+
+      if (target && target.classList.contains("view")) {
+        target.classList.add("active");
+        if (hash.includes('instructor')) {
+          handleGateVisibilityOnRoute();
+        }
+      } else {
+        document.getElementById("home").classList.add("active");
+      }
+
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    window.addEventListener("hashchange", showViewFromHash);
+    window.addEventListener("DOMContentLoaded", showViewFromHash);
+  </script>
+</body>
+</html>

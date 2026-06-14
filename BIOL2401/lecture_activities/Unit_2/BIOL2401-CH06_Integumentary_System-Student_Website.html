@@ -1,0 +1,1807 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIOL2401 CH06 Integumentary System | Student Activities</title>
+  <style>
+    :root {
+      --ink: #111111;
+      --paper: #fffaf0;
+      --panel: #fffdf8;
+      --sky: #8ee3ef;
+      --lime: #d8f171;
+      --melon: #ffb997;
+      --rose: #ff8fab;
+      --sand: #f7e8d0;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 143, 171, 0.16), transparent 28%),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        var(--paper);
+      background-size: auto, 28px 28px, 28px 28px, auto;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .view { display: none; min-height: 100vh; }
+    .view.active { display: block; }
+
+    .hero {
+      min-height: 72vh;
+      padding: 36px clamp(20px, 5vw, 72px);
+      display: grid;
+      align-content: center;
+      border-bottom: 5px solid var(--ink);
+      background: linear-gradient(135deg, var(--lime) 0 35%, var(--sky) 35% 68%, var(--rose) 68%);
+    }
+
+    .badge,
+    .pill,
+    .cta,
+    .back-btn,
+    .nav-chip,
+    .pw-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      box-shadow: 5px 5px 0 var(--ink);
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .badge:active, .pill:active, .cta:active, .back-btn:active, .nav-chip:active, .pw-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .back-btn { background: var(--lime); }
+    .cta { background: var(--rose); }
+    .nav-chip { min-width: 48px; background: var(--sky); }
+    .pw-btn { background: var(--lime); }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 0.94;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin-top: 24px;
+      max-width: 1040px;
+      font-size: clamp(46px, 10vw, 86px);
+    }
+
+    .hero-copy {
+      margin-top: 20px;
+      max-width: 840px;
+      padding: 20px;
+      border: 4px solid var(--ink);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 9px 9px 0 var(--ink);
+      font-size: clamp(18px, 2.2vw, 26px);
+      font-weight: 800;
+    }
+
+    .layout { padding: clamp(18px, 4vw, 52px); }
+
+    .intro {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .panel,
+    .activity-card,
+    .detail-shell,
+    .detail-block,
+    .lock-card {
+      border: 4px solid var(--ink);
+      background: var(--panel);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .panel { padding: 18px; }
+    .panel h2 { margin-bottom: 10px; font-size: 28px; }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .activity-card {
+      padding: 20px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .activity-card:nth-child(4n+1) { background: #fff8b8; }
+    .activity-card:nth-child(4n+2) { background: #dffbff; }
+    .activity-card:nth-child(4n+3) { background: #ffe0e8; }
+    .activity-card:nth-child(4n) { background: #f8efd7; }
+    .activity-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 12px 12px 0 var(--ink);
+    }
+
+    .card-top,
+    .meta-row,
+    .detail-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .card-top,
+    .detail-top { justify-content: space-between; }
+
+    .meta-row {
+      justify-content: flex-start;
+      margin: 14px 0;
+    }
+
+    .pill.time { background: var(--sky); }
+    .pill.num { background: var(--melon); }
+    .meta-row .pill {
+      font-size: 12px;
+      background: var(--lime);
+    }
+
+    .activity-card h3 {
+      margin: 18px 0 12px;
+      font-size: 29px;
+    }
+
+    .objective {
+      margin: 0;
+      padding-left: 12px;
+      border-left: 8px solid var(--ink);
+      font-weight: 900;
+    }
+
+    .detail-shell {
+      margin: clamp(18px, 4vw, 38px);
+      padding: clamp(20px, 4vw, 42px);
+      background:
+        linear-gradient(180deg, rgba(142, 227, 239, 0.25), transparent 160px),
+        var(--panel);
+    }
+
+    .detail-header {
+      margin: 26px 0 22px;
+      padding-bottom: 18px;
+      border-bottom: 4px solid var(--ink);
+    }
+
+    .detail-header h2 {
+      margin-top: 18px;
+      font-size: clamp(34px, 5vw, 64px);
+    }
+
+    .detail-lead {
+      max-width: 920px;
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .detail-block {
+      padding: 20px;
+      overflow-x: auto;
+    }
+
+    .detail-block h3 {
+      margin: 20px 0 14px;
+      font-size: 24px;
+    }
+
+    .detail-block h4, .detail-block h5, .detail-block h6 {
+      margin: 18px 0 8px;
+      font-size: 20px;
+      text-transform: uppercase;
+    }
+
+    .detail-block p,
+    .detail-block li {
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .detail-block ul,
+    .detail-block ol {
+      margin: 10px 0;
+      padding-left: 22px;
+    }
+
+    .detail-block li { margin-bottom: 8px; }
+
+    .detail-block table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      margin: 20px 0;
+    }
+
+    .detail-block th,
+    .detail-block td {
+      border: 3px solid var(--ink);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 16px;
+    }
+
+    .detail-block th {
+      background: var(--sand);
+      font-weight: 900;
+    }
+
+    .detail-block pre {
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      padding: 14px;
+      overflow-x: auto;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .detail-block code {
+      font-family: "Courier New", monospace;
+      font-weight: 800;
+      background: #fff8b8;
+      padding: 2px 4px;
+      border: 1px solid var(--ink);
+    }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .warning-panel {
+      border: 3px solid var(--ink);
+      background: var(--melon);
+      padding: 16px;
+      font-weight: 700;
+      margin: 20px 0;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .lock-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+    }
+
+    .lock-card {
+      max-width: 450px;
+      width: 100%;
+      padding: 30px;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .lock-card h3 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .lock-card input {
+      width: 100%;
+      padding: 12px;
+      border: 3px solid var(--ink);
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 15px;
+      outline: none;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .lock-card input:focus { background: var(--sky); }
+
+    .error-msg {
+      color: #d9383a;
+      font-weight: 900;
+      margin-top: 10px;
+      display: none;
+      text-transform: uppercase;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 24px clamp(18px, 4vw, 52px);
+      border-top: 5px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    @media (max-width: 860px) {
+      .detail-shell {
+        margin: 0;
+        border-left: 0;
+        border-right: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media print {
+      .panel,
+      .activity-card,
+      .detail-shell,
+      .detail-block {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="view active" id="home">
+    <header class="hero">
+      <span class="badge">BIOL2401 | Chapter 06</span>
+      <h1>Integumentary System</h1>
+      <p class="hero-copy">Student flipped lecture activities for skin layers, epidermal keratinization, dermal structure, skin color, hair, nails, glands, thermoregulation, barrier disruption, burns, and whole-body heat-stress integration.</p>
+      <div class="nav-strip" id="home-nav" aria-label="Activity navigation">
+        <a class="nav-chip" href="#activity-1-student">1</a>
+<a class="nav-chip" href="#activity-2-student">2</a>
+<a class="nav-chip" href="#activity-3-student">3</a>
+<a class="nav-chip" href="#activity-4-student">4</a>
+<a class="nav-chip" href="#activity-5-student">5</a>
+<a class="nav-chip" href="#activity-6-student">6</a>
+<a class="nav-chip" href="#activity-7-student">7</a>
+<a class="nav-chip" href="#activity-8-student">8</a>
+<a class="nav-chip" href="#activity-9-student">9</a>
+<a class="nav-chip" href="#activity-10-student">10</a>
+<a class="nav-chip" href="#activity-11-student">11</a>
+<a class="nav-chip" href="#activity-12-student">12</a>
+<a class="nav-chip" href="#activity-13-student">13</a>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="intro">
+        <div class="panel">
+          <h2>Session Flow</h2>
+          <p>Start with integumentary components and skin-layer mapping, then build epidermal, dermal, hypodermal, pigment, accessory-structure, thermoregulation, barrier-disruption, and burn-case reasoning.</p>
+        </div>
+        <div class="panel">
+          <h2>Materials</h2>
+          <p>Blank paper or mini whiteboards, colored pencils or markers, index cards for matching and sorting, optional printed skin cross-section diagrams, and a visible timer.</p>
+        </div>
+        <div class="panel">
+          <h2>Student Goal</h2>
+          <p>Explain how skin, glands, hair, nails, dermal vessels, and hypodermal adipose tissue protect the body, maintain temperature and water balance, and reveal clinical disruptions.</p>
+        </div>
+      </section>
+
+      <section class="activity-grid" id="activity-grid">
+        
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 1</span>
+            <span class="pill time">10 minutes</span>
+          </div>
+          <h3>Integumentary System: Component and Function Sort</h3>
+          <p class="objective">E-01-01, E-01-02 - List the components of the integumentary system; Describe general functions of the integumentary system and subcutaneous layer</p>
+          <p>Students individually list all structures they think belong to the integumentary system and all functions they think skin performs (3 min).</p>
+          <div class="meta-row">
+            <span class="pill">Think-Pair-Share -&gt; Whole Class</span>
+            <span class="pill">Remember, Understand</span>
+          </div>
+          <a class="cta" href="#activity-1-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 2</span>
+            <span class="pill time">12 minutes</span>
+          </div>
+          <h3>Skin Layer Map: From Surface to Deep</h3>
+          <p class="objective">E-02-01, E-02-02, E-02-05, E-02-06 - Identify epidermis, dermis, subcutaneous layer, and major layers/tissue types</p>
+          <p>Groups draw a large cross-section of skin from surface to deep.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Remember, Understand, Apply</span>
+          </div>
+          <a class="cta" href="#activity-2-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 3</span>
+            <span class="pill time">12 minutes</span>
+          </div>
+          <h3>Epidermal Strata Storyboard</h3>
+          <p class="objective">E-02-02, E-02-04, E-03-01, E-03-02 - Identify epidermal layers and explain growth/keratinization</p>
+          <p>Pairs create a five-panel storyboard titled &quot;The Life of a Keratinocyte.&quot; Panels must follow one keratinocyte from stratum basale to stratum corneum.</p>
+          <div class="meta-row">
+            <span class="pill">Pairs</span>
+            <span class="pill">Understand, Apply, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-3-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 4</span>
+            <span class="pill time">10 minutes</span>
+          </div>
+          <h3>Thin Skin vs. Thick Skin Comparison Challenge</h3>
+          <p class="objective">E-02-02, E-02-03, E-04-06 - Compare thin and thick skin; Explain significance of glands and hair distribution in palms and fingers</p>
+          <p>Groups create a comparison table for thin skin and thick skin.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Understand, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-4-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 5</span>
+            <span class="pill time">10 minutes</span>
+          </div>
+          <h3>Dermis Detectives: Papillary vs. Reticular Layer</h3>
+          <p class="objective">E-02-05, E-03-03 - Identify and describe the dermis and its layers; Describe dermal layer functions</p>
+          <p>Give pairs a list of dermal features and ask them to assign each to the papillary layer, reticular layer, or both.</p>
+          <div class="meta-row">
+            <span class="pill">Pairs -&gt; Whole Class</span>
+            <span class="pill">Remember, Understand, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-5-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 6</span>
+            <span class="pill time">12 minutes</span>
+          </div>
+          <h3>Skin Color: Pigment and Blood Flow Cases</h3>
+          <p class="objective">E-02-07 - Describe the factors that contribute to skin color</p>
+          <p>Groups analyze five short scenarios and identify the main factor affecting skin color: melanin, carotene, hemoglobin oxygenation, blood flow, or bilirubin.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Understand, Apply, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-6-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 7</span>
+            <span class="pill time">14 minutes</span>
+          </div>
+          <h3>Accessory Structure Stations</h3>
+          <p class="objective">E-04-01, E-04-02, E-04-03, E-04-04 - List and describe accessory structures of the integument</p>
+          <p>Set up four stations: Hair, Nails, Sebaceous Glands, Sweat Glands.</p>
+          <div class="meta-row">
+            <span class="pill">Rotating Small-Group Stations</span>
+            <span class="pill">Remember, Understand, Apply</span>
+          </div>
+          <a class="cta" href="#activity-7-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 8</span>
+            <span class="pill time">9 minutes</span>
+          </div>
+          <h3>Hair Growth Cycle Timeline</h3>
+          <p class="objective">E-04-02, E-04-05 - Describe hair structure/function and growth cycles</p>
+          <p>Students draw a circular timeline of the hair cycle with three phases: anagen, catagen, and telogen.</p>
+          <div class="meta-row">
+            <span class="pill">Individual -&gt; Pair Check</span>
+            <span class="pill">Understand, Apply</span>
+          </div>
+          <a class="cta" href="#activity-8-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 9</span>
+            <span class="pill time">10 minutes</span>
+          </div>
+          <h3>Gland Function Matching: Cooling, Lubricating, Protecting</h3>
+          <p class="objective">E-04-04, E-04-06, E-05-01 - Describe integumentary exocrine glands and connect them to thermoregulation and protection</p>
+          <p>Groups match gland cards to secretion cards, location cards, and function cards.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Remember, Understand, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-9-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 10</span>
+            <span class="pill time">14 minutes</span>
+          </div>
+          <h3>Thermoregulation Flowchart: Too Hot vs. Too Cold</h3>
+          <p class="objective">E-03-05, E-05-01, E-05-02 - Explain thermoregulation, water conservation, and interactions with other body systems</p>
+          <p>Groups create two side-by-side flowcharts: response to overheating and response to cold exposure.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups with Paper Flowcharts</span>
+            <span class="pill">Understand, Apply, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-10-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 11</span>
+            <span class="pill time">12 minutes</span>
+          </div>
+          <h3>Barrier Breakdown: Cause and Effect Cards</h3>
+          <p class="objective">E-05-01, E-06-01, E-06-02 - Predict consequences of integumentary disruption and infer possible causes</p>
+          <p>Pairs receive mixed cards showing causes and effects.</p>
+          <div class="meta-row">
+            <span class="pill">Pairs</span>
+            <span class="pill">Apply, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-11-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 12</span>
+            <span class="pill time">16 minutes</span>
+          </div>
+          <h3>Burn Depth and Homeostasis Case Study *(Synthesis Activity 1)*</h3>
+          <p class="objective">E-01-02, E-02-01, E-02-05, E-03-01, E-03-03, E-05-01, E-06-01 - Integrate skin structure, barrier function, thermoregulation, and disruption of homeostasis</p>
+          <p>Groups analyze three burn cases.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students) -&gt; Whole Class Discussion</span>
+            <span class="pill">Analyze, Evaluate</span>
+          </div>
+          <a class="cta" href="#activity-12-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 13</span>
+            <span class="pill time">16 minutes</span>
+          </div>
+          <h3>Integumentary System Integration: The Marathon Case *(Synthesis Activity 2)*</h3>
+          <p class="objective">E-02-07, E-03-04, E-03-05, E-04-04, E-05-01, E-05-02, E-06-01, E-06-02 - Integrate skin color, glands, hypodermis, thermoregulation, water conservation, and system interactions</p>
+          <p>Present the case below.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Analyze, Evaluate</span>
+          </div>
+          <a class="cta" href="#activity-13-student">Open Student Activity</a>
+        </article>
+    
+      </section>
+    </main>
+
+    <footer>BIOL2401 - Human Anatomy &amp; Physiology I | CH06 Integumentary System | Student Version</footer>
+  </section>
+
+  <div id="views-root">
+    
+      <section class="view" id="activity-1-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-1-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 1</span>
+            <h2>Integumentary System: Component and Function Sort</h2>
+            <p class="detail-lead">Use visible structure, tissue composition, and homeostatic logic to justify each integumentary conclusion.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> E-01-01, E-01-02 - List the components of the integumentary system; Describe general functions of the integumentary system and subcutaneous layer</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand</p>
+            <p><strong>Format:</strong> Think-Pair-Share -&gt; Whole Class</p>
+            <p><strong>Duration:</strong> 10 minutes</p>
+            <p><strong>Task Description:</strong> Students individually list all structures they think belong to the integumentary system and all functions they think skin performs (3 min). Pairs combine lists and sort each item into two categories: &quot;structure/component&quot; or &quot;function&quot; (3 min). The class builds a master chart on the board with two columns and adds a third column, &quot;How the structure supports the function&quot; (4 min).</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Connect each integumentary structure to a specific protective, sensory, thermoregulatory, or homeostatic function.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-1-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-1-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 1 | Instructor Key</span>
+            <h2>Integumentary System: Component and Function Sort</h2>
+            <p class="detail-lead">Resolved reference key for correcting student reasoning and connecting structure to integumentary function.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-1">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view integumentary keys and solutions.</p>
+                <input type="password" id="pw-input-1" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 1)">
+                <button class="pw-btn" onclick="verifyAccess(1)">Unlock Key</button>
+                <p class="error-msg" id="error-1">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-1" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Components of the integumentary system:</strong></p>
+<ul>
+<li>Skin: epidermis and dermis</li>
+<li>Accessory structures: hair, nails, sebaceous glands, sudoriferous glands, ceruminous glands, mammary glands</li>
+<li>Sensory receptors and arrector pili muscles associated with skin</li>
+<li>Subcutaneous layer/hypodermis is not technically part of the skin, but it anchors skin and supports integumentary function</li>
+</ul>
+<p><strong>Major functions:</strong></p>
+<ul>
+<li>Protection from abrasion, pathogens, UV radiation, and chemical damage</li>
+<li>Water conservation and prevention of dehydration</li>
+<li>Thermoregulation through sweating, vasodilation, vasoconstriction, and insulation</li>
+<li>Sensation: touch, pressure, pain, temperature</li>
+<li>Vitamin D synthesis</li>
+<li>Excretion of small amounts of water, salts, and nitrogenous wastes in sweat</li>
+<li>Blood reservoir in dermal vessels</li>
+<li>Energy storage and insulation in subcutaneous adipose tissue</li>
+</ul>
+<p><strong>Structure-function examples:</strong></p>
+<ul>
+<li>Keratinized stratified squamous epithelium resists abrasion and water loss</li>
+<li>Melanin helps protect DNA from UV damage</li>
+<li>Dermal blood vessels help regulate heat loss</li>
+<li>Sweat glands support evaporative cooling</li>
+<li>Subcutaneous adipose tissue stores energy, cushions, and insulates</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-2-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-2-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 2</span>
+            <h2>Skin Layer Map: From Surface to Deep</h2>
+            <p class="detail-lead">Use visible structure, tissue composition, and homeostatic logic to justify each integumentary conclusion.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> E-02-01, E-02-02, E-02-05, E-02-06 - Identify epidermis, dermis, subcutaneous layer, and major layers/tissue types</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Apply</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 12 minutes</p>
+            <p><strong>Task Description:</strong> Groups draw a large cross-section of skin from surface to deep. They must label: epidermis, all epidermal strata, papillary dermis, reticular dermis, hypodermis/subcutaneous layer, hair follicle, sebaceous gland, sweat gland, blood vessels, sensory receptors, and adipose tissue. Groups annotate each major layer with its tissue type and one function. Instructor circulates, then debriefs common omissions.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Connect each integumentary structure to a specific protective, sensory, thermoregulatory, or homeostatic function.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-2-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-2-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 2 | Instructor Key</span>
+            <h2>Skin Layer Map: From Surface to Deep</h2>
+            <p class="detail-lead">Resolved reference key for correcting student reasoning and connecting structure to integumentary function.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-2">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view integumentary keys and solutions.</p>
+                <input type="password" id="pw-input-2" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 2)">
+                <button class="pw-btn" onclick="verifyAccess(2)">Unlock Key</button>
+                <p class="error-msg" id="error-2">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-2" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Layer/Structure</th><th>Tissue Type or Composition</th><th>Key Functions</th></tr></thead><tbody>
+<tr><td><strong>Epidermis</strong></td><td>Keratinized stratified squamous epithelium</td><td>Barrier, protection, water conservation, UV protection, immune surveillance</td></tr>
+<tr><td><strong>Stratum corneum</strong></td><td>Dead, flattened, keratinized cells</td><td>Abrasion resistance, water barrier</td></tr>
+<tr><td><strong>Stratum lucidum</strong></td><td>Clear layer in thick skin only</td><td>Extra protection in palms and soles</td></tr>
+<tr><td><strong>Stratum granulosum</strong></td><td>Keratinocytes with keratohyalin granules and lipid release</td><td>Keratinization and waterproofing</td></tr>
+<tr><td><strong>Stratum spinosum</strong></td><td>Living keratinocytes connected by desmosomes</td><td>Strength, flexibility, immune defense</td></tr>
+<tr><td><strong>Stratum basale</strong></td><td>Mitotically active stem cells, melanocytes, tactile cells</td><td>Epidermal growth, pigmentation, touch</td></tr>
+<tr><td><strong>Papillary dermis</strong></td><td>Areolar connective tissue</td><td>Supports epidermis, forms dermal papillae, contains capillaries and sensory endings</td></tr>
+<tr><td><strong>Reticular dermis</strong></td><td>Dense irregular connective tissue</td><td>Strength, elasticity, houses glands, follicles, vessels, receptors</td></tr>
+<tr><td><strong>Subcutaneous layer</strong></td><td>Areolar and adipose connective tissue</td><td>Anchors skin, stores energy, cushions, insulates</td></tr>
+</tbody></table>
+<p><strong>Common Student Errors:</strong></p>
+<ul>
+<li>Calling the hypodermis &quot;skin&quot; instead of a layer deep to the skin</li>
+<li>Forgetting that the epidermis is avascular</li>
+<li>Placing blood vessels in the epidermis</li>
+<li>Mixing up papillary dermis (superficial, areolar) and reticular dermis (deep, dense irregular)</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-3-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-3-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 3</span>
+            <h2>Epidermal Strata Storyboard</h2>
+            <p class="detail-lead">Use visible structure, tissue composition, and homeostatic logic to justify each integumentary conclusion.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> E-02-02, E-02-04, E-03-01, E-03-02 - Identify epidermal layers and explain growth/keratinization</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Apply, Analyze</p>
+            <p><strong>Format:</strong> Pairs</p>
+            <p><strong>Duration:</strong> 12 minutes</p>
+            <p><strong>Task Description:</strong> Pairs create a five-panel storyboard titled &quot;The Life of a Keratinocyte.&quot; Panels must follow one keratinocyte from stratum basale to stratum corneum. Each panel includes: layer name, what happens to the cell, whether it is alive or dead, and how that stage contributes to barrier function. Pairs add a note identifying which layer is found only in thick skin.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Keep the epidermal layers in correct deep-to-superficial order and distinguish thin skin from anatomical thick skin.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-3-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-3-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 3 | Instructor Key</span>
+            <h2>Epidermal Strata Storyboard</h2>
+            <p class="detail-lead">Resolved reference key for correcting student reasoning and connecting structure to integumentary function.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-3">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view integumentary keys and solutions.</p>
+                <input type="password" id="pw-input-3" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 3)">
+                <button class="pw-btn" onclick="verifyAccess(3)">Unlock Key</button>
+                <p class="error-msg" id="error-3">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-3" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Correct sequence, deep to superficial:</strong></p>
+<ol>
+<li>1. <strong>Stratum basale:</strong> Stem cells divide; new keratinocytes form; melanocytes transfer melanin; tactile cells contribute to touch sensation</li>
+<li>2. <strong>Stratum spinosum:</strong> Keratinocytes are connected by strong desmosomes; cells begin producing more keratin; epidermal dendritic cells support immune defense</li>
+<li>3. <strong>Stratum granulosum:</strong> Keratinocytes flatten; keratohyalin granules help organize keratin; lamellar granules release extracellular lipids that create a water barrier; cells begin dying</li>
+<li>4. <strong>Stratum lucidum:</strong> Clear layer found only in thick skin of palms and soles; provides extra protection</li>
+<li>5. <strong>Stratum corneum:</strong> Dead, flattened, keratin-filled cells are shed from the surface; tough barrier resists abrasion and water loss</li>
+</ol>
+<p><strong>Keratinization summary:</strong></p>
+<p>Keratinization is the process in which keratinocytes move toward the surface, fill with keratin, release waterproofing lipids, die, flatten, and become part of the protective stratum corneum.</p>
+<p><strong>Functions linked to cell types/substances:</strong></p>
+<ul>
+<li>Stem cells: replace shed epidermal cells</li>
+<li>Keratinocytes: produce keratin and form most of the epidermis</li>
+<li>Melanocytes: produce melanin for UV protection</li>
+<li>Epidermal dendritic cells: immune surveillance</li>
+<li>Tactile cells/discs: touch sensation</li>
+<li>Keratin: toughness and abrasion resistance</li>
+<li>Extracellular lipids: water conservation</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-4-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-4-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 4</span>
+            <h2>Thin Skin vs. Thick Skin Comparison Challenge</h2>
+            <p class="detail-lead">Use visible structure, tissue composition, and homeostatic logic to justify each integumentary conclusion.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> E-02-02, E-02-03, E-04-06 - Compare thin and thick skin; Explain significance of glands and hair distribution in palms and fingers</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Analyze</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 10 minutes</p>
+            <p><strong>Task Description:</strong> Groups create a comparison table for thin skin and thick skin. Required rows: location, number of epidermal layers, relative thickness, hair, sebaceous glands, sweat glands, friction ridges/fingerprints, and primary function. Groups then answer: &quot;Why would palms and soles have no hair or sebaceous glands but many sweat glands?&quot;</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Keep the epidermal layers in correct deep-to-superficial order and distinguish thin skin from anatomical thick skin.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-4-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-4-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 4 | Instructor Key</span>
+            <h2>Thin Skin vs. Thick Skin Comparison Challenge</h2>
+            <p class="detail-lead">Resolved reference key for correcting student reasoning and connecting structure to integumentary function.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-4">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view integumentary keys and solutions.</p>
+                <input type="password" id="pw-input-4" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 4)">
+                <button class="pw-btn" onclick="verifyAccess(4)">Unlock Key</button>
+                <p class="error-msg" id="error-4">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-4" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Feature</th><th>Thin Skin</th><th>Thick Skin</th></tr></thead><tbody>
+<tr><td><strong>Location</strong></td><td>Most of body surface</td><td>Palms, soles, palmar surfaces of fingers, plantar surfaces of toes</td></tr>
+<tr><td><strong>Epidermal layers</strong></td><td>4 layers; no stratum lucidum</td><td>5 layers; includes stratum lucidum</td></tr>
+<tr><td><strong>Epidermal thickness</strong></td><td>Thinner epidermis</td><td>Much thicker epidermis, especially stratum corneum</td></tr>
+<tr><td><strong>Hair</strong></td><td>Present in many regions</td><td>Absent</td></tr>
+<tr><td><strong>Sebaceous glands</strong></td><td>Usually present with hair follicles</td><td>Absent</td></tr>
+<tr><td><strong>Sudoriferous glands</strong></td><td>Present</td><td>Abundant eccrine sweat glands</td></tr>
+<tr><td><strong>Friction ridges</strong></td><td>Less prominent</td><td>Prominent fingerprints/footprints</td></tr>
+<tr><td><strong>Primary function</strong></td><td>General protection, sensation, thermoregulation</td><td>Protection from abrasion, grip, tactile sensitivity</td></tr>
+</tbody></table>
+<p><strong>Why palms/fingers lack hair and sebaceous glands:</strong></p>
+<ul>
+<li>Hair would reduce friction and interfere with grip and fine touch</li>
+<li>Sebaceous oil would make gripping objects harder</li>
+<li>Thick epidermis and friction ridges increase traction</li>
+<li>Many eccrine sweat glands improve grip slightly and support evaporative cooling</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-5-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-5-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 5</span>
+            <h2>Dermis Detectives: Papillary vs. Reticular Layer</h2>
+            <p class="detail-lead">Use visible structure, tissue composition, and homeostatic logic to justify each integumentary conclusion.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> E-02-05, E-03-03 - Identify and describe the dermis and its layers; Describe dermal layer functions</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Analyze</p>
+            <p><strong>Format:</strong> Pairs -&gt; Whole Class</p>
+            <p><strong>Duration:</strong> 10 minutes</p>
+            <p><strong>Task Description:</strong> Give pairs a list of dermal features and ask them to assign each to the papillary layer, reticular layer, or both. Pairs must justify two choices by linking tissue structure to function. Instructor reviews using a three-column board chart.
+
+**Feature List:**
+1. Areolar connective tissue
+2. Dense irregular connective tissue
+3. Dermal papillae
+4. Capillary loops that nourish the epidermis
+5. Deep strength and resistance to tearing
+6. Hair follicles
+7. Sebaceous glands
+8. Sweat glands
+9. Collagen and elastic fibers
+10. Tactile corpuscles
+11. Lines of cleavage/tension lines
+12. Blood vessels involved in thermoregulation</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Separate papillary dermis from reticular dermis by connective tissue type, depth, contents, and function.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-5-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-5-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 5 | Instructor Key</span>
+            <h2>Dermis Detectives: Papillary vs. Reticular Layer</h2>
+            <p class="detail-lead">Resolved reference key for correcting student reasoning and connecting structure to integumentary function.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-5">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view integumentary keys and solutions.</p>
+                <input type="password" id="pw-input-5" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 5)">
+                <button class="pw-btn" onclick="verifyAccess(5)">Unlock Key</button>
+                <p class="error-msg" id="error-5">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-5" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Feature</th><th>Location</th><th>Explanation</th></tr></thead><tbody>
+<tr><td>Areolar connective tissue</td><td>Papillary</td><td>Loose tissue supports diffusion and small vessels</td></tr>
+<tr><td>Dense irregular connective tissue</td><td>Reticular</td><td>Collagen bundles resist stress in many directions</td></tr>
+<tr><td>Dermal papillae</td><td>Papillary</td><td>Increase surface area and strengthen epidermal attachment</td></tr>
+<tr><td>Capillary loops</td><td>Papillary</td><td>Nourish avascular epidermis</td></tr>
+<tr><td>Deep strength</td><td>Reticular</td><td>Dense irregular CT gives tensile strength</td></tr>
+<tr><td>Hair follicles</td><td>Reticular</td><td>Extend into deep dermis, sometimes hypodermis</td></tr>
+<tr><td>Sebaceous glands</td><td>Reticular</td><td>Usually associated with hair follicles</td></tr>
+<tr><td>Sweat glands</td><td>Reticular</td><td>Coiled secretory portions are deep</td></tr>
+<tr><td>Collagen/elastic fibers</td><td>Both, especially reticular</td><td>Strength and elasticity</td></tr>
+<tr><td>Tactile corpuscles</td><td>Papillary</td><td>Light touch receptors near surface</td></tr>
+<tr><td>Lines of cleavage</td><td>Reticular</td><td>Collagen fiber orientation affects wound gaping</td></tr>
+<tr><td>Thermoregulatory vessels</td><td>Both, especially dermal plexuses</td><td>Change diameter to regulate heat loss</td></tr>
+</tbody></table>
+<p><strong>Key Concepts:</strong></p>
+<ul>
+<li>Papillary dermis is superficial, loose, vascular, and sensory</li>
+<li>Reticular dermis is deeper, stronger, and houses most accessory structures</li>
+<li>Dermal blood vessels help regulate body temperature by changing blood flow near the surface</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-6-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-6-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 6</span>
+            <h2>Skin Color: Pigment and Blood Flow Cases</h2>
+            <p class="detail-lead">Use visible structure, tissue composition, and homeostatic logic to justify each integumentary conclusion.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> E-02-07 - Describe the factors that contribute to skin color</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Apply, Analyze</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 12 minutes</p>
+            <p><strong>Task Description:</strong> Groups analyze five short scenarios and identify the main factor affecting skin color: melanin, carotene, hemoglobin oxygenation, blood flow, or bilirubin. For each, students explain the mechanism and whether it is a normal variation or a sign of possible pathology.
+
+**Scenarios:**
+1. A person develops darker skin after repeated sun exposure.
+2. A patient with liver disease develops yellowing of the skin and sclera.
+3. A person&#x27;s lips appear bluish after prolonged exposure to cold.
+4. A baby has yellow-orange palms after eating large amounts of pureed carrots.
+5. A patient blushes after embarrassment and their face becomes red.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Do not reduce skin color to melanin alone; include blood flow, oxygenation, carotene, and bilirubin when relevant.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-6-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-6-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 6 | Instructor Key</span>
+            <h2>Skin Color: Pigment and Blood Flow Cases</h2>
+            <p class="detail-lead">Resolved reference key for correcting student reasoning and connecting structure to integumentary function.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-6">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view integumentary keys and solutions.</p>
+                <input type="password" id="pw-input-6" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 6)">
+                <button class="pw-btn" onclick="verifyAccess(6)">Unlock Key</button>
+                <p class="error-msg" id="error-6">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-6" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Scenario</th><th>Main Factor</th><th>Mechanism</th><th>Interpretation</th></tr></thead><tbody>
+<tr><td>Sun exposure</td><td>Melanin</td><td>UV exposure stimulates melanocytes to increase melanin production and transfer melanin to keratinocytes</td><td>Protective response; excessive UV still damages DNA</td></tr>
+<tr><td>Liver disease</td><td>Bilirubin</td><td>Bilirubin accumulates when liver processing or bile flow is impaired</td><td>Jaundice; clinically significant</td></tr>
+<tr><td>Bluish lips/cold</td><td>Hemoglobin oxygenation and blood flow</td><td>Reduced oxygenation and vasoconstriction can make skin/mucosa appear blue</td><td>Cyanosis or cold-induced reduced perfusion; evaluate context</td></tr>
+<tr><td>Orange palms</td><td>Carotene</td><td>Carotene accumulates in stratum corneum and subcutaneous fat</td><td>Usually benign dietary effect</td></tr>
+<tr><td>Blushing</td><td>Blood flow</td><td>Vasodilation increases blood flow in dermal capillaries</td><td>Normal autonomic response</td></tr>
+</tbody></table>
+<p><strong>Important Distinction:</strong></p>
+<p>Skin color is not controlled by the number of melanocytes alone. Most people have roughly similar numbers of melanocytes; differences usually reflect melanin production, melanin type, melanosome size/distribution, and environmental stimulation.</p>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-7-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-7-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 7</span>
+            <h2>Accessory Structure Stations</h2>
+            <p class="detail-lead">Use visible structure, tissue composition, and homeostatic logic to justify each integumentary conclusion.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> E-04-01, E-04-02, E-04-03, E-04-04 - List and describe accessory structures of the integument</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Apply</p>
+            <p><strong>Format:</strong> Rotating Small-Group Stations</p>
+            <p><strong>Duration:</strong> 14 minutes</p>
+            <p><strong>Task Description:</strong> Set up four stations: Hair, Nails, Sebaceous Glands, Sweat Glands. Groups rotate every 3 minutes and add information to a station chart: structure, secretion/product, function, and one clinical or everyday example. Use the final 2 minutes to correct and consolidate.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Identify the accessory structure, its epidermal origin, secretion or product, location, and physiological role.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-7-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-7-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 7 | Instructor Key</span>
+            <h2>Accessory Structure Stations</h2>
+            <p class="detail-lead">Resolved reference key for correcting student reasoning and connecting structure to integumentary function.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-7">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view integumentary keys and solutions.</p>
+                <input type="password" id="pw-input-7" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 7)">
+                <button class="pw-btn" onclick="verifyAccess(7)">Unlock Key</button>
+                <p class="error-msg" id="error-7">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-7" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Hair:</strong></p>
+<ul>
+<li>Epidermal derivative made of keratinized cells</li>
+<li>Hair shaft projects above surface; hair root lies within follicle</li>
+<li>Hair follicle includes epithelial root sheath and connective tissue root sheath</li>
+<li>Hair bulb contains matrix cells that divide; dermal papilla supplies blood</li>
+<li>Functions: protection, sensation, heat retention, social/visual signaling</li>
+<li>Arrector pili muscles create goose bumps and help express sebum</li>
+</ul>
+<p><strong>Nails:</strong></p>
+<ul>
+<li>Hard keratin plates on distal dorsal fingers and toes</li>
+<li>Nail body, free edge, nail root, nail bed, nail matrix, lunula, eponychium/cuticle</li>
+<li>Matrix produces nail growth</li>
+<li>Functions: protect distal digits, improve grasping and fine manipulation, assist scratching</li>
+</ul>
+<p><strong>Sebaceous glands:</strong></p>
+<ul>
+<li>Usually associated with hair follicles</li>
+<li>Holocrine secretion: entire cells rupture to release sebum</li>
+<li>Sebum lubricates hair/skin and has antibacterial properties</li>
+<li>Absent from palms and soles</li>
+</ul>
+<p><strong>Sudoriferous glands:</strong></p>
+<ul>
+<li>Eccrine sweat glands: widespread, especially palms/soles/forehead; watery sweat; thermoregulation</li>
+<li>Apocrine sweat glands: axillae, groin, areola; secretion into hair follicles; active at puberty; bacterial metabolism contributes to odor</li>
+<li>Ceruminous glands: modified sweat glands in ear canal; produce cerumen</li>
+<li>Mammary glands: modified sweat glands; produce milk</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-8-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-8-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 8</span>
+            <h2>Hair Growth Cycle Timeline</h2>
+            <p class="detail-lead">Use visible structure, tissue composition, and homeostatic logic to justify each integumentary conclusion.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> E-04-02, E-04-05 - Describe hair structure/function and growth cycles</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Apply</p>
+            <p><strong>Format:</strong> Individual -&gt; Pair Check</p>
+            <p><strong>Duration:</strong> 9 minutes</p>
+            <p><strong>Task Description:</strong> Students draw a circular timeline of the hair cycle with three phases: anagen, catagen, and telogen. For each phase, they write what the follicle is doing, whether hair is actively growing, and what happens to the hair shaft. Pairs compare timelines and add one factor that can affect hair growth or loss.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Identify the accessory structure, its epidermal origin, secretion or product, location, and physiological role.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-8-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-8-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 8 | Instructor Key</span>
+            <h2>Hair Growth Cycle Timeline</h2>
+            <p class="detail-lead">Resolved reference key for correcting student reasoning and connecting structure to integumentary function.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-8">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view integumentary keys and solutions.</p>
+                <input type="password" id="pw-input-8" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 8)">
+                <button class="pw-btn" onclick="verifyAccess(8)">Unlock Key</button>
+                <p class="error-msg" id="error-8">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-8" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Phase</th><th>What Happens</th><th>Key Point</th></tr></thead><tbody>
+<tr><td><strong>Anagen</strong></td><td>Active growth phase; matrix cells divide and hair lengthens</td><td>Longer anagen phase produces longer hair</td></tr>
+<tr><td><strong>Catagen</strong></td><td>Transitional phase; follicle shrinks and matrix activity slows/stops</td><td>Short regression phase</td></tr>
+<tr><td><strong>Telogen</strong></td><td>Resting phase; old hair may be shed and follicle prepares for new growth</td><td>Shedding is normal when balanced by new growth</td></tr>
+</tbody></table>
+<p><strong>Factors affecting hair growth/loss:</strong></p>
+<ul>
+<li>Genetics and hormones, especially androgens</li>
+<li>Nutrition and protein status</li>
+<li>Stress, illness, fever, childbirth</li>
+<li>Chemotherapy or radiation</li>
+<li>Autoimmune disease</li>
+<li>Aging</li>
+</ul>
+<p><strong>Clinical Connection:</strong></p>
+<p>Pattern baldness often reflects genetic sensitivity of follicles to androgens. Temporary shedding after major stress or illness can occur when many follicles shift into telogen at the same time.</p>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-9-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-9-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 9</span>
+            <h2>Gland Function Matching: Cooling, Lubricating, Protecting</h2>
+            <p class="detail-lead">Use visible structure, tissue composition, and homeostatic logic to justify each integumentary conclusion.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> E-04-04, E-04-06, E-05-01 - Describe integumentary exocrine glands and connect them to thermoregulation and protection</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Analyze</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 10 minutes</p>
+            <p><strong>Task Description:</strong> Groups match gland cards to secretion cards, location cards, and function cards. Then groups answer two prompts: &quot;Which gland is most important for body-wide evaporative cooling?&quot; and &quot;Why is oily skin not the same as sweaty skin?&quot;
+
+**Cards to Match:**
+- Glands: eccrine sweat gland, apocrine sweat gland, sebaceous gland, ceruminous gland, mammary gland
+- Secretions: watery sweat, lipid-rich sebum, viscous sweat into hair follicles, cerumen, milk
+- Locations: widespread skin; axilla/groin/areola; associated with hair follicles; external ear canal; breast
+- Functions: evaporative cooling; lubrication/antibacterial protection; scent/odor after bacterial action; traps debris and protects ear canal; nutrition for infant</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Identify the accessory structure, its epidermal origin, secretion or product, location, and physiological role.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-9-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-9-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 9 | Instructor Key</span>
+            <h2>Gland Function Matching: Cooling, Lubricating, Protecting</h2>
+            <p class="detail-lead">Resolved reference key for correcting student reasoning and connecting structure to integumentary function.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-9">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view integumentary keys and solutions.</p>
+                <input type="password" id="pw-input-9" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 9)">
+                <button class="pw-btn" onclick="verifyAccess(9)">Unlock Key</button>
+                <p class="error-msg" id="error-9">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-9" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Gland</th><th>Secretion</th><th>Typical Location</th><th>Function</th></tr></thead><tbody>
+<tr><td><strong>Eccrine sweat</strong></td><td>Watery sweat</td><td>Widespread; abundant on palms, soles, forehead</td><td>Thermoregulation by evaporation; minor excretion</td></tr>
+<tr><td><strong>Apocrine sweat</strong></td><td>Viscous secretion into hair follicles</td><td>Axillae, groin, areola</td><td>Active at puberty; bacterial action produces body odor</td></tr>
+<tr><td><strong>Sebaceous</strong></td><td>Sebum</td><td>Usually opens into hair follicle</td><td>Lubricates, softens, antimicrobial protection</td></tr>
+<tr><td><strong>Ceruminous</strong></td><td>Cerumen</td><td>External ear canal</td><td>Traps particles, protects ear canal</td></tr>
+<tr><td><strong>Mammary</strong></td><td>Milk</td><td>Breast</td><td>Nourishes infant</td></tr>
+</tbody></table>
+<p><strong>Prompt Answers:</strong></p>
+<ul>
+<li>Eccrine sweat glands are most important for body-wide evaporative cooling.</li>
+<li>Oily skin reflects sebum from sebaceous glands; sweaty skin reflects watery secretion from sweat glands. They differ in composition, gland type, and primary function.</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-10-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-10-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 10</span>
+            <h2>Thermoregulation Flowchart: Too Hot vs. Too Cold</h2>
+            <p class="detail-lead">Use visible structure, tissue composition, and homeostatic logic to justify each integumentary conclusion.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> E-03-05, E-05-01, E-05-02 - Explain thermoregulation, water conservation, and interactions with other body systems</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Apply, Analyze</p>
+            <p><strong>Format:</strong> Small Groups with Paper Flowcharts</p>
+            <p><strong>Duration:</strong> 14 minutes</p>
+            <p><strong>Task Description:</strong> Groups create two side-by-side flowcharts: response to overheating and response to cold exposure. Each flowchart must include: stimulus, receptor/control center, autonomic output, sweat glands, dermal blood vessels, skeletal muscles, subcutaneous adipose tissue, and final effect on body temperature. Groups must also identify one tradeoff or risk in each response.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Trace the full feedback pathway from stimulus to hypothalamic control, skin response, and whole-body consequence.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-10-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-10-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 10 | Instructor Key</span>
+            <h2>Thermoregulation Flowchart: Too Hot vs. Too Cold</h2>
+            <p class="detail-lead">Resolved reference key for correcting student reasoning and connecting structure to integumentary function.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-10">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view integumentary keys and solutions.</p>
+                <input type="password" id="pw-input-10" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 10)">
+                <button class="pw-btn" onclick="verifyAccess(10)">Unlock Key</button>
+                <p class="error-msg" id="error-10">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-10" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>When body temperature rises:</strong></p>
+<ol>
+<li>1. Thermoreceptors detect increased temperature</li>
+<li>2. Hypothalamus coordinates response</li>
+<li>3. Sympathetic stimulation activates eccrine sweat glands</li>
+<li>4. Sweat evaporates from skin surface, removing heat</li>
+<li>5. Dermal blood vessels vasodilate, bringing warm blood closer to surface</li>
+<li>6. Heat loss increases</li>
+<li>7. Body temperature decreases toward normal</li>
+</ol>
+<p><strong>Tradeoffs/risks when hot:</strong></p>
+<ul>
+<li>Sweating can cause water and electrolyte loss</li>
+<li>Dehydration reduces sweat production and impairs cooling</li>
+<li>High humidity reduces evaporative cooling</li>
+<li>Severe overheating can lead to heat exhaustion or heat stroke</li>
+</ul>
+<p><strong>When body temperature falls:</strong></p>
+<ol>
+<li>1. Thermoreceptors detect decreased temperature</li>
+<li>2. Hypothalamus coordinates response</li>
+<li>3. Dermal blood vessels vasoconstrict, reducing heat loss from skin</li>
+<li>4. Sweat production decreases</li>
+<li>5. Skeletal muscles shiver to generate heat</li>
+<li>6. Subcutaneous adipose tissue insulates and slows heat transfer</li>
+<li>7. Body temperature increases toward normal</li>
+</ol>
+<p><strong>Tradeoffs/risks when cold:</strong></p>
+<ul>
+<li>Vasoconstriction preserves core temperature but reduces skin blood flow</li>
+<li>Prolonged reduced blood flow increases frostbite risk</li>
+<li>Shivering uses ATP and can fatigue muscles</li>
+</ul>
+<p><strong>Body system integration:</strong></p>
+<ul>
+<li>Nervous system: detects temperature and controls autonomic responses</li>
+<li>Cardiovascular system: redistributes blood flow</li>
+<li>Muscular system: produces heat through shivering</li>
+<li>Urinary/endocrine systems: help regulate water and electrolyte balance during heat stress</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-11-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-11-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 11</span>
+            <h2>Barrier Breakdown: Cause and Effect Cards</h2>
+            <p class="detail-lead">Use visible structure, tissue composition, and homeostatic logic to justify each integumentary conclusion.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> E-05-01, E-06-01, E-06-02 - Predict consequences of integumentary disruption and infer possible causes</p>
+            <p><strong>Bloom's Level(s):</strong> Apply, Analyze</p>
+            <p><strong>Format:</strong> Pairs</p>
+            <p><strong>Duration:</strong> 12 minutes</p>
+            <p><strong>Task Description:</strong> Pairs receive mixed cards showing causes and effects. They must match each cause to likely integumentary changes and consequences. Then they reverse the reasoning: given one observed disruption, predict two possible causes.
+
+**Cause Cards:**
+1. Second-degree/partial-thickness burn
+2. Severe dehydration
+3. Prolonged friction from new shoes
+4. UV overexposure
+5. Blocked sebaceous gland and bacterial growth
+6. Low dermal blood flow from diabetes
+
+**Effect Cards:**
+A. Blister formation
+B. Increased water loss and infection risk
+C. DNA damage and increased skin cancer risk
+D. Reduced sweating and impaired cooling
+E. Acne lesion/inflammation
+F. Slow wound healing and ulcer formation</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Connect each integumentary structure to a specific protective, sensory, thermoregulatory, or homeostatic function.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-11-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-11-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 11 | Instructor Key</span>
+            <h2>Barrier Breakdown: Cause and Effect Cards</h2>
+            <p class="detail-lead">Resolved reference key for correcting student reasoning and connecting structure to integumentary function.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-11">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view integumentary keys and solutions.</p>
+                <input type="password" id="pw-input-11" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 11)">
+                <button class="pw-btn" onclick="verifyAccess(11)">Unlock Key</button>
+                <p class="error-msg" id="error-11">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-11" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Cause</th><th>Likely Effect</th><th>Explanation</th></tr></thead><tbody>
+<tr><td>Partial-thickness burn</td><td>Increased water loss and infection risk</td><td>Epidermal/dermal barrier damage allows fluid loss and pathogen entry</td></tr>
+<tr><td>Severe dehydration</td><td>Reduced sweating and impaired cooling</td><td>Less body water limits sweat production; heat loss decreases</td></tr>
+<tr><td>Prolonged friction</td><td>Blister formation</td><td>Epidermal layers separate and fluid accumulates between layers</td></tr>
+<tr><td>UV overexposure</td><td>DNA damage and increased skin cancer risk</td><td>UV radiation damages keratinocyte DNA; melanin helps but does not fully prevent damage</td></tr>
+<tr><td>Blocked sebaceous gland</td><td>Acne lesion/inflammation</td><td>Sebum accumulates; bacteria and immune response contribute to inflammation</td></tr>
+<tr><td>Diabetes with poor blood flow</td><td>Slow wound healing and ulcer formation</td><td>Reduced oxygen/nutrient delivery and impaired immune response delay repair</td></tr>
+</tbody></table>
+<p><strong>Reverse Reasoning Examples:</strong></p>
+<ul>
+<li><strong>Blister:</strong> friction, burn, allergic/irritant reaction, infection</li>
+<li><strong>Jaundice/yellow skin:</strong> liver disease, bile duct obstruction, excessive red blood cell breakdown</li>
+<li><strong>Cyanosis:</strong> low blood oxygen, poor perfusion, cold exposure, cardiopulmonary disease</li>
+<li><strong>Delayed wound healing:</strong> poor blood supply, diabetes, malnutrition, infection, age, smoking</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-12-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-12-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 12</span>
+            <h2>Burn Depth and Homeostasis Case Study *(Synthesis Activity 1)*</h2>
+            <p class="detail-lead">Use visible structure, tissue composition, and homeostatic logic to justify each integumentary conclusion.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> E-01-02, E-02-01, E-02-05, E-03-01, E-03-03, E-05-01, E-06-01 - Integrate skin structure, barrier function, thermoregulation, and disruption of homeostasis</p>
+            <p><strong>Bloom's Level(s):</strong> Analyze, Evaluate</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students) -&gt; Whole Class Discussion</p>
+            <p><strong>Duration:</strong> 16 minutes</p>
+            <p><strong>Task Description:</strong> Groups analyze three burn cases. For each case, they identify the skin layers affected, predict symptoms, explain homeostatic consequences, and identify the major clinical concern. Groups work for 12 minutes and share one case during a 4-minute debrief.
+
+**Cases:**
+
+**Case 1:** A student briefly touches a hot pan. The area is red, painful, and dry. No blisters form.
+
+**Case 2:** A cook spills boiling water on the forearm. The area is red, painful, swollen, and blistered.
+
+**Case 3:** A worker has a deep electrical burn. The center appears pale/charred and is less painful than surrounding tissue.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Use burn depth and affected skin layers to predict fluid loss, infection risk, pain pattern, and repair outcome.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-12-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-12-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 12 | Instructor Key</span>
+            <h2>Burn Depth and Homeostasis Case Study *(Synthesis Activity 1)*</h2>
+            <p class="detail-lead">Resolved reference key for correcting student reasoning and connecting structure to integumentary function.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-12">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view integumentary keys and solutions.</p>
+                <input type="password" id="pw-input-12" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 12)">
+                <button class="pw-btn" onclick="verifyAccess(12)">Unlock Key</button>
+                <p class="error-msg" id="error-12">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-12" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Case 1: Superficial Burn</strong></p>
+<ul>
+<li><strong>Layers affected:</strong> Epidermis only</li>
+<li><strong>Symptoms:</strong> Redness, pain, mild swelling, dry surface</li>
+<li><strong>Why painful:</strong> Nerve endings in dermis are irritated by inflammation, but deeper structures remain intact</li>
+<li><strong>Homeostatic consequences:</strong> Minimal if small area; barrier mostly recovers quickly</li>
+<li><strong>Major concern:</strong> Pain control and preventing further injury</li>
+<li><strong>Healing:</strong> Usually regenerates without scarring because basal cells remain viable</li>
+</ul>
+<p><strong>Case 2: Partial-Thickness Burn</strong></p>
+<ul>
+<li><strong>Layers affected:</strong> Epidermis and part of dermis</li>
+<li><strong>Symptoms:</strong> Redness, severe pain, swelling, blisters</li>
+<li><strong>Why blistered:</strong> Damage separates epidermal layers or epidermis from dermis; fluid accumulates</li>
+<li><strong>Homeostatic consequences:</strong> Increased fluid loss, impaired barrier, infection risk, impaired thermoregulation if large area</li>
+<li><strong>Major concern:</strong> Fluid balance and infection prevention</li>
+<li><strong>Healing:</strong> Can regenerate if epidermal stem cells and accessory structures remain; deeper partial-thickness burns may scar</li>
+</ul>
+<p><strong>Case 3: Full-Thickness Burn</strong></p>
+<ul>
+<li><strong>Layers affected:</strong> Epidermis, entire dermis, and possibly subcutaneous tissue/deeper structures</li>
+<li><strong>Symptoms:</strong> White, leathery, brown, or charred tissue; may be less painful in center because nerve endings are destroyed</li>
+<li><strong>Homeostatic consequences:</strong> Severe barrier loss, massive fluid loss, high infection risk, thermoregulatory failure, possible shock</li>
+<li><strong>Major concern:</strong> Life-threatening fluid loss, infection, and tissue destruction</li>
+<li><strong>Healing:</strong> Requires extensive repair; scarring common; grafting may be needed because epidermal stem cell sources are destroyed</li>
+</ul>
+<p><strong>Key Concepts:</strong></p>
+<ul>
+<li>Burn severity depends on depth and total body surface area affected</li>
+<li>Pain level does not always indicate severity; full-thickness burns may be less painful centrally</li>
+<li>Skin is essential for fluid balance, immune defense, and temperature regulation</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-13-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-13-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 13</span>
+            <h2>Integumentary System Integration: The Marathon Case *(Synthesis Activity 2)*</h2>
+            <p class="detail-lead">Use visible structure, tissue composition, and homeostatic logic to justify each integumentary conclusion.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> E-02-07, E-03-04, E-03-05, E-04-04, E-05-01, E-05-02, E-06-01, E-06-02 - Integrate skin color, glands, hypodermis, thermoregulation, water conservation, and system interactions</p>
+            <p><strong>Bloom's Level(s):</strong> Analyze, Evaluate</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 16 minutes</p>
+            <p><strong>Task Description:</strong> Present the case below. Groups answer the analysis questions and create a cause-effect chain connecting integumentary structures to whole-body outcomes. Debrief as a whole class.
+
+**Case:**
+
+Jordan runs a half-marathon on a humid 96°F day. After 90 minutes, Jordan is flushed, sweating heavily, dizzy, and has stopped urinating. A friend notices that Jordan&#x27;s skin is hot and damp. Later that evening, Jordan has painful chafing under one arm and a blister on one heel.
+
+**Group Questions:**
+1. Which integumentary structures are trying to cool Jordan?
+2. Why does high humidity make sweating less effective?
+3. Why has Jordan stopped urinating?
+4. What roles do dermal blood vessels and sweat glands play in the flushed, damp skin?
+5. How do chafing and blisters represent integumentary disruption?
+6. Which other body systems are involved in restoring homeostasis?</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Trace the full feedback pathway from stimulus to hypothalamic control, skin response, and whole-body consequence.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-13-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-13-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 13 | Instructor Key</span>
+            <h2>Integumentary System Integration: The Marathon Case *(Synthesis Activity 2)*</h2>
+            <p class="detail-lead">Resolved reference key for correcting student reasoning and connecting structure to integumentary function.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-13">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view integumentary keys and solutions.</p>
+                <input type="password" id="pw-input-13" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 13)">
+                <button class="pw-btn" onclick="verifyAccess(13)">Unlock Key</button>
+                <p class="error-msg" id="error-13">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-13" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Cooling structures and mechanisms:</strong></p>
+<ul>
+<li>Eccrine sweat glands secrete watery sweat</li>
+<li>Evaporation removes heat from the body</li>
+<li>Dermal blood vessels vasodilate, moving warm blood near the surface</li>
+<li>Hypothalamus coordinates autonomic responses</li>
+</ul>
+<p><strong>Why humidity matters:</strong></p>
+<ul>
+<li>Sweat cools only when it evaporates</li>
+<li>High humidity means the air already contains much water vapor</li>
+<li>Evaporation slows, so sweat remains on skin and cooling becomes inefficient</li>
+</ul>
+<p><strong>Why urination decreases:</strong></p>
+<ul>
+<li>Heavy sweating causes water loss</li>
+<li>Blood volume can drop if fluids are not replaced</li>
+<li>Kidneys conserve water by producing less urine</li>
+<li>Endocrine signals such as ADH and aldosterone help conserve water and sodium</li>
+</ul>
+<p><strong>Flushed, damp skin:</strong></p>
+<ul>
+<li>Flushing reflects vasodilation of dermal blood vessels</li>
+<li>Dampness reflects eccrine sweat secretion that is not evaporating efficiently</li>
+</ul>
+<p><strong>Chafing and blistering:</strong></p>
+<ul>
+<li>Chafing is mechanical abrasion that damages the epidermal barrier</li>
+<li>Blisters form when friction separates skin layers and fluid fills the space</li>
+<li>Both increase pain and may increase infection risk if the barrier opens</li>
+</ul>
+<p><strong>Body system integration:</strong></p>
+<ul>
+<li>Nervous system: thermoreceptors and hypothalamic control</li>
+<li>Cardiovascular system: changes skin blood flow and supports blood pressure</li>
+<li>Urinary system: conserves water and electrolytes</li>
+<li>Endocrine system: ADH/aldosterone responses to dehydration</li>
+<li>Muscular system: generates heat during running</li>
+</ul>
+<p><strong>Clinical warning signs:</strong></p>
+<ul>
+<li>Dizziness, hot skin, reduced urination, and continued heat exposure suggest heat illness risk</li>
+<li>Confusion, fainting, or cessation of sweating would be urgent warning signs</li>
+</ul>
+          </div>
+        </div>
+      </section>
+    
+  </div>
+
+  <script>
+    const activityIds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
+
+    function isUnlocked() {
+      return localStorage.getItem('instructor_unlocked') === 'true';
+    }
+
+    function verifyAccess(id) {
+      const inputVal = document.getElementById(`pw-input-${id}`).value;
+      if (inputVal.toLowerCase() === 'hypothalamus') {
+        localStorage.setItem('instructor_unlocked', 'true');
+        unlockAllGates();
+      } else {
+        const errorEl = document.getElementById(`error-${id}`);
+        errorEl.style.display = 'block';
+      }
+    }
+
+    function checkPasswordOnEnter(event, id) {
+      if (event.key === 'Enter') {
+        verifyAccess(id);
+      }
+    }
+
+    function unlockAllGates() {
+      activityIds.forEach(id => {
+        const gate = document.getElementById(`gate-container-${id}`);
+        const content = document.getElementById(`content-container-${id}`);
+        if (gate && content) {
+          gate.style.display = 'none';
+          content.style.display = 'block';
+        }
+      });
+    }
+
+    function handleGateVisibilityOnRoute() {
+      if (isUnlocked()) {
+        unlockAllGates();
+      } else {
+        activityIds.forEach(id => {
+          const gate = document.getElementById(`gate-container-${id}`);
+          const content = document.getElementById(`content-container-${id}`);
+          if (gate && content) {
+            gate.style.display = 'block';
+            content.style.display = 'none';
+            const errorEl = document.getElementById(`error-${id}`);
+            if (errorEl) errorEl.style.display = 'none';
+            const inputEl = document.getElementById(`pw-input-${id}`);
+            if (inputEl) inputEl.value = '';
+          }
+        });
+      }
+    }
+
+    const views = Array.from(document.querySelectorAll(".view"));
+
+    function showViewFromHash() {
+      const hash = window.location.hash || "#home";
+      const target = document.querySelector(hash);
+
+      views.forEach((view) => view.classList.remove("active"));
+
+      if (target && target.classList.contains("view")) {
+        target.classList.add("active");
+        if (hash.includes('instructor')) {
+          handleGateVisibilityOnRoute();
+        }
+      } else {
+        document.getElementById("home").classList.add("active");
+      }
+
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    window.addEventListener("hashchange", showViewFromHash);
+    window.addEventListener("DOMContentLoaded", showViewFromHash);
+  </script>
+</body>
+</html>

@@ -1,0 +1,1616 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIOL2401 CH08 Skeletal System: Joints | Student Activities</title>
+  <style>
+    :root {
+      --ink: #111111;
+      --paper: #fffaf0;
+      --panel: #fffdf8;
+      --sky: #8ee3ef;
+      --lime: #d8f171;
+      --melon: #ffb997;
+      --rose: #ff8fab;
+      --sand: #f7e8d0;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 143, 171, 0.16), transparent 28%),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        var(--paper);
+      background-size: auto, 28px 28px, 28px 28px, auto;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .view { display: none; min-height: 100vh; }
+    .view.active { display: block; }
+
+    .hero {
+      min-height: 72vh;
+      padding: 36px clamp(20px, 5vw, 72px);
+      display: grid;
+      align-content: center;
+      border-bottom: 5px solid var(--ink);
+      background: linear-gradient(135deg, var(--lime) 0 35%, var(--sky) 35% 68%, var(--rose) 68%);
+    }
+
+    .badge,
+    .pill,
+    .cta,
+    .back-btn,
+    .nav-chip,
+    .pw-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      box-shadow: 5px 5px 0 var(--ink);
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .badge:active, .pill:active, .cta:active, .back-btn:active, .nav-chip:active, .pw-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .back-btn { background: var(--lime); }
+    .cta { background: var(--rose); }
+    .nav-chip { min-width: 48px; background: var(--sky); }
+    .pw-btn { background: var(--lime); }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 0.94;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin-top: 24px;
+      max-width: 1100px;
+      font-size: clamp(46px, 10vw, 86px);
+    }
+
+    .hero-copy {
+      margin-top: 20px;
+      max-width: 900px;
+      padding: 20px;
+      border: 4px solid var(--ink);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 9px 9px 0 var(--ink);
+      font-size: clamp(18px, 2.2vw, 26px);
+      font-weight: 800;
+    }
+
+    .layout { padding: clamp(18px, 4vw, 52px); }
+
+    .intro {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .panel,
+    .activity-card,
+    .detail-shell,
+    .detail-block,
+    .lock-card {
+      border: 4px solid var(--ink);
+      background: var(--panel);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .panel { padding: 18px; }
+    .panel h2 { margin-bottom: 10px; font-size: 28px; }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .activity-card {
+      padding: 20px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .activity-card:nth-child(4n+1) { background: #fff8b8; }
+    .activity-card:nth-child(4n+2) { background: #dffbff; }
+    .activity-card:nth-child(4n+3) { background: #ffe0e8; }
+    .activity-card:nth-child(4n) { background: #f8efd7; }
+    .activity-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 12px 12px 0 var(--ink);
+    }
+
+    .card-top,
+    .meta-row,
+    .detail-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .card-top,
+    .detail-top { justify-content: space-between; }
+
+    .meta-row {
+      justify-content: flex-start;
+      margin: 14px 0;
+    }
+
+    .pill.time { background: var(--sky); }
+    .pill.num { background: var(--melon); }
+    .meta-row .pill {
+      font-size: 12px;
+      background: var(--lime);
+    }
+
+    .activity-card h3 {
+      margin: 18px 0 12px;
+      font-size: 29px;
+    }
+
+    .objective {
+      margin: 0;
+      padding-left: 12px;
+      border-left: 8px solid var(--ink);
+      font-weight: 900;
+    }
+
+    .detail-shell {
+      margin: clamp(18px, 4vw, 38px);
+      padding: clamp(20px, 4vw, 42px);
+      background:
+        linear-gradient(180deg, rgba(142, 227, 239, 0.25), transparent 160px),
+        var(--panel);
+    }
+
+    .detail-header {
+      margin: 26px 0 22px;
+      padding-bottom: 18px;
+      border-bottom: 4px solid var(--ink);
+    }
+
+    .detail-header h2 {
+      margin-top: 18px;
+      font-size: clamp(34px, 5vw, 64px);
+    }
+
+    .detail-lead {
+      max-width: 920px;
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .detail-block {
+      padding: 20px;
+      overflow-x: auto;
+    }
+
+    .detail-block h3 {
+      margin: 20px 0 14px;
+      font-size: 24px;
+    }
+
+    .detail-block h4, .detail-block h5, .detail-block h6 {
+      margin: 18px 0 8px;
+      font-size: 20px;
+      text-transform: uppercase;
+    }
+
+    .detail-block p,
+    .detail-block li {
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .detail-block ul,
+    .detail-block ol {
+      margin: 10px 0;
+      padding-left: 22px;
+    }
+
+    .detail-block li { margin-bottom: 8px; }
+
+    .detail-block table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      margin: 20px 0;
+    }
+
+    .detail-block th,
+    .detail-block td {
+      border: 3px solid var(--ink);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 16px;
+    }
+
+    .detail-block th {
+      background: var(--sand);
+      font-weight: 900;
+    }
+
+    .detail-block pre {
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      padding: 14px;
+      overflow-x: auto;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .detail-block code {
+      font-family: "Courier New", monospace;
+      font-weight: 800;
+      background: #fff8b8;
+      padding: 2px 4px;
+      border: 1px solid var(--ink);
+    }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .warning-panel {
+      border: 3px solid var(--ink);
+      background: var(--melon);
+      padding: 16px;
+      font-weight: 700;
+      margin: 20px 0;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .lock-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+    }
+
+    .lock-card {
+      max-width: 450px;
+      width: 100%;
+      padding: 30px;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .lock-card h3 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .lock-card input {
+      width: 100%;
+      padding: 12px;
+      border: 3px solid var(--ink);
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 15px;
+      outline: none;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .lock-card input:focus { background: var(--sky); }
+
+    .error-msg {
+      color: #d9383a;
+      font-weight: 900;
+      margin-top: 10px;
+      display: none;
+      text-transform: uppercase;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 24px clamp(18px, 4vw, 52px);
+      border-top: 5px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    @media (max-width: 860px) {
+      .detail-shell {
+        margin: 0;
+        border-left: 0;
+        border-right: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media print {
+      .panel,
+      .activity-card,
+      .detail-shell,
+      .detail-block {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="view active" id="home">
+    <header class="hero">
+      <span class="badge">BIOL2401 | Chapter 08</span>
+      <h1>Skeletal System: Joints</h1>
+      <p class="hero-copy">Student flipped lecture activities for joint classification, fibrous and cartilaginous joints, synovial joint anatomy, movement vocabulary, synovial joint types, mobility-stability tradeoffs, calcium homeostasis, joint disruption, and movement integration.</p>
+      <div class="nav-strip" id="home-nav" aria-label="Activity navigation">
+        <a class="nav-chip" href="#activity-1-student">1</a>
+<a class="nav-chip" href="#activity-2-student">2</a>
+<a class="nav-chip" href="#activity-3-student">3</a>
+<a class="nav-chip" href="#activity-4-student">4</a>
+<a class="nav-chip" href="#activity-5-student">5</a>
+<a class="nav-chip" href="#activity-6-student">6</a>
+<a class="nav-chip" href="#activity-7-student">7</a>
+<a class="nav-chip" href="#activity-8-student">8</a>
+<a class="nav-chip" href="#activity-9-student">9</a>
+<a class="nav-chip" href="#activity-10-student">10</a>
+<a class="nav-chip" href="#activity-11-student">11</a>
+<a class="nav-chip" href="#activity-12-student">12</a>
+<a class="nav-chip" href="#activity-13-student">13</a>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="intro">
+        <div class="panel">
+          <h2>Session Flow</h2>
+          <p>Begin with anatomical and functional joint classification, move through fibrous and cartilaginous examples, then build synovial joint structure, synovial joint types, movement vocabulary, mobility-stability tradeoffs, calcium homeostasis, and clinical synthesis.</p>
+        </div>
+        <div class="panel">
+          <h2>Materials</h2>
+          <p>Blank paper or mini whiteboards, index cards for classification and matching activities, optional colored pencils or markers, optional skeletal or joint models, and a visible timer.</p>
+        </div>
+        <div class="panel">
+          <h2>Student Goal</h2>
+          <p>Classify joints accurately, predict movement from joint structure, define movement vocabulary, and apply joint anatomy to clinical disruptions and whole-body movement sequences.</p>
+        </div>
+      </section>
+
+      <section class="activity-grid" id="activity-grid">
+        
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 1</span>
+            <span class="pill time">10 minutes</span>
+          </div>
+          <h3>Joint Classification Big Sort</h3>
+          <p class="objective">F-08-01, F-08-02 - Describe anatomical and functional classifications of joints</p>
+          <p>Groups receive joint cards and sort them twice: first by anatomical classification (fibrous, cartilaginous, synovial), then by functional classification (synarthrosis, amphiarthrosis, diarthrosis).</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Remember, Understand</span>
+          </div>
+          <a class="cta" href="#activity-1-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 2</span>
+            <span class="pill time">9 minutes</span>
+          </div>
+          <h3>Anatomy vs. Function: Relationship Matrix</h3>
+          <p class="objective">F-08-03 - Explain the relationship between anatomical and functional joint classification</p>
+          <p>Pairs build a 3 x 3 matrix with anatomical classes on one axis and functional classes on the other.</p>
+          <div class="meta-row">
+            <span class="pill">Pairs</span>
+            <span class="pill">Understand, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-2-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 3</span>
+            <span class="pill time">9 minutes</span>
+          </div>
+          <h3>Fibrous Joint Mini-Cases</h3>
+          <p class="objective">F-08-01, F-08-02 - Describe fibrous joint types and their functional classifications</p>
+          <p>Students identify the fibrous joint type in three mini-cases and explain its function.</p>
+          <div class="meta-row">
+            <span class="pill">Think-Pair-Share</span>
+            <span class="pill">Understand, Apply</span>
+          </div>
+          <a class="cta" href="#activity-3-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 4</span>
+            <span class="pill time">10 minutes</span>
+          </div>
+          <h3>Cartilaginous Joint Comparison</h3>
+          <p class="objective">F-08-01, F-08-02, F-08-03 - Describe cartilaginous joints and connect structure to function</p>
+          <p>Groups create a comparison table for synchondroses and symphyses.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Understand, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-4-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 5</span>
+            <span class="pill time">12 minutes</span>
+          </div>
+          <h3>Synovial Joint Build-a-Diagram</h3>
+          <p class="objective">F-08-04 - Identify and describe the major structural components of a typical synovial joint</p>
+          <p>Students draw a typical synovial joint and label: articulating bones, articular cartilage, joint cavity, synovial fluid, articular capsule, fibrous layer, synovial membrane, reinforcing ligament, blood vessels, nerves, and optional bursae/tendon sheaths.</p>
+          <div class="meta-row">
+            <span class="pill">Individual -&gt; Pair Check</span>
+            <span class="pill">Remember, Understand, Apply</span>
+          </div>
+          <a class="cta" href="#activity-5-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 6</span>
+            <span class="pill time">12 minutes</span>
+          </div>
+          <h3>Synovial Joint Type Matching</h3>
+          <p class="objective">F-08-05 - Describe six synovial joint types, locations, and movements</p>
+          <p>Groups match six synovial joint types to their shape clues, examples, and movement patterns.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Remember, Understand, Apply</span>
+          </div>
+          <a class="cta" href="#activity-6-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 7</span>
+            <span class="pill time">12 minutes</span>
+          </div>
+          <h3>Movement Vocabulary Charades</h3>
+          <p class="objective">F-08-06 - Define movements that occur at joints</p>
+          <p>Instructor calls out a movement term.</p>
+          <div class="meta-row">
+            <span class="pill">Whole Class -&gt; Pairs</span>
+            <span class="pill">Remember, Understand, Apply</span>
+          </div>
+          <a class="cta" href="#activity-7-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 8</span>
+            <span class="pill time">10 minutes</span>
+          </div>
+          <h3>Joint Type to Movement Prediction</h3>
+          <p class="objective">F-08-05, F-08-06 - Predict movement from synovial joint structure</p>
+          <p>Pairs receive joint examples and predict the synovial type and permitted movements.</p>
+          <div class="meta-row">
+            <span class="pill">Pairs</span>
+            <span class="pill">Apply, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-8-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 9</span>
+            <span class="pill time">10 minutes</span>
+          </div>
+          <h3>Stability vs. Mobility Tradeoff</h3>
+          <p class="objective">F-08-04, F-08-05 - Connect synovial structure to joint function</p>
+          <p>Groups compare shoulder and hip joints.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Understand, Analyze, Evaluate</span>
+          </div>
+          <a class="cta" href="#activity-9-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 10</span>
+            <span class="pill time">11 minutes</span>
+          </div>
+          <h3>Calcium Homeostasis Recall Bridge</h3>
+          <p class="objective">F-09-01 - Explain how the skeletal system participates in plasma calcium homeostasis</p>
+          <p>Groups draw two flowcharts: low plasma calcium and high plasma calcium.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups with Flowcharts</span>
+            <span class="pill">Remember, Understand, Apply</span>
+          </div>
+          <a class="cta" href="#activity-10-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 11</span>
+            <span class="pill time">10 minutes</span>
+          </div>
+          <h3>Cause-to-Effect Skeletal Disruption Cards</h3>
+          <p class="objective">F-10-01 - Given a factor or situation, predict skeletal changes and consequences</p>
+          <p>Pairs receive cause cards and predict changes in joint or skeletal structure/function.</p>
+          <div class="meta-row">
+            <span class="pill">Pairs</span>
+            <span class="pill">Apply, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-11-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 12</span>
+            <span class="pill time">15 minutes</span>
+          </div>
+          <h3>Effect-to-Cause Joint Diagnosis *(Synthesis Activity 1)*</h3>
+          <p class="objective">F-08-04, F-08-05, F-08-06, F-10-02 - Infer possible causes from joint disruption</p>
+          <p>Groups analyze four patient presentations.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Analyze, Evaluate</span>
+          </div>
+          <a class="cta" href="#activity-12-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 13</span>
+            <span class="pill time">16 minutes</span>
+          </div>
+          <h3>Movement and Joint Integration Challenge *(Synthesis Activity 2)*</h3>
+          <p class="objective">F-08-01, F-08-02, F-08-03, F-08-04, F-08-05, F-08-06 - Integrate joint classification, structure, and movement</p>
+          <p>Groups choose one everyday movement sequence and analyze the joints involved.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students) -&gt; Whole Class Discussion</span>
+            <span class="pill">Analyze, Evaluate</span>
+          </div>
+          <a class="cta" href="#activity-13-student">Open Student Activity</a>
+        </article>
+    
+      </section>
+    </main>
+
+    <footer>BIOL2401 - Human Anatomy &amp; Physiology I | CH08 Skeletal System: Joints | Student Version</footer>
+  </section>
+
+  <div id="views-root">
+    
+      <section class="view" id="activity-1-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-1-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 1</span>
+            <h2>Joint Classification Big Sort</h2>
+            <p class="detail-lead">Use joint structure, tissue type, cavity presence, stabilizers, and movement vocabulary to justify every answer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> F-08-01, F-08-02 - Describe anatomical and functional classifications of joints</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 10 minutes</p>
+            <p><strong>Task Description:</strong> Groups receive joint cards and sort them twice: first by anatomical classification (fibrous, cartilaginous, synovial), then by functional classification (synarthrosis, amphiarthrosis, diarthrosis). Groups must write one rule that explains each classification system.
+
+**Joint Cards:**
+Skull suture, tooth in alveolus, distal tibiofibular joint, epiphyseal plate, first sternocostal joint, pubic symphysis, intervertebral disc, shoulder joint, elbow joint, hip joint, knee joint, proximal radioulnar joint.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Keep anatomical classification separate from functional classification: structure first, movement amount second.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-1-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-1-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 1 | Instructor Key</span>
+            <h2>Joint Classification Big Sort</h2>
+            <p class="detail-lead">Resolved reference key for correcting joint classification, synovial structure, movement vocabulary, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-1">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view joint-system keys and solutions.</p>
+                <input type="password" id="pw-input-1" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 1)">
+                <button class="pw-btn" onclick="verifyAccess(1)">Unlock Key</button>
+                <p class="error-msg" id="error-1">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-1" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Joint</th><th>Anatomical Class</th><th>Functional Class</th></tr></thead><tbody>
+<tr><td>Skull suture</td><td>Fibrous: suture</td><td>Synarthrosis</td></tr>
+<tr><td>Tooth in alveolus</td><td>Fibrous: gomphosis</td><td>Synarthrosis</td></tr>
+<tr><td>Distal tibiofibular joint</td><td>Fibrous: syndesmosis</td><td>Amphiarthrosis</td></tr>
+<tr><td>Epiphyseal plate</td><td>Cartilaginous: synchondrosis</td><td>Synarthrosis</td></tr>
+<tr><td>First sternocostal joint</td><td>Cartilaginous: synchondrosis</td><td>Synarthrosis</td></tr>
+<tr><td>Pubic symphysis</td><td>Cartilaginous: symphysis</td><td>Amphiarthrosis</td></tr>
+<tr><td>Intervertebral disc</td><td>Cartilaginous: symphysis</td><td>Amphiarthrosis</td></tr>
+<tr><td>Shoulder, elbow, hip, knee, proximal radioulnar</td><td>Synovial</td><td>Diarthrosis</td></tr>
+</tbody></table>
+<p><strong>Rules:</strong></p>
+<ul>
+<li>Anatomical classification is based on the tissue binding bones together and whether a joint cavity is present.</li>
+<li>Functional classification is based on the amount of movement permitted.</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-2-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-2-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 2</span>
+            <h2>Anatomy vs. Function: Relationship Matrix</h2>
+            <p class="detail-lead">Use joint structure, tissue type, cavity presence, stabilizers, and movement vocabulary to justify every answer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> F-08-03 - Explain the relationship between anatomical and functional joint classification</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Analyze</p>
+            <p><strong>Format:</strong> Pairs</p>
+            <p><strong>Duration:</strong> 9 minutes</p>
+            <p><strong>Task Description:</strong> Pairs build a 3 x 3 matrix with anatomical classes on one axis and functional classes on the other. They place examples in the correct cells and write a conclusion about why structure usually predicts movement but not perfectly.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Keep anatomical classification separate from functional classification: structure first, movement amount second.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-2-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-2-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 2 | Instructor Key</span>
+            <h2>Anatomy vs. Function: Relationship Matrix</h2>
+            <p class="detail-lead">Resolved reference key for correcting joint classification, synovial structure, movement vocabulary, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-2">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view joint-system keys and solutions.</p>
+                <input type="password" id="pw-input-2" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 2)">
+                <button class="pw-btn" onclick="verifyAccess(2)">Unlock Key</button>
+                <p class="error-msg" id="error-2">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-2" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Anatomical Class</th><th>Usually Synarthrosis</th><th>Usually Amphiarthrosis</th><th>Usually Diarthrosis</th></tr></thead><tbody>
+<tr><td><strong>Fibrous</strong></td><td>Sutures, gomphoses</td><td>Syndesmoses</td><td>Rare/none in standard classification</td></tr>
+<tr><td><strong>Cartilaginous</strong></td><td>Synchondroses</td><td>Symphyses</td><td>Rare/none in standard classification</td></tr>
+<tr><td><strong>Synovial</strong></td><td>None</td><td>None</td><td>All synovial joints</td></tr>
+</tbody></table>
+<p><strong>Key Concept:</strong></p>
+<p>More connective tissue and no cavity usually means less movement. Synovial joints have a joint cavity, articular cartilage, and a capsule, allowing free movement. However, fibrous and cartilaginous joints vary in mobility depending on fiber length, cartilage type, and location.</p>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-3-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-3-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 3</span>
+            <h2>Fibrous Joint Mini-Cases</h2>
+            <p class="detail-lead">Use joint structure, tissue type, cavity presence, stabilizers, and movement vocabulary to justify every answer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> F-08-01, F-08-02 - Describe fibrous joint types and their functional classifications</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Apply</p>
+            <p><strong>Format:</strong> Think-Pair-Share</p>
+            <p><strong>Duration:</strong> 9 minutes</p>
+            <p><strong>Task Description:</strong> Students identify the fibrous joint type in three mini-cases and explain its function. Pairs compare answers, then the class debriefs why each joint permits little or limited movement.
+
+**Cases:**
+1. Cranial bones are joined by short connective tissue fibers that become increasingly fused with age.
+2. A tooth is anchored into a socket by the periodontal ligament.
+3. The distal ends of the tibia and fibula are bound by a ligamentous sheet that allows slight movement.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Use the connective tissue arrangement to distinguish suture, gomphosis, and syndesmosis.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-3-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-3-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 3 | Instructor Key</span>
+            <h2>Fibrous Joint Mini-Cases</h2>
+            <p class="detail-lead">Resolved reference key for correcting joint classification, synovial structure, movement vocabulary, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-3">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view joint-system keys and solutions.</p>
+                <input type="password" id="pw-input-3" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 3)">
+                <button class="pw-btn" onclick="verifyAccess(3)">Unlock Key</button>
+                <p class="error-msg" id="error-3">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-3" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Case</th><th>Joint Type</th><th>Functional Class</th><th>Why It Matters</th></tr></thead><tbody>
+<tr><td>Cranial bones</td><td>Suture</td><td>Synarthrosis</td><td>Protects brain; little/no movement</td></tr>
+<tr><td>Tooth socket</td><td>Gomphosis</td><td>Synarthrosis</td><td>Anchors tooth firmly for chewing</td></tr>
+<tr><td>Distal tibiofibular</td><td>Syndesmosis</td><td>Amphiarthrosis</td><td>Stabilizes ankle region while allowing slight movement</td></tr>
+</tbody></table>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-4-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-4-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 4</span>
+            <h2>Cartilaginous Joint Comparison</h2>
+            <p class="detail-lead">Use joint structure, tissue type, cavity presence, stabilizers, and movement vocabulary to justify every answer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> F-08-01, F-08-02, F-08-03 - Describe cartilaginous joints and connect structure to function</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Analyze</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 10 minutes</p>
+            <p><strong>Task Description:</strong> Groups create a comparison table for synchondroses and symphyses. They must include cartilage type, examples, movement level, and functional role. Groups answer: &quot;Why are intervertebral discs not synovial joints even though the vertebral column moves?&quot;</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Use cartilage type as the anchor: hyaline for synchondrosis, fibrocartilage for symphysis.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-4-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-4-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 4 | Instructor Key</span>
+            <h2>Cartilaginous Joint Comparison</h2>
+            <p class="detail-lead">Resolved reference key for correcting joint classification, synovial structure, movement vocabulary, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-4">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view joint-system keys and solutions.</p>
+                <input type="password" id="pw-input-4" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 4)">
+                <button class="pw-btn" onclick="verifyAccess(4)">Unlock Key</button>
+                <p class="error-msg" id="error-4">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-4" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Feature</th><th>Synchondrosis</th><th>Symphysis</th></tr></thead><tbody>
+<tr><td><strong>Connecting tissue</strong></td><td>Hyaline cartilage</td><td>Fibrocartilage</td></tr>
+<tr><td><strong>Examples</strong></td><td>Epiphyseal plate, first sternocostal joint</td><td>Pubic symphysis, intervertebral discs</td></tr>
+<tr><td><strong>Functional class</strong></td><td>Usually synarthrosis</td><td>Usually amphiarthrosis</td></tr>
+<tr><td><strong>Role</strong></td><td>Growth or firm connection</td><td>Strength with limited movement; shock absorption</td></tr>
+</tbody></table>
+<p><strong>Answer to Prompt:</strong></p>
+<p>Intervertebral discs are cartilaginous symphyses because vertebral bodies are united by fibrocartilage and lack a synovial cavity. The vertebral column moves because many slightly movable joints work together.</p>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-5-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-5-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 5</span>
+            <h2>Synovial Joint Build-a-Diagram</h2>
+            <p class="detail-lead">Use joint structure, tissue type, cavity presence, stabilizers, and movement vocabulary to justify every answer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> F-08-04 - Identify and describe the major structural components of a typical synovial joint</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Apply</p>
+            <p><strong>Format:</strong> Individual -&gt; Pair Check</p>
+            <p><strong>Duration:</strong> 12 minutes</p>
+            <p><strong>Task Description:</strong> Students draw a typical synovial joint and label: articulating bones, articular cartilage, joint cavity, synovial fluid, articular capsule, fibrous layer, synovial membrane, reinforcing ligament, blood vessels, nerves, and optional bursae/tendon sheaths. Pairs check diagrams and add the function of each component.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Label the synovial cavity, capsule, articular cartilage, membrane, fluid, ligaments, vessels, and nerves without placing vessels inside cartilage.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-5-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-5-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 5 | Instructor Key</span>
+            <h2>Synovial Joint Build-a-Diagram</h2>
+            <p class="detail-lead">Resolved reference key for correcting joint classification, synovial structure, movement vocabulary, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-5">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view joint-system keys and solutions.</p>
+                <input type="password" id="pw-input-5" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 5)">
+                <button class="pw-btn" onclick="verifyAccess(5)">Unlock Key</button>
+                <p class="error-msg" id="error-5">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-5" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Component</th><th>Function</th></tr></thead><tbody>
+<tr><td><strong>Articular cartilage</strong></td><td>Hyaline cartilage covering bone ends; reduces friction and absorbs compression</td></tr>
+<tr><td><strong>Joint cavity</strong></td><td>Space between articulating bones; allows movement</td></tr>
+<tr><td><strong>Synovial fluid</strong></td><td>Lubricates, nourishes cartilage, reduces friction</td></tr>
+<tr><td><strong>Articular capsule</strong></td><td>Encloses joint and stabilizes it</td></tr>
+<tr><td><strong>Fibrous layer</strong></td><td>Dense irregular connective tissue; strengthens capsule</td></tr>
+<tr><td><strong>Synovial membrane</strong></td><td>Lines capsule internally except over cartilage; produces synovial fluid</td></tr>
+<tr><td><strong>Ligaments</strong></td><td>Reinforce and guide movement</td></tr>
+<tr><td><strong>Nerves</strong></td><td>Pain and proprioception</td></tr>
+<tr><td><strong>Blood vessels</strong></td><td>Supply capsule and synovial membrane</td></tr>
+<tr><td><strong>Bursae/tendon sheaths</strong></td><td>Reduce friction where tendons, ligaments, skin, or muscles rub</td></tr>
+</tbody></table>
+<p><strong>Common Error:</strong></p>
+<p>Students often draw blood vessels entering the articular cartilage. Articular cartilage is avascular and receives nutrients mainly from synovial fluid.</p>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-6-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-6-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 6</span>
+            <h2>Synovial Joint Type Matching</h2>
+            <p class="detail-lead">Use joint structure, tissue type, cavity presence, stabilizers, and movement vocabulary to justify every answer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> F-08-05 - Describe six synovial joint types, locations, and movements</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Apply</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 12 minutes</p>
+            <p><strong>Task Description:</strong> Groups match six synovial joint types to their shape clues, examples, and movement patterns. Groups must create a memory cue for each joint type.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Match joint shape to movement pattern before relying on memorized examples.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-6-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-6-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 6 | Instructor Key</span>
+            <h2>Synovial Joint Type Matching</h2>
+            <p class="detail-lead">Resolved reference key for correcting joint classification, synovial structure, movement vocabulary, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-6">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view joint-system keys and solutions.</p>
+                <input type="password" id="pw-input-6" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 6)">
+                <button class="pw-btn" onclick="verifyAccess(6)">Unlock Key</button>
+                <p class="error-msg" id="error-6">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-6" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Synovial Type</th><th>Shape/Feature</th><th>Example Locations</th><th>Movement</th></tr></thead><tbody>
+<tr><td><strong>Plane/gliding</strong></td><td>Flat or slightly curved surfaces</td><td>Intercarpal, intertarsal, zygapophyseal facets</td><td>Gliding/sliding</td></tr>
+<tr><td><strong>Hinge</strong></td><td>Convex surface fits concave surface</td><td>Elbow, knee, interphalangeal joints</td><td>Flexion and extension</td></tr>
+<tr><td><strong>Pivot</strong></td><td>Rounded process rotates within ring</td><td>Atlantoaxial joint, proximal radioulnar joint</td><td>Rotation</td></tr>
+<tr><td><strong>Condylar/ellipsoid</strong></td><td>Oval condyle fits oval depression</td><td>Radiocarpal joint, metacarpophalangeal joints</td><td>Flexion/extension, abduction/adduction, circumduction</td></tr>
+<tr><td><strong>Saddle</strong></td><td>Each surface concave and convex</td><td>First carpometacarpal joint of thumb</td><td>Flexion/extension, abduction/adduction, circumduction, opposition</td></tr>
+<tr><td><strong>Ball-and-socket</strong></td><td>Ball-like head fits cup-like socket</td><td>Shoulder, hip</td><td>Multiaxial movement including rotation</td></tr>
+</tbody></table>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-7-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-7-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 7</span>
+            <h2>Movement Vocabulary Charades</h2>
+            <p class="detail-lead">Use joint structure, tissue type, cavity presence, stabilizers, and movement vocabulary to justify every answer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> F-08-06 - Define movements that occur at joints</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Apply</p>
+            <p><strong>Format:</strong> Whole Class -&gt; Pairs</p>
+            <p><strong>Duration:</strong> 12 minutes</p>
+            <p><strong>Task Description:</strong> Instructor calls out a movement term. Students silently demonstrate the motion when safe and appropriate, then write a concise definition. Pairs then create a two-column &quot;opposites&quot; chart for paired movements.
+
+**Movement Terms:**
+Flexion, extension, hyperextension, abduction, adduction, circumduction, rotation, supination, pronation, dorsiflexion, plantar flexion, inversion, eversion, protraction, retraction, elevation, depression, opposition, reposition.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Define each movement using anatomical position and directional reference terms.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-7-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-7-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 7 | Instructor Key</span>
+            <h2>Movement Vocabulary Charades</h2>
+            <p class="detail-lead">Resolved reference key for correcting joint classification, synovial structure, movement vocabulary, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-7">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view joint-system keys and solutions.</p>
+                <input type="password" id="pw-input-7" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 7)">
+                <button class="pw-btn" onclick="verifyAccess(7)">Unlock Key</button>
+                <p class="error-msg" id="error-7">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-7" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Movement</th><th>Definition</th></tr></thead><tbody>
+<tr><td><strong>Flexion</strong></td><td>Decreases joint angle</td></tr>
+<tr><td><strong>Extension</strong></td><td>Increases joint angle</td></tr>
+<tr><td><strong>Hyperextension</strong></td><td>Extension beyond anatomical position</td></tr>
+<tr><td><strong>Abduction</strong></td><td>Moves away from midline</td></tr>
+<tr><td><strong>Adduction</strong></td><td>Moves toward midline</td></tr>
+<tr><td><strong>Circumduction</strong></td><td>Distal end moves in a circle</td></tr>
+<tr><td><strong>Rotation</strong></td><td>Bone turns around its longitudinal axis</td></tr>
+<tr><td><strong>Supination</strong></td><td>Forearm rotates palm anterior/superior</td></tr>
+<tr><td><strong>Pronation</strong></td><td>Forearm rotates palm posterior/inferior</td></tr>
+<tr><td><strong>Dorsiflexion</strong></td><td>Ankle movement lifting toes toward shin</td></tr>
+<tr><td><strong>Plantar flexion</strong></td><td>Ankle movement pointing toes downward</td></tr>
+<tr><td><strong>Inversion</strong></td><td>Sole turns medially</td></tr>
+<tr><td><strong>Eversion</strong></td><td>Sole turns laterally</td></tr>
+<tr><td><strong>Protraction</strong></td><td>Anterior movement</td></tr>
+<tr><td><strong>Retraction</strong></td><td>Posterior movement</td></tr>
+<tr><td><strong>Elevation</strong></td><td>Superior movement</td></tr>
+<tr><td><strong>Depression</strong></td><td>Inferior movement</td></tr>
+<tr><td><strong>Opposition</strong></td><td>Thumb moves to touch fingers</td></tr>
+<tr><td><strong>Reposition</strong></td><td>Thumb returns from opposition</td></tr>
+</tbody></table>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-8-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-8-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 8</span>
+            <h2>Joint Type to Movement Prediction</h2>
+            <p class="detail-lead">Use joint structure, tissue type, cavity presence, stabilizers, and movement vocabulary to justify every answer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> F-08-05, F-08-06 - Predict movement from synovial joint structure</p>
+            <p><strong>Bloom's Level(s):</strong> Apply, Analyze</p>
+            <p><strong>Format:</strong> Pairs</p>
+            <p><strong>Duration:</strong> 10 minutes</p>
+            <p><strong>Task Description:</strong> Pairs receive joint examples and predict the synovial type and permitted movements. They must justify each answer based on joint shape rather than memorization alone.
+
+**Examples:**
+Shoulder, hip, elbow, proximal radioulnar, first carpometacarpal, wrist/radiocarpal, intercarpal, interphalangeal, knee, atlantoaxial.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Explain how shape, socket depth, capsule, ligaments, and muscles create the mobility-stability tradeoff.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-8-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-8-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 8 | Instructor Key</span>
+            <h2>Joint Type to Movement Prediction</h2>
+            <p class="detail-lead">Resolved reference key for correcting joint classification, synovial structure, movement vocabulary, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-8">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view joint-system keys and solutions.</p>
+                <input type="password" id="pw-input-8" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 8)">
+                <button class="pw-btn" onclick="verifyAccess(8)">Unlock Key</button>
+                <p class="error-msg" id="error-8">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-8" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Example</th><th>Type</th><th>Movements</th></tr></thead><tbody>
+<tr><td>Shoulder</td><td>Ball-and-socket</td><td>Flexion/extension, abduction/adduction, rotation, circumduction</td></tr>
+<tr><td>Hip</td><td>Ball-and-socket</td><td>Multiaxial movement; more stable than shoulder</td></tr>
+<tr><td>Elbow</td><td>Hinge</td><td>Flexion/extension</td></tr>
+<tr><td>Proximal radioulnar</td><td>Pivot</td><td>Pronation/supination</td></tr>
+<tr><td>First carpometacarpal</td><td>Saddle</td><td>Thumb movements including opposition</td></tr>
+<tr><td>Wrist/radiocarpal</td><td>Condylar</td><td>Flexion/extension, abduction/adduction, circumduction</td></tr>
+<tr><td>Intercarpal</td><td>Plane</td><td>Gliding</td></tr>
+<tr><td>Interphalangeal</td><td>Hinge</td><td>Flexion/extension</td></tr>
+<tr><td>Knee</td><td>Modified hinge</td><td>Flexion/extension, slight rotation when flexed</td></tr>
+<tr><td>Atlantoaxial</td><td>Pivot</td><td>Rotation of head</td></tr>
+</tbody></table>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-9-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-9-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 9</span>
+            <h2>Stability vs. Mobility Tradeoff</h2>
+            <p class="detail-lead">Use joint structure, tissue type, cavity presence, stabilizers, and movement vocabulary to justify every answer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> F-08-04, F-08-05 - Connect synovial structure to joint function</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Analyze, Evaluate</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 10 minutes</p>
+            <p><strong>Task Description:</strong> Groups compare shoulder and hip joints. They identify structural features that increase mobility or stability and explain why one joint dislocates more easily than the other.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Explain how shape, socket depth, capsule, ligaments, and muscles create the mobility-stability tradeoff.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-9-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-9-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 9 | Instructor Key</span>
+            <h2>Stability vs. Mobility Tradeoff</h2>
+            <p class="detail-lead">Resolved reference key for correcting joint classification, synovial structure, movement vocabulary, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-9">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view joint-system keys and solutions.</p>
+                <input type="password" id="pw-input-9" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 9)">
+                <button class="pw-btn" onclick="verifyAccess(9)">Unlock Key</button>
+                <p class="error-msg" id="error-9">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-9" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Feature</th><th>Shoulder</th><th>Hip</th></tr></thead><tbody>
+<tr><td><strong>Socket depth</strong></td><td>Shallow glenoid cavity</td><td>Deep acetabulum</td></tr>
+<tr><td><strong>Range of motion</strong></td><td>Very high</td><td>High but more restricted</td></tr>
+<tr><td><strong>Stability</strong></td><td>Lower; depends heavily on muscles/ligaments</td><td>Higher; bony socket and strong ligaments</td></tr>
+<tr><td><strong>Common issue</strong></td><td>Dislocation risk</td><td>Degeneration/fracture concerns, especially with age</td></tr>
+</tbody></table>
+<p><strong>Key Concept:</strong></p>
+<p>Joint design involves tradeoffs. Greater mobility often means less stability; greater stability often limits range of motion.</p>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-10-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-10-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 10</span>
+            <h2>Calcium Homeostasis Recall Bridge</h2>
+            <p class="detail-lead">Use joint structure, tissue type, cavity presence, stabilizers, and movement vocabulary to justify every answer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> F-09-01 - Explain how the skeletal system participates in plasma calcium homeostasis</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Apply</p>
+            <p><strong>Format:</strong> Small Groups with Flowcharts</p>
+            <p><strong>Duration:</strong> 11 minutes</p>
+            <p><strong>Task Description:</strong> Groups draw two flowcharts: low plasma calcium and high plasma calcium. They must include bone, osteoclasts, osteoblasts, PTH, calcitriol, calcitonin, kidneys, intestines, and negative feedback. Groups annotate how joint and skeletal health can be affected when bone resorption chronically exceeds deposition.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Explain plasma calcium homeostasis first, then the long-term skeletal consequence of chronic imbalance.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-10-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-10-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 10 | Instructor Key</span>
+            <h2>Calcium Homeostasis Recall Bridge</h2>
+            <p class="detail-lead">Resolved reference key for correcting joint classification, synovial structure, movement vocabulary, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-10">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view joint-system keys and solutions.</p>
+                <input type="password" id="pw-input-10" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 10)">
+                <button class="pw-btn" onclick="verifyAccess(10)">Unlock Key</button>
+                <p class="error-msg" id="error-10">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-10" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Low plasma calcium:</strong></p>
+<p>Low calcium -&gt; parathyroid glands release PTH -&gt; osteoclast activity increases indirectly -&gt; calcium released from bone -&gt; kidneys retain calcium and activate vitamin D -&gt; calcitriol increases intestinal calcium absorption -&gt; plasma calcium rises.</p>
+<p><strong>High plasma calcium:</strong></p>
+<p>High calcium -&gt; PTH decreases; calcitonin may increase -&gt; osteoclast activity decreases -&gt; kidneys excrete more calcium -&gt; plasma calcium falls toward normal.</p>
+<p><strong>Connection to skeletal health:</strong></p>
+<p>Blood calcium is tightly regulated because calcium is required for nerve function, muscle contraction, blood clotting, and many cellular processes. If dietary calcium/vitamin D is chronically inadequate or PTH is chronically high, bone may be resorbed to maintain plasma calcium, weakening the skeleton over time.</p>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-11-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-11-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 11</span>
+            <h2>Cause-to-Effect Skeletal Disruption Cards</h2>
+            <p class="detail-lead">Use joint structure, tissue type, cavity presence, stabilizers, and movement vocabulary to justify every answer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> F-10-01 - Given a factor or situation, predict skeletal changes and consequences</p>
+            <p><strong>Bloom's Level(s):</strong> Apply, Analyze</p>
+            <p><strong>Format:</strong> Pairs</p>
+            <p><strong>Duration:</strong> 10 minutes</p>
+            <p><strong>Task Description:</strong> Pairs receive cause cards and predict changes in joint or skeletal structure/function. Each answer must include the affected tissue, expected change, and consequence.
+
+**Cause Cards:**
+1. Years of repetitive knee loading with articular cartilage wear
+2. Sudden ankle inversion during sports
+3. Low estrogen after menopause combined with low calcium intake
+4. Rheumatoid inflammation of the synovial membrane
+5. Immobilization after surgery</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Name the affected tissue or joint structure, then predict the mechanical or inflammatory consequence.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-11-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-11-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 11 | Instructor Key</span>
+            <h2>Cause-to-Effect Skeletal Disruption Cards</h2>
+            <p class="detail-lead">Resolved reference key for correcting joint classification, synovial structure, movement vocabulary, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-11">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view joint-system keys and solutions.</p>
+                <input type="password" id="pw-input-11" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 11)">
+                <button class="pw-btn" onclick="verifyAccess(11)">Unlock Key</button>
+                <p class="error-msg" id="error-11">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-11" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Cause</th><th>Predicted Change</th><th>Consequence</th></tr></thead><tbody>
+<tr><td>Repetitive knee loading/cartilage wear</td><td>Articular cartilage thins; bone surfaces may remodel</td><td>Osteoarthritis pain, stiffness, reduced movement</td></tr>
+<tr><td>Ankle inversion</td><td>Ligaments overstretched or torn</td><td>Sprain, swelling, instability</td></tr>
+<tr><td>Low estrogen + low calcium</td><td>Resorption exceeds deposition; bone density decreases</td><td>Osteoporosis, fracture risk</td></tr>
+<tr><td>Synovial inflammation</td><td>Synovial membrane thickens; joint tissues damaged</td><td>Pain, swelling, reduced mobility; possible deformity</td></tr>
+<tr><td>Immobilization</td><td>Reduced mechanical stress; osteoclast activity exceeds osteoblast activity</td><td>Bone loss, weakness, increased fracture risk</td></tr>
+</tbody></table>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-12-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-12-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 12</span>
+            <h2>Effect-to-Cause Joint Diagnosis *(Synthesis Activity 1)*</h2>
+            <p class="detail-lead">Use joint structure, tissue type, cavity presence, stabilizers, and movement vocabulary to justify every answer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> F-08-04, F-08-05, F-08-06, F-10-02 - Infer possible causes from joint disruption</p>
+            <p><strong>Bloom's Level(s):</strong> Analyze, Evaluate</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 15 minutes</p>
+            <p><strong>Task Description:</strong> Groups analyze four patient presentations. For each, they identify the joint type, affected structures, movements likely limited, and possible causes. Groups must explain why their proposed cause fits the observed effect.
+
+**Cases:**
+
+**Case 1:** A patient has painful grinding in the knee, worse after years of running and climbing stairs. X-ray shows narrowed joint space.
+
+**Case 2:** A basketball player lands awkwardly and the shoulder &quot;pops out&quot; anteriorly. The joint is visibly deformed and movement is severely limited.
+
+**Case 3:** A patient has swelling, warmth, and pain in several small hand joints, with morning stiffness lasting more than an hour.
+
+**Case 4:** A soccer player rolls the ankle inward and develops lateral ankle swelling and bruising.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Name the affected tissue or joint structure, then predict the mechanical or inflammatory consequence.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-12-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-12-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 12 | Instructor Key</span>
+            <h2>Effect-to-Cause Joint Diagnosis *(Synthesis Activity 1)*</h2>
+            <p class="detail-lead">Resolved reference key for correcting joint classification, synovial structure, movement vocabulary, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-12">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view joint-system keys and solutions.</p>
+                <input type="password" id="pw-input-12" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 12)">
+                <button class="pw-btn" onclick="verifyAccess(12)">Unlock Key</button>
+                <p class="error-msg" id="error-12">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-12" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Case 1: Osteoarthritis</strong></p>
+<ul>
+<li><strong>Joint type:</strong> Knee, modified hinge synovial joint</li>
+<li><strong>Affected structures:</strong> Articular cartilage, subchondral bone, joint space</li>
+<li><strong>Limited movements:</strong> Flexion/extension; pain with weight-bearing</li>
+<li><strong>Likely cause:</strong> Degenerative cartilage wear from age, load, prior injury, or repetitive stress</li>
+</ul>
+<p><strong>Case 2: Shoulder Dislocation</strong></p>
+<ul>
+<li><strong>Joint type:</strong> Ball-and-socket synovial joint</li>
+<li><strong>Affected structures:</strong> Articular capsule, ligaments, labrum, surrounding muscles/tendons</li>
+<li><strong>Limited movements:</strong> Most shoulder movements</li>
+<li><strong>Likely cause:</strong> High mobility and shallow socket make shoulder vulnerable when force drives humeral head out of glenoid cavity</li>
+</ul>
+<p><strong>Case 3: Rheumatoid Arthritis Pattern</strong></p>
+<ul>
+<li><strong>Joint type:</strong> Synovial joints of hands</li>
+<li><strong>Affected structures:</strong> Synovial membrane, capsule, cartilage, bone</li>
+<li><strong>Limited movements:</strong> Finger flexion/extension and grip</li>
+<li><strong>Likely cause:</strong> Autoimmune inflammation of synovial joints; symmetric small-joint involvement and prolonged morning stiffness are clues</li>
+</ul>
+<p><strong>Case 4: Ankle Sprain</strong></p>
+<ul>
+<li><strong>Joint type:</strong> Synovial ankle region; commonly lateral ligaments affected</li>
+<li><strong>Affected structures:</strong> Ligaments, capsule, local blood vessels</li>
+<li><strong>Limited movements:</strong> Pain with inversion/eversion and weight-bearing</li>
+<li><strong>Likely cause:</strong> Inversion injury stretches or tears lateral ankle ligaments</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-13-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-13-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 13</span>
+            <h2>Movement and Joint Integration Challenge *(Synthesis Activity 2)*</h2>
+            <p class="detail-lead">Use joint structure, tissue type, cavity presence, stabilizers, and movement vocabulary to justify every answer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> F-08-01, F-08-02, F-08-03, F-08-04, F-08-05, F-08-06 - Integrate joint classification, structure, and movement</p>
+            <p><strong>Bloom's Level(s):</strong> Analyze, Evaluate</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students) -&gt; Whole Class Discussion</p>
+            <p><strong>Duration:</strong> 16 minutes</p>
+            <p><strong>Task Description:</strong> Groups choose one everyday movement sequence and analyze the joints involved. Options: standing from a chair, throwing a ball, walking up stairs, opening a jar, or turning the head to look behind you. For at least five joints, groups identify anatomical classification, functional classification, synovial type if applicable, movement terms, and one stabilizing structure.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Analyze movement as a coordinated chain of multiple joints, stabilizers, cartilage surfaces, and movement terms.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-13-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-13-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 13 | Instructor Key</span>
+            <h2>Movement and Joint Integration Challenge *(Synthesis Activity 2)*</h2>
+            <p class="detail-lead">Resolved reference key for correcting joint classification, synovial structure, movement vocabulary, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-13">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view joint-system keys and solutions.</p>
+                <input type="password" id="pw-input-13" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 13)">
+                <button class="pw-btn" onclick="verifyAccess(13)">Unlock Key</button>
+                <p class="error-msg" id="error-13">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-13" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p>No instructor key provided.</p>
+          </div>
+        </div>
+      </section>
+    
+  </div>
+
+  <script>
+    const activityIds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
+
+    function isUnlocked() {
+      return localStorage.getItem('instructor_unlocked') === 'true';
+    }
+
+    function verifyAccess(id) {
+      const inputVal = document.getElementById(`pw-input-${id}`).value;
+      if (inputVal.toLowerCase() === 'hypothalamus') {
+        localStorage.setItem('instructor_unlocked', 'true');
+        unlockAllGates();
+      } else {
+        const errorEl = document.getElementById(`error-${id}`);
+        errorEl.style.display = 'block';
+      }
+    }
+
+    function checkPasswordOnEnter(event, id) {
+      if (event.key === 'Enter') {
+        verifyAccess(id);
+      }
+    }
+
+    function unlockAllGates() {
+      activityIds.forEach(id => {
+        const gate = document.getElementById(`gate-container-${id}`);
+        const content = document.getElementById(`content-container-${id}`);
+        if (gate && content) {
+          gate.style.display = 'none';
+          content.style.display = 'block';
+        }
+      });
+    }
+
+    function handleGateVisibilityOnRoute() {
+      if (isUnlocked()) {
+        unlockAllGates();
+      } else {
+        activityIds.forEach(id => {
+          const gate = document.getElementById(`gate-container-${id}`);
+          const content = document.getElementById(`content-container-${id}`);
+          if (gate && content) {
+            gate.style.display = 'block';
+            content.style.display = 'none';
+            const errorEl = document.getElementById(`error-${id}`);
+            if (errorEl) errorEl.style.display = 'none';
+            const inputEl = document.getElementById(`pw-input-${id}`);
+            if (inputEl) inputEl.value = '';
+          }
+        });
+      }
+    }
+
+    const views = Array.from(document.querySelectorAll(".view"));
+
+    function showViewFromHash() {
+      const hash = window.location.hash || "#home";
+      const target = document.querySelector(hash);
+
+      views.forEach((view) => view.classList.remove("active"));
+
+      if (target && target.classList.contains("view")) {
+        target.classList.add("active");
+        if (hash.includes('instructor')) {
+          handleGateVisibilityOnRoute();
+        }
+      } else {
+        document.getElementById("home").classList.add("active");
+      }
+
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    window.addEventListener("hashchange", showViewFromHash);
+    window.addEventListener("DOMContentLoaded", showViewFromHash);
+  </script>
+</body>
+</html>

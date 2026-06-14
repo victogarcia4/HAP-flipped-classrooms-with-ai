@@ -1,0 +1,1949 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIOL2401 CH09 Muscular System | Student Activities</title>
+  <style>
+    :root {
+      --ink: #111111;
+      --paper: #fffaf0;
+      --panel: #fffdf8;
+      --sky: #8ee3ef;
+      --lime: #d8f171;
+      --melon: #ffb997;
+      --rose: #ff8fab;
+      --sand: #f7e8d0;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 143, 171, 0.16), transparent 28%),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        var(--paper);
+      background-size: auto, 28px 28px, 28px 28px, auto;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .view { display: none; min-height: 100vh; }
+    .view.active { display: block; }
+
+    .hero {
+      min-height: 72vh;
+      padding: 36px clamp(20px, 5vw, 72px);
+      display: grid;
+      align-content: center;
+      border-bottom: 5px solid var(--ink);
+      background: linear-gradient(135deg, var(--lime) 0 35%, var(--sky) 35% 68%, var(--rose) 68%);
+    }
+
+    .badge,
+    .pill,
+    .cta,
+    .back-btn,
+    .nav-chip,
+    .pw-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      box-shadow: 5px 5px 0 var(--ink);
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .badge:active, .pill:active, .cta:active, .back-btn:active, .nav-chip:active, .pw-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .back-btn { background: var(--lime); }
+    .cta { background: var(--rose); }
+    .nav-chip { min-width: 48px; background: var(--sky); }
+    .pw-btn { background: var(--lime); }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 0.94;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin-top: 24px;
+      max-width: 1100px;
+      font-size: clamp(46px, 10vw, 86px);
+    }
+
+    .hero-copy {
+      margin-top: 20px;
+      max-width: 940px;
+      padding: 20px;
+      border: 4px solid var(--ink);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 9px 9px 0 var(--ink);
+      font-size: clamp(18px, 2.2vw, 26px);
+      font-weight: 800;
+    }
+
+    .layout { padding: clamp(18px, 4vw, 52px); }
+
+    .intro {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .panel,
+    .activity-card,
+    .detail-shell,
+    .detail-block,
+    .lock-card {
+      border: 4px solid var(--ink);
+      background: var(--panel);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .panel { padding: 18px; }
+    .panel h2 { margin-bottom: 10px; font-size: 28px; }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .activity-card {
+      padding: 20px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .activity-card:nth-child(4n+1) { background: #fff8b8; }
+    .activity-card:nth-child(4n+2) { background: #dffbff; }
+    .activity-card:nth-child(4n+3) { background: #ffe0e8; }
+    .activity-card:nth-child(4n) { background: #f8efd7; }
+    .activity-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 12px 12px 0 var(--ink);
+    }
+
+    .card-top,
+    .meta-row,
+    .detail-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .card-top,
+    .detail-top { justify-content: space-between; }
+
+    .meta-row {
+      justify-content: flex-start;
+      margin: 14px 0;
+    }
+
+    .pill.time { background: var(--sky); }
+    .pill.num { background: var(--melon); }
+    .meta-row .pill {
+      font-size: 12px;
+      background: var(--lime);
+    }
+
+    .activity-card h3 {
+      margin: 18px 0 12px;
+      font-size: 29px;
+    }
+
+    .objective {
+      margin: 0;
+      padding-left: 12px;
+      border-left: 8px solid var(--ink);
+      font-weight: 900;
+    }
+
+    .detail-shell {
+      margin: clamp(18px, 4vw, 38px);
+      padding: clamp(20px, 4vw, 42px);
+      background:
+        linear-gradient(180deg, rgba(142, 227, 239, 0.25), transparent 160px),
+        var(--panel);
+    }
+
+    .detail-header {
+      margin: 26px 0 22px;
+      padding-bottom: 18px;
+      border-bottom: 4px solid var(--ink);
+    }
+
+    .detail-header h2 {
+      margin-top: 18px;
+      font-size: clamp(34px, 5vw, 64px);
+    }
+
+    .detail-lead {
+      max-width: 920px;
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .detail-block {
+      padding: 20px;
+      overflow-x: auto;
+    }
+
+    .detail-block h3 {
+      margin: 20px 0 14px;
+      font-size: 24px;
+    }
+
+    .detail-block h4, .detail-block h5, .detail-block h6 {
+      margin: 18px 0 8px;
+      font-size: 20px;
+      text-transform: uppercase;
+    }
+
+    .detail-block p,
+    .detail-block li {
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .detail-block ul,
+    .detail-block ol {
+      margin: 10px 0;
+      padding-left: 22px;
+    }
+
+    .detail-block li { margin-bottom: 8px; }
+
+    .detail-block table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      margin: 20px 0;
+    }
+
+    .detail-block th,
+    .detail-block td {
+      border: 3px solid var(--ink);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 16px;
+    }
+
+    .detail-block th {
+      background: var(--sand);
+      font-weight: 900;
+    }
+
+    .detail-block pre {
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      padding: 14px;
+      overflow-x: auto;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .detail-block code {
+      font-family: "Courier New", monospace;
+      font-weight: 800;
+      background: #fff8b8;
+      padding: 2px 4px;
+      border: 1px solid var(--ink);
+    }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .warning-panel {
+      border: 3px solid var(--ink);
+      background: var(--melon);
+      padding: 16px;
+      font-weight: 700;
+      margin: 20px 0;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .lock-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+    }
+
+    .lock-card {
+      max-width: 450px;
+      width: 100%;
+      padding: 30px;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .lock-card h3 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .lock-card input {
+      width: 100%;
+      padding: 12px;
+      border: 3px solid var(--ink);
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 15px;
+      outline: none;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .lock-card input:focus { background: var(--sky); }
+
+    .error-msg {
+      color: #d9383a;
+      font-weight: 900;
+      margin-top: 10px;
+      display: none;
+      text-transform: uppercase;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 24px clamp(18px, 4vw, 52px);
+      border-top: 5px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    @media (max-width: 860px) {
+      .detail-shell {
+        margin: 0;
+        border-left: 0;
+        border-right: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media print {
+      .panel,
+      .activity-card,
+      .detail-shell,
+      .detail-block {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="view active" id="home">
+    <header class="hero">
+      <span class="badge">BIOL2401 | Chapter 09</span>
+      <h1>Muscular System</h1>
+      <p class="hero-copy">Student flipped lecture activities for muscle tissue types, skeletal muscle organization, sarcomeres, NMJ signaling, excitation-contraction coupling, ATP pathways, fatigue, fiber types, myograms, contraction types, muscle naming, lever systems, smooth muscle, thermoregulation, and neuromuscular disruption.</p>
+      <div class="nav-strip" id="home-nav" aria-label="Activity navigation">
+        <a class="nav-chip" href="#activity-1-student">1</a>
+<a class="nav-chip" href="#activity-2-student">2</a>
+<a class="nav-chip" href="#activity-3-student">3</a>
+<a class="nav-chip" href="#activity-4-student">4</a>
+<a class="nav-chip" href="#activity-5-student">5</a>
+<a class="nav-chip" href="#activity-6-student">6</a>
+<a class="nav-chip" href="#activity-7-student">7</a>
+<a class="nav-chip" href="#activity-8-student">8</a>
+<a class="nav-chip" href="#activity-9-student">9</a>
+<a class="nav-chip" href="#activity-10-student">10</a>
+<a class="nav-chip" href="#activity-11-student">11</a>
+<a class="nav-chip" href="#activity-12-student">12</a>
+<a class="nav-chip" href="#activity-13-student">13</a>
+<a class="nav-chip" href="#activity-14-student">14</a>
+<a class="nav-chip" href="#activity-15-student">15</a>
+<a class="nav-chip" href="#activity-16-student">16</a>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="intro">
+        <div class="panel">
+          <h2>Session Flow</h2>
+          <p>Begin with muscle functions and tissue types, then build skeletal muscle organization, fiber components, sarcomere mechanics, NMJ sequencing, excitation-contraction coupling, ATP pathways, fiber types, whole-muscle physiology, contraction types, muscle roles, levers, smooth muscle, and clinical synthesis.</p>
+        </div>
+        <div class="panel">
+          <h2>Materials</h2>
+          <p>Blank paper or mini whiteboards, index cards for sequencing and matching, optional colored pencils or markers, optional myogram/length-tension templates, and a visible timer.</p>
+        </div>
+        <div class="panel">
+          <h2>Student Goal</h2>
+          <p>Explain how muscle structure produces force, how neural signals trigger contraction, how ATP pathways support activity, and how muscles coordinate movement, thermoregulation, and clinical disruption responses.</p>
+        </div>
+      </section>
+
+      <section class="activity-grid" id="activity-grid">
+        
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 1</span>
+            <span class="pill time">8 minutes</span>
+          </div>
+          <h3>Muscle Functions Brainstorm and Rank</h3>
+          <p class="objective">G-01-01 - Describe the major functions of muscle tissue</p>
+          <p>Students individually list muscle functions (2 min).</p>
+          <div class="meta-row">
+            <span class="pill">Think-Pair-Share -&gt; Whole Class</span>
+            <span class="pill">Remember, Understand</span>
+          </div>
+          <a class="cta" href="#activity-1-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 2</span>
+            <span class="pill time">12 minutes</span>
+          </div>
+          <h3>Three Muscle Tissue Types Comparison</h3>
+          <p class="objective">G-02-01, G-02-02 - Describe and compare skeletal, cardiac, and smooth muscle</p>
+          <p>Groups create a comparison table for skeletal, cardiac, and smooth muscle.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Remember, Understand, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-2-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 3</span>
+            <span class="pill time">11 minutes</span>
+          </div>
+          <h3>Whole Muscle Organization Nesting Diagram</h3>
+          <p class="objective">G-03-01, G-03-02 - Describe skeletal muscle organization and connective tissue coverings</p>
+          <p>Students draw a nesting diagram from largest to smallest: whole muscle, fascicle, muscle fiber, myofibril, myofilament.</p>
+          <div class="meta-row">
+            <span class="pill">Individual -&gt; Pair Check</span>
+            <span class="pill">Remember, Understand, Apply</span>
+          </div>
+          <a class="cta" href="#activity-3-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 4</span>
+            <span class="pill time">12 minutes</span>
+          </div>
+          <h3>Muscle Fiber Component Map</h3>
+          <p class="objective">G-03-03 - Describe components within a skeletal muscle fiber</p>
+          <p>Pairs draw one skeletal muscle fiber and label sarcolemma, T tubules, sarcoplasmic reticulum, terminal cisternae, triad, myofibrils, sarcomeres, actin, myosin, troponin, and tropomyosin.</p>
+          <div class="meta-row">
+            <span class="pill">Pairs</span>
+            <span class="pill">Remember, Understand, Apply</span>
+          </div>
+          <a class="cta" href="#activity-4-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 5</span>
+            <span class="pill time">13 minutes</span>
+          </div>
+          <h3>Sarcomere Label and Sliding Filament Prediction</h3>
+          <p class="objective">G-03-04, G-03-05, G-04-01 - Define sarcomere, describe sarcomere bands/lines, and define sliding filament theory</p>
+          <p>Groups draw a relaxed sarcomere and label Z-discs, M-line, A-band, I-band, H-zone, thick filaments, and thin filaments.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Understand, Apply, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-5-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 6</span>
+            <span class="pill time">12 minutes</span>
+          </div>
+          <h3>Neuromuscular Junction Sequence Cards</h3>
+          <p class="objective">G-03-06, G-04-02 - Describe NMJ structure and contraction events at the neuromuscular junction</p>
+          <p>Groups sequence NMJ event cards and label the structural parts involved: axon terminal, synaptic vesicles, acetylcholine, synaptic cleft, motor end plate, acetylcholine receptors, acetylcholinesterase.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Remember, Understand, Apply</span>
+          </div>
+          <a class="cta" href="#activity-6-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 7</span>
+            <span class="pill time">14 minutes</span>
+          </div>
+          <h3>Excitation-Contraction Coupling Flowchart</h3>
+          <p class="objective">G-04-02, G-04-03 - Describe contraction and relaxation events</p>
+          <p>Pairs create two linked flowcharts: contraction and relaxation.</p>
+          <div class="meta-row">
+            <span class="pill">Pairs</span>
+            <span class="pill">Understand, Apply, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-7-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 8</span>
+            <span class="pill time">14 minutes</span>
+          </div>
+          <h3>ATP Pathways and Fatigue Scenario Sort</h3>
+          <p class="objective">G-05-01, G-05-02, G-05-03 - Describe ATP sources, fatigue factors, and recovery events</p>
+          <p>Groups sort exercise scenarios by dominant ATP source: stored ATP, creatine phosphate, anaerobic glycolysis, or aerobic respiration.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Understand, Apply, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-8-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 9</span>
+            <span class="pill time">10 minutes</span>
+          </div>
+          <h3>Muscle Fiber Type Match</h3>
+          <p class="objective">G-05-05 - Compare slow oxidative, fast oxidative, and fast glycolytic fibers</p>
+          <p>Students match fiber type cards to characteristics: contraction speed, fatigue resistance, mitochondria, myoglobin, capillaries, primary ATP pathway, color, and example activity.</p>
+          <div class="meta-row">
+            <span class="pill">Individual -&gt; Pair Check</span>
+            <span class="pill">Remember, Understand, Apply</span>
+          </div>
+          <a class="cta" href="#activity-9-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 10</span>
+            <span class="pill time">16 minutes</span>
+          </div>
+          <h3>Myogram Interpretation Lab on Paper</h3>
+          <p class="objective">G-06-01, G-06-02, G-06-03, G-06-04, G-06-05 - Define twitch/myogram terms and interpret tension graphs</p>
+          <p>Groups sketch and label four simple graphs: single twitch myogram, tension vs.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Understand, Apply, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-10-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 11</span>
+            <span class="pill time">10 minutes</span>
+          </div>
+          <h3>Isotonic, Isometric, Concentric, Eccentric Movement Analysis</h3>
+          <p class="objective">G-06-06, G-06-07 - Compare isotonic/isometric and concentric/eccentric contractions</p>
+          <p>Pairs classify common movements by contraction type.</p>
+          <div class="meta-row">
+            <span class="pill">Pairs</span>
+            <span class="pill">Understand, Apply, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-11-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 12</span>
+            <span class="pill time">14 minutes</span>
+          </div>
+          <h3>Muscle Names, Actions, and Functional Groups</h3>
+          <p class="objective">G-07-01, G-08-01, G-08-02, G-09-01, G-09-02 - Interpret muscle names, actions, attachments, and functional roles</p>
+          <p>Groups decode muscle names and analyze one movement.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Remember, Understand, Apply</span>
+          </div>
+          <a class="cta" href="#activity-12-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 13</span>
+            <span class="pill time">12 minutes</span>
+          </div>
+          <h3>Lever Systems in the Body</h3>
+          <p class="objective">G-10-01 - Compare lever classes and human examples</p>
+          <p>Groups draw first-, second-, and third-class levers using fulcrum (F), effort (E), and load (L).</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Understand, Apply, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-13-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 14</span>
+            <span class="pill time">11 minutes</span>
+          </div>
+          <h3>Smooth Muscle Signal Comparison</h3>
+          <p class="objective">G-11-01, G-11-02 - Describe smooth muscle calcium sources and compare contraction signals with skeletal muscle</p>
+          <p>Pairs create a comparison table for skeletal and smooth muscle contraction initiation.</p>
+          <div class="meta-row">
+            <span class="pill">Pairs</span>
+            <span class="pill">Understand, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-14-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 15</span>
+            <span class="pill time">16 minutes</span>
+          </div>
+          <h3>Muscle Metabolism and Thermoregulation Case Study *(Synthesis Activity 1)*</h3>
+          <p class="objective">G-05-01, G-05-02, G-05-03, G-05-05, G-12-01, G-13-01 - Integrate ATP sources, fatigue, fiber types, recovery, thermoregulation, and disruption prediction</p>
+          <p>Groups analyze the case and answer the prompts.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Analyze, Evaluate</span>
+          </div>
+          <a class="cta" href="#activity-15-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 16</span>
+            <span class="pill time">18 minutes</span>
+          </div>
+          <h3>Neuromuscular Disruption and Movement Analysis *(Synthesis Activity 2)*</h3>
+          <p class="objective">G-03-06, G-04-02, G-04-03, G-06-01, G-09-01, G-09-02, G-13-01, G-13-02 - Integrate NMJ, contraction/relaxation, whole-muscle function, muscle roles, and disruption prediction</p>
+          <p>Groups analyze three neuromuscular or muscular disruption cases.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students) -&gt; Whole Class Discussion</span>
+            <span class="pill">Analyze, Evaluate</span>
+          </div>
+          <a class="cta" href="#activity-16-student">Open Student Activity</a>
+        </article>
+    
+      </section>
+    </main>
+
+    <footer>BIOL2401 - Human Anatomy &amp; Physiology I | CH09 Muscular System | Student Version</footer>
+  </section>
+
+  <div id="views-root">
+    
+      <section class="view" id="activity-1-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-1-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 1</span>
+            <h2>Muscle Functions Brainstorm and Rank</h2>
+            <p class="detail-lead">Use muscle anatomy, neural signaling, calcium regulation, ATP metabolism, and movement mechanics to justify each response.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> G-01-01 - Describe the major functions of muscle tissue</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand</p>
+            <p><strong>Format:</strong> Think-Pair-Share -&gt; Whole Class</p>
+            <p><strong>Duration:</strong> 8 minutes</p>
+            <p><strong>Task Description:</strong> Students individually list muscle functions (2 min). Pairs combine lists and rank the top three functions most essential for survival (3 min). Whole class builds a master list and discusses why &quot;movement&quot; includes more than locomotion (3 min).</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Define muscle function broadly: movement, posture, joint stability, passageway control, heat, and communication.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-1-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-1-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 1 | Instructor Key</span>
+            <h2>Muscle Functions Brainstorm and Rank</h2>
+            <p class="detail-lead">Resolved reference key for correcting muscle structure, contraction physiology, metabolism, movement mechanics, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-1">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view muscular-system keys and solutions.</p>
+                <input type="password" id="pw-input-1" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 1)">
+                <button class="pw-btn" onclick="verifyAccess(1)">Unlock Key</button>
+                <p class="error-msg" id="error-1">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-1" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Major functions of muscle tissue:</strong></p>
+<ul>
+<li>Produces body movement and locomotion</li>
+<li>Maintains posture and body position</li>
+<li>Stabilizes joints</li>
+<li>Moves substances through body passages, such as blood, food, urine, and airways</li>
+<li>Guards body openings through sphincters</li>
+<li>Produces heat through muscle activity and shivering</li>
+<li>Supports communication and expression through facial muscles, speech, and breathing mechanics</li>
+</ul>
+<p><strong>Important framing:</strong></p>
+<p>Muscle supports homeostasis by generating movement, maintaining circulation and respiration, controlling internal passageways, and contributing to body temperature regulation.</p>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-2-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-2-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 2</span>
+            <h2>Three Muscle Tissue Types Comparison</h2>
+            <p class="detail-lead">Use muscle anatomy, neural signaling, calcium regulation, ATP metabolism, and movement mechanics to justify each response.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> G-02-01, G-02-02 - Describe and compare skeletal, cardiac, and smooth muscle</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Analyze</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 12 minutes</p>
+            <p><strong>Task Description:</strong> Groups create a comparison table for skeletal, cardiac, and smooth muscle. Required columns: cell shape, striations, nuclei, control, location, function, special features, and fatigue resistance. Groups then choose one feature that best fits each muscle type&#x27;s function.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Compare skeletal, cardiac, and smooth muscle by structure, control, location, fatigue resistance, and functional demand.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-2-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-2-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 2 | Instructor Key</span>
+            <h2>Three Muscle Tissue Types Comparison</h2>
+            <p class="detail-lead">Resolved reference key for correcting muscle structure, contraction physiology, metabolism, movement mechanics, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-2">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view muscular-system keys and solutions.</p>
+                <input type="password" id="pw-input-2" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 2)">
+                <button class="pw-btn" onclick="verifyAccess(2)">Unlock Key</button>
+                <p class="error-msg" id="error-2">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-2" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Feature</th><th>Skeletal Muscle</th><th>Cardiac Muscle</th><th>Smooth Muscle</th></tr></thead><tbody>
+<tr><td><strong>Cell shape</strong></td><td>Long cylindrical fibers</td><td>Short branching cells</td><td>Spindle-shaped cells</td></tr>
+<tr><td><strong>Striations</strong></td><td>Present</td><td>Present</td><td>Absent</td></tr>
+<tr><td><strong>Nuclei</strong></td><td>Multiple peripheral nuclei</td><td>Usually one central nucleus</td><td>One central nucleus</td></tr>
+<tr><td><strong>Control</strong></td><td>Voluntary</td><td>Involuntary</td><td>Involuntary</td></tr>
+<tr><td><strong>Location</strong></td><td>Attached to bones/skin</td><td>Heart wall</td><td>Walls of hollow organs and vessels</td></tr>
+<tr><td><strong>Function</strong></td><td>Body movement, posture, heat</td><td>Pumps blood</td><td>Moves substances, controls diameter/openings</td></tr>
+<tr><td><strong>Special features</strong></td><td>Large fibers; motor units</td><td>Intercalated discs; autorhythmic</td><td>Slow sustained contractions; gap junctions in many tissues</td></tr>
+<tr><td><strong>Fatigue resistance</strong></td><td>Varies by fiber type</td><td>Very high</td><td>High for sustained tone</td></tr>
+</tbody></table>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-3-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-3-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 3</span>
+            <h2>Whole Muscle Organization Nesting Diagram</h2>
+            <p class="detail-lead">Use muscle anatomy, neural signaling, calcium regulation, ATP metabolism, and movement mechanics to justify each response.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> G-03-01, G-03-02 - Describe skeletal muscle organization and connective tissue coverings</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Apply</p>
+            <p><strong>Format:</strong> Individual -&gt; Pair Check</p>
+            <p><strong>Duration:</strong> 11 minutes</p>
+            <p><strong>Task Description:</strong> Students draw a nesting diagram from largest to smallest: whole muscle, fascicle, muscle fiber, myofibril, myofilament. They label connective tissue layers: epimysium, perimysium, endomysium, deep fascia, tendon/aponeurosis. Pairs check order and tissue type.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Keep the nesting order correct from whole muscle down to myofilaments and link connective tissue layers to force transmission.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-3-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-3-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 3 | Instructor Key</span>
+            <h2>Whole Muscle Organization Nesting Diagram</h2>
+            <p class="detail-lead">Resolved reference key for correcting muscle structure, contraction physiology, metabolism, movement mechanics, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-3">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view muscular-system keys and solutions.</p>
+                <input type="password" id="pw-input-3" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 3)">
+                <button class="pw-btn" onclick="verifyAccess(3)">Unlock Key</button>
+                <p class="error-msg" id="error-3">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-3" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Organization, large to small:</strong></p>
+<p>Whole muscle -&gt; fascicle -&gt; muscle fiber/cell -&gt; myofibril -&gt; sarcomere -&gt; myofilaments (thick myosin and thin actin)</p>
+<p><strong>Connective tissue layers:</strong></p>
+<table><thead><tr><th>Layer</th><th>Surrounds</th><th>Tissue Type/Role</th></tr></thead><tbody>
+<tr><td><strong>Deep fascia</strong></td><td>Groups of muscles</td><td>Dense irregular connective tissue; separates/organizes compartments</td></tr>
+<tr><td><strong>Epimysium</strong></td><td>Entire muscle</td><td>Dense irregular connective tissue</td></tr>
+<tr><td><strong>Perimysium</strong></td><td>Fascicle</td><td>Dense irregular connective tissue; carries vessels/nerves</td></tr>
+<tr><td><strong>Endomysium</strong></td><td>Individual muscle fiber</td><td>Areolar connective tissue; supports capillaries and nerve endings</td></tr>
+<tr><td><strong>Tendon/aponeurosis</strong></td><td>Connects muscle to bone or other structures</td><td>Dense regular connective tissue</td></tr>
+</tbody></table>
+<p><strong>Key Concept:</strong></p>
+<p>The connective tissue layers are continuous with tendons, transmitting muscle force to bones.</p>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-4-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-4-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 4</span>
+            <h2>Muscle Fiber Component Map</h2>
+            <p class="detail-lead">Use muscle anatomy, neural signaling, calcium regulation, ATP metabolism, and movement mechanics to justify each response.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> G-03-03 - Describe components within a skeletal muscle fiber</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Apply</p>
+            <p><strong>Format:</strong> Pairs</p>
+            <p><strong>Duration:</strong> 12 minutes</p>
+            <p><strong>Task Description:</strong> Pairs draw one skeletal muscle fiber and label sarcolemma, T tubules, sarcoplasmic reticulum, terminal cisternae, triad, myofibrils, sarcomeres, actin, myosin, troponin, and tropomyosin. They add one sentence explaining how T tubules and SR work together.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Separate the electrical pathway from the calcium storage pathway: sarcolemma/T tubules carry signal; SR releases calcium.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-4-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-4-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 4 | Instructor Key</span>
+            <h2>Muscle Fiber Component Map</h2>
+            <p class="detail-lead">Resolved reference key for correcting muscle structure, contraction physiology, metabolism, movement mechanics, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-4">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view muscular-system keys and solutions.</p>
+                <input type="password" id="pw-input-4" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 4)">
+                <button class="pw-btn" onclick="verifyAccess(4)">Unlock Key</button>
+                <p class="error-msg" id="error-4">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-4" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Component</th><th>Function</th></tr></thead><tbody>
+<tr><td><strong>Sarcolemma</strong></td><td>Muscle fiber plasma membrane; conducts action potential</td></tr>
+<tr><td><strong>T tubules</strong></td><td>Invaginations of sarcolemma that carry action potential deep into fiber</td></tr>
+<tr><td><strong>Sarcoplasmic reticulum</strong></td><td>Stores and releases calcium</td></tr>
+<tr><td><strong>Terminal cisternae</strong></td><td>Enlarged SR regions beside T tubules</td></tr>
+<tr><td><strong>Triad</strong></td><td>One T tubule plus two terminal cisternae</td></tr>
+<tr><td><strong>Myofibrils</strong></td><td>Contractile organelles made of repeating sarcomeres</td></tr>
+<tr><td><strong>Actin</strong></td><td>Thin filament; contains myosin-binding sites</td></tr>
+<tr><td><strong>Myosin</strong></td><td>Thick filament; myosin heads form cross-bridges and pull actin</td></tr>
+<tr><td><strong>Troponin</strong></td><td>Binds calcium and shifts tropomyosin</td></tr>
+<tr><td><strong>Tropomyosin</strong></td><td>Blocks myosin-binding sites at rest</td></tr>
+</tbody></table>
+<p><strong>T tubule/SR sentence:</strong></p>
+<p>T tubules carry the electrical signal into the fiber, triggering the SR to release calcium so contraction can begin.</p>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-5-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-5-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 5</span>
+            <h2>Sarcomere Label and Sliding Filament Prediction</h2>
+            <p class="detail-lead">Use muscle anatomy, neural signaling, calcium regulation, ATP metabolism, and movement mechanics to justify each response.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> G-03-04, G-03-05, G-04-01 - Define sarcomere, describe sarcomere bands/lines, and define sliding filament theory</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Apply, Analyze</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 13 minutes</p>
+            <p><strong>Task Description:</strong> Groups draw a relaxed sarcomere and label Z-discs, M-line, A-band, I-band, H-zone, thick filaments, and thin filaments. Then they draw a contracted sarcomere and predict which regions shorten, stay the same, or disappear.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Remember that A-band length stays constant while I-band and H-zone shorten during sliding filament contraction.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-5-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-5-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 5 | Instructor Key</span>
+            <h2>Sarcomere Label and Sliding Filament Prediction</h2>
+            <p class="detail-lead">Resolved reference key for correcting muscle structure, contraction physiology, metabolism, movement mechanics, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-5">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view muscular-system keys and solutions.</p>
+                <input type="password" id="pw-input-5" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 5)">
+                <button class="pw-btn" onclick="verifyAccess(5)">Unlock Key</button>
+                <p class="error-msg" id="error-5">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-5" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Sarcomere Part</th><th>Description</th><th>During Contraction</th></tr></thead><tbody>
+<tr><td><strong>Sarcomere</strong></td><td>Region from one Z-disc to the next Z-disc</td><td>Shortens</td></tr>
+<tr><td><strong>Z-disc</strong></td><td>Boundary of sarcomere; anchors thin filaments</td><td>Moves closer to opposite Z-disc</td></tr>
+<tr><td><strong>M-line</strong></td><td>Middle of sarcomere; anchors thick filaments</td><td>Remains central</td></tr>
+<tr><td><strong>A-band</strong></td><td>Length of thick filaments</td><td>Stays the same length</td></tr>
+<tr><td><strong>I-band</strong></td><td>Thin-filament-only region</td><td>Shortens</td></tr>
+<tr><td><strong>H-zone</strong></td><td>Thick-filament-only region</td><td>Shortens or disappears</td></tr>
+<tr><td><strong>Thin filaments</strong></td><td>Actin with troponin/tropomyosin</td><td>Slide toward M-line</td></tr>
+<tr><td><strong>Thick filaments</strong></td><td>Myosin</td><td>Pull thin filaments; do not shorten</td></tr>
+</tbody></table>
+<p><strong>Sliding Filament Theory:</strong></p>
+<p>Muscle contraction occurs when thin filaments slide past thick filaments, causing sarcomeres to shorten without the filaments themselves shortening.</p>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-6-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-6-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 6</span>
+            <h2>Neuromuscular Junction Sequence Cards</h2>
+            <p class="detail-lead">Use muscle anatomy, neural signaling, calcium regulation, ATP metabolism, and movement mechanics to justify each response.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> G-03-06, G-04-02 - Describe NMJ structure and contraction events at the neuromuscular junction</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Apply</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 12 minutes</p>
+            <p><strong>Task Description:</strong> Groups sequence NMJ event cards and label the structural parts involved: axon terminal, synaptic vesicles, acetylcholine, synaptic cleft, motor end plate, acetylcholine receptors, acetylcholinesterase. Groups then identify what would happen if acetylcholinesterase were blocked.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Sequence NMJ events precisely from motor neuron action potential to acetylcholine breakdown.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-6-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-6-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 6 | Instructor Key</span>
+            <h2>Neuromuscular Junction Sequence Cards</h2>
+            <p class="detail-lead">Resolved reference key for correcting muscle structure, contraction physiology, metabolism, movement mechanics, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-6">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view muscular-system keys and solutions.</p>
+                <input type="password" id="pw-input-6" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 6)">
+                <button class="pw-btn" onclick="verifyAccess(6)">Unlock Key</button>
+                <p class="error-msg" id="error-6">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-6" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Correct sequence:</strong></p>
+<ol>
+<li>Action potential arrives at motor neuron axon terminal</li>
+<li>Voltage-gated calcium channels open; calcium enters axon terminal</li>
+<li>Synaptic vesicles release acetylcholine into synaptic cleft</li>
+<li>Acetylcholine binds receptors on motor end plate</li>
+<li>Ligand-gated ion channels open; sodium enters muscle fiber</li>
+<li>End-plate potential triggers muscle action potential on sarcolemma</li>
+<li>Acetylcholinesterase breaks down acetylcholine</li>
+</ol>
+<p><strong>If acetylcholinesterase is blocked:</strong></p>
+<p>Acetylcholine remains in the synaptic cleft longer, causing prolonged stimulation of the motor end plate and potentially sustained contraction/spasm followed by dysfunction.</p>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-7-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-7-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 7</span>
+            <h2>Excitation-Contraction Coupling Flowchart</h2>
+            <p class="detail-lead">Use muscle anatomy, neural signaling, calcium regulation, ATP metabolism, and movement mechanics to justify each response.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> G-04-02, G-04-03 - Describe contraction and relaxation events</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Apply, Analyze</p>
+            <p><strong>Format:</strong> Pairs</p>
+            <p><strong>Duration:</strong> 14 minutes</p>
+            <p><strong>Task Description:</strong> Pairs create two linked flowcharts: contraction and relaxation. Contraction must connect action potential, T tubules, SR calcium release, troponin, tropomyosin, cross-bridge cycling, and force. Relaxation must include acetylcholine breakdown, calcium reuptake, tropomyosin reblocking, and cross-bridge cessation.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Include ATP roles in detachment, myosin re-cocking, and calcium reuptake, not just force production.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-7-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-7-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 7 | Instructor Key</span>
+            <h2>Excitation-Contraction Coupling Flowchart</h2>
+            <p class="detail-lead">Resolved reference key for correcting muscle structure, contraction physiology, metabolism, movement mechanics, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-7">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view muscular-system keys and solutions.</p>
+                <input type="password" id="pw-input-7" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 7)">
+                <button class="pw-btn" onclick="verifyAccess(7)">Unlock Key</button>
+                <p class="error-msg" id="error-7">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-7" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Contraction sequence:</strong></p>
+<ol>
+<li>Muscle action potential travels along sarcolemma and down T tubules</li>
+<li>SR releases calcium into sarcoplasm</li>
+<li>Calcium binds troponin</li>
+<li>Troponin changes shape and moves tropomyosin</li>
+<li>Myosin-binding sites on actin are exposed</li>
+<li>Myosin heads bind actin, forming cross-bridges</li>
+<li>Power stroke pulls thin filaments toward M-line</li>
+<li>ATP binds myosin, causing detachment</li>
+<li>ATP hydrolysis re-cocks myosin head</li>
+<li>Cycle repeats while calcium and ATP are available</li>
+</ol>
+<p><strong>Relaxation sequence:</strong></p>
+<ol>
+<li>Motor neuron stops releasing acetylcholine</li>
+<li>Acetylcholinesterase breaks down acetylcholine</li>
+<li>Muscle action potentials stop</li>
+<li>Calcium is actively pumped back into SR</li>
+<li>Calcium detaches from troponin</li>
+<li>Tropomyosin covers myosin-binding sites again</li>
+<li>Cross-bridge cycling stops</li>
+<li>Muscle fiber relaxes</li>
+</ol>
+<p><strong>ATP roles:</strong></p>
+<p>ATP is needed for myosin detachment, myosin re-cocking, and calcium pumping back into SR.</p>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-8-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-8-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 8</span>
+            <h2>ATP Pathways and Fatigue Scenario Sort</h2>
+            <p class="detail-lead">Use muscle anatomy, neural signaling, calcium regulation, ATP metabolism, and movement mechanics to justify each response.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> G-05-01, G-05-02, G-05-03 - Describe ATP sources, fatigue factors, and recovery events</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Apply, Analyze</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 14 minutes</p>
+            <p><strong>Task Description:</strong> Groups sort exercise scenarios by dominant ATP source: stored ATP, creatine phosphate, anaerobic glycolysis, or aerobic respiration. Then they identify likely fatigue contributors and recovery events for each scenario.
+
+**Scenarios:**
+1. One maximal jump
+2. 8-second sprint
+3. 400-meter sprint
+4. 30-minute jog
+5. Repeated heavy lifting with short rests</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Match activity duration and intensity to ATP pathway, fatigue mechanism, and recovery requirement.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-8-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-8-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 8 | Instructor Key</span>
+            <h2>ATP Pathways and Fatigue Scenario Sort</h2>
+            <p class="detail-lead">Resolved reference key for correcting muscle structure, contraction physiology, metabolism, movement mechanics, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-8">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view muscular-system keys and solutions.</p>
+                <input type="password" id="pw-input-8" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 8)">
+                <button class="pw-btn" onclick="verifyAccess(8)">Unlock Key</button>
+                <p class="error-msg" id="error-8">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-8" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Scenario</th><th>Dominant ATP Source</th><th>Fatigue Factors</th><th>Recovery Events</th></tr></thead><tbody>
+<tr><td>One maximal jump</td><td>Stored ATP, then creatine phosphate</td><td>Very limited ATP stores</td><td>Replenish ATP/CP</td></tr>
+<tr><td>8-second sprint</td><td>Creatine phosphate</td><td>CP depletion</td><td>Restore CP using aerobic metabolism</td></tr>
+<tr><td>400-meter sprint</td><td>Anaerobic glycolysis plus aerobic contribution</td><td>H+ accumulation, Pi, ionic imbalance, glycogen use</td><td>Clear lactate/H+, restore oxygen, replenish glycogen</td></tr>
+<tr><td>30-minute jog</td><td>Aerobic respiration</td><td>Glycogen depletion, heat, dehydration, electrolyte loss</td><td>Restore glycogen, fluids/electrolytes, oxygen balance</td></tr>
+<tr><td>Repeated heavy lifting</td><td>CP and anaerobic glycolysis</td><td>CP depletion, metabolite accumulation, neural fatigue</td><td>Rest intervals restore CP and ion gradients</td></tr>
+</tbody></table>
+<p><strong>Recovery period events:</strong></p>
+<ul>
+<li>Oxygen stores replenished in myoglobin</li>
+<li>ATP and creatine phosphate restored</li>
+<li>Lactate processed by liver, heart, and muscle</li>
+<li>Glycogen stores rebuilt</li>
+<li>Heat dissipated and fluid/electrolyte balance restored</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-9-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-9-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 9</span>
+            <h2>Muscle Fiber Type Match</h2>
+            <p class="detail-lead">Use muscle anatomy, neural signaling, calcium regulation, ATP metabolism, and movement mechanics to justify each response.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> G-05-05 - Compare slow oxidative, fast oxidative, and fast glycolytic fibers</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Apply</p>
+            <p><strong>Format:</strong> Individual -&gt; Pair Check</p>
+            <p><strong>Duration:</strong> 10 minutes</p>
+            <p><strong>Task Description:</strong> Students match fiber type cards to characteristics: contraction speed, fatigue resistance, mitochondria, myoglobin, capillaries, primary ATP pathway, color, and example activity. Pairs compare and correct.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Use speed, fatigue resistance, mitochondria, myoglobin, capillaries, and ATP pathway to classify fibers.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-9-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-9-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 9 | Instructor Key</span>
+            <h2>Muscle Fiber Type Match</h2>
+            <p class="detail-lead">Resolved reference key for correcting muscle structure, contraction physiology, metabolism, movement mechanics, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-9">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view muscular-system keys and solutions.</p>
+                <input type="password" id="pw-input-9" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 9)">
+                <button class="pw-btn" onclick="verifyAccess(9)">Unlock Key</button>
+                <p class="error-msg" id="error-9">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-9" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Feature</th><th>Slow Oxidative Type I</th><th>Fast Oxidative Type IIa</th><th>Fast Glycolytic Type IIx/IIb</th></tr></thead><tbody>
+<tr><td><strong>Speed</strong></td><td>Slow</td><td>Fast</td><td>Fastest</td></tr>
+<tr><td><strong>Fatigue resistance</strong></td><td>Very high</td><td>Moderate-high</td><td>Low</td></tr>
+<tr><td><strong>Mitochondria</strong></td><td>Many</td><td>Many</td><td>Few</td></tr>
+<tr><td><strong>Myoglobin</strong></td><td>High</td><td>Moderate-high</td><td>Low</td></tr>
+<tr><td><strong>Capillaries</strong></td><td>Many</td><td>Many</td><td>Fewer</td></tr>
+<tr><td><strong>ATP pathway</strong></td><td>Aerobic respiration</td><td>Aerobic and anaerobic</td><td>Anaerobic glycolysis</td></tr>
+<tr><td><strong>Color</strong></td><td>Red</td><td>Pink/red</td><td>Pale/white</td></tr>
+<tr><td><strong>Best for</strong></td><td>Endurance/posture</td><td>Middle-distance, repeated activity</td><td>Short powerful bursts</td></tr>
+</tbody></table>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-10-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-10-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 10</span>
+            <h2>Myogram Interpretation Lab on Paper</h2>
+            <p class="detail-lead">Use muscle anatomy, neural signaling, calcium regulation, ATP metabolism, and movement mechanics to justify each response.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> G-06-01, G-06-02, G-06-03, G-06-04, G-06-05 - Define twitch/myogram terms and interpret tension graphs</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Apply, Analyze</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 16 minutes</p>
+            <p><strong>Task Description:</strong> Groups sketch and label four simple graphs: single twitch myogram, tension vs. stimulus frequency, tension vs. stimulus intensity, and length-tension curve. For each graph, they write what changes physiologically.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Distinguish recruitment from summation: one adds motor units, the other increases stimulus frequency.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-10-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-10-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 10 | Instructor Key</span>
+            <h2>Myogram Interpretation Lab on Paper</h2>
+            <p class="detail-lead">Resolved reference key for correcting muscle structure, contraction physiology, metabolism, movement mechanics, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-10">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view muscular-system keys and solutions.</p>
+                <input type="password" id="pw-input-10" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 10)">
+                <button class="pw-btn" onclick="verifyAccess(10)">Unlock Key</button>
+                <p class="error-msg" id="error-10">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-10" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Single twitch myogram:</strong></p>
+<ul>
+<li><strong>Latent period:</strong> AP spreads; calcium is released; no visible tension yet</li>
+<li><strong>Contraction period:</strong> Cross-bridge cycling increases tension</li>
+<li><strong>Relaxation period:</strong> Calcium returns to SR; tension decreases</li>
+</ul>
+<p><strong>Stimulus frequency:</strong></p>
+<ul>
+<li><strong>Treppe:</strong> Gradual increase in tension with repeated stimuli after rest</li>
+<li><strong>Wave summation:</strong> Second stimulus arrives before complete relaxation, increasing tension</li>
+<li><strong>Incomplete tetanus:</strong> Rapid stimuli produce wavering sustained tension</li>
+<li><strong>Complete tetanus:</strong> Very rapid stimuli produce smooth sustained tension</li>
+</ul>
+<p><strong>Stimulus intensity:</strong></p>
+<ul>
+<li>Higher stimulus intensity recruits more motor units, increasing total muscle tension until maximal recruitment.</li>
+</ul>
+<p><strong>Length-tension relationship:</strong></p>
+<ul>
+<li>Maximum tension occurs at optimal sarcomere length with ideal actin-myosin overlap.</li>
+<li>Too stretched: too few cross-bridges form.</li>
+<li>Too compressed: filaments interfere with effective shortening.</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-11-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-11-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 11</span>
+            <h2>Isotonic, Isometric, Concentric, Eccentric Movement Analysis</h2>
+            <p class="detail-lead">Use muscle anatomy, neural signaling, calcium regulation, ATP metabolism, and movement mechanics to justify each response.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> G-06-06, G-06-07 - Compare isotonic/isometric and concentric/eccentric contractions</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Apply, Analyze</p>
+            <p><strong>Format:</strong> Pairs</p>
+            <p><strong>Duration:</strong> 10 minutes</p>
+            <p><strong>Task Description:</strong> Pairs classify common movements by contraction type. They must distinguish whether muscle tension changes length and whether the active muscle shortens or lengthens.
+
+**Scenarios:**
+1. Holding a heavy box motionless at chest height
+2. Lifting a dumbbell during a biceps curl
+3. Slowly lowering the dumbbell after a curl
+4. Pushing against an immovable wall
+5. Rising onto tiptoe
+6. Slowly lowering heels from tiptoe</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Ask two questions: does the muscle change length, and does the active muscle shorten or lengthen under tension?
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-11-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-11-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 11 | Instructor Key</span>
+            <h2>Isotonic, Isometric, Concentric, Eccentric Movement Analysis</h2>
+            <p class="detail-lead">Resolved reference key for correcting muscle structure, contraction physiology, metabolism, movement mechanics, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-11">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view muscular-system keys and solutions.</p>
+                <input type="password" id="pw-input-11" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 11)">
+                <button class="pw-btn" onclick="verifyAccess(11)">Unlock Key</button>
+                <p class="error-msg" id="error-11">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-11" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Scenario</th><th>Contraction Type</th><th>Explanation</th></tr></thead><tbody>
+<tr><td>Holding box</td><td>Isometric</td><td>Muscle produces tension without changing length</td></tr>
+<tr><td>Lifting dumbbell</td><td>Isotonic, concentric</td><td>Biceps shortens while producing movement</td></tr>
+<tr><td>Lowering dumbbell</td><td>Isotonic, eccentric</td><td>Biceps lengthens while controlling movement</td></tr>
+<tr><td>Pushing wall</td><td>Isometric</td><td>Tension without movement</td></tr>
+<tr><td>Rising onto tiptoe</td><td>Isotonic, concentric</td><td>Plantar flexors shorten</td></tr>
+<tr><td>Lowering heels</td><td>Isotonic, eccentric</td><td>Plantar flexors lengthen under control</td></tr>
+</tbody></table>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-12-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-12-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 12</span>
+            <h2>Muscle Names, Actions, and Functional Groups</h2>
+            <p class="detail-lead">Use muscle anatomy, neural signaling, calcium regulation, ATP metabolism, and movement mechanics to justify each response.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> G-07-01, G-08-01, G-08-02, G-09-01, G-09-02 - Interpret muscle names, actions, attachments, and functional roles</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Apply</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 14 minutes</p>
+            <p><strong>Task Description:</strong> Groups decode muscle names and analyze one movement. First, they identify what each name reveals: location, size, shape, fiber direction, number of origins, attachment, or action. Then they assign prime mover, antagonist, synergist, and fixator for elbow flexion or knee extension.
+
+**Name Examples:**
+Biceps brachii, rectus femoris, gluteus maximus, external oblique, tibialis anterior, sternocleidomastoid, flexor carpi radialis, deltoid, trapezius.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Define muscle function broadly: movement, posture, joint stability, passageway control, heat, and communication.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-12-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-12-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 12 | Instructor Key</span>
+            <h2>Muscle Names, Actions, and Functional Groups</h2>
+            <p class="detail-lead">Resolved reference key for correcting muscle structure, contraction physiology, metabolism, movement mechanics, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-12">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view muscular-system keys and solutions.</p>
+                <input type="password" id="pw-input-12" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 12)">
+                <button class="pw-btn" onclick="verifyAccess(12)">Unlock Key</button>
+                <p class="error-msg" id="error-12">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-12" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Naming Clue</th><th>Examples</th></tr></thead><tbody>
+<tr><td><strong>Location</strong></td><td>Tibialis anterior, brachii, femoris</td></tr>
+<tr><td><strong>Size</strong></td><td>Gluteus maximus/minimus</td></tr>
+<tr><td><strong>Shape</strong></td><td>Deltoid, trapezius</td></tr>
+<tr><td><strong>Fiber direction</strong></td><td>Rectus, oblique, transverse</td></tr>
+<tr><td><strong>Number of origins</strong></td><td>Biceps, triceps, quadriceps</td></tr>
+<tr><td><strong>Attachments</strong></td><td>Sternocleidomastoid</td></tr>
+<tr><td><strong>Action</strong></td><td>Flexor, extensor, adductor</td></tr>
+</tbody></table>
+<p><strong>Functional roles:</strong></p>
+<ul>
+<li><strong>Prime mover/agonist:</strong> Main muscle producing a movement</li>
+<li><strong>Antagonist:</strong> Opposes or reverses the movement</li>
+<li><strong>Synergist:</strong> Assists prime mover or reduces unwanted movement</li>
+<li><strong>Fixator:</strong> Stabilizes origin or nearby structure</li>
+</ul>
+<p><strong>Example: Elbow Flexion</strong></p>
+<ul>
+<li>Prime mover: biceps brachii and brachialis</li>
+<li>Antagonist: triceps brachii</li>
+<li>Synergist: brachioradialis</li>
+<li>Fixators: shoulder stabilizers hold scapula/humerus position</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-13-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-13-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 13</span>
+            <h2>Lever Systems in the Body</h2>
+            <p class="detail-lead">Use muscle anatomy, neural signaling, calcium regulation, ATP metabolism, and movement mechanics to justify each response.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> G-10-01 - Compare lever classes and human examples</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Apply, Analyze</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 12 minutes</p>
+            <p><strong>Task Description:</strong> Groups draw first-, second-, and third-class levers using fulcrum (F), effort (E), and load (L). They identify a body example for each and explain whether the arrangement favors power, speed, or range of motion.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Identify fulcrum, effort, and load before naming the lever class or functional advantage.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-13-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-13-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 13 | Instructor Key</span>
+            <h2>Lever Systems in the Body</h2>
+            <p class="detail-lead">Resolved reference key for correcting muscle structure, contraction physiology, metabolism, movement mechanics, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-13">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view muscular-system keys and solutions.</p>
+                <input type="password" id="pw-input-13" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 13)">
+                <button class="pw-btn" onclick="verifyAccess(13)">Unlock Key</button>
+                <p class="error-msg" id="error-13">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-13" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Lever Class</th><th>Arrangement</th><th>Body Example</th><th>Functional Advantage</th></tr></thead><tbody>
+<tr><td><strong>First-class</strong></td><td>Fulcrum between effort and load</td><td>Atlanto-occipital joint during head extension</td><td>Can balance load or change force direction</td></tr>
+<tr><td><strong>Second-class</strong></td><td>Load between fulcrum and effort</td><td>Standing on tiptoe</td><td>Power advantage</td></tr>
+<tr><td><strong>Third-class</strong></td><td>Effort between fulcrum and load</td><td>Biceps brachii flexing forearm</td><td>Speed and range of motion advantage</td></tr>
+</tbody></table>
+<p><strong>Key Concept:</strong></p>
+<p>Most skeletal muscle levers are third-class levers, sacrificing force advantage for speed and range of motion.</p>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-14-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-14-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 14</span>
+            <h2>Smooth Muscle Signal Comparison</h2>
+            <p class="detail-lead">Use muscle anatomy, neural signaling, calcium regulation, ATP metabolism, and movement mechanics to justify each response.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> G-11-01, G-11-02 - Describe smooth muscle calcium sources and compare contraction signals with skeletal muscle</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Analyze</p>
+            <p><strong>Format:</strong> Pairs</p>
+            <p><strong>Duration:</strong> 11 minutes</p>
+            <p><strong>Task Description:</strong> Pairs create a comparison table for skeletal and smooth muscle contraction initiation. Required rows: signal source, calcium source, regulatory protein, contraction speed, fatigue resistance, and examples of triggers.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Contrast skeletal troponin-based regulation with smooth muscle calcium-calmodulin signaling.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-14-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-14-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 14 | Instructor Key</span>
+            <h2>Smooth Muscle Signal Comparison</h2>
+            <p class="detail-lead">Resolved reference key for correcting muscle structure, contraction physiology, metabolism, movement mechanics, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-14">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view muscular-system keys and solutions.</p>
+                <input type="password" id="pw-input-14" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 14)">
+                <button class="pw-btn" onclick="verifyAccess(14)">Unlock Key</button>
+                <p class="error-msg" id="error-14">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-14" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Feature</th><th>Skeletal Muscle</th><th>Smooth Muscle</th></tr></thead><tbody>
+<tr><td><strong>Primary signal</strong></td><td>Somatic motor neuron at NMJ</td><td>Autonomic signals, hormones, stretch, local chemicals, pacemaker activity</td></tr>
+<tr><td><strong>Calcium source</strong></td><td>Mostly SR</td><td>SR and extracellular calcium entry</td></tr>
+<tr><td><strong>Regulatory protein</strong></td><td>Troponin/tropomyosin on thin filament</td><td>Calmodulin activates myosin light-chain kinase</td></tr>
+<tr><td><strong>Contraction speed</strong></td><td>Usually faster</td><td>Usually slower</td></tr>
+<tr><td><strong>Fatigue resistance</strong></td><td>Varies</td><td>High; can maintain tone economically</td></tr>
+<tr><td><strong>Typical locations</strong></td><td>Attached to skeleton</td><td>Walls of hollow organs and vessels</td></tr>
+</tbody></table>
+<p><strong>Key Difference:</strong></p>
+<p>Skeletal muscle contraction is triggered by a motor neuron releasing acetylcholine at a specialized NMJ. Smooth muscle can respond to many signals and uses calcium-calmodulin pathways rather than troponin.</p>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-15-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-15-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 15</span>
+            <h2>Muscle Metabolism and Thermoregulation Case Study *(Synthesis Activity 1)*</h2>
+            <p class="detail-lead">Use muscle anatomy, neural signaling, calcium regulation, ATP metabolism, and movement mechanics to justify each response.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> G-05-01, G-05-02, G-05-03, G-05-05, G-12-01, G-13-01 - Integrate ATP sources, fatigue, fiber types, recovery, thermoregulation, and disruption prediction</p>
+            <p><strong>Bloom's Level(s):</strong> Analyze, Evaluate</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 16 minutes</p>
+            <p><strong>Task Description:</strong> Groups analyze the case and answer the prompts. They must connect muscle fiber type, ATP pathway, fatigue, recovery, and heat production.
+
+**Case:**
+Maya runs repeated 200-meter sprints during a hot afternoon practice. Early sprints are powerful, but later sprints slow dramatically. She is sweating heavily, breathing hard, and feels burning in her leg muscles. After practice, she continues breathing rapidly and feels overheated.
+
+**Prompts:**
+1. Which ATP pathways dominate early vs. later sprints?
+2. Which fiber types are most involved?
+3. What factors may contribute to fatigue?
+4. Why does breathing remain elevated during recovery?
+5. How does muscle activity contribute to thermoregulation stress?
+6. Predict one consequence if she cannot dissipate heat effectively.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Explain the disrupted structure or pathway first, then predict the movement, fatigue, or thermoregulatory consequence.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-15-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-15-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 15 | Instructor Key</span>
+            <h2>Muscle Metabolism and Thermoregulation Case Study *(Synthesis Activity 1)*</h2>
+            <p class="detail-lead">Resolved reference key for correcting muscle structure, contraction physiology, metabolism, movement mechanics, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-15">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view muscular-system keys and solutions.</p>
+                <input type="password" id="pw-input-15" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 15)">
+                <button class="pw-btn" onclick="verifyAccess(15)">Unlock Key</button>
+                <p class="error-msg" id="error-15">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-15" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>ATP pathways:</strong></p>
+<ul>
+<li>Early explosive work: stored ATP and creatine phosphate dominate briefly.</li>
+<li>Repeated sprinting: anaerobic glycolysis increases; aerobic metabolism contributes during recovery and between sprints.</li>
+</ul>
+<p><strong>Fiber types:</strong></p>
+<ul>
+<li>Fast glycolytic fibers support powerful short bursts but fatigue quickly.</li>
+<li>Fast oxidative fibers help repeated high-intensity activity with more fatigue resistance.</li>
+</ul>
+<p><strong>Fatigue contributors:</strong></p>
+<ul>
+<li>Creatine phosphate depletion</li>
+<li>H+ and inorganic phosphate accumulation</li>
+<li>Glycogen depletion with repeated work</li>
+<li>Impaired calcium handling</li>
+<li>Heat stress, dehydration, and electrolyte imbalance</li>
+<li>Central nervous system fatigue</li>
+</ul>
+<p><strong>Recovery breathing:</strong></p>
+<p>Elevated breathing helps restore oxygen stores, support aerobic ATP production, process lactate, restore ATP/creatine phosphate, and remove CO2/heat.</p>
+<p><strong>Thermoregulation:</strong></p>
+<p>Muscle contraction produces heat. During intense exercise, heat production rises dramatically; sweating and skin blood flow must increase to dissipate heat.</p>
+<p><strong>If heat is not dissipated:</strong></p>
+<p>Performance declines and heat illness risk rises, including heat exhaustion or heat stroke in severe cases.</p>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-16-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-16-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 16</span>
+            <h2>Neuromuscular Disruption and Movement Analysis *(Synthesis Activity 2)*</h2>
+            <p class="detail-lead">Use muscle anatomy, neural signaling, calcium regulation, ATP metabolism, and movement mechanics to justify each response.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> G-03-06, G-04-02, G-04-03, G-06-01, G-09-01, G-09-02, G-13-01, G-13-02 - Integrate NMJ, contraction/relaxation, whole-muscle function, muscle roles, and disruption prediction</p>
+            <p><strong>Bloom's Level(s):</strong> Analyze, Evaluate</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students) -&gt; Whole Class Discussion</p>
+            <p><strong>Duration:</strong> 18 minutes</p>
+            <p><strong>Task Description:</strong> Groups analyze three neuromuscular or muscular disruption cases. For each, they identify the disrupted structure/function, predict consequences for contraction or movement, and infer possible causes. Groups share one case during debrief.
+
+**Cases:**
+
+**Case 1:** A patient has antibodies that reduce acetylcholine receptor function at the motor end plate. They develop muscle weakness that worsens with repeated use and improves with rest.
+
+**Case 2:** A person receives a toxin that prevents acetylcholine release from motor neuron terminals. Affected muscles become weak and flaccid.
+
+**Case 3:** An older adult is immobilized for several weeks after illness. Their thigh muscles are visibly smaller and weaker.</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Sequence NMJ events precisely from motor neuron action potential to acetylcholine breakdown.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-16-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-16-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 16 | Instructor Key</span>
+            <h2>Neuromuscular Disruption and Movement Analysis *(Synthesis Activity 2)*</h2>
+            <p class="detail-lead">Resolved reference key for correcting muscle structure, contraction physiology, metabolism, movement mechanics, and clinical reasoning.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-16">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view muscular-system keys and solutions.</p>
+                <input type="password" id="pw-input-16" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 16)">
+                <button class="pw-btn" onclick="verifyAccess(16)">Unlock Key</button>
+                <p class="error-msg" id="error-16">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-16" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p><strong>Case 1: Reduced acetylcholine receptor function</strong></p>
+<ul>
+<li><strong>Likely disruption:</strong> Neuromuscular junction, motor end plate receptors</li>
+<li><strong>Possible cause:</strong> Myasthenia gravis pattern</li>
+<li><strong>Consequence:</strong> Smaller end-plate potentials; fewer muscle action potentials; weakness worsens with repeated stimulation</li>
+<li><strong>Movement effect:</strong> Prime movers cannot generate expected tension; fatigue appears quickly</li>
+</ul>
+<p><strong>Case 2: Blocked acetylcholine release</strong></p>
+<ul>
+<li><strong>Likely disruption:</strong> Motor neuron axon terminal/synaptic vesicle release</li>
+<li><strong>Possible cause:</strong> Botulinum toxin pattern</li>
+<li><strong>Consequence:</strong> Muscle fiber is not stimulated; flaccid paralysis</li>
+<li><strong>Movement effect:</strong> Affected muscles cannot act as agonists, synergists, or fixators effectively</li>
+</ul>
+<p><strong>Case 3: Immobilization atrophy</strong></p>
+<ul>
+<li><strong>Likely disruption:</strong> Disuse decreases muscle protein maintenance and motor activity</li>
+<li><strong>Possible cause:</strong> Bed rest, casting, illness, reduced neural activation</li>
+<li><strong>Consequence:</strong> Muscle fibers shrink; strength and endurance decline</li>
+<li><strong>Movement effect:</strong> Reduced tension, impaired joint stabilization, increased fall/injury risk</li>
+</ul>
+<p><strong>Integration Point:</strong></p>
+<p>Normal movement requires intact neural signaling, functional NMJs, calcium release, cross-bridge cycling, ATP supply, healthy muscle fibers, and coordinated agonist-antagonist-synergist-fixator roles.</p>
+          </div>
+        </div>
+      </section>
+    
+  </div>
+
+  <script>
+    const activityIds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
+
+    function isUnlocked() {
+      return localStorage.getItem('instructor_unlocked') === 'true';
+    }
+
+    function verifyAccess(id) {
+      const inputVal = document.getElementById(`pw-input-${id}`).value;
+      if (inputVal.toLowerCase() === 'hypothalamus') {
+        localStorage.setItem('instructor_unlocked', 'true');
+        unlockAllGates();
+      } else {
+        const errorEl = document.getElementById(`error-${id}`);
+        errorEl.style.display = 'block';
+      }
+    }
+
+    function checkPasswordOnEnter(event, id) {
+      if (event.key === 'Enter') {
+        verifyAccess(id);
+      }
+    }
+
+    function unlockAllGates() {
+      activityIds.forEach(id => {
+        const gate = document.getElementById(`gate-container-${id}`);
+        const content = document.getElementById(`content-container-${id}`);
+        if (gate && content) {
+          gate.style.display = 'none';
+          content.style.display = 'block';
+        }
+      });
+    }
+
+    function handleGateVisibilityOnRoute() {
+      if (isUnlocked()) {
+        unlockAllGates();
+      } else {
+        activityIds.forEach(id => {
+          const gate = document.getElementById(`gate-container-${id}`);
+          const content = document.getElementById(`content-container-${id}`);
+          if (gate && content) {
+            gate.style.display = 'block';
+            content.style.display = 'none';
+            const errorEl = document.getElementById(`error-${id}`);
+            if (errorEl) errorEl.style.display = 'none';
+            const inputEl = document.getElementById(`pw-input-${id}`);
+            if (inputEl) inputEl.value = '';
+          }
+        });
+      }
+    }
+
+    const views = Array.from(document.querySelectorAll('.view'));
+
+    function showViewFromHash() {
+      const hash = window.location.hash || '#home';
+      const target = document.querySelector(hash);
+
+      views.forEach((view) => view.classList.remove('active'));
+
+      if (target && target.classList.contains('view')) {
+        target.classList.add('active');
+        if (hash.includes('instructor')) {
+          handleGateVisibilityOnRoute();
+        }
+      } else {
+        document.getElementById('home').classList.add('active');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    window.addEventListener('hashchange', showViewFromHash);
+    window.addEventListener('DOMContentLoaded', showViewFromHash);
+  </script>
+</body>
+</html>

@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIOL 2402 CH23 Pregnancy, Embryology, &amp; Fetal Development | Student Activities</title>
+  <style>
+    :root {
+      --ink: #111111;
+      --paper: #fffaf0;
+      --panel: #fffdf8;
+      --sky: #8ee3ef;
+      --lime: #d8f171;
+      --melon: #ffb997;
+      --rose: #ff8fab;
+      --sand: #f7e8d0;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 143, 171, 0.16), transparent 28%),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        var(--paper);
+      background-size: auto, 28px 28px, 28px 28px, auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .view {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .hero {
+      min-height: 72vh;
+      padding: 36px clamp(20px, 5vw, 72px);
+      display: grid;
+      align-content: center;
+      border-bottom: 5px solid var(--ink);
+      background: linear-gradient(135deg, var(--lime) 0 35%, var(--sky) 35% 68%, var(--rose) 68%);
+    }
+
+    .badge,
+    .pill,
+    .cta,
+    .back-btn,
+    .nav-chip,
+    .pw-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      box-shadow: 5px 5px 0 var(--ink);
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .badge:active, .pill:active, .cta:active, .back-btn:active, .nav-chip:active, .pw-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .back-btn { background: var(--lime); }
+    .cta { background: var(--rose); }
+    .nav-chip { min-width: 48px; background: var(--sky); }
+    .pw-btn { background: var(--lime); }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 0.94;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin-top: 24px;
+      max-width: 980px;
+      font-size: clamp(46px, 10vw, 86px);
+    }
+
+    .hero-copy {
+      margin-top: 20px;
+      max-width: 780px;
+      padding: 20px;
+      border: 4px solid var(--ink);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 9px 9px 0 var(--ink);
+      font-size: clamp(18px, 2.2vw, 26px);
+      font-weight: 800;
+    }
+
+    .layout {
+      padding: clamp(18px, 4vw, 52px);
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .panel,
+    .activity-card,
+    .detail-shell,
+    .detail-block,
+    .lock-card {
+      border: 4px solid var(--ink);
+      background: var(--panel);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .panel { padding: 18px; }
+    .panel h2 {
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .activity-card {
+      padding: 20px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .activity-card:nth-child(4n+1) { background: #fff8b8; }
+    .activity-card:nth-child(4n+2) { background: #dffbff; }
+    .activity-card:nth-child(4n+3) { background: #ffe0e8; }
+    .activity-card:nth-child(4n) { background: #f8efd7; }
+    .activity-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 12px 12px 0 var(--ink);
+    }
+
+    .card-top,
+    .meta-row,
+    .detail-top,
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .card-top,
+    .detail-top {
+      justify-content: space-between;
+    }
+
+    .meta-row {
+      justify-content: flex-start;
+      margin: 14px 0;
+    }
+
+    .pill.time { background: var(--sky); }
+    .pill.num { background: var(--melon); }
+    .meta-row .pill {
+      font-size: 12px;
+      background: var(--lime);
+    }
+
+    .activity-card h3 {
+      margin: 18px 0 12px;
+      font-size: 29px;
+    }
+
+    .objective {
+      margin: 0;
+      padding-left: 12px;
+      border-left: 8px solid var(--ink);
+      font-weight: 900;
+    }
+
+    .detail-shell {
+      margin: clamp(18px, 4vw, 38px);
+      padding: clamp(20px, 4vw, 42px);
+      background:
+        linear-gradient(180deg, rgba(142, 227, 239, 0.25), transparent 160px),
+        var(--panel);
+    }
+
+    .detail-header {
+      margin: 26px 0 22px;
+      padding-bottom: 18px;
+      border-bottom: 4px solid var(--ink);
+    }
+
+    .detail-header h2 {
+      margin-top: 18px;
+      font-size: clamp(34px, 5vw, 64px);
+    }
+
+    .detail-lead {
+      max-width: 920px;
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .detail-block {
+      padding: 20px;
+    }
+
+    .detail-block h3 {
+      margin-bottom: 14px;
+      font-size: 24px;
+    }
+
+    .detail-block p,
+    .detail-block li {
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .detail-block ul,
+    .detail-block ol {
+      margin: 10px 0;
+      padding-left: 22px;
+    }
+
+    .detail-block li {
+      margin-bottom: 8px;
+    }
+
+    .detail-block table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      margin: 20px 0;
+    }
+
+    .detail-block th,
+    .detail-block td {
+      border: 3px solid var(--ink);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 16px;
+    }
+
+    .detail-block th { background: var(--sand); font-weight: 900; }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .warning-panel {
+      border: 3px solid var(--ink);
+      background: var(--melon);
+      padding: 16px;
+      font-weight: 700;
+      margin: 20px 0;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .lock-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+    }
+
+    .lock-card {
+      max-width: 450px;
+      width: 100%;
+      padding: 30px;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .lock-card h3 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .lock-card input {
+      width: 100%;
+      padding: 12px;
+      border: 3px solid var(--ink);
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 15px;
+      outline: none;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .lock-card input:focus {
+      background: var(--sky);
+    }
+
+    .error-msg {
+      color: #d9383a;
+      font-weight: 900;
+      margin-top: 10px;
+      display: none;
+      text-transform: uppercase;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 24px clamp(18px, 4vw, 52px);
+      border-top: 5px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    @media (max-width: 860px) {
+      .detail-shell {
+        margin: 0;
+        border-left: 0;
+        border-right: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media print {
+      .panel,
+      .activity-card,
+      .detail-shell,
+      .detail-block {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="view active" id="home">
+    <header class="hero">
+      <span class="badge">BIOL 2402 | Chapter 23</span>
+      <h1>Pregnancy, Embryology, &amp; Fetal Development</h1>
+      <p class="hero-copy">Student flipped lecture activities for fertilization, pre-embryonic cleavage, blastocyst fates, extraembryonic membranes, gastrulation, organogenesis, neurulation, fetal circulation shunts, and birth transition pathways.</p>
+      <div class="nav-strip" id="home-nav" aria-label="Activity navigation"></div>
+    </header>
+
+    <main class="layout">
+      <section class="intro">
+        <div class="panel">
+          <h2>Session Flow</h2>
+          <p>Chronicle pre-embryonic cleavage pathways, map trophoblast and embryoblast fates, chart trilaminar gastrulation transitions, build fetal vascular shunt orientations, and examine mechanical maternal support parameters.</p>
+        </div>
+        <div class="panel">
+          <h2>Materials</h2>
+          <p>Paper or mini whiteboards, index cards for timeline ordering exercises, multi-colored writing tools for mapping oxygenation levels, and a central count-down visual timer.</p>
+        </div>
+        <div class="panel">
+          <h2>Student Goal</h2>
+          <p>Isolate exactly which embryonic tissue, developmental stage, gestational hormone, or circulatory shunt is affected when analyzing clinical anomalies.</p>
+        </div>
+      </section>
+
+      <section class="activity-grid" id="activity-grid"></section>
+    </main>
+
+    <footer>BIOL 2402 - Human Anatomy &amp; Physiology II | CH23 Pregnancy, Embryology, and Fetal Development | Student Version</footer>
+  </section>
+
+  <div id="views-root"></div>
+
+  <script>
+    const activities = [
+      {
+        id: 1,
+        duration: "10 minutes",
+        title: "Human Development Timeline Map",
+        objective: "T-01-01 - Define the pre-embryonic period, embryonic period, and fetal period, and describe the main events in each",
+        blooms: "Remember, Understand",
+        format: "Think-Pair-Share -> Whole Class",
+        cardSummary: "Students compile primary development parameters, trace relative timelines from fertilization to birth, and categorize core processes.",
+        studentLead: "Categorize the primary phases of human gestation and map them directly along an absolute chronological timeline.",
+        studentDescription: "Individually sketch a developmental timeline spanning from fertilization through birth (3 min). Mark three main blocks: pre-embryonic, embryonic, and fetal periods. Collaboratively assign major landmark processes (cleavage, implantation, gastrulation, folding, rapid growth) to their correct timing thresholds (5 min). Class review to build a complete development master key (2 min).",
+        studentFocus: "Remember: The embryonic period is marked by high vulnerability to structural changes because body plan folding and organogenesis occur here. Fetal periods focus on growth and functional maturation.",
+        instructorLead: "Master anatomical divisions and gestational block transitions.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Developmental Period</th>
+                <th>Chronological Window</th>
+                <th>Dominant Biological Processes &amp; Milestones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pre-embryonic period</strong></td>
+                <td>Fertilization &rarr; end of Week 2</td>
+                <td>Rapid mitotic cleavage divisions, blastocyst differentiation, implantation, and bilaminar germ disc construction.</td>
+              </tr>
+              <tr>
+                <td><strong>Embryonic period</strong></td>
+                <td>Week 3 &rarr; end of Week 8</td>
+                <td>Gastrulation (trilaminar conversion), neurulation, embryonic folding, and major organogenesis. Highly sensitive to structural anomalies.</td>
+              </tr>
+              <tr>
+                <td><strong>Fetal period</strong></td>
+                <td>Week 9 &rarr; Parturition (Birth)</td>
+                <td>Significant skeletal/tissue growth, maturation of established organs, and myelin/CNS functional preparation.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 2,
+        duration: "13 minutes",
+        title: "Fertilization Event Sequence",
+        objective: "T-02-01, R-09-01 through R-09-03 - Describe the process and events of fertilization; Define fertilization, capacitation, acrosomal reaction, and phases",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups sequence key fertilization events, tracing steps from vaginal deposition down to pronuclear fusion.",
+        studentLead: "Sequence the microscopic steps a sperm cell must complete to successfully fuse with an oocyte.",
+        studentDescription: "Arrange a sequence of event cards starting from sperm entry into the female reproductive tract up to zygote formation. Detail the physical and chemical transitions required at each stage (including capacitation, penetration, acrosomal reactions, and blocks to polyspermy).",
+        studentFocus: "Look closely at the blocks to polyspermy: differentiate between the rapid, electrical fast block and the slower, chemical slow block.",
+        instructorLead: "Chronological sequence key for fertilization phases.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Sequence Stage</th>
+                <th>Anatomical / Cellular Event</th>
+                <th>Biochemical &amp; Physiological Mechanics</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Capacitation</strong></td>
+                <td>Female tract transit</td>
+                <td>Secretions destabilize sperm membrane proteins, raising Ca2+ entry and activating flagellar whip motility.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Corona Radiata Penetration</strong></td>
+                <td>Oocyte periphery</td>
+                <td>Sperm physically negotiate through surrounding follicle granulosa cells.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Zona Pellucida Binding</strong></td>
+                <td>Zona glycoprotein matrix</td>
+                <td>Sperm receptors bind to ZP3 proteins, initiating the acrosomal release cascade.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Acrosomal Reaction</strong></td>
+                <td>Zona pellucida barrier</td>
+                <td>Release of digestive enzymes (hyaluronidase, acrosin) to clear a path through the glycoprotein coat.</td>
+              </tr>
+              <tr>
+                <td><strong>5. Membrane Fusion</strong></td>
+                <td>Oocyte plasma membrane</td>
+                <td>First sperm binds and fuses with oocyte membrane, triggering fast (depolarization) and slow (cortical granule) blocks.</td>
+              </tr>
+              <tr>
+                <td><strong>6. Pronuclei Fusion</strong></td>
+                <td>Oocyte cytoplasm</td>
+                <td>Oocyte completes Meiosis II (ejecting second polar body); maternal and paternal chromatin unpack and fuse to establish a 2n zygote.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 3,
+        duration: "12 minutes",
+        title: "Cleavage, Morula, and Blastocyst Build",
+        objective: "T-02-02, T-02-03 - Describe changes from zygote to morula to blastocyst; Explain the timing and importance of cleavage",
+        blooms: "Understand, Apply",
+        format: "Pairs",
+        cardSummary: "Pairs map cell divisions from a single zygote, explaining cleavage mechanics and physical volume limits.",
+        studentLead: "Differentiate cell division properties as a conceptus transitions from a single cell to a differentiated hollow ball.",
+        studentDescription: "Sketch the sequential morphology of early division: Zygote &rarr; 2-cell &rarr; 4-cell &rarr; Morula (16-cell solid ball) &rarr; Blastocyst. Explain why early cleavage cycles increase cell count without expanding the overall outer diameter of the conceptus.",
+        studentFocus: "Remember: The solid, tough glycoprotein shell of the zona pellucida remains intact during cleavage, limiting overall physical size expansion until blastocyst hatching.",
+        instructorLead: "Structural division references and cell characteristics.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Cellular Phase</th>
+                <th>Timing Post-Fertilization</th>
+                <th>Physical Structure &amp; Cell Count</th>
+                <th>Functional Context / Process</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Zygote</strong></td>
+                <td>Day 0</td>
+                <td>1 diploid cell (2n) inside zona pellucida</td>
+                <td>Cleavage initiation site.</td>
+              </tr>
+              <tr>
+                <td><strong>Blastomeres</strong></td>
+                <td>Days 1 - 3</td>
+                <td>2, 4, 8, or more cells</td>
+                <td>Rapid mitotic cleavage divisions; cells get smaller with each round (no growth phase).</td>
+              </tr>
+              <tr>
+                <td><strong>Morula</strong></td>
+                <td>Day 3 - 4</td>
+                <td>Solid ball of ~16 or more tightly packed cells</td>
+                <td>Enters the uterine cavity; begins compacting.</td>
+              </tr>
+              <tr>
+                <td><strong>Blastocyst</strong></td>
+                <td>Days 5 - 6</td>
+                <td>Hollow sphere containing ~100 cells</td>
+                <td>Fluid enters, creating a central cavity; hatches from zona pellucida to prepare for implantation.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 4,
+        duration: "12 minutes",
+        title: "Blastocyst Cell Fate Comparison",
+        objective: "T-02-04 - Compare and contrast locations and end fates of the embryoblast and trophoblast of the blastocyst",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups deconstruct blastocyst layers, mapping cell populations to maternal support organs or embryonic tissues.",
+        studentLead: "Evaluate blastocyst organization, comparing the end fates of internal and external cell masses.",
+        studentDescription: "Draw a mature, hatched blastocyst. Identify and label the inner cell mass (embryoblast), outer cell wall (trophoblast), and the fluid-filled blastocyst cavity. Create a comparison chart mapping these distinct populations to their ultimate developmental tissue fates.",
+        studentFocus: "Note that cell fate is decided early: the trophoblast layer never forms embryonic organs—it is dedicated to uterine invasion and placenta building.",
+        instructorLead: "Blastocyst tissue allocation reference.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Blastocyst Component</th>
+                <th>Anatomical Positioning</th>
+                <th>Primary Cellular / Tissue Fate</th>
+                <th>Functional Contribution</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Trophoblast</strong></td>
+                <td>Outer perimeter cellular ring</td>
+                <td>Cytotrophoblast and Syncytiotrophoblast (Fetal portion of the placenta)</td>
+                <td>Drives implantation; secretes digestive enzymes and hCG to support pregnancy.</td>
+              </tr>
+              <tr>
+                <td><strong>Embryoblast</strong></td>
+                <td>Inner cell mass clustered on one side</td>
+                <td>Epiblast and Hypoblast (forms the embryo and extraembryonic membranes)</td>
+                <td>Gives rise to all three germ layers of the body proper.</td>
+              </tr>
+              <tr>
+                <td><strong>Blastocyst Cavity</strong></td>
+                <td>Central fluid fluid reservoir</td>
+                <td>Extracellular fluid compartment</td>
+                <td>Provides physical space for cellular migration and early polarity sorting.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 5,
+        duration: "12 minutes",
+        title: "Implantation Timing and Uterine Interface",
+        objective: "T-02-05 - Explain the process and timing of implantation",
+        blooms: "Understand, Apply, Analyze",
+        format: "Pairs -> Whole Class",
+        cardSummary: "Pairs map the timing of blastocyst attachment and trace structural changes inside the uterine wall.",
+        studentLead: "Model how the outer trophoblast cells invade and anchor within the maternal endometrial lining.",
+        studentDescription: "Position the implantation step on your timeline (Days 6-12 post-fertilization). Draw a hatched blastocyst invading the endometrium. Label the cytotrophoblast, the syncytiotrophoblast (showing its multi-nucleated, invasive structure), and the vascularized maternal tissue.",
+        studentFocus: "Look closely at the syncytiotrophoblast: it lacks distinct cell borders, forming a single large cytoplasm that secretes hCG to support the corpus luteum.",
+        instructorLead: "Implantation process timelines and clinical landmarks.",
+        instructorContent: `
+          <p><strong>Timeline of Implantation:</strong> Begins Day 6-7 post-fertilization; fully completed and buried within endometrium by Day 12.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Implanting Structure</th>
+                <th>Anatomical Location</th>
+                <th>Invading Action / Secretion</th>
+                <th>Physiological Significance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cytotrophoblast</strong></td>
+                <td>Inner layer of trophoblast</td>
+                <td>Mitotic division to generate new cells</td>
+                <td>Maintains structural outer cellular envelope of the blastocyst.</td>
+              </tr>
+              <tr>
+                <td><strong>Syncytiotrophoblast</strong></td>
+                <td>Outer invasive layer</td>
+                <td>Secretes proteolytic enzymes and hCG (Human Chorionic Gonadotropin)</td>
+                <td>Digests endometrial matrix to bury the blastocyst; hCG sustains maternal progesterone secretion.</td>
+              </tr>
+              <tr>
+                <td><strong>Endometrium</strong></td>
+                <td>Uterine wall mucosa</td>
+                <td>Decidual reaction (swells with glycogen and lipids)</td>
+                <td>Encapsulates the invading conceptus and limits excessive invasion.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 6,
+        duration: "13 minutes",
+        title: "Bilaminar Germinal Disc Model",
+        objective: "T-02-06 - Describe the process by which the embryoblast transforms into a bilaminar germinal disc",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups diagram inner cell mass sorting, defining epiblast and hypoblast boundaries.",
+        studentLead: "Model how the inner cell mass splits into two parallel cell layers during Week 2.",
+        studentDescription: "Draw the Week 2 bilaminar disc stage. Label the epiblast (adjacent to the newly forming amniotic cavity) and the hypoblast (adjacent to the primary yolk sac). Trace how these layers establish the early dorsal-ventral axis.",
+        studentFocus: "Remember: The hypoblast forms support structures, whereas the epiblast will form all three germ layers of the body proper during Week 3.",
+        instructorLead: "Bilaminar sorting patterns and cavity relationships.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Germinal Disc Layer</th>
+                <th>Adjacent Fluid Cavity</th>
+                <th>Primary Cell Fate</th>
+                <th>System Axis Established</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Epiblast</strong></td>
+                <td>Amniotic Cavity</td>
+                <td>Trilaminar embryo (ectoderm, mesoderm, endoderm) via gastrulation</td>
+                <td>Defines the Dorsal (back) side of the developing body.</td>
+              </tr>
+              <tr>
+                <td><strong>Hypoblast</strong></td>
+                <td>Primary Yolk Sac</td>
+                <td>Extraembryonic structures; eventually displaced by endoderm</td>
+                <td>Defines the Ventral (front) side of the early layout.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 7,
+        duration: "14 minutes",
+        title: "Extraembryonic Membrane Function Sort",
+        objective: "T-02-07, R-09-04 - Describe the formation and functions of the extraembryonic membranes: amnion, yolk sac, allantois, and chorion",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups sort extraembryonic membranes by anatomical origin, fluid output, and placenta integration.",
+        studentLead: "Classify the four major extraembryonic membranes by their protective and physiological roles.",
+        studentDescription: "Sort the four extraembryonic membranes (amnion, yolk sac, allantois, chorion) into a matrix. Identify physical origins, major secretions, protective or circulatory contributions, and their ultimate fates in the umbilical cord or placenta.",
+        studentFocus: "Look closely at the chorion: understand how it forms the outer physical boundary that interacts with maternal tissues.",
+        instructorLead: "Membrane classifications and structural fates.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Membrane Name</th>
+                <th>Anatomical Origin</th>
+                <th>Primary Physiological Role</th>
+                <th>Postnatal Residual Fate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Amnion</strong></td>
+                <td>Epiblast ectoderm cells</td>
+                <td>Encloses the amniotic cavity; secretes cushioning fluid that prevents physical trauma and tissue adhesion.</td>
+                <td>Ruptures during labor ('water breaking').</td>
+              </tr>
+              <tr>
+                <td><strong>Yolk Sac</strong></td>
+                <td>Hypoblast endoderm cells</td>
+                <td>Early site of hematopoiesis (blood formation); source of primordial germ cells.</td>
+                <td>Becomes incorporated into the umbilical cord; disappears.</td>
+              </tr>
+              <tr>
+                <td><strong>Allantois</strong></td>
+                <td>Outpocketing of yolk sac</td>
+                <td>Early blood formation vessel guide; forms structural foundation of umbilical vessels.</td>
+                <td>Becomes the fibrous urachus ligament (median umbilical ligament).</td>
+              </tr>
+              <tr>
+                <td><strong>Chorion</strong></td>
+                <td>Trophoblast and extraembryonic mesoderm</td>
+                <td>Infiltrates maternal tissues to form chorionic villi; secretes hormones; forms fetal placenta.</td>
+                <td>Shed during the third stage of labor (afterbirth).</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 8,
+        duration: "15 minutes",
+        title: "Placenta Components and Exchange Map",
+        objective: "T-02-08, R-09-04 - List the maternal and fetal components of the placenta and describe placenta function",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups map placental anatomy, tracking maternal blood pools and fetal capillary interfaces.",
+        studentLead: "Model maternal and fetal structural components, detailing how substances exchange without direct blood mixing.",
+        studentDescription: "Draw a close-up schematic of a single chorionic villus. Label the decidua basalis (maternal portion), chorionic villi (fetal portion), maternal blood pools (intervillous space), and fetal capillaries. Use color-coded arrows to show oxygen, CO2, nutrient, and waste exchange pathways.",
+        studentFocus: "Make sure you can identify exactly which tissue layers form the placental barrier between maternal and fetal blood streams.",
+        instructorLead: "Placental structural boundaries and exchange dynamics.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Placental Lobe / Structure</th>
+                <th>Tissue of Origin</th>
+                <th>Primary Material / Solute Content</th>
+                <th>Physiological Process Supported</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Decidua Basalis</strong></td>
+                <td>Maternal Endometrium</td>
+                <td>Uterine spiral arteries and veins</td>
+                <td>Supplies oxygenated and receives deoxygenated blood in intervillous spaces.</td>
+              </tr>
+              <tr>
+                <td><strong>Chorionic Villi</strong></td>
+                <td>Fetal Chorion / Trophoblast</td>
+                <td>Fetal capillary vessels (paired arteries/vein)</td>
+                <td>Reclaims oxygen/nutrients and dumps CO2/urea into maternal blood.</td>
+              </tr>
+              <tr>
+                <td><strong>Placental Barrier</strong></td>
+                <td>Syncytiotrophoblast &amp; fetal capillary endothelium</td>
+                <td>No direct cell passage (selectively permeable)</td>
+                <td>Simple diffusion of gases, active transport of glucose/amino acids, receptor-mediated IgG transfer.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 9,
+        duration: "16 minutes",
+        title: "Gastrulation and Germ Layer Derivative Sort",
+        objective: "T-03-01, T-03-02 - Define the process and timing of gastrulation; Identify the three primary germ layers resulting from gastrulation and the major structures formed from each",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups map the movement of epiblast cells through the primitive streak, sorting adult tissues into their germ-layer origins.",
+        studentLead: "Model how a two-layered disc reorganizes into three primary germ layers during Week 3.",
+        studentDescription: "Draw the primitive streak on the epiblast surface. Model the migration of cells down through the streak to displace the hypoblast (forming endoderm), fill the middle (forming mesoderm), and remain on top (forming ectoderm). Sort adult organs into their respective layers.",
+        studentFocus: "Remember: Gastrulation is the milestone transition where the conceptus converts from a simple cell mass into a structured three-layered embryo.",
+        instructorLead: "Germ layer tracking and adult derivatives.",
+        instructorContent: `
+          <p><strong>Gastrulation Timing:</strong> Occurs during Week 3 (Days 15-21 post-fertilization), initiated by the appearance of the primitive streak.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Primary Germ Layer</th>
+                <th>Cellular Migration Route</th>
+                <th>Adult Tissue &amp; Organ Derivatives</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ectoderm</strong></td>
+                <td>Cells remaining on the dorsal surface</td>
+                <td>All nervous tissue (CNS &amp; PNS), epidermis of skin, hair, nails, lens of eye, and pituitary gland.</td>
+              </tr>
+              <tr>
+                <td><strong>Mesoderm</strong></td>
+                <td>Cells migrating into the middle layer space</td>
+                <td>All skeletal, cardiac, and smooth muscle; bones; dermis of skin; kidneys; gonads; heart and blood vessels.</td>
+              </tr>
+              <tr>
+                <td><strong>Endoderm</strong></td>
+                <td>Cells displacing the original hypoblast</td>
+                <td>Epithelial linings of the digestive tract, respiratory system, urinary bladder, liver, and gallbladder.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 10,
+        duration: "10 minutes",
+        title: "Organogenesis Overview and Critical Period Reasoning",
+        objective: "T-03-03 - Define organogenesis",
+        blooms: "Understand, Apply, Analyze",
+        format: "Pairs",
+        cardSummary: "Pairs analyze organ formation timelines, evaluating why disruptions during early windows cause major anomalies.",
+        studentLead: "Examine organogenesis timelines and predict how exposure to teratogens alters organ formation.",
+        studentDescription: "Define organogenesis as the formation of organs from primary germ layers (occurring Weeks 3-8). Evaluate clinical scenario cards to reason why teratogenic exposures during this window cause major structural anomalies.",
+        studentFocus: "Contrast susceptibility: early embryonic exposures often cause major structural anomalies, whereas fetal exposures typically alter functional performance or scale.",
+        instructorLead: "Organogenesis milestones and risk windows.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Organ System</th>
+                <th>Primary Development Window</th>
+                <th>Germ Layer Origins</th>
+                <th>Major Structural Risk Under Teratogen Exposure</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cardiovascular</strong></td>
+                <td>Weeks 3 - 6</td>
+                <td>Mesoderm</td>
+                <td>Transposition of great vessels, septal defects (VSD/ASD).</td>
+              </tr>
+              <tr>
+                <td><strong>Nervous System</strong></td>
+                <td>Weeks 3 - 8 (and beyond)</td>
+                <td>Ectoderm / Neural Tube</td>
+                <td>Neural tube closure defects (anencephaly, spina bifida).</td>
+              </tr>
+              <tr>
+                <td><strong>Limbs / Skeleton</strong></td>
+                <td>Weeks 4 - 8</td>
+                <td>Mesoderm</td>
+                <td>Amelia (absence of limbs) or meromelia (shortened limbs).</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 11,
+        duration: "17 minutes",
+        title: "Neurulation and Neural Crest Build",
+        objective: "T-03-04, T-03-05, T-03-06 - Define neurulation and state when this process occurs; Describe how a neural plate is transformed into a neural tube and neural crest cells; Compare adult fates",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups diagram ectodermal folding, tracing how the neural tube closes and neural crest cells migrate.",
+        studentLead: "Model how the flat ectoderm folds to build the precursor of the central nervous system.",
+        studentDescription: "Draw the progressive steps of neurulation: Neural Plate &rarr; Neural Fold/Groove &rarr; Neural Tube (showing separation from the overlying ectoderm). Color-code and track the neural crest cells as they detach from the folding margins.",
+        studentFocus: "Isolate structural fates: the neural tube closes to form the CNS, while neural crest cells migrate to form the PNS and other structures.",
+        instructorLead: "Neurulation progression and neural crest migrations.",
+        instructorContent: `
+          <p><strong>Neurulation Timing:</strong> Begins late Week 3; completed by end of Week 4 with the closure of the posterior neuropore.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Embryonic Structure</th>
+                <th>Physical folding action</th>
+                <th>Adult Tissue &amp; Anatomical Fates</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Neural Tube</strong></td>
+                <td>Neural folds elevate and fuse at midline</td>
+                <td>Brain and spinal cord (Central Nervous System).</td>
+              </tr>
+              <tr>
+                <td><strong>Neural Crest Cells</strong></td>
+                <td>Pinch off from the fold margins and migrate</td>
+                <td>Sensory neurons, autonomic ganglia, adrenal medulla, melanocytes, craniofacial bones.</td>
+              </tr>
+              <tr>
+                <td><strong>Overlying Ectoderm</strong></td>
+                <td>Fuses over the closed tube</td>
+                <td>Epidermis of the back.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 12,
+        duration: "14 minutes",
+        title: "Embryonic Folding Paper Model",
+        objective: "T-03-07 - Describe craniocaudal and lateral folding of the embryo",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups fold flat templates to model 3D body cavity construction and primitive gut formation.",
+        studentLead: "Model how lateral and head-tail folding converts a flat disc into a three-dimensional cylinder.",
+        studentDescription: "Use paper models to demonstrate folding processes. Fold the paper craniocaudally (head-to-tail) and laterally (side-to-side). Label how these actions incorporate the yolk sac into the body as the primitive digestive tube.",
+        studentFocus: "Understand how folding changes the relationship of the germ layers, placing ectoderm on the outside and endoderm on the inside.",
+        instructorLead: "Embryonic folding reference axes.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Folding Vector</th>
+                <th>Mechanical Tissue Driver</th>
+                <th>Anatomical Realignment</th>
+                <th>Organ Cavity Consequence</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Craniocaudal Folding</strong></td>
+                <td>Rapid longitudinal growth of the neural tube</td>
+                <td>Brings the heart and head ventrally; forms head/tail folds.</td>
+                <td>Creates the foregut and hindgut from the yolk sac.</td>
+              </tr>
+              <tr>
+                <td><strong>Lateral Folding</strong></td>
+                <td>Rapid growth of somites / lateral mesoderm</td>
+                <td>Left and right sides sweep ventrally to fuse at midline.</td>
+                <td>Encloses the intraembryonic coelom (body cavity) and forms the midgut.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 13,
+        duration: "12 minutes",
+        title: "Fetal Period Growth and Maturation Chart",
+        objective: "T-04-01 - Describe the major events of the fetal period",
+        blooms: "Remember, Understand, Apply",
+        format: "Pairs",
+        cardSummary: "Pairs map fetal-period changes from Week 9 to birth, tracking growth and tissue maturation.",
+        studentLead: "Chart the growth and maturation landmarks of the fetal period.",
+        studentDescription: "Create a fetal development chart spanning Weeks 9 through 38 (Birth). Chart milestones like ossification, functional organ preparation, external genitalia development, and rapid adipose tissue deposition.",
+        studentFocus: "Differentiate between the embryonic period (forming new structures) and the fetal period (growing and maturing existing structures).",
+        instructorLead: "Fetal period chronological milestone key.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Gestational Weeks</th>
+                <th>Major Fetal Milestones &amp; Events</th>
+                <th>Anatomical &amp; Physiological Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Weeks 9 - 12</strong></td>
+                <td>External genitalia develop; bone ossification begins; liver begins RBC production.</td>
+                <td>Head is ~half the size of the body; facial features refine.</td>
+              </tr>
+              <tr>
+                <td><strong>Weeks 13 - 16</strong></td>
+                <td>Sensory organs develop; bones become visible on X-ray; active fetal movements begin.</td>
+                <td>Rapid growth; body proportions normalize.</td>
+              </tr>
+              <tr>
+                <td><strong>Weeks 17 - 20</strong></td>
+                <td>Lanugo and vernix caseosa coat the skin; quickening felt by mother.</td>
+                <td>Brown fat forms to help with heat production.</td>
+              </tr>
+              <tr>
+                <td><strong>Weeks 21 - 25</strong></td>
+                <td>Alveoli begin forming; type II pneumocytes begin producing surfactant.</td>
+                <td>Fetus reaches early threshold of viability; rapid weight gain.</td>
+              </tr>
+              <tr>
+                <td><strong>Weeks 26 - Birth</strong></td>
+                <td>Testes descend; subcutaneous fat deposits accumulate; surfactant levels rise.</td>
+                <td>Nervous system matures; body temp control stabilizes; prepares for birth.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 14,
+        duration: "18 minutes",
+        title: "Fetal Circulation and Birth Transition Relay",
+        objective: "K-14-01, K-14-02, K-14-03 - Describe fetal circulation structures; Trace blood flow; Describe changes at birth and postnatal remnants",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups construct fetal vascular pathways, tracing blood through shunts and mapping their postnatal remnants.",
+        studentLead: "Trace blood flow through fetal cardiovascular shunts, noting how circulation reorganizes at birth.",
+        studentDescription: "Map the path of fetal blood from the placenta, through the shunts (ductus venosus, foramen ovale, ductus arteriosus), and back. Connect each shunt to its physical closing trigger and its postnatal remnant.",
+        studentFocus: "Trace oxygenation: note that the umbilical vein carries oxygenated blood, while the umbilical arteries carry deoxygenated blood.",
+        instructorLead: "Cardiovascular shunt and remnant index.",
+        instructorContent: `
+          <p><strong>Fetal Blood Flow:</strong> Placenta &rarr; Umbilical Vein &rarr; Ductus Venosus (bypasses liver) &rarr; IVC &rarr; Right Atrium &rarr; Foramen Ovale (bypasses lungs to Left Atrium) OR Right Ventricle &rarr; Pulmonary Trunk &rarr; Ductus Arteriosus (bypasses lungs to Aorta) &rarr; Systemic Circulation &rarr; Umbilical Arteries &rarr; Placenta.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Fetal Structure</th>
+                <th>Fetal Circulatory Role</th>
+                <th>Closing Trigger at Birth</th>
+                <th>Postnatal Remnant</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Foramen Ovale</strong></td>
+                <td>Shunts blood from Right Atrium to Left Atrium</td>
+                <td>First breath lowers pulmonary resistance; increases Left Atrium pressure, closing the valve.</td>
+                <td>Fossa ovalis</td>
+              </tr>
+              <tr>
+                <td><strong>Ductus Arteriosus</strong></td>
+                <td>Shunts blood from Pulmonary Trunk to Aorta</td>
+                <td>Oxygen levels rise, causing smooth muscle contraction; prostaglandins drop.</td>
+                <td>Ligamentum arteriosum</td>
+              </tr>
+              <tr>
+                <td><strong>Ductus Venosus</strong></td>
+                <td>Bypasses liver circulation to IVC</td>
+                <td>Umbilical cord clamping cuts off venous return.</td>
+                <td>Ligamentum venosum</td>
+              </tr>
+              <tr>
+                <td><strong>Umbilical Vein</strong></td>
+                <td>Carries oxygenated blood from placenta</td>
+                <td>Clamping and physical collapse of the vessel.</td>
+                <td>Ligamentum teres hepatis</td>
+              </tr>
+              <tr>
+                <td><strong>Umbilical Arteries</strong></td>
+                <td>Carry deoxygenated blood to placenta</td>
+                <td>Clamping and physical collapse of the vessels.</td>
+                <td>Medial umbilical ligaments</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 15,
+        duration: "18 minutes",
+        title: "Pregnancy Support Integration Case (Synthesis 1)",
+        objective: "T-02-07, T-02-08, R-09-04, R-09-05, R-09-06, K-14-01 - Integrate membranes, placenta, pregnancy hormones, maternal changes, and fetal exchange",
+        blooms: "Analyze, Evaluate",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups analyze pregnancy cases, evaluating how maternal cardiovascular and endocrine adaptations support fetal exchange.",
+        studentLead: "Analyze how maternal organ systems adapt to support the metabolic demands of the fetus.",
+        studentDescription: "Evaluate a clinical case of maternal adaptation during late pregnancy. Trace changes in maternal cardiac output, respiratory volume, and renal GFR, and align these adaptations with fetal exchange requirements across the placenta.",
+        studentFocus: "Look closely at the endocrine changes: trace how hormones like progesterone and human placental lactogen (hPL) coordinate maternal and fetal resources.",
+        instructorLead: "Maternal-fetal integration reference key.",
+        instructorContent: `
+          <p><strong>Integrated Maternal Adaptations &amp; Endocrine Controls:</strong></p>
+          <ol>
+            <li><strong>Endocrine Core:</strong> The placenta secretes high levels of progesterone (quieting the myometrium), estrogen (promoting uterine vascularization), and hPL (inducing maternal insulin resistance to spare glucose for the fetus).</li>
+            <li><strong>Cardiovascular Shifts:</strong> Maternal blood volume expands by ~40-50%, and cardiac output increases by ~30-50% to maintain high perfusion across the placenta.</li>
+            <li><strong>Respiratory Adjustments:</strong> Progesterone increases maternal respiratory sensitivity to CO2, raising tidal volume to support fetal gas exchange.</li>
+            <li><strong>Renal Responses:</strong> GFR rises by ~30-50% to manage the clearance of both maternal and fetal wastes.</li>
+          </ol>
+        `
+      },
+      {
+        id: 16,
+        duration: "20 minutes",
+        title: "Developmental Disruption Case Conference (Synthesis 2)",
+        objective: "T-01-01, T-02-02 through T-02-08, T-03-01 through T-03-07, T-04-01, K-14-03 - Predict developmental changes, consequences, and possible causes",
+        blooms: "Analyze, Evaluate",
+        format: "Small Groups (4-6 students) -> Whole Class Discussion",
+        cardSummary: "Groups analyze five developmental anomalies, identifying the disrupted process and predicting outcomes.",
+        studentLead: "Diagnose developmental anomalies by tracing physical defects back to failures in early embryology or fetal shunts.",
+        studentDescription: "Analyze five clinical development cases. For each, identify the primary affected process, trace the consequences for morphogenesis or survival, and evaluate potential etiological causes.",
+        studentFocus: "Identify the timing of the disruption: determine if the failure occurred during early cleavage, gastrulation, folding, neurulation, or birth transition.",
+        extraStudentHtml: `
+          <h3>Disruption Cases for Analysis</h3>
+          <ul>
+            <li><strong>Case 1: Early Cleavage Arrest</strong><br>An embryo experiences a disruption that halts cell division at the 4-cell stage.</li>
+            <li><strong>Case 2: Syncytiotrophoblast Failure</strong><br>An implanting blastocyst fails to form a functional syncytiotrophoblast layer.</li>
+            <li><strong>Case 3: Incomplete Gastrulation</strong><br>An embryo fails to establish a functional primitive streak.</li>
+            <li><strong>Case 4: Spina Bifida Aperta</strong><br>A fetus is diagnosed with an open neural tube defect in the lumbar region.</li>
+            <li><strong>Case 5: Patent Ductus Arteriosus (PDA)</strong><br>A newborn presents with a persistent ductus arteriosus that fails to close after birth.</li>
+          </ul>
+        `,
+        instructorLead: "Diagnostic breakdown pathways and mechanical root causes.",
+        instructorContent: `
+          <p><strong>Master Case Answer Key:</strong></p>
+          
+          <p><strong>Case 1: Early Cleavage Arrest</strong><br>
+          - <em>Affected Process:</em> Pre-embryonic mitotic cleavage divisions.<br>
+          - <em>Mechanism:</em> The conceptus cannot progress to the morula or blastocyst stage, preventing differentiation and implantation.<br>
+          - <em>Consequences:</em> Early pregnancy loss (typically before clinical detection).</p>
+
+          <p><strong>Case 2: Syncytiotrophoblast Failure</strong><br>
+          - <em>Affected Process:</em> Blastocyst implantation and early placental interface.<br>
+          - <em>Mechanism:</em> Without syncytiotrophoblast enzymes, the blastocyst cannot invade the endometrium. The lack of hCG allows the corpus luteum to regress, dropping progesterone levels.<br>
+          - <em>Consequences:</em> Failure to implant; early pregnancy loss.</p>
+
+          <p><strong>Case 3: Incomplete Gastrulation</strong><br>
+          - <em>Affected Process:</em> Week 3 trilaminar conversion (gastrulation).<br>
+          - <em>Mechanism:</em> Epiblast cells cannot migrate to form mesoderm or endoderm, preventing tissue and organ differentiation.<br>
+          - <em>Consequences:</em> Severe developmental arrest; early embryonic loss.</p>
+
+          <p><strong>Case 4: Spina Bifida Aperta</strong><br>
+          - <em>Affected Process:</em> Week 3-4 neurulation (neural tube closure).<br>
+          - <em>Mechanism:</em> The posterior neuropore fails to close, leaving the spinal cord exposed to amniotic fluid.<br>
+          - <em>Consequences:</em> Neurological deficits, paralysis, bladder dysfunction, and risk of spinal cord infections.</p>
+
+          <p><strong>Case 5: Patent Ductus Arteriosus (PDA)</strong><br>
+          - <em>Affected Process:</em> Postnatal cardiovascular transition.<br>
+          - <em>Mechanism:</em> The ductus arteriosus fails to constrict, maintaining a shunt between the aorta and pulmonary trunk.<br>
+          - <em>Consequences:</em> Left-to-right shunt, pulmonary congestion, heart failure, and systemic hypoperfusion.</p>
+        `
+      }
+    ];
+
+    const activityGrid = document.getElementById("activity-grid");
+    const homeNav = document.getElementById("home-nav");
+    const viewsRoot = document.getElementById("views-root");
+
+    function renderCard(activity) {
+      return `
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity ${activity.id}</span>
+            <span class="pill time">${activity.duration}</span>
+          </div>
+          <h3>${activity.title}</h3>
+          <p class="objective">${activity.objective}</p>
+          <p>${activity.cardSummary}</p>
+          <div class="meta-row">
+            <span class="pill">${activity.format}</span>
+            <span class="pill">${activity.blooms}</span>
+          </div>
+          <a class="cta" href="#activity-${activity.id}-student">Open Student Activity</a>
+        </article>
+      `;
+    }
+
+    function renderStudentView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-student">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+              <a class="cta" href="#activity-${activity.id}-instructor">Open Instructor Version &rarr;</a>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id}</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.studentLead}</p>
+            </div>
+            <div class="detail-block">
+              <h3>Student Workspace Matrix</h3>
+              <p><strong>Learning Objective(s):</strong> ${activity.objective}</p>
+              <p><strong>Bloom's Level(s):</strong> ${activity.blooms}</p>
+              <p><strong>Format:</strong> ${activity.format}</p>
+              <p><strong>Duration:</strong> ${activity.duration}</p>
+              <p><strong>Task Description:</strong> ${activity.studentDescription}</p>
+              ${activity.extraStudentHtml || ""}
+              <div class="warning-panel">
+                <strong>Student Focus Target:</strong> ${activity.studentFocus}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderInstructorView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-instructor">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+              <a class="cta" href="#activity-${activity.id}-student">&larr; Back to Student Activity</a>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id} | Instructor Key</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.instructorLead}</p>
+            </div>
+            
+            <div class="instructor-gate" id="gate-container-${activity.id}">
+              <div class="lock-container">
+                <div class="lock-card">
+                  <h3>🔒 Instructor Core Key Locked</h3>
+                  <p>Enter the master password to view anatomical keys and solutions.</p>
+                  <input type="password" id="pw-input-${activity.id}" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, ${activity.id})">
+                  <button class="pw-btn" onclick="verifyAccess(${activity.id})">Unlock Key</button>
+                  <p class="error-msg" id="error-${activity.id}">Incorrect Password. Please try again.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-block" id="content-container-${activity.id}" style="display: none;">
+              <h3>Instructor Evaluation Reference</h3>
+              ${activity.instructorContent}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // Security Gate State Logic
+    function isUnlocked() {
+      return localStorage.getItem('instructor_unlocked') === 'true';
+    }
+
+    function verifyAccess(id) {
+      const inputVal = document.getElementById(`pw-input-${id}`).value;
+      if (inputVal.toLowerCase() === 'hypothalamus') {
+        localStorage.setItem('instructor_unlocked', 'true');
+        unlockAllGates();
+      } else {
+        const errorEl = document.getElementById(`error-${id}`);
+        errorEl.style.display = 'block';
+      }
+    }
+
+    function checkPasswordOnEnter(event, id) {
+      if (event.key === 'Enter') {
+        verifyAccess(id);
+      }
+    }
+
+    function unlockAllGates() {
+      activities.forEach(activity => {
+        const gate = document.getElementById(`gate-container-${activity.id}`);
+        const content = document.getElementById(`content-container-${activity.id}`);
+        if (gate && content) {
+          gate.style.display = 'none';
+          content.style.display = 'block';
+        }
+      });
+    }
+
+    function handleGateVisibilityOnRoute() {
+      if (isUnlocked()) {
+        unlockAllGates();
+      } else {
+        activities.forEach(activity => {
+          const gate = document.getElementById(`gate-container-${activity.id}`);
+          const content = document.getElementById(`content-container-${activity.id}`);
+          if (gate && content) {
+            gate.style.display = 'block';
+            content.style.display = 'none';
+            // Clear any error messages from previous attempts
+            const errorEl = document.getElementById(`error-${activity.id}`);
+            if (errorEl) errorEl.style.display = 'none';
+            // Clear inputs
+            const inputEl = document.getElementById(`pw-input-${activity.id}`);
+            if (inputEl) inputEl.value = '';
+          }
+        });
+      }
+    }
+
+    // Build DOM
+    homeNav.innerHTML = activities.map((activity) => `<a class="nav-chip" href="#activity-${activity.id}-student">${activity.id}</a>`).join("");
+    activityGrid.innerHTML = activities.map(renderCard).join("");
+    viewsRoot.innerHTML = activities.map((activity) => renderStudentView(activity) + renderInstructorView(activity)).join("");
+
+    const views = Array.from(document.querySelectorAll(".view"));
+
+    function showViewFromHash() {
+      const hash = window.location.hash || "#home";
+      const target = document.querySelector(hash);
+      
+      views.forEach((view) => view.classList.remove("active"));
+      
+      if (target && target.classList.contains("view")) {
+        target.classList.add("active");
+        if (hash.includes('instructor')) {
+          handleGateVisibilityOnRoute();
+        }
+      } else {
+        document.getElementById("home").classList.add("active");
+      }
+      
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    window.addEventListener("hashchange", showViewFromHash);
+    window.addEventListener("DOMContentLoaded", showViewFromHash);
+  </script>
+</body>
+</html>

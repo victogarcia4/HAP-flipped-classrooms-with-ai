@@ -1,0 +1,1293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIOL 2402 CH21 Water, Electrolytes, &amp; Acid-Base | Student Activities</title>
+  <style>
+    :root {
+      --ink: #111111;
+      --paper: #fffaf0;
+      --panel: #fffdf8;
+      --sky: #8ee3ef;
+      --lime: #d8f171;
+      --melon: #ffb997;
+      --rose: #ff8fab;
+      --sand: #f7e8d0;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 143, 171, 0.16), transparent 28%),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        var(--paper);
+      background-size: auto, 28px 28px, 28px 28px, auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .view {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .hero {
+      min-height: 72vh;
+      padding: 36px clamp(20px, 5vw, 72px);
+      display: grid;
+      align-content: center;
+      border-bottom: 5px solid var(--ink);
+      background: linear-gradient(135deg, var(--lime) 0 35%, var(--sky) 35% 68%, var(--rose) 68%);
+    }
+
+    .badge,
+    .pill,
+    .cta,
+    .back-btn,
+    .nav-chip,
+    .pw-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      box-shadow: 5px 5px 0 var(--ink);
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .badge:active, .pill:active, .cta:active, .back-btn:active, .nav-chip:active, .pw-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .back-btn { background: var(--lime); }
+    .cta { background: var(--rose); }
+    .nav-chip { min-width: 48px; background: var(--sky); }
+    .pw-btn { background: var(--lime); }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 0.94;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin-top: 24px;
+      max-width: 980px;
+      font-size: clamp(46px, 10vw, 86px);
+    }
+
+    .hero-copy {
+      margin-top: 20px;
+      max-width: 780px;
+      padding: 20px;
+      border: 4px solid var(--ink);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 9px 9px 0 var(--ink);
+      font-size: clamp(18px, 2.2vw, 26px);
+      font-weight: 800;
+    }
+
+    .layout {
+      padding: clamp(18px, 4vw, 52px);
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .panel,
+    .activity-card,
+    .detail-shell,
+    .detail-block,
+    .lock-card {
+      border: 4px solid var(--ink);
+      background: var(--panel);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .panel { padding: 18px; }
+    .panel h2 {
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .activity-card {
+      padding: 20px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .activity-card:nth-child(4n+1) { background: #fff8b8; }
+    .activity-card:nth-child(4n+2) { background: #dffbff; }
+    .activity-card:nth-child(4n+3) { background: #ffe0e8; }
+    .activity-card:nth-child(4n) { background: #f8efd7; }
+    .activity-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 12px 12px 0 var(--ink);
+    }
+
+    .card-top,
+    .meta-row,
+    .detail-top,
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .card-top,
+    .detail-top {
+      justify-content: space-between;
+    }
+
+    .meta-row {
+      justify-content: flex-start;
+      margin: 14px 0;
+    }
+
+    .pill.time { background: var(--sky); }
+    .pill.num { background: var(--melon); }
+    .meta-row .pill {
+      font-size: 12px;
+      background: var(--lime);
+    }
+
+    .activity-card h3 {
+      margin: 18px 0 12px;
+      font-size: 29px;
+    }
+
+    .objective {
+      margin: 0;
+      padding-left: 12px;
+      border-left: 8px solid var(--ink);
+      font-weight: 900;
+    }
+
+    .detail-shell {
+      margin: clamp(18px, 4vw, 38px);
+      padding: clamp(20px, 4vw, 42px);
+      background:
+        linear-gradient(180deg, rgba(142, 227, 239, 0.25), transparent 160px),
+        var(--panel);
+    }
+
+    .detail-header {
+      margin: 26px 0 22px;
+      padding-bottom: 18px;
+      border-bottom: 4px solid var(--ink);
+    }
+
+    .detail-header h2 {
+      margin-top: 18px;
+      font-size: clamp(34px, 5vw, 64px);
+    }
+
+    .detail-lead {
+      max-width: 920px;
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .detail-block {
+      padding: 20px;
+    }
+
+    .detail-block h3 {
+      margin-bottom: 14px;
+      font-size: 24px;
+    }
+
+    .detail-block p,
+    .detail-block li {
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .detail-block ul,
+    .detail-block ol {
+      margin: 10px 0;
+      padding-left: 22px;
+    }
+
+    .detail-block li {
+      margin-bottom: 8px;
+    }
+
+    .detail-block table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      margin: 20px 0;
+    }
+
+    .detail-block th,
+    .detail-block td {
+      border: 3px solid var(--ink);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 16px;
+    }
+
+    .detail-block th { background: var(--sand); font-weight: 900; }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .warning-panel {
+      border: 3px solid var(--ink);
+      background: var(--melon);
+      padding: 16px;
+      font-weight: 700;
+      margin: 20px 0;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    /* Security Lock Style */
+    .lock-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+    }
+
+    .lock-card {
+      max-width: 450px;
+      width: 100%;
+      padding: 30px;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .lock-card h3 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .lock-card input {
+      width: 100%;
+      padding: 12px;
+      border: 3px solid var(--ink);
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 15px;
+      outline: none;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .lock-card input:focus {
+      background: var(--sky);
+    }
+
+    .error-msg {
+      color: #d9383a;
+      font-weight: 900;
+      margin-top: 10px;
+      display: none;
+      text-transform: uppercase;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 24px clamp(18px, 4vw, 52px);
+      border-top: 5px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    @media (max-width: 860px) {
+      .detail-shell {
+        margin: 0;
+        border-left: 0;
+        border-right: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media print {
+      .panel,
+      .activity-card,
+      .detail-shell,
+      .detail-block {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="view active" id="home">
+    <header class="hero">
+      <span class="badge">BIOL 2402 | Chapter 21</span>
+      <h1>Water, Electrolytes, and Acid-Base Balance</h1>
+      <p class="hero-copy">Student flipped lecture activities for charting body compartments, assessing osmolarity dynamics, evaluating potassium and calcium balance, mapping buffer systems, and diagnosing acid-base imbalances.</p>
+      <div class="nav-strip" id="home-nav" aria-label="Activity navigation"></div>
+    </header>
+
+    <main class="layout">
+      <section class="intro">
+        <div class="panel">
+          <h2>Session Flow</h2>
+          <p>Map out body fluid compartments and transfer boundaries, shift into osmoregulatory feed-forward and feed-back mechanisms, map electrolyte balances to membrane physics, and master arterial blood gas (ABG) diagnostic matrices.</p>
+        </div>
+        <div class="panel">
+          <h2>Materials</h2>
+          <p>Blank paper, index cards, pencils of varying colors (to represent $H^+$ and $HCO_3^-$), standard reference normal charts, and a counting visual timer.</p>
+        </div>
+        <div class="panel">
+          <h2>Student Goal</h2>
+          <p>Deduce and evaluate systemic compensations across nervous, renal, endocrine, and pulmonary systems to locate pathological root triggers.</p>
+        </div>
+      </section>
+
+      <section class="activity-grid" id="activity-grid"></section>
+    </main>
+
+    <footer>BIOL 2402 - Human Anatomy &amp; Physiology II | CH21 Fluid, Electrolyte &amp; Acid-Base | Student Version</footer>
+  </section>
+
+  <div id="views-root"></div>
+
+  <script>
+    const activities = [
+      {
+        id: 1,
+        duration: "10 minutes",
+        title: "Body Fluid Compartment Map",
+        objective: "Q-01-01, Q-01-02, Q-01-03 - Compare total body water, ICF, ECF, plasma, and interstitial fluid",
+        blooms: "Remember, Understand",
+        format: "Think-Pair-Share -> Whole Class",
+        cardSummary: "Students sketch relative body fluid volumes, contrast male and female volumes, and identify ionic compartmental differences.",
+        studentLead: "Model the physical scaling and dominant ionic compositions of the body's primary water reservoirs.",
+        studentDescription: "Sketch total body water (TBW) as a master pool. Divide this container into intracellular fluid (ICF) and extracellular fluid (ECF). Subdivide ECF into blood plasma and interstitial fluid (ISF). On your map, compare relative volumes, normal osmolarities, and the dominant cation and anion patterns.",
+        studentFocus: "Even though chemical compositions differ dramatically, water moves dynamically via osmosis to ensure osmolarity between ICF and ECF remains equal under healthy baselines.",
+        instructorLead: "Instructor reference mapping anatomical water compartments and major cellular solutes.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Fluid Compartment</th>
+                <th>Volume Portion (% of TBW)</th>
+                <th>Dominant Cation</th>
+                <th>Dominant Anion(s)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Intracellular Fluid (ICF)</strong></td>
+                <td>~67% (2/3 of TBW)</td>
+                <td>Potassium ($K^+$)</td>
+                <td>Proteins and Organic Phosphates</td>
+              </tr>
+              <tr>
+                <td><strong>Interstitial Fluid (ISF)</strong></td>
+                <td>~26% (80% of ECF)</td>
+                <td>Sodium ($Na^+$)</td>
+                <td>Chloride ($Cl^-$) and Bicarbonate ($HCO_3^-$)</td>
+              </tr>
+              <tr>
+                <td><strong>Plasma</strong></td>
+                <td>~7% (20% of ECF)</td>
+                <td>Sodium ($Na^+$)</td>
+                <td>Chloride ($Cl^-$) and Plasma Proteins (Albumin)</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>Total Body Water (TBW) Sex Differences:</strong></p>
+          <ul>
+            <li><strong>Adult Males:</strong> ~60% of body weight is water (higher proportion of skeletal muscle mass which holds more water).</li>
+            <li><strong>Adult Females:</strong> ~50% of body weight is water (higher proportion of subcutaneous adipose tissue which contains very little water).</li>
+          </ul>
+        `
+      },
+      {
+        id: 2,
+        duration: "12 minutes",
+        title: "Boundary Walls and Transport Mechanism Sort",
+        objective: "Q-01-04 - Describe compartment boundaries and transport mechanisms for water and other substances",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups identify capillary vs. plasma membrane barriers and map physical and chemical transport dynamics.",
+        studentLead: "Compare and contrast physical boundaries (the capillary wall vs. plasma membranes) and identify how water and solutes cross them.",
+        studentDescription: "Draw the capillary wall and the cell's plasma membrane, placing Plasma, ISF, and ICF on the correct sides. Sort physical transport mechanisms (osmosis, active transport, diffusion, filtration, bulk flow) onto their respective boundaries.",
+        studentFocus: "Remember: Capillary endothelium is highly permeable to almost all small solutes (excluding large proteins), whereas cell membranes are selectively permeable, requiring specific carrier proteins or active ATP pumps to move ions.",
+        instructorLead: "Anatomical barriers, exchange surfaces, and active transporter locations.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Boundary Membrane</th>
+                <th>Anatomical Position</th>
+                <th>Permeability Profile</th>
+                <th>Primary Transport Vectors</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Capillary Endothelium</strong></td>
+                <td>Separates Plasma from Interstitial Fluid</td>
+                <td>Highly permeable to water, ions, gases, and nutrients. Impermeable to large proteins and cells.</td>
+                <td>Hydrostatic filtration, colloid osmotic pressure, passive simple diffusion (except proteins).</td>
+              </tr>
+              <tr>
+                <td><strong>Cellular Plasma Membrane</strong></td>
+                <td>Separates Interstitial Fluid from ICF</td>
+                <td>Selectively permeable. Highly impermeable to ions and charged polar molecules without channels.</td>
+                <td>Active transport (Na+/K+ ATPase), facilitated diffusion (GLUT carriers), osmosis (Aquaporins).</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>Movement Rule:</strong> Water is driven across the capillary wall by hydrostatic/osmotic balance (Starling forces), whereas water crosses cell membranes via osmosis governed by osmotic concentration differentials.</p>
+        `
+      },
+      {
+        id: 3,
+        duration: "10 minutes",
+        title: "Water Input and Output Balance Sheet",
+        objective: "Q-02-01, Q-02-02 - Describe routes of water entry/loss and behavioral control",
+        blooms: "Remember, Understand, Apply",
+        format: "Pairs",
+        cardSummary: "Pairs calculate baseline liquid gains and mandatory losses, identifying how behavior corrects imbalances.",
+        studentLead: "Compile a physiological balance ledger of daily water entry routes against exit channels.",
+        studentDescription: "Pairs construct a typical daily ledger detailing liquid entry mechanisms (ingestion, foods, metabolic metabolic synthesis) versus egress routes (urine, feces, sweat, and insensible water loss from lungs and skin). Discuss how behavioral loops respond to these changes.",
+        studentFocus: "Insensible water loss through skin evaporation and respiratory moisture release occurs continuously and cannot be adjusted by the kidneys to conserve volume.",
+        instructorLead: "Typical water balance data parameters.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Source of Water Gain</th>
+                <th>Typical Vol (mL/day)</th>
+                <th>Source of Water Loss</th>
+                <th>Typical Vol (mL/day)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ingested Liquids</strong></td>
+                <td>~1600 mL</td>
+                <td><strong>Kidneys (Urine)</strong></td>
+                <td>~1500 mL</td>
+              </tr>
+              <tr>
+                <td><strong>Moist Foods</strong></td>
+                <td>~700 mL</td>
+                <td><strong>Skin (Insensible &amp; Sweat)</strong></td>
+                <td>~600 mL</td>
+              </tr>
+              <tr>
+                <td><strong>Metabolic Production</strong></td>
+                <td>~200 mL</td>
+                <td><strong>Lungs (Insensible)</strong></td>
+                <td>~300 mL</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td></td>
+                <td><strong>Digestive Tract (Feces)</strong></td>
+                <td>~100 mL</td>
+              </tr>
+              <tr>
+                <td><strong>TOTAL GAIN</strong></td>
+                <td><strong>~2500 mL</strong></td>
+                <td><strong>TOTAL LOSS</strong></td>
+                <td><strong>~2500 mL</strong></td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>Behavioral Controls:</strong> Thirst is triggered by hypothalamic centers in response to a 1-2% increase in plasma osmolarity or drops in blood volume. The primary behavioral correction is seeking and consuming water.</p>
+        `
+      },
+      {
+        id: 4,
+        duration: "12 minutes",
+        title: "Osmoreceptor Feedback Loop",
+        objective: "Q-02-03 - Explain hypothalamic osmoreceptor roles in regulation of body osmolarity",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups construct the systemic feedback loop response triggered by high extracellular fluid concentration.",
+        studentLead: "Model the cellular and endocrine pathways that detect and correct rising blood solute concentrations.",
+        studentDescription: "Groups map out the complete, step-by-step homeostatic feedback loop initiated by increased ECF osmolarity. Identify the cellular sensors, afferent signaling, central controllers, endocrine outputs, behavioral outputs, target tissues, and negative feedback loops.",
+        studentFocus: "Look closely at the mechanical action of osmoreceptors: high ECF concentration pulls water out of these specialized cells, causing them to shrink and fire action potentials.",
+        instructorLead: "Systemic osmoregulatory response blueprint.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>System Stage</th>
+                <th>Dehydration (High Osmolarity) Pathway Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Primary Stimulus</strong></td>
+                <td>ECF Osmolarity increases (solutes rise relative to solvent volume).</td>
+              </tr>
+              <tr>
+                <td><strong>Sensor</strong></td>
+                <td>Hypothalamic Osmoreceptors (shrink physically due to water loss).</td>
+              </tr>
+              <tr>
+                <td><strong>Control Center</strong></td>
+                <td>Hypothalamus (stimulates thirst centers and ADH synthesis).</td>
+              </tr>
+              <tr>
+                <td><strong>Endocrine Output</strong></td>
+                <td>Posterior Pituitary releases ADH (Antidiuretic Hormone / Vasopressin).</td>
+              </tr>
+              <tr>
+                <td><strong>Target Tissue</strong></td>
+                <td>Principal Cells of the Renal Collecting Ducts.</td>
+                </tr>
+              <tr>
+                <td><strong>Effector Action</strong></td>
+                <td>Insertion of Aquaporin-2 water channels apically, reclaiming water into blood.</td>
+              </tr>
+              <tr>
+                <td><strong>Feedback Loop</strong></td>
+                <td>Water reabsorption dilutes ECF; osmolarity drops back to normal baseline, shutting down ADH.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 5,
+        duration: "12 minutes",
+        title: "Pure Water Challenge",
+        objective: "Q-02-04 - Describe body fluid volume/osmolarity changes after drinking a large volume of pure water and compensatory mechanisms",
+        blooms: "Apply, Analyze",
+        format: "Pairs -> Whole Class",
+        cardSummary: "Pairs map systemic and intracellular fluid changes that follow rapid, high-volume water ingestion.",
+        studentLead: "Analyze and map the physiological cascade triggered by drinking 2 liters of pure water.",
+        studentDescription: "Track changes in ECF osmolarity, water movement across the plasma membrane, ICF volume, ECF volume, osmoreceptor firing, ADH secretion, and renal output volume/concentration over a two-hour window.",
+        studentFocus: "Drinking pure water dilutes the ECF first. This creates an osmotic gradient, pulling water into cells (ICF expands) until both spaces reach equal, lower osmolarity.",
+        instructorLead: "Sequential physiological steps of systemic dilution and compensation.",
+        instructorContent: `
+          <p><strong>Pure Water Consumption Sequence:</strong></p>
+          <ol>
+            <li><strong>Ingestion and ECF Dilution:</strong> Water enters ECF from gut, dropping ECF osmolarity.</li>
+            <li><strong>Intracellular Shift:</strong> Water moves down its osmotic gradient into tissue cells (ICF swells and dilutes).</li>
+            <li><strong>Volume Shift:</strong> Both ICF and ECF volume compartments expand; overall blood pressure slightly rises.</li>
+            <li><strong>Hypothalamic Sensing:</strong> Hypothalamic osmoreceptors swell due to water entry, slowing their firing rate.</li>
+            <li><strong>Hormonal Response:</strong> ADH secretion from the posterior pituitary is heavily suppressed.</li>
+            <li><strong>Renal Effector Output:</strong> Without ADH, the renal collecting duct remains impermeable to water. Large volumes of highly dilute urine are excreted (diuresis) to dump the excess water.</li>
+          </ol>
+        `
+      },
+      {
+        id: 6,
+        duration: "14 minutes",
+        title: "Dehydration vs. Hemorrhage Comparison",
+        objective: "Q-03-01, Q-03-02, Q-03-05 - Compare blood pressure, osmolarity changes, and compensatory mechanisms in dehydration versus hemorrhage",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups contrast selective water loss (sweating) against whole blood loss, evaluating systemic and physical parameters.",
+        studentLead: "Differentiate how the body responds to hypovolemia depending on whether systemic concentration changes.",
+        studentDescription: "Compare the physiological state of a person with severe dehydration (selective water loss from sweating) vs. a patient with acute hemorrhage (loss of whole blood). For each, map volume, osmolarity, ADH, RAAS, sympathetic tone, and compensatory systems.",
+        studentFocus: "Both conditions lower blood volume and blood pressure. However, dehydration selectively elevates ECF osmolarity, while hemorrhage preserves normal ECF osmolarity initially.",
+        instructorLead: "Comparative parameters for dehydration and hemorrhage.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Physiological Variable</th>
+                <th>Severe Dehydration (Sweating)</th>
+                <th>Acute Hemorrhage (Whole Blood Loss)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ECF Osmolarity</strong></td>
+                <td><strong>Increases</strong> (sweat is hypoosmotic; water is lost selectively).</td>
+                <td><strong>Unchanged</strong> (whole blood, cells, and plasma are lost together).</td>
+              </tr>
+              <tr>
+                <td><strong>ICF Volume</strong></td>
+                <td><strong>Decreases</strong> (high ECF osmolarity pulls water out of cells).</td>
+                <td><strong>Unchanged</strong> (no concentration gradient exists to pull water from cells).</td>
+              </tr>
+              <tr>
+                <td><strong>ADH Secretion Signal</strong></td>
+                <td><strong>Very Strong</strong> (stimulated by both low pressure and high osmolarity).</td>
+                <td><strong>Strong</strong> (stimulated by low pressure/volume via baroreceptors).</td>
+              </tr>
+              <tr>
+                <td><strong>Main Correction Target</strong></td>
+                <td>Preserve volume, but heavily focus on restoring normal low osmolarity.</td>
+                <td>Preserve perfusion pressure and arterial oxygen-carrying volume.</td>
+              </tr>
+              <tr>
+                <td><strong>Compensatory Action</strong></td>
+                <td>Reclaim water selectively; shift fluid from ICF back into ECF.</td>
+                <td>Intense vascular constriction, interstitial fluid shift (autotransfusion), and aggressive RAAS.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 7,
+        duration: "16 minutes",
+        title: "Low Blood Pressure Sensor and Effector Network",
+        objective: "Q-03-03, Q-03-04 - Explain how cardiovascular, endocrine, and urinary systems monitor and respond to dehydration-induced hypotension",
+        blooms: "Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups build an integrated multi-system pathway mapping low blood pressure sensors to coordinated organ defenses.",
+        studentLead: "Construct an integrated response network connecting cardiovascular, renal, and endocrine systems during dehydration.",
+        studentDescription: "Groups diagram how dehydration-induced hypotension is detected by arterial baroreceptors and JGA cells, and corrected by cardiac, vascular, and renal targets. Trace autonomic outputs, hormone releases, and water/solute conservation pathways.",
+        studentFocus: "Pressure control uses two speeds: rapid neural vasomotor constriction via the sympathetic nervous system, and slower endocrine/renal blood volume conservation.",
+        instructorLead: "Integration grid of regulatory components responding to blood pressure drops.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Regulatory System</th>
+                <th>Primary Sensory Input Locus</th>
+                <th>System Response Pathway</th>
+                <th>Target Action &amp; Homeostatic Correction</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cardiovascular</strong></td>
+                <td>Aortic Arch &amp; Carotid Sinus Baroreceptors</td>
+                <td>Decreased stretch slows firing to medullary vasomotor centers, raising Sympathetic tone.</td>
+                <td>Vasoconstriction of arterioles (increases peripheral resistance) and venoconstriction; raises heart rate and cardiac contractility.</td>
+              </tr>
+              <tr>
+                <td><strong>Endocrine</strong></td>
+                <td>Kidney JGA Granular Cells</td>
+                <td>Renal hypotension and sympathetic input stimulate Renin secretion, driving Angiotensin II and Aldosterone.</td>
+                <td>Angiotensin II vasoconstricts and stimulates thirst; Aldosterone upregulates sodium reabsorption in the DCT/CD.</td>
+              </tr>
+              <tr>
+                <td><strong>Urinary</strong></td>
+                <td>Hypothalamic Osmoreceptors / Baroreceptors</td>
+                <td>High ADH levels act on the Principal cells of the Collecting Ducts.</td>
+                <td>Rapid insertion of Aquaporin channels reclaims water, dropping urine volume to a concentrated minimum.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 8,
+        duration: "12 minutes",
+        title: "Potassium Homeostasis and Membrane Potential",
+        objective: "Q-04-01, Q-04-02 - Explain potassium importance and endocrine/urinary responses",
+        blooms: "Understand, Apply, Analyze",
+        format: "Pairs",
+        cardSummary: "Pairs analyze resting membrane potentials under hyperkalemia and hypokalemia, and trace renal aldosterone regulation.",
+        studentLead: "Analyze how shifts in extracellular potassium alter neuromuscular and cardiac excitability.",
+        studentDescription: "Pairs draw a cell membrane showing the high internal $K^+$ concentration vs. low external $K^+$. Analyze and predict how hyperkalemia and hypokalemia alter the potassium concentration gradient, shift the resting membrane potential, and trace how the adrenal-renal loop corrects the imbalance.",
+        studentFocus: "Because the extracellular concentration of potassium is normally very low (~4 mEq/L), even a tiny absolute increase or decrease in blood potassium drastically alters resting membrane potentials.",
+        instructorLead: "Potassium electrochemical and physiological reference key.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Potassium State</th>
+                <th>ECF Concentration Value</th>
+                <th>Electrochemical Gradient Effect</th>
+                <th>Neuromuscular &amp; Cardiac Consequences</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Hyperkalemia</strong></td>
+                <td>&gt; 5.0 mEq/L</td>
+                <td>Reduces concentration gradient; potassium leaks out slower, depolarizing (resting potential moves closer to threshold).</td>
+                <td>Initially increases excitability; chronically leads to cardiac arrhythmias, muscle weakness, or flaccid paralysis due to locked sodium gates.</td>
+              </tr>
+              <tr>
+                <td><strong>Hypokalemia</strong></td>
+                <td>&lt; 3.5 mEq/L</td>
+                <td>Increases concentration gradient; potassium leaks out faster, hyperpolarizing the membrane (resting potential moves further from threshold).</td>
+                <td>Depresses electrical excitability; causes muscle weakness, cramps, hyporeflexia, and cardiac conduction blocks.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>Endocrine Regulation Loop:</strong> Elevated plasma $K^+$ directly stimulates the adrenal cortex to release <strong>Aldosterone</strong>. Aldosterone acts on Principal cells of the CD, upregulating apical Na+ channels (ENaC) and basolateral Na+/K+ pumps, reabsorbing Na+ and excreting excess $K^+$ into the urine to restore balance.</p>
+        `
+      },
+      {
+        id: 9,
+        duration: "14 minutes",
+        title: "Calcium Homeostasis System Map",
+        objective: "P-06-03, Q-04-03, Q-04-04 - Explain calcium importance; Describe endocrine, digestive, skeletal, and urinary responses",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups diagram systemic calcium pathways across skeletal storage, gut absorption, and renal reclamation under PTH.",
+        studentLead: "Model how the body coordinates parathyroid hormone (PTH) and vitamin D to maintain blood calcium.",
+        studentDescription: "Build a calcium homeostasis map. Diagram responses to low plasma calcium, demonstrating how the parathyroid gland targets bone, kidneys, and the digestive tract to restore calcium. Outline clinical signs of hypercalcemia vs. hypocalcemia.",
+        studentFocus: "Vitamin D must be activated by the kidneys (converting calcidiol to calcitriol) under the influence of PTH to support dietary calcium absorption.",
+        instructorLead: "Anatomical pathway map details and clinical consequences.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Target Organ System</th>
+                <th>Direct Action under PTH Influence</th>
+                <th>Resulting Solute Flux Shift</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Skeletal (Bone)</strong></td>
+                <td>Stimulates osteoclast activity via RANKL pathway; promotes bone resorption.</td>
+                <td>Releases Calcium ($Ca^{2+}$) and Phosphate ($HPO_4^{2-}$) from matrix into blood.</td>
+              </tr>
+              <tr>
+                <td><strong>Urinary (Kidney)</strong></td>
+                <td>Upregulates calcium reabsorption in the DCT; decreases phosphate reabsorption in the PCT.</td>
+                <td>Conserves blood Calcium ($Ca^{2+}$); excretes phosphate in urine (prevents precipitation).</td>
+              </tr>
+              <tr>
+                <td><strong>Digestive (Intestine)</strong></td>
+                <td>Upregulates renal activation of Vitamin D to Calcitriol. Calcitriol upregulates intestinal receptors.</td>
+                <td>Increases dietary calcium absorption across gut epithelium.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>Clinical Signs of Imbalance:</strong></p>
+          <ul>
+            <li><strong>Hypocalcemia:</strong> Low $Ca^{2+}$ raises sodium permeability of membranes, depolarizing cells. Leads to neuromuscular hyper-excitability (muscle spasms, carpopedal spasm/Trousseau's sign, hyperreflexia).</li>
+            <li><strong>Hypercalcemia:</strong> High $Ca^{2+}$ blocks sodium channels, stabilizing membranes. Leads to muscle weakness, sluggish reflexes, constipation, and cardiac arrest.</li>
+          </ul>
+        `
+      },
+      {
+        id: 10,
+        duration: "10 minutes",
+        title: "Blood pH, PCO2, and HCO3- Normal Range Drill",
+        objective: "Q-05-01, Q-05-02, Q-05-03 - State normal pH, PCO2, HCO3- ranges and explain pH effects",
+        blooms: "Remember, Understand, Apply",
+        format: "Individual -> Pair Check",
+        cardSummary: "Students drill reference clinical blood values and analyze how protein folding changes during pH shifts.",
+        studentLead: "Memorize and apply reference baseline ranges for arterial blood gases, analyzing why pH shifts are dangerous.",
+        studentDescription: "Create a reference card detailing normal arterial ranges for pH, $PCO_2$, and $HCO_3^-$. Explain the molecular consequences of blood acidosis and alkalosis on enzyme structures and cellular respiration.",
+        studentFocus: "Free $H^+$ ions interact directly with hydrogen bonds within proteins. Altering pH denatures enzymes and disrupts crucial metabolic reactions.",
+        instructorLead: "Arterial blood reference database.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Arterial Blood Variable</th>
+                <th>Normal Reference Baseline Range</th>
+                <th>Slightly Acidic/Alkaline Limits</th>
+                <th>Compatible-With-Life Range Limits</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>pH</strong></td>
+                <td>7.35 - 7.45</td>
+                <td>&lt; 7.35 (Acidemia) / &gt; 7.45 (Alkalemia)</td>
+                <td>6.80 to 8.00</td>
+              </tr>
+              <tr>
+                <td><strong>$PCO_2$</strong></td>
+                <td>35 - 45 mmHg</td>
+                <td>&gt; 45 (Hypercapnia) / &lt; 35 (Hypocapnia)</td>
+                <td>N/A</td>
+              </tr>
+              <tr>
+                <td><strong>$HCO_3^-$</strong></td>
+                <td>22 - 26 mEq/L</td>
+                <td>&lt; 22 (Low bicarbonate) / &gt; 26 (High bicarbonate)</td>
+                <td>N/A</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>Pathophysiological Effects of Out-of-Range pH:</strong></p>
+          <ul>
+            <li><strong>Acidosis (pH &lt; 7.35):</strong> Depresses central nervous system synaptic transmission. Leads to confusion, lethargy, coma, and death.</li>
+            <li><strong>Alkalosis (pH &gt; 7.45):</strong> Over-excites peripheral and central nervous systems, leading to muscle spasms, convulsions, and cardiac arrhythmias.</li>
+          </ul>
+        `
+      },
+      {
+        id: 11,
+        duration: "15 minutes",
+        title: "Buffer System Location and Reaction Sort",
+        objective: "Q-05-04, Q-05-05, Q-05-06 - Describe major body buffer systems and their locations; CO2 transport and bicarbonate buffer",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups sort biochemical buffers into anatomical niches and trace shifts using the carbonic acid equilibrium equation.",
+        studentLead: "Classify the body's primary chemical buffers and practice shifting the bicarbonate equation.",
+        studentDescription: "Groups sort buffer systems (bicarbonate, phosphate, hemoglobin, plasma proteins) into ECF or ICF locations. Manipulate the reversible carbonic acid equation: $CO_2 + H_2O \leftrightarrow H_2CO_3 \leftrightarrow H^+ + HCO_3^-$ to predict shifts during clinical adjustments.",
+        studentFocus: "Think of the carbonic acid equation as a balancing scale. Adding carbon dioxide on the left side shifts the chemical reaction to the right, generating more free $H^+$ ions and lowering pH.",
+        instructorLead: "Anatomical buffer locations and equilibrium shift reference rules.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Chemical Buffer System</th>
+                <th>Anatomical Fluid Location</th>
+                <th>Primary Physiological Role &amp; Mechanism</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Bicarbonate Buffer</strong></td>
+                <td>Extracellular Fluid (ECF)</td>
+                <td>Primary buffer against metabolic acids. Directly linked to respiratory gas exchange.</td>
+              </tr>
+              <tr>
+                <td><strong>Phosphate Buffer</strong></td>
+                <td>Intracellular Fluid (ICF) and Renal Tubules</td>
+                <td>Major buffer in cell cytoplasm and kidney filtrate (reclaims acid inside urine).</td>
+              </tr>
+              <tr>
+                <td><strong>Hemoglobin Buffer</strong></td>
+                <td>Red Blood Cells (RBCs)</td>
+                <td>Binds and buffers the $H^+$ generated during tissue-level carbon dioxide transport.</td>
+              </tr>
+              <tr>
+                <td><strong>Protein Buffers</strong></td>
+                <td>ICF and Blood Plasma</td>
+                <td>Amine groups ($NH_2$) bind $H^+$; carboxyl groups ($COOH$) release $H^+$ to buffer shifts.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>Equation Dynamics:</strong> $CO_2 + H_2O \leftrightarrow H_2CO_3 \leftrightarrow H^+ + HCO_3^-$</p>
+          <ul>
+            <li><strong>Add $CO_2$</strong> (Hypoventilation) &rarr; Shift Right &rarr; Generates more $H^+$ &rarr; <strong>pH drops</strong>.</li>
+            <li><strong>Remove $CO_2$</strong> (Hyperventilation) &rarr; Shift Left &rarr; Consumes $H^+$ &rarr; <strong>pH rises</strong>.</li>
+            <li><strong>Add $HCO_3^-$</strong> (Renal conservation) &rarr; Shift Left &rarr; Consumes $H^+$ &rarr; <strong>pH rises</strong>.</li>
+          </ul>
+        `
+      },
+      {
+        id: 12,
+        duration: "12 minutes",
+        title: "Ventilation and pH Prediction Relay",
+        objective: "Q-06-01 - Explain relationships among alveolar ventilation, arterial PCO2, arterial pH, and arterial HCO3-",
+        blooms: "Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups analyze clinical respiratory conditions, predicting blood gas variables and primary acidosis/alkalosis patterns.",
+        studentLead: "Predict how altering breathing rate and depth shifts blood chemistry and systemic pH.",
+        studentDescription: "Evaluate ventilation scenario cards (severe asthma, hyperventilation from panic, narcotic hypoventilation, COPD). For each scenario, predict changes in $PCO_2$, the direction of chemical shifts, and diagnostic categorization.",
+        studentFocus: "Alveolar ventilation can rapidly adjust blood pH (within minutes) by changing how much carbon dioxide is retained or blown off.",
+        instructorLead: "Ventilatory change parameters and resulting blood shifts.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Ventilation Scenario</th>
+                <th>Alveolar Ventilation Trend</th>
+                <th>Arterial $PCO_2$ Shift</th>
+                <th>Arterial pH Direction</th>
+                <th>Primary Acid-Base Classification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Severe Asthma / Airway Blockage</strong></td>
+                <td>Hypoventilation (decreased)</td>
+                <td><strong>Increases</strong> (&gt; 45 mmHg)</td>
+                <td><strong>Decreases</strong> (&lt; 7.35)</td>
+                <td><strong>Respiratory Acidosis</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Opioid Overdose (Respiratory Center Depression)</strong></td>
+                <td>Hypoventilation (decreased)</td>
+                <td><strong>Increases</strong> (&gt; 45 mmHg)</td>
+                <td><strong>Decreases</strong> (&lt; 7.35)</td>
+                <td><strong>Respiratory Acidosis</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Panic Hyperventilation / High Altitude</strong></td>
+                <td>Hyperventilation (increased)</td>
+                <td><strong>Decreases</strong> (&lt; 35 mmHg)</td>
+                <td><strong>Increases</strong> (&gt; 7.45)</td>
+                <td><strong>Respiratory Alkalosis</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 13,
+        duration: "16 minutes",
+        title: "Renal Acid-Base Handling Map",
+        objective: "Q-06-02, Q-06-03 - Explain nephron H+ secretion/reabsorption and bicarbonate retention/new bicarbonate formation",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups diagram renal cellular transport lines, tracking how intercalated cells adjust acid excretion and buffer synthesis.",
+        studentLead: "Model the cellular mechanisms of the kidney's intercalated cells as they regulate acid-base balance.",
+        studentDescription: "Groups draw a detailed renal tubular cell (focusing on Type A and Type B intercalated cells). Map how the cell secretes $H^+$, reclaims filtered $HCO_3^-$, synthesizes new bicarbonate, and utilizes urinary phosphate and ammonium buffers.",
+        studentFocus: "Note that bicarbonate in the filtrate cannot be reabsorbed directly. It must first combine with secreted $H^+$ to form $CO_2$, which diffuses into the tubule cell to regenerate $HCO_3^-$.",
+        instructorLead: "High-resolution transport model for intercalated cells.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Cell Type</th>
+                <th>Primary Systemic Target Condition</th>
+                <th>Apical Membrane Action (Filtrate Side)</th>
+                <th>Basolateral Membrane Action (Blood Side)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Type A Intercalated Cell</strong></td>
+                <td><strong>Acidosis</strong> (excrete acid, save buffer)</td>
+                <td>Secretes $H^+$ via active $H^+$ ATPase and $H^+/K^+$ ATPase.</td>
+                <td>Reclaims newly synthesized $HCO_3^-$ via $Cl^-/HCO_3^-$ exchange.</td>
+              </tr>
+              <tr>
+                <td><strong>Type B Intercalated Cell</strong></td>
+                <td><strong>Alkalosis</strong> (save acid, excrete buffer)</td>
+                <td>Secretes $HCO_3^-$ via Pendrin exchanger. Reclaims $K^+$.</td>
+                <td>Secretes $H^+$ via active $H^+$ ATPase, retaining acid in blood.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>Urinary Buffers:</strong> Secreted $H^+$ cannot remain free in urine without dropping pH below the physiological limit (~4.5). Apical buffers, such as <strong>Hydrogen Phosphate</strong> ($HPO_4^{2-}$) and <strong>Ammonium</strong> ($NH_3$ / $NH_4^+$), bind and trap secreted $H^+$ for safe excretion.</p>
+        `
+      },
+      {
+        id: 14,
+        duration: "14 minutes",
+        title: "Acidosis, Alkalosis, and Compensation Matrix",
+        objective: "Q-06-04, Q-06-05, Q-06-06 - Define acidosis/alkalosis, metabolic/respiratory causes, and describe compensation",
+        blooms: "Understand, Apply, Analyze",
+        format: "Pairs",
+        cardSummary: "Pairs complete a four-quadrant matrix matching primary imbalances to metabolic and respiratory causes, along with expected compensations.",
+        studentLead: "Complete the master diagnostic grid separating respiratory and metabolic pH imbalances and their compensations.",
+        studentDescription: "Complete a four-quadrant diagnostic matrix: Respiratory Acidosis, Respiratory Alkalosis, Metabolic Acidosis, and Metabolic Alkalosis. For each quadrant, define the primary chemical shift, common clinical causes, and how the opposing organ system attempts to correct the pH.",
+        studentFocus: "Compensation changes the non-offending variable to bring pH back toward the normal range. It does not cure the underlying pathology.",
+        instructorLead: "Master compensation matrix parameters.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Imbalance Classification</th>
+                <th>Primary Disturbance Vector</th>
+                <th>Common Etiological Causes</th>
+                <th>Physiological Compensation Pathway</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Respiratory Acidosis</strong></td>
+                <td>Elevated $PCO_2$ (&gt; 45 mmHg)</td>
+                <td>COPD, Emphysema, drug overdose, chest wall trauma.</td>
+                <td><strong>Renal:</strong> Increased secretion of $H^+$; increased conservation/synthesis of $HCO_3^-$.</td>
+              </tr>
+              <tr>
+                <td><strong>Respiratory Alkalosis</strong></td>
+                <td>Decreased $PCO_2$ (&lt; 35 mmHg)</td>
+                <td>Panic attack hyperventilation, high altitude, early salicylate toxicity.</td>
+                <td><strong>Renal:</strong> Decreased secretion of $H^+$; increased excretion of $HCO_3^-$ (Type B cells).</td>
+              </tr>
+              <tr>
+                <td><strong>Metabolic Acidosis</strong></td>
+                <td>Decreased $HCO_3^-$ (&lt; 22 mEq/L)</td>
+                <td>Diabetic ketoacidosis (DKA), severe diarrhea, renal failure, lactic acidosis.</td>
+                <td><strong>Respiratory:</strong> Hyperventilation (increased rate/depth) to blow off $CO_2$ and raise pH.</td>
+              </tr>
+              <tr>
+                <td><strong>Metabolic Alkalosis</strong></td>
+                <td>Elevated $HCO_3^-$ (&gt; 26 mEq/L)</td>
+                <td>Severe vomiting (loss of stomach acid), overuse of alkaline antacids, diuretic overuse.</td>
+                <td><strong>Respiratory:</strong> Hypoventilation (decreased rate/depth) to retain $CO_2$ and lower pH.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 15,
+        duration: "20 minutes",
+        title: "Fluid and Electrolyte Integration Case (Synthesis 1)",
+        objective: "Q-01-02, Q-02-01 through Q-02-04, Q-03-01 through Q-03-05, Q-04-01 through Q-04-04 - Integrate fluid, osmolarity, pressure, and electrolyte regulation",
+        blooms: "Analyze, Evaluate",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups analyze dehydration coupled with water-only replacement, evaluating ECF/ICF fluid shifts and neuromuscular consequences.",
+        studentLead: "Solve a complex hydration crisis, tracking solute and fluid balance corrections across multiple organ systems.",
+        studentDescription: "Analyze the case of a runner after prolonged exercise, heavy sweating, water-only replacement, muscle weakness, lightheadedness, and low blood pressure. Trace ECF/ICF volume and osmolarity shifts, endocrine responses (ADH, RAAS, Aldosterone), and potassium/calcium regulation priorities.",
+        studentFocus: "Replacing sweat loss with only pure water dilutes ECF sodium (hyponatremia). This drops ECF osmolarity, forcing water to shift into tissue cells, causing them to swell.",
+        instructorLead: "Comprehensive clinical breakdown of hypotonic hydration.",
+        instructorContent: `
+          <p><strong>Hypotonic Hydration (Hyponatremia) Clinical Integration Key:</strong></p>
+          <ol>
+            <li><strong>Compartment Shifts:</strong> Heavy sweating causes hypotonic fluid loss. Replacing this with *pure water* dilutes the ECF, dropping $Na^+$ levels. Water moves down its concentration gradient into cells, causing cell swelling (especially cerebral cells).</li>
+            <li><strong>Endocrine Adaptations:</strong>
+              <ul>
+                <li><strong>ADH:</strong> Decreases because hypothalamic osmoreceptors swell, inhibiting ADH release to excrete water.</li>
+                <li><strong>RAAS/Aldosterone:</strong> Activated because sweat loss dropped blood volume and pressure, triggering renin. High aldosterone promotes sodium retention to help restore volume.</li>
+              </ul>
+            </li>
+            <li><strong>Potassium Dynamics:</strong> High aldosterone increases potassium secretion. Combined with water-only dilution, this can cause hypokalemia, contributing to muscle weakness and lightheadedness.</li>
+            <li><strong>Clinical Priority Conflict:</strong> The body is forced to choose: defend volume or defend osmolarity? The brain swelling from low osmolarity is protected by shedding water (low ADH), but the low blood pressure requires saving water. The body typically prioritizes volume (restoring pressure) when volume drops are severe, even if it worsens low osmolarity.</li>
+          </ol>
+        `
+      },
+      {
+        id: 16,
+        duration: "20 minutes",
+        title: "Acid-Base Case Conference (Synthesis 2)",
+        objective: "Q-05-01 through Q-05-06, Q-06-01 through Q-06-07 - Interpret arterial blood values and determine acid-base disturbance and compensation",
+        blooms: "Analyze, Evaluate",
+        format: "Small Groups (4-6 students) -> Whole Class Discussion",
+        cardSummary: "Groups analyze five clinical Arterial Blood Gas (ABG) panels, determining primary disorders and compensation states.",
+        studentLead: "Interpret clinical blood gas readouts, identify primary respiratory or metabolic pathologies, and assess compensation.",
+        studentDescription: "Analyze five clinical ABG cases. For each, determine if the pH indicates acidosis or alkalosis, locate the matching primary variable ($PCO_2$ or $HCO_3^-$), and evaluate if the non-matching system is showing compensation.",
+        studentFocus: "Follow the 3-step ABG rule: 1. Read pH first to find the direction. 2. Look at $PCO_2$ and $HCO_3^-$ to locate the matching variable. 3. Look at the non-matching variable to check for compensation.",
+        extraStudentHtml: `
+          <h3>Clinical ABG Panels for Analysis</h3>
+          <ul>
+            <li><strong>Case 1:</strong> pH 7.28, $PCO_2$ 58 mmHg, $HCO_3^-$ 25 mEq/L</li>
+            <li><strong>Case 2:</strong> pH 7.52, $PCO_2$ 29 mmHg, $HCO_3^-$ 24 mEq/L</li>
+            <li><strong>Case 3:</strong> pH 7.25, $PCO_2$ 38 mmHg, $HCO_3^-$ 16 mEq/L</li>
+            <li><strong>Case 4:</strong> pH 7.49, $PCO_2$ 42 mmHg, $HCO_3^-$ 32 mEq/L</li>
+            <li><strong>Case 5:</strong> pH 7.36, $PCO_2$ 56 mmHg, $HCO_3^-$ 31 mEq/L</li>
+          </ul>
+        `,
+        instructorLead: "Arterial Blood Gas diagnostic answer key.",
+        instructorContent: `
+          <p><strong>Master ABG Answer Key:</strong></p>
+          
+          <p><strong>Case 1: Uncompensated Respiratory Acidosis</strong><br>
+          - <em>pH (7.28):</em> Acidosis (Low)<br>
+          - <em>$PCO_2$ (58 mmHg):</em> High (Matching)<br>
+          - <em>$HCO_3^-$ (25 mEq/L):</em> Normal (No compensation)<br>
+          - <em>Common cause:</em> Acute respiratory depression (e.g., narcotic overdose, severe acute bronchitis).</p>
+
+          <p><strong>Case 2: Uncompensated Respiratory Alkalosis</strong><br>
+          - <em>pH (7.52):</em> Alkalosis (High)<br>
+          - <em>$PCO_2$ (29 mmHg):</em> Low (Matching)<br>
+          - <em>$HCO_3^-$ (24 mEq/L):</em> Normal (No compensation)<br>
+          - <em>Common cause:</em> Hyperventilation due to an acute anxiety/panic attack.</p>
+
+          <p><strong>Case 3: Uncompensated Metabolic Acidosis</strong><br>
+          - <em>pH (7.25):</em> Acidosis (Low)<br>
+          - <em>$PCO_2$ (38 mmHg):</em> Normal (No compensation)<br>
+          - <em>$HCO_3^-$ (16 mEq/L):</em> Low (Matching)<br>
+          - <em>Common cause:</em> Diabetic ketoacidosis (DKA) or severe chronic diarrhea.</p>
+
+          <p><strong>Case 4: Uncompensated Metabolic Alkalosis</strong><br>
+          - <em>pH (7.49):</em> Alkalosis (High)<br>
+          - <em>$PCO_2$ (42 mmHg):</em> Normal (No compensation)<br>
+          - <em>$HCO_3^-$ (32 mEq/L):</em> High (Matching)<br>
+          - <em>Common cause:</em> Severe prolonged vomiting or excessive ingestion of alkaline antacids.</p>
+
+          <p><strong>Case 5: Fully Compensated Respiratory Acidosis</strong><br>
+          - <em>pH (7.36):</em> Normal (but sits on the acidic side of 7.40)<br>
+          - <em>$PCO_2$ (56 mmHg):</em> High (Primary respiratory drive)<br>
+          - <em>$HCO_3^-$ (31 mEq/L):</em> High (Compensatory shift)<br>
+          - <em>Common cause:</em> Chronic obstructive pulmonary disease (COPD) or severe chronic emphysema where renal compensation has had several days to accumulate.</p>
+        `
+      }
+    ];
+
+    const activityGrid = document.getElementById("activity-grid");
+    const homeNav = document.getElementById("home-nav");
+    const viewsRoot = document.getElementById("views-root");
+
+    function renderCard(activity) {
+      return `
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity ${activity.id}</span>
+            <span class="pill time">${activity.duration}</span>
+          </div>
+          <h3>${activity.title}</h3>
+          <p class="objective">${activity.objective}</p>
+          <p>${activity.cardSummary}</p>
+          <div class="meta-row">
+            <span class="pill">${activity.format}</span>
+            <span class="pill">${activity.blooms}</span>
+          </div>
+          <a class="cta" href="#activity-${activity.id}-student">Open Student Activity</a>
+        </article>
+      `;
+    }
+
+    function renderStudentView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-student">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+              <a class="cta" href="#activity-${activity.id}-instructor">Open Instructor Version &rarr;</a>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id}</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.studentLead}</p>
+            </div>
+            <div class="detail-block">
+              <h3>Student Workspace Matrix</h3>
+              <p><strong>Learning Objective(s):</strong> ${activity.objective}</p>
+              <p><strong>Bloom's Level(s):</strong> ${activity.blooms}</p>
+              <p><strong>Format:</strong> ${activity.format}</p>
+              <p><strong>Duration:</strong> ${activity.duration}</p>
+              <p><strong>Task Description:</strong> ${activity.studentDescription}</p>
+              ${activity.extraStudentHtml || ""}
+              <div class="warning-panel">
+                <strong>Student Focus Target:</strong> ${activity.studentFocus}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderInstructorView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-instructor">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+              <a class="cta" href="#activity-${activity.id}-student">&larr; Back to Student Activity</a>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id} | Instructor Key</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.instructorLead}</p>
+            </div>
+            
+            <div class="instructor-gate" id="gate-container-${activity.id}">
+              <div class="lock-container">
+                <div class="lock-card">
+                  <h3>🔒 Instructor Core Key Locked</h3>
+                  <p>Enter the master password to view anatomical keys and solutions.</p>
+                  <input type="password" id="pw-input-${activity.id}" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, ${activity.id})">
+                  <button class="pw-btn" onclick="verifyAccess(${activity.id})">Unlock Key</button>
+                  <p class="error-msg" id="error-${activity.id}">Incorrect Password. Please try again.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-block" id="content-container-${activity.id}" style="display: none;">
+              <h3>Instructor Evaluation Reference</h3>
+              ${activity.instructorContent}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // Security Gate State Logic
+    function isUnlocked() {
+      return localStorage.getItem('instructor_unlocked') === 'true';
+    }
+
+    function verifyAccess(id) {
+      const inputVal = document.getElementById(`pw-input-${id}`).value;
+      if (inputVal.toLowerCase() === 'hypothalamus') {
+        localStorage.setItem('instructor_unlocked', 'true');
+        unlockAllGates();
+      } else {
+        const errorEl = document.getElementById(`error-${id}`);
+        errorEl.style.display = 'block';
+      }
+    }
+
+    function checkPasswordOnEnter(event, id) {
+      if (event.key === 'Enter') {
+        verifyAccess(id);
+      }
+    }
+
+    function unlockAllGates() {
+      activities.forEach(activity => {
+        const gate = document.getElementById(`gate-container-${activity.id}`);
+        const content = document.getElementById(`content-container-${activity.id}`);
+        if (gate && content) {
+          gate.style.display = 'none';
+          content.style.display = 'block';
+        }
+      });
+    }
+
+    function handleGateVisibilityOnRoute() {
+      if (isUnlocked()) {
+        unlockAllGates();
+      } else {
+        activities.forEach(activity => {
+          const gate = document.getElementById(`gate-container-${activity.id}`);
+          const content = document.getElementById(`content-container-${activity.id}`);
+          if (gate && content) {
+            gate.style.display = 'block';
+            content.style.display = 'none';
+            // Clear any error messages from previous attempts
+            const errorEl = document.getElementById(`error-${activity.id}`);
+            if (errorEl) errorEl.style.display = 'none';
+            // Clear inputs
+            const inputEl = document.getElementById(`pw-input-${activity.id}`);
+            if (inputEl) inputEl.value = '';
+          }
+        });
+      }
+    }
+
+    // Build DOM
+    homeNav.innerHTML = activities.map((activity) => `<a class="nav-chip" href="#activity-${activity.id}-student">${activity.id}</a>`).join("");
+    activityGrid.innerHTML = activities.map(renderCard).join("");
+    viewsRoot.innerHTML = activities.map((activity) => renderStudentView(activity) + renderInstructorView(activity)).join("");
+
+    const views = Array.from(document.querySelectorAll(".view"));
+
+    function showViewFromHash() {
+      const hash = window.location.hash || "#home";
+      const target = document.querySelector(hash);
+      
+      views.forEach((view) => view.classList.remove("active"));
+      
+      if (target && target.classList.contains("view")) {
+        target.classList.add("active");
+        if (hash.includes('instructor')) {
+          handleGateVisibilityOnRoute();
+        }
+      } else {
+        document.getElementById("home").classList.add("active");
+      }
+      
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    window.addEventListener("hashchange", showViewFromHash);
+    window.addEventListener("DOMContentLoaded", showViewFromHash);
+  </script>
+</body>
+</html>

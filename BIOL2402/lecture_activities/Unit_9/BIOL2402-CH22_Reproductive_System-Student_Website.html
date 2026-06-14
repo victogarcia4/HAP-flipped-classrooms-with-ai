@@ -1,0 +1,1384 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIOL 2402 CH22 Reproductive System | Student Activities</title>
+  <style>
+    :root {
+      --ink: #111111;
+      --paper: #fffaf0;
+      --panel: #fffdf8;
+      --sky: #8ee3ef;
+      --lime: #d8f171;
+      --melon: #ffb997;
+      --rose: #ff8fab;
+      --sand: #f7e8d0;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 143, 171, 0.16), transparent 28%),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        var(--paper);
+      background-size: auto, 28px 28px, 28px 28px, auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .view {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .hero {
+      min-height: 72vh;
+      padding: 36px clamp(20px, 5vw, 72px);
+      display: grid;
+      align-content: center;
+      border-bottom: 5px solid var(--ink);
+      background: linear-gradient(135deg, var(--lime) 0 35%, var(--sky) 35% 68%, var(--rose) 68%);
+    }
+
+    .badge,
+    .pill,
+    .cta,
+    .back-btn,
+    .nav-chip,
+    .pw-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      box-shadow: 5px 5px 0 var(--ink);
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .badge:active, .pill:active, .cta:active, .back-btn:active, .nav-chip:active, .pw-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .back-btn { background: var(--lime); }
+    .cta { background: var(--rose); }
+    .nav-chip { min-width: 48px; background: var(--sky); }
+    .pw-btn { background: var(--lime); }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 0.94;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin-top: 24px;
+      max-width: 980px;
+      font-size: clamp(46px, 10vw, 86px);
+    }
+
+    .hero-copy {
+      margin-top: 20px;
+      max-width: 780px;
+      padding: 20px;
+      border: 4px solid var(--ink);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 9px 9px 0 var(--ink);
+      font-size: clamp(18px, 2.2vw, 26px);
+      font-weight: 800;
+    }
+
+    .layout {
+      padding: clamp(18px, 4vw, 52px);
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .panel,
+    .activity-card,
+    .detail-shell,
+    .detail-block,
+    .lock-card {
+      border: 4px solid var(--ink);
+      background: var(--panel);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .panel { padding: 18px; }
+    .panel h2 {
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .activity-card {
+      padding: 20px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .activity-card:nth-child(4n+1) { background: #fff8b8; }
+    .activity-card:nth-child(4n+2) { background: #dffbff; }
+    .activity-card:nth-child(4n+3) { background: #ffe0e8; }
+    .activity-card:nth-child(4n) { background: #f8efd7; }
+    .activity-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 12px 12px 0 var(--ink);
+    }
+
+    .card-top,
+    .meta-row,
+    .detail-top,
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .card-top,
+    .detail-top {
+      justify-content: space-between;
+    }
+
+    .meta-row {
+      justify-content: flex-start;
+      margin: 14px 0;
+    }
+
+    .pill.time { background: var(--sky); }
+    .pill.num { background: var(--melon); }
+    .meta-row .pill {
+      font-size: 12px;
+      background: var(--lime);
+    }
+
+    .activity-card h3 {
+      margin: 18px 0 12px;
+      font-size: 29px;
+    }
+
+    .objective {
+      margin: 0;
+      padding-left: 12px;
+      border-left: 8px solid var(--ink);
+      font-weight: 900;
+    }
+
+    .detail-shell {
+      margin: clamp(18px, 4vw, 38px);
+      padding: clamp(20px, 4vw, 42px);
+      background:
+        linear-gradient(180deg, rgba(142, 227, 239, 0.25), transparent 160px),
+        var(--panel);
+    }
+
+    .detail-header {
+      margin: 26px 0 22px;
+      padding-bottom: 18px;
+      border-bottom: 4px solid var(--ink);
+    }
+
+    .detail-header h2 {
+      margin-top: 18px;
+      font-size: clamp(34px, 5vw, 64px);
+    }
+
+    .detail-lead {
+      max-width: 920px;
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .detail-block {
+      padding: 20px;
+    }
+
+    .detail-block h3 {
+      margin-bottom: 14px;
+      font-size: 24px;
+    }
+
+    .detail-block p,
+    .detail-block li {
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .detail-block ul,
+    .detail-block ol {
+      margin: 10px 0;
+      padding-left: 22px;
+    }
+
+    .detail-block li {
+      margin-bottom: 8px;
+    }
+
+    .detail-block table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      margin: 20px 0;
+    }
+
+    .detail-block th,
+    .detail-block td {
+      border: 3px solid var(--ink);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 16px;
+    }
+
+    .detail-block th { background: var(--sand); font-weight: 900; }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .warning-panel {
+      border: 3px solid var(--ink);
+      background: var(--melon);
+      padding: 16px;
+      font-weight: 700;
+      margin: 20px 0;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .lock-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+    }
+
+    .lock-card {
+      max-width: 450px;
+      width: 100%;
+      padding: 30px;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .lock-card h3 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .lock-card input {
+      width: 100%;
+      padding: 12px;
+      border: 3px solid var(--ink);
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 15px;
+      outline: none;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .lock-card input:focus {
+      background: var(--sky);
+    }
+
+    .error-msg {
+      color: #d9383a;
+      font-weight: 900;
+      margin-top: 10px;
+      display: none;
+      text-transform: uppercase;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 24px clamp(18px, 4vw, 52px);
+      border-top: 5px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    @media (max-width: 860px) {
+      .detail-shell {
+        margin: 0;
+        border-left: 0;
+        border-right: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media print {
+      .panel,
+      .activity-card,
+      .detail-shell,
+      .detail-block {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="view active" id="home">
+    <header class="hero">
+      <span class="badge">BIOL 2402 | Chapter 22</span>
+      <h1>Reproductive System</h1>
+      <p class="hero-copy">Student flipped lecture activities for homologous structure comparisons, HPG endocrine axis mapping, gametogenesis comparison kinetics, uterine cycle synchronization, gestation, labor transitions, and postpartum physiology.</p>
+      <div class="nav-strip" id="home-nav" aria-label="Activity navigation"></div>
+    </header>
+
+    <main class="layout">
+      <section class="intro">
+        <div class="panel">
+          <h2>Session Flow</h2>
+          <p>Dissect homologous organ origins, examine developmental gametogenesis timelines, coordinate pituitary and gonadal cycles, construct fertilization barriers, and analyze lifespan transformations across synthesis case conferences.</p>
+        </div>
+        <div class="panel">
+          <h2>Materials</h2>
+          <p>Blank paper or mini whiteboards, index cards for matching sort relays, multi-colored pencils for highlighting endocrine positive/negative loops, and a counting visual stopwatch.</p>
+        </div>
+        <div class="panel">
+          <h2>Student Goal</h2>
+          <p>Track reproductive actions from embryonic homologies, identify HPG feedback points, outline oocyte and sperm pathways, and solve diagnostic pathology scenarios.</p>
+        </div>
+      </section>
+
+      <section class="activity-grid" id="activity-grid"></section>
+    </main>
+
+    <footer>BIOL 2402 - Human Anatomy &amp; Physiology II | CH22 Reproductive System | Student Version</footer>
+  </section>
+
+  <div id="views-root"></div>
+
+  <script>
+    const activities = [
+      {
+        id: 1,
+        duration: "10 minutes",
+        title: "Reproductive System Function and Anatomy Overview",
+        objective: "R-01-01 - Compare and contrast the major anatomy of the male and female reproductive systems",
+        blooms: "Remember, Understand",
+        format: "Think-Pair-Share -> Whole Class",
+        cardSummary: "Students list major reproductive structures and categorize them by shared developmental or physiological goals.",
+        studentLead: "Categorize primary reproductive structures based on shared functional allocations.",
+        studentDescription: "Individually list major male and female reproductive structures (3 min). In pairs, sort these structures into functional categories: gamete production, gamete transport, hormone production, protection, copulation, and developmental support (5 min). Contribute to a master comparison map during class debrief (2 min).",
+        studentFocus: "Even though adult anatomy diverges completely to support different reproductive roles, both systems are derived from identical embryonic baselines and share matching functional categories.",
+        instructorLead: "Functional allocation table for male vs. female parenchymal and plumbing components.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Shared Function</th>
+                <th>Male System</th>
+                <th>Female System</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Gamete production</strong></td>
+                <td>Testes produce sperm</td>
+                <td>Ovaries produce oocytes</td>
+              </tr>
+              <tr>
+                <td><strong>Hormone production</strong></td>
+                <td>Testes produce testosterone and inhibin</td>
+                <td>Ovaries produce estrogens, progesterone, and inhibin</td>
+              </tr>
+              <tr>
+                <td><strong>Gamete transport</strong></td>
+                <td>Epididymis, ductus deferens, ejaculatory duct, urethra</td>
+                <td>Uterine tubes transport oocyte/early embryo</td>
+              </tr>
+              <tr>
+                <td><strong>Support of development</strong></td>
+                <td>Not applicable internally</td>
+                <td>Uterus supports embryo/fetus</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 2,
+        duration: "13 minutes",
+        title: "Homologues and Hormone Control Sort",
+        objective: "R-01-02, R-01-03 - Identify male and female homologues of various reproductive system structures; Describe functions of hormones regulating reproductive processes",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups match homologous developmental structure cards and trace the hypothalamic-pituitary-gonadal (HPG) hormone axis.",
+        studentLead: "Track embryonic tissue origins and align hormonal regulation across the HPG axis feedback loop.",
+        studentDescription: "Align homologous structural cards (e.g., glans penis to clitoris, scrotum to labia majora) representing shared developmental ancestry. Then, map out the cascade of GnRH, LH, FSH, sex steroids, and inhibin showing sources, targets, and primary cellular feedback mechanisms.",
+        studentFocus: "Focus on the feedback signal: how do rising levels of peripheral hormones like progesterone or testosterone signal back to shut down further pituitary release?",
+        instructorLead: "Embryonic homologous pairs and endocrine feedback loops.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Male Structure</th>
+                <th>Female Homologue</th>
+                <th>Embryonic Origin / Shared Function</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Testes</strong></td>
+                <td>Ovaries</td>
+                <td>Indifferent gonads (produce gametes/hormones)</td>
+              </tr>
+              <tr>
+                <td><strong>Glans penis</strong></td>
+                <td>Clitoris</td>
+                <td>Genital tubercle (erectile tissue and sensory stimulation)</td>
+              </tr>
+              <tr>
+                <td><strong>Scrotum</strong></td>
+                <td>Labia majora</td>
+                <td>Labioscrotal swellings (protective outer envelope)</td>
+              </tr>
+              <tr>
+                <td><strong>Shaft of penis</strong></td>
+                <td>Labia minora</td>
+                <td>Urogenital folds (envelope around urethra/vestibule)</td>
+              </tr>
+              <tr>
+                <td><strong>Bulbourethral glands</strong></td>
+                <td>Greater vestibular glands</td>
+                <td>Lubricating mucus secretion during arousal</td>
+              </tr>
+            </tbody>
+          </table>
+          <br>
+          <p><strong>HPG Hormone Registry:</strong></p>
+          <table>
+            <thead>
+              <tr>
+                <th>Hormone</th>
+                <th>Main Source</th>
+                <th>Primary Targets &amp; Reproductive Effect</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>GnRH</strong></td>
+                <td>Hypothalamus</td>
+                <td>Anterior pituitary: stimulates pulsatile release of FSH and LH.</td>
+              </tr>
+              <tr>
+                <td><strong>FSH</strong></td>
+                <td>Anterior Pituitary</td>
+                <td>Sustentacular (Sertoli) cells / Follicle cells: drives gametogenesis.</td>
+              </tr>
+              <tr>
+                <td><strong>LH</strong></td>
+                <td>Anterior Pituitary</td>
+                <td>Interstitial (Leydig) cells / Granulosa-Theca cells: stimulates sex steroid secretion &amp; ovulation.</td>
+              </tr>
+              <tr>
+                <td><strong>Androgens</strong></td>
+                <td>Interstitial cells</td>
+                <td>Spermatogenic cells / body tissues: spermatogenesis, secondary sex characteristics.</td>
+              </tr>
+              <tr>
+                <td><strong>Inhibin</strong></td>
+                <td>Sertoli / Granulosa cells</td>
+                <td>Anterior pituitary: selectively suppresses FSH release (negative feedback).</td>
+              </tr>
+              <tr>
+                <td><strong>Estrogens</strong></td>
+                <td>Granulosa cells / Follicles</td>
+                <td>Uterus / hypothalamus: proliferative endometrial growth, shifts HPG axis.</td>
+              </tr>
+              <tr>
+                <td><strong>Progesterone</strong></td>
+                <td>Corpus luteum</td>
+                <td>Uterus: secretory phase endometrial lining maintenance.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 3,
+        duration: "15 minutes",
+        title: "Male Reproductive Anatomy Map",
+        objective: "R-02-01 through R-02-05 - Identify and describe gross anatomy, microscopic anatomy, and functions of the testes, epididymis, spermatic cord, accessory glands, and external genitalia",
+        blooms: "Remember, Understand, Apply",
+        format: "Individual -> Pair Check",
+        cardSummary: "Students map male macroscopic and microscopic architecture, documenting temperature management and structural pathways.",
+        studentLead: "Illustrate the continuous anatomical plumbing and mechanical supports of the male tract.",
+        studentDescription: "Draw a complete anatomical map of the male reproductive system (scrotum, testes, epididymis, ductus deferens, spermatic cord with pampiniform plexus, seminal glands, prostate, bulbourethral glands, and penis). Map microscopic details of the seminiferous tubule showing interstitial cells and Sertoli cells.",
+        studentFocus: "Pay close attention to how the spermatic cord organizes the vascular, nervous, and muscular lines needed for thermal regulation of the testes.",
+        instructorLead: "Structural roles of male reproductive anatomy and support columns.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Structure</th>
+                <th>Anatomical Locus</th>
+                <th>Major Function &amp; Clinical Significance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Testes</strong></td>
+                <td>Inside Scrotum</td>
+                <td>Produce sperm (seminiferous tubules) and testosterone (interstitial cells).</td>
+              </tr>
+              <tr>
+                <td><strong>Epididymis</strong></td>
+                <td>Posterolateral testis surface</td>
+                <td>Site of sperm maturation (gaining motility) and long-term storage.</td>
+              </tr>
+              <tr>
+                <td><strong>Spermatic Cord</strong></td>
+                <td>Inguinal canal down to testis</td>
+                <td>Hosts ductus deferens, testicular artery, cremaster muscle, and pampiniform plexus (countercurrent heat exchanger).</td>
+              </tr>
+              <tr>
+                <td><strong>Accessory Glands</strong></td>
+                <td>Pelvic cavity bases</td>
+                <td>Seminal vesicles, prostate, and bulbourethral glands add fluid vectors that nourish, protect, and carry sperm.</td>
+              </tr>
+              <tr>
+                <td><strong>Scrotum / Dartos</strong></td>
+                <td>Perineum</td>
+                <td>Regulates temperature of testes to ~1.5 - 2 degrees C below core body temperature.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 4,
+        duration: "12 minutes",
+        title: "Sperm Pathway and Semen Composition Relay",
+        objective: "R-02-06, R-02-07 - Describe the pathway of sperm from seminiferous tubules to external urethral orifice; Describe production, composition, and functions of semen",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups map sperm transit from production to exit, aligning the biochemical additions of three accessory glands.",
+        studentLead: "Trace sperm from the seminiferous tubules through ejaculation, charting mechanical and chemical additions.",
+        studentDescription: "Arrange sperm pathway cards in chronological sequence. Annotate where seminal, prostatic, and bulbourethral gland fluids are introduced, detail the chemical profiles of those fluids (fructose, alkaline mucus, prostaglandins), and explain how each supports sperm cell viability.",
+        studentFocus: "Remember: Semen is not just sperm cells. Over 90% of ejaculate volume is fluid formulated by accessory glands to survive the acidic vaginal environment.",
+        instructorLead: "Sperm transit pathway and chemical balance matrix.",
+        instructorContent: `
+          <p><strong>Sequential Transit Route:</strong> Seminiferous tubules &rarr; Straight tubules &rarr; Rete testis &rarr; Efferent ductules &rarr; Epididymis &rarr; Ductus deferens &rarr; Ejaculatory duct &rarr; Urethra (prostatic, membranous, spongy) &rarr; External urethral orifice.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Glandular Source</th>
+                <th>Volume Contribution</th>
+                <th>Chemical Profile</th>
+                <th>Physiological Significance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Seminal Glands (Vesicles)</strong></td>
+                <td>~60-70%</td>
+                <td>Fructose, prostaglandins, alkaline buffer, coagulating proteins</td>
+                <td>Provides fuel for mitochondrial respiration, triggers reverse peristalsis in female tract, neutralizes acid.</td>
+              </tr>
+              <tr>
+                <td><strong>Prostate Gland</strong></td>
+                <td>~20-30%</td>
+                <td>Citric acid, acid phosphatase, PSA (prostate-specific antigen)</td>
+                <td>Nutrient support, liquefies coagulated semen post-ejaculation to free sperm.</td>
+              </tr>
+              <tr>
+                <td><strong>Bulbourethral (Cowper's)</strong></td>
+                <td>~5%</td>
+                <td>Alkaline mucus (pre-ejaculate)</td>
+                <td>Lubricates urethra, neutralizes residual acidic urine before semen passage.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 5,
+        duration: "16 minutes",
+        title: "Female Reproductive Anatomy Map",
+        objective: "R-03-01 through R-03-06 - Identify gross anatomy, microscopic anatomy, and functions of the ovaries, uterus, uterine tubes, vagina, ligaments, external genitalia, and mammary glands",
+        blooms: "Remember, Understand, Apply",
+        format: "Individual -> Pair Check",
+        cardSummary: "Students sketch pelvic structural connections, uterine layers, support ligaments, and mammary anatomical divisions.",
+        studentLead: "Model the physical boundaries, anchors, and tissue layers of the female reproductive tract.",
+        studentDescription: "Sketch female reproductive organs in sagittal and coronal views. Label ovary, uterine tube (infundibulum, ampulla, isthmus), fimbriae, uterus (fundus, body, cervix), vagina, supporting ligaments (broad, ovarian, suspensory, round), external vulva, and mammary structures. Detail microscopic layers of the endometrium (functional vs. basal) and myometrium.",
+        studentFocus: "Look closely at the ligaments: understand which support blood vessels (suspensory) and which physically anchor the organs to the pelvic wall (broad, round).",
+        instructorLead: "Structural reference database for female internal/external landmarks and tissue layers.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Structure / Layer</th>
+                <th>Anatomical Positioning</th>
+                <th>Physiological / Mechanical Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ovaries</strong></td>
+                <td>Lateral pelvic wall, anchored by ovarian/suspensory ligaments</td>
+                <td>Gametogenesis (oogenesis) and hormone release (estrogen, progesterone, inhibin).</td>
+              </tr>
+              <tr>
+                <td><strong>Uterine Tubes</strong></td>
+                <td>Extending laterally from uterine horn toward ovary</td>
+                <td>Ciliated epithelium captures ovulated oocyte; typical site of fertilization (ampulla).</td>
+              </tr>
+              <tr>
+                <td><strong>Endometrium (Functional)</strong></td>
+                <td>Inner mucosal lining of uterine cavity</td>
+                <td>Implantation site for embryo; cyclically sheds during menstruation under hormone withdrawal.</td>
+              </tr>
+              <tr>
+                <td><strong>Endometrium (Basal)</strong></td>
+                <td>Deep endometrium adjacent to myometrium</td>
+                <td>Permanent stem layer; regenerates functional layer after menses.</td>
+              </tr>
+              <tr>
+                <td><strong>Broad Ligament</strong></td>
+                <td>Folds of peritoneum draping uterus and tubes</td>
+                <td>Primary lateral support; encloses uterine tubes and ovaries.</td>
+              </tr>
+              <tr>
+                <td><strong>Round Ligament</strong></td>
+                <td>Runs from uterine horn through inguinal canal to labia majora</td>
+                <td>Maintains anteverted position of uterus.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 6,
+        duration: "10 minutes",
+        title: "Oocyte Pathway and Uterine Tube Logic",
+        objective: "R-03-07 - Describe the pathway of the oocyte from the ovary to the uterus",
+        blooms: "Remember, Understand, Apply",
+        format: "Pairs",
+        cardSummary: "Pairs map the path of the oocyte after ovulation, comparing fertilizing environments to transit mechanisms.",
+        studentLead: "Trace the fragile journey of the unfertilized oocyte through the non-contiguous female tract.",
+        studentDescription: "Draw the physical gap between the ovary and uterine tube. Trace how an oocyte moves from rupture through fimbriae capture, down the tube sections (infundibulum, ampulla, isthmus) to the uterine cavity. Describe the physical mechanisms (cilia wave, peristalsis) that move the oocyte.",
+        studentFocus: "Recognize that there is no direct physical connection between the ovary and the uterine tube, creating an open peritoneal pathway where ectopic pregnancies can occur.",
+        instructorLead: "Anatomical transit sequence and physical transport mechanics.",
+        instructorContent: `
+          <p><strong>Path of the Oocyte:</strong></p>
+          <p>Rupture of mature follicle &rarr; peritoneal cavity &rarr; swept by fimbriae &rarr; infundibulum &rarr; ampulla (optimal fertilization site) &rarr; isthmus &rarr; uterine cavity.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Segment</th>
+                <th>Physical Transport Mechanism</th>
+                <th>Functional Condition</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Fimbriae</strong></td>
+                <td>Active cilia current creation, physical sweeping motion</td>
+                <td>Must actively expand and cover rupture site to catch oocyte.</td>
+              </tr>
+              <tr>
+                <td><strong>Ampulla</strong></td>
+                <td>Ciliary beating combined with slow muscular contractions</td>
+                <td>Holds oocyte for ~24 hours; site where fertilization must occur before degradation.</td>
+              </tr>
+              <tr>
+                <td><strong>Isthmus / Tube Junction</strong></td>
+                <td>Smooth muscle peristaltic waves and ciliary fluid flow</td>
+                <td>Slowly delivers fertilized zygote to uterine cavity over 3-4 days (proper timing for implantation).</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 7,
+        duration: "16 minutes",
+        title: "Spermatogenesis and Spermiogenesis Build",
+        objective: "R-04-01, R-04-02, R-04-03 - Define spermatogenesis and spermiogenesis; Describe stages in seminiferous tubule; Explain endocrine regulation",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups model sperm cell maturation in the seminiferous tubule, tracking chromosome counts and hormonal feedback lines.",
+        studentLead: "Graph the biological transformation of diploid stem cells into highly specialized haploid gametes.",
+        studentDescription: "Draw a wedge of a seminiferous tubule from basement membrane to lumen. Position cells (spermatogonia, primary spermatocytes, secondary spermatocytes, spermatids, spermatozoa) showing chromosome numbers (2n vs. n) and chromatid states. Label Sertoli cells forming the blood-testis barrier, and place interstitial cells outside.",
+        studentFocus: "Clearly differentiate spermatogenesis (meiotic division to reduce chromosome number) from spermiogenesis (physical streamlining of spermatid into motile sperm).",
+        instructorLead: "Gametocyte developmental stages and HPG axis regulation loop in males.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Cell Stage</th>
+                <th>Location in Tubule</th>
+                <th>Ploidy &amp; Chromatid State</th>
+                <th>Functional Process / Context</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Spermatogonium</strong></td>
+                <td>Basement membrane</td>
+                <td>Diploid (2n, 46 chromosomes)</td>
+                <td>Mitosis: maintains stem population and produces cells destined for meiosis.</td>
+              </tr>
+              <tr>
+                <td><strong>Primary Spermatocyte</strong></td>
+                <td>Adluminal compartment</td>
+                <td>Diploid (2n, duplicate sister chromatids)</td>
+                <td>Enters Meiosis I; crosses the blood-testis barrier.</td>
+              </tr>
+              <tr>
+                <td><strong>Secondary Spermatocyte</strong></td>
+                <td>Adluminal compartment</td>
+                <td>Haploid (1n, duplicate sister chromatids)</td>
+                <td>Completes Meiosis I, enters Meiosis II.</td>
+              </tr>
+              <tr>
+                <td><strong>Spermatid</strong></td>
+                <td>Near tubular lumen</td>
+                <td>Haploid (1n, single chromatids)</td>
+                <td>Unspecialized circular cell post-Meiosis II; undergoes spermiogenesis.</td>
+              </tr>
+              <tr>
+                <td><strong>Spermatozoon (Sperm)</strong></td>
+                <td>Free in tubular lumen</td>
+                <td>Haploid (1n, single chromatids)</td>
+                <td>Maturing sperm with head (DNA/acrosome), midpiece (mitochondria), and tail (flagellum).</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>Endocrine Feedback Loop:</strong> LH stimulates interstitial cells to secrete testosterone. FSH stimulates Sertoli cells to release androgen-binding protein (ABP) and inhibin. Testosterone and inhibin exert negative feedback on hypothalamus and anterior pituitary to regulate rate.</p>
+        `
+      },
+      {
+        id: 8,
+        duration: "18 minutes",
+        title: "Oogenesis, Folliculogenesis, and Ovulation Timeline",
+        objective: "R-05-01 through R-05-05 - Define oogenesis; Describe stages of folliculogenesis and ovarian cycle; Explain ovulation and LH role; Explain endocrine regulation",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups construct parallel oocyte and follicle timelines, tracking meiotic stalls and hormonal surges.",
+        studentLead: "Model the complex, stalled developmental timeline of oogenesis alongside corresponding follicular growth phases.",
+        studentDescription: "Groups map parallel lines for the oocyte (oogonium, primary oocyte, secondary oocyte, ovum) and the follicle (primordial, primary, secondary, antral, mature vesicular, corpus luteum, corpus albicans). Mark precisely where meiotic arrests occur and how the pituitary LH surge triggers ovulation.",
+        studentFocus: "Look closely at the meiotic arrests: oocytes freeze in Prophase I during fetal life and only resume at puberty, pausing again in Metaphase II until fertilization.",
+        instructorLead: "Parallel tracking matrix for oocyte division and follicular envelope maturation.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Oocyte Stage</th>
+                <th>Meiotic Phase State</th>
+                <th>Surrounding Follicle Type</th>
+                <th>Physiological Trigger / Stage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Primary Oocyte</strong></td>
+                <td>Arrested in Prophase I</td>
+                <td>Primordial / Primary Follicle</td>
+                <td>Fetal life baseline; remains arrested until puberty.</td>
+              </tr>
+              <tr>
+                <td><strong>Primary Oocyte</strong></td>
+                <td>Completing Meiosis I (just before ovulation)</td>
+                <td>Secondary / Antral Follicle</td>
+                <td>FSH peaks monthly; drives single follicle to mature.</td>
+              </tr>
+              <tr>
+                <td><strong>Secondary Oocyte</strong></td>
+                <td>Arrested in Metaphase II</td>
+                <td>Mature Vesicular (Graafian) Follicle</td>
+                <td>LH surge causes follicle rupture; oocyte is ovulated in this state.</td>
+              </tr>
+              <tr>
+                <td><strong>Mature Ovum</strong></td>
+                <td>Meiosis II complete</td>
+                <td>Corpus Luteum (if fertilized)</td>
+                <td>Triggered exclusively by sperm penetration/membrane fusion.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>The LH Surge:</strong> Sustained high estrogen from mature follicle triggers a switch from negative to positive feedback at the hypothalamus, generating a massive LH release. LH triggers primary oocyte to complete meiosis I, induces follicular enzyme breakdown, and prompts ovulation.</p>
+        `
+      },
+      {
+        id: 9,
+        duration: "12 minutes",
+        title: "Gametogenesis Comparison Matrix",
+        objective: "R-06-01, R-06-02 - Compare and contrast timing and number of oocytes and sperm produced; Compare and contrast endocrine regulation",
+        blooms: "Understand, Apply, Analyze",
+        format: "Pairs",
+        cardSummary: "Pairs complete a master comparison chart highlighting biological efficiency, meiotic yields, and hormonal feedback paths.",
+        studentLead: "Analyze and map the fundamental differences in sperm and oocyte production kinetics.",
+        studentDescription: "Complete a comparison matrix contrasting male and female gamete production. Evaluate developmental onset, continuity of production, total lifespan output, meiotic division symmetry, cell size, and specific feedback patterns.",
+        studentFocus: "Spermatogenesis is about high-volume symmetrical division (~4 sperm per primary cell), while oogenesis focuses resources on a single large, nutrient-rich cell.",
+        instructorLead: "Comparative matrix detailing oogenesis and spermatogenesis.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Physiological Feature</th>
+                <th>Spermatogenesis</th>
+                <th>Oogenesis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Developmental Onset</strong></td>
+                <td>Puberty (retains active stem cells throughout life)</td>
+                <td>Fetal development (no stem cells remain active at birth)</td>
+              </tr>
+              <tr>
+                <td><strong>Continuity</strong></td>
+                <td>Continuous, high-volume production daily</td>
+                <td>Cyclic, single oocyte ovulated monthly</td>
+              </tr>
+              <tr>
+                <td><strong>Meiotic Yield</strong></td>
+                <td>4 equal, functional, highly motile spermatozoa</td>
+                <td>1 large functional oocyte, 2-3 non-functional polar bodies</td>
+              </tr>
+              <tr>
+                <td><strong>Meiotic Arrests</strong></td>
+                <td>None (uninterrupted division from start to finish)</td>
+                <td>Two arrests: Prophase I (fetal) and Metaphase II (ovulation)</td>
+              </tr>
+              <tr>
+                <td><strong>Primary Feedback</strong></td>
+                <td>Negative feedback only (Testosterone &amp; Inhibin)</td>
+                <td>Both negative and positive feedback phases (Estrogen)</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 10,
+        duration: "16 minutes",
+        title: "Ovarian and Uterine Cycle Synchronization",
+        objective: "R-07-01, R-07-02 - Name uterine cycle phases and describe wall changes; Describe correlation between cycles",
+        blooms: "Remember, Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups build a synchronized 28-day master cycle chart, linking pituitary hormones, follicle development, and endometrial thickness.",
+        studentLead: "Model the exact synchronization of ovarian follicular cycles with uterine tissue transformations.",
+        studentDescription: "Construct a single, unified 28-day calendar. Sync pituitary hormone levels (FSH, LH), ovarian follicle states, ovarian steroid levels (estrogen, progesterone), and endometrial structural phases (menstrual, proliferative, secretory).",
+        studentFocus: "Pay close attention to Day 14: analyze how a shift in ovarian hormones triggers a change in pituitary output, and how this instantly changes the uterine pathway.",
+        instructorLead: "Day-by-day hormone-tissue correlation matrix.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Cycle Days</th>
+                <th>Ovarian Phase</th>
+                <th>Dominant Hormones</th>
+                <th>Uterine Phase</th>
+                <th>Physiological Mechanism</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Days 1 - 5</strong></td>
+                <td>Early Follicular Phase</td>
+                <td>Low Estrogen &amp; Progesterone; rising FSH</td>
+                <td>Menstrual Phase</td>
+                <td>Withdrawal of progesterone causes spiral artery constriction, shedding the functional layer.</td>
+              </tr>
+              <tr>
+                <td><strong>Days 6 - 13</strong></td>
+                <td>Late Follicular Phase</td>
+                <td>Rising Estrogen; low Progesterone</td>
+                <td>Proliferative Phase</td>
+                <td>Estrogen from the growing follicle stimulates mitotic growth and repair of the functional layer.</td>
+              </tr>
+              <tr>
+                <td><strong>Day 14</strong></td>
+                <td>Ovulation</td>
+                <td>LH Surge; estrogen peak</td>
+                <td>Proliferative End</td>
+                <td>LH surge prompts follicle rupture and secondary oocyte release.</td>
+              </tr>
+              <tr>
+                <td><strong>Days 15 - 28</strong></td>
+                <td>Luteal Phase</td>
+                <td>High Progesterone &amp; Estrogen</td>
+                <td>Secretory Phase</td>
+                <td>Progesterone from corpus luteum stimulates endometrial glands to secrete glycogen and spiral arteries to coil, preparing for implantation.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 11,
+        duration: "13 minutes",
+        title: "Puberty, Secondary Sex Characteristics, and Sexual Response",
+        objective: "R-08-01 through R-08-04 - Define puberty and compare male/female puberty events; Compare secondary sex characteristics; Compare physiological sexual responses",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups construct endocrine maps of HPG axis reactivation at puberty and trace autonomic vascular responses during sexual arousal.",
+        studentLead: "Model how the nervous system coordinates with endocrine organs during developmental maturation and acute sexual responses.",
+        studentDescription: "Map the reactivation of the HPG axis at puberty. Contrast how testosterone and estrogen drive different secondary sex characteristics, then map the physiological sexual response phases (excitement, plateau, orgasm, resolution), detailing autonomic nervous controls.",
+        studentFocus: "Remember: Autonomic control of sexual arousal is a coordinated effort: parasympathetic pathways drive vascular engorgement (erection), while sympathetic pathways drive physical emission/orgasm.",
+        instructorLead: "Endocrine puberty benchmarks and autonomic response map.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Phase / Process</th>
+                <th>Primary Hormonal or Neural Driver</th>
+                <th>Physical Actions &amp; Responses</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Puberty Initiation</strong></td>
+                <td>Decreased hypothalamic sensitivity to negative feedback; pulsatile GnRH release</td>
+                <td>Gonadotropin levels (FSH, LH) rise, driving gonadal development and sex steroid synthesis.</td>
+              </tr>
+              <tr>
+                <td><strong>Male Characteristics</strong></td>
+                <td>Testosterone (adrenal &amp; testicular)</td>
+                <td>Laryngeal enlargement (voice deepening), bone/muscle hypertrophy, male pattern hair distribution.</td>
+              </tr>
+              <tr>
+                <td><strong>Female Characteristics</strong></td>
+                <td>Estrogens (ovarian)</td>
+                <td>Breast development, hip widening, adipose tissue deposition in subcutaneous zones.</td>
+              </tr>
+              <tr>
+                <td><strong>Arousal / Erection</strong></td>
+                <td>Parasympathetic Nervous System (nitric oxide release)</td>
+                <td>Vasodilation of deep arteries in erectile tissues, causing vascular engorgement and compression of venous drainage.</td>
+              </tr>
+              <tr>
+                <td><strong>Ejaculation / Orgasm</strong></td>
+                <td>Sympathetic Nervous System (and somatic pudendal nerve)</td>
+                <td>Smooth muscle contraction of ducts and glands (emission), followed by rhythmic skeletal contractions (expulsion).</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 12,
+        duration: "13 minutes",
+        title: "Menopause, Andropause, and Birth Control Mechanism Sort",
+        objective: "R-08-05, R-08-06, R-08-07 - Define menopause and compare with andropause; Describe contraceptive disruptions of reproductive function",
+        blooms: "Understand, Apply, Analyze",
+        format: "Pairs",
+        cardSummary: "Pairs compare age-related reproductive declines and analyze how different birth control methods interrupt reproductive steps.",
+        studentLead: "Differentiate reproductive aging patterns in males vs. females, and sort contraceptive methods by physiological target.",
+        studentDescription: "Pairs contrast female menopause with male andropause, charting follicle depletion, steroid patterns, and gonadotropin levels. Then, sort contraception cards (combination pill, IUD, condoms, tubal ligation, vasectomy) to show how they disrupt normal pathways.",
+        studentFocus: "Note that menopause is characterized by a dramatic spike in FSH and LH, as the pituitary attempts to stimulate non-responsive, depleted ovaries.",
+        instructorLead: "Lifespan decline parameters and pharmacological/physical contraceptive disruption mechanisms.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Physiological Event / State</th>
+                <th>Primary Endocrine &amp; Cellular Profile</th>
+                <th>Systemic Consequences</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Menopause (Female)</strong></td>
+                <td>Follicle depletion &rarr; loss of estrogen/progesterone. High LH &amp; FSH (loss of negative feedback).</td>
+                <td>Cessation of menstruation, hot flashes, vaginal dryness, accelerated bone loss, increased cardiovascular risk.</td>
+              </tr>
+              <tr>
+                <td><strong>Andropause (Male)</strong></td>
+                <td>Gradual decline in interstitial cell function; slow drop in testosterone. LH &amp; FSH may rise slightly.</td>
+                <td>Decreased muscle mass, reduced libido, mood changes, erectile dysfunction; sperm production remains possible.</td>
+              </tr>
+              <tr>
+                <td><strong>Hormonal Contraception</strong></td>
+                <td>Exogenous estrogen/progestin feedback suppresses GnRH, FSH, and LH.</td>
+                <td>Prevents the LH surge, halting ovulation. Thickens cervical mucus to block sperm.</td>
+              </tr>
+              <tr>
+                <td><strong>Intrauterine Device (IUD)</strong></td>
+                <td>Local inflammatory response or localized levonorgestrel release.</td>
+                <td>Prevents sperm transport/viability; alters endometrium to prevent implantation.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 13,
+        duration: "14 minutes",
+        title: "Fertilization and Early Development Sequence",
+        objective: "R-09-01, R-09-02, R-09-03 - Define fertilization; Describe capacitation and acrosomal reaction; Describe phases of fertilization",
+        blooms: "Remember, Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups sequence fertilization steps from vaginal deposition to maternal-paternal chromosome pairing, highlighting blockades to polyspermy.",
+        studentLead: "Model the cellular and chemical barriers a sperm must navigate to successfully fertilize an oocyte.",
+        studentDescription: "Arrange sequential steps of fertilization in order: vaginal transit, capacitation, corona radiata penetration, acrosomal reaction, zona pellucida binding, membrane fusion, the fast block (depolarization), the slow block (cortical reaction), and pronuclei fusion.",
+        studentFocus: "Analyze why the fast and slow blocks to polyspermy are critical: if more than one sperm fertilizes the egg, the resulting triploid embryo is non-viable.",
+        instructorLead: "Biochemical phases of fertilization and protective blocks.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Fertilization Event</th>
+                <th>Physical Location</th>
+                <th>Biochemical Mechanism &amp; Active Components</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Capacitation</strong></td>
+                <td>Female reproductive tract transit</td>
+                <td>Maternal secretions remove cholesterol and proteins from the sperm membrane, increasing calcium influx and hyperactivating motility.</td>
+              </tr>
+              <tr>
+                <td><strong>Acrosomal Reaction</strong></td>
+                <td>Zona pellucida contact</td>
+                <td>Receptor binding triggers release of hyaluronidase and acrosin from the sperm head to digest a path through the glycoprotein matrix.</td>
+              </tr>
+              <tr>
+                <td><strong>Fast Block to Polyspermy</strong></td>
+                <td>Oocyte plasma membrane</td>
+                <td>Fusion of first sperm cell membrane triggers rapid sodium influx, depolarizing the oocyte membrane to prevent further fusions.</td>
+              </tr>
+              <tr>
+                <td><strong>Slow Block (Cortical Rxn)</strong></td>
+                <td>Oocyte extracellular space</td>
+                <td>Calcium wave triggers release of cortical granules, which hardens the zona pellucida and clips off remaining sperm receptors.</td>
+              </tr>
+              <tr>
+                <td><strong>Fertilization Endpoint</strong></td>
+                <td>Oocyte cytoplasm</td>
+                <td>Maternal oocyte completes Meiosis II; male and female pronuclei fuse, forming a diploid (2n) zygote.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 14,
+        duration: "22 minutes",
+        title: "Pregnancy, Placenta, Labor, Postpartum, and Lactation Map",
+        objective: "R-09-04 through R-09-06, R-10-01 through R-10-03, R-11-01 through R-11-04 - Describe pregnancy structures/hormones; Explain labor; Postpartum and lactation regulation",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups build a multi-stage timeline mapping hormones and anatomical adaptations from implantation through delivery and nursing.",
+        studentLead: "Diagram the systemic endocrine handoffs that support pregnancy, trigger birth, and drive milk production.",
+        studentDescription: "Build an integrated pathway map tracking maternal physiology across three chapters: 1. Gestation (hCG, progesterone shift, placenta exchange), 2. Parturition (prostaglandins, oxytocin positive feedback loops, labor stages), and 3. Lactation (prolactin and oxytocin reflexes).",
+        studentFocus: "Recognize that the placenta takes over estrogen and progesterone production from the corpus luteum by the end of the first trimester.",
+        instructorLead: "Gestation, labor, and lactation master key details.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Reproductive Phase</th>
+                <th>Dominant Hormonal Cascade</th>
+                <th>Target Tissues and Systemic Effects</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Early Pregnancy</strong></td>
+                <td>hCG (human chorionic gonadotropin) from syncytiotrophoblast</td>
+                <td>Prevents degeneration of the corpus luteum, maintaining progesterone to support endometrium.</td>
+              </tr>
+              <tr>
+                <td><strong>Mid-to-Late Pregnancy</strong></td>
+                <td>Placental Estrogen &amp; Progesterone</td>
+                <td>Suppresses menses, promotes uterine growth, prepares mammary glands, relaxes maternal joints (relaxin).</td>
+              </tr>
+              <tr>
+                <td><strong>Parturition (Labor)</strong></td>
+                <td>Oxytocin &amp; Prostaglandins (positive feedback)</td>
+                <td>Estrogen increases oxytocin receptors. Oxytocin drives uterine contraction, triggering more cervical stretch.</td>
+              </tr>
+              <tr>
+                <td><strong>Postpartum / Lactation</strong></td>
+                <td>Prolactin &amp; Oxytocin (mechanical suckling trigger)</td>
+                <td>Suckling stimulates hypothalamus: Prolactin (anterior pituitary) drives milk synthesis; Oxytocin (posterior pituitary) drives milk ejection/letdown.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 15,
+        duration: "18 minutes",
+        title: "Reproductive Lifespan Integration Case (Synthesis 1)",
+        objective: "R-01-03, R-04-03, R-05-05, R-06-02, R-07-02, R-08-01 through R-08-07 - Integrate reproductive hormone control, gametogenesis, cycles, puberty, aging, and contraception",
+        blooms: "Analyze, Evaluate",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups analyze four reproductive stages across the human lifespan, comparing hormone levels, follicle pools, and structural cycles.",
+        studentLead: "Evaluate the dynamic variations of reproductive physiology across a lifetime.",
+        studentDescription: "Analyze and document four clinical snapshots: 1. A 13-year-old female in early puberty, 2. A 25-year-old female mid-cycle, 3. A 28-year-old female using oral contraceptives, and 4. A 52-year-old female in menopause. Contrast gonadotropin output, follicle activity, and uterine phases.",
+        studentFocus: "Determine how the presence of exogenous hormones (contraceptives) trick the brain into suppressing ovulation, and compare this to the loss of ovarian response during menopause.",
+        instructorLead: "Master reference data for synthesis scenarios.",
+        instructorContent: `
+          <p><strong>Clinical Snapshot Diagnostic Key:</strong></p>
+          <ol>
+            <li><strong>Early Puberty:</strong> Rising GnRH pulses trigger initial FSH/LH secretion. Ovarian follicles begin to mature, but early cycles may be irregular or anovulatory.</li>
+            <li><strong>Mid-Cycle Peak:</strong> High estrogen from a dominant mature follicle triggers positive feedback, causing the LH surge. The secondary oocyte is released; endometrium is at the end of the proliferative phase.</li>
+            <li><strong>Hormonal Contraception:</strong> Consistent low levels of exogenous estrogen/progestin suppress GnRH and gonadotropins (FSH/LH). No follicles mature, no LH surge occurs, and ovulation is prevented.</li>
+            <li><strong>Menopause:</strong> Exhaustion of the follicle pool leads to a dramatic drop in estrogen and progesterone. The loss of negative feedback causes a persistent, massive rise in FSH and LH.</li>
+          </ol>
+        `
+      },
+      {
+        id: 16,
+        duration: "20 minutes",
+        title: "Reproductive Disruption Case Conference (Synthesis 2)",
+        objective: "R-02-06, R-03-07, R-04-02, R-05-04, R-09-02, R-09-03, R-10-02, R-11-04, R-12-01, R-12-02 - Predict reproductive changes, consequences, and possible causes",
+        blooms: "Analyze, Evaluate",
+        format: "Small Groups (4-6 students) -> Whole Class Discussion",
+        cardSummary: "Groups analyze five reproductive pathology cases, diagnosing the site of failure and predicting downstream structural or endocrine changes.",
+        studentLead: "Diagnose mechanical and endocrine reproductive defects based on patient laboratory and functional profiles.",
+        studentDescription: "Analyze five reproductive cases. For each, pinpoint the primary mechanical or endocrine failure, trace how it alters normal gamete pathways or feedback loops, and evaluate the consequences for fertility or homeostasis.",
+        studentFocus: "Trace each failure back to its specific level: determine if it is a structural blockage of gamete transport, a hormone receptor deficiency, or an auto-immune/infectious breakdown.",
+        extraStudentHtml: `
+          <h3>Disruption Cases for Analysis</h3>
+          <ul>
+            <li><strong>Case 1: Vasectomy Outcomes</strong><br>A patient undergoes a vasectomy where the bilateral ductus deferens is ligated and severed. Analyze sperm presence, accessory gland outputs, and hormone levels.</li>
+            <li><strong>Case 2: Anovulation (No LH Surge)</strong><br>A patient has normal follicle development but has a hormonal imbalance that prevents the LH surge from occurring.</li>
+            <li><strong>Case 3: Pelvic Inflammatory Disease (PID) and Tubal Damage</strong><br>A patient presents with scarred, damaged cilia in the uterine tubes following a severe pelvic infection.</li>
+            <li><strong>Case 4: Postpartum Lactation Failure</strong><br>A new mother has a pituitary tumor that selectively blocks the synthesis and release of prolactin.</li>
+            <li><strong>Case 5: Idiopathic Male Infertility (Capacitation Defect)</strong><br>A male patient has normal sperm count, morphology, and motility on semen analysis, but sperm fail to fertilize oocytes due to a failure in vaginal capacitation.</li>
+          </ul>
+        `,
+        instructorLead: "Physiological breakdown and answer key for all clinical cases.",
+        instructorContent: `
+          <p><strong>Master Case Answer Key:</strong></p>
+          
+          <p><strong>Case 1: Vasectomy Outcomes</strong><br>
+          - <em>Primary Failure:</em> Bilateral mechanical blockage of the ductus deferens.<br>
+          - <em>Hormone and Semen Profile:</em> Testosterone, LH, and FSH remain normal (testis endocrine function is unaffected). Semen volume is normal (~95% made by accessory glands), but completely lacks spermatozoa (azoospermia).<br>
+          - <em>Mechanism:</em> Ruptured/untransported sperm are phagocytized in the epididymis.</p>
+
+          <p><strong>Case 2: Anovulation (No LH Surge)</strong><br>
+          - <em>Primary Failure:</em> Failure of positive feedback estrogen switch or pituitary LH release.<br>
+          - <em>Gametocyte &amp; Endocrine Status:</em> The primary oocyte remains arrested in the mature vesicular follicle. No corpus luteum forms, leading to a profound deficiency in progesterone.<br>
+          - <em>Consequences:</em> Infertility, irregular anovulatory bleeding (loss of secretory phase transition).</p>
+
+          <p><strong>Case 3: Pelvic Inflammatory Disease (PID) and Tubal Damage</strong><br>
+          - <em>Primary Failure:</em> Destruction of ciliated columnar epithelial cells in the uterine tubes.<br>
+          - <em>Mechanism:</em> Loss of ciliary current halts or severely delays oocyte/embryo transport down the tube.<br>
+          - <em>Consequences:</em> Severe subfertility; high risk of ectopic tubal pregnancy if fertilization occurs but implantation happens within the tube.</p>
+
+          <p><strong>Case 4: Postpartum Lactation Failure</strong><br>
+          - <em>Primary Failure:</em> Prolactin synthesis failure in the anterior pituitary.<br>
+          - <em>Endocrine Dynamics:</em> Oxytocin release is unaffected, but the mammary alveoli cannot synthesize milk. Mechanical stimulation/suckling fails to trigger milk production.<br>
+          - <em>Consequences:</em> Inability to produce breast milk (agalactia).</p>
+
+          <p><strong>Case 5: Idiopathic Male Infertility (Capacitation Defect)</strong><br>
+          - <em>Primary Failure:</em> Failure to destabilize the sperm head membrane inside the female tract.<br>
+          - <em>Mechanism:</em> The sperm membrane remains rigid and covered in protective proteins, preventing calcium influx and blocking the acrosomal reaction.<br>
+          - <em>Consequences:</em> Complete fertilization failure despite normal sperm parameters on standard analysis.</p>
+        `
+      }
+    ];
+
+    const activityGrid = document.getElementById("activity-grid");
+    const homeNav = document.getElementById("home-nav");
+    const viewsRoot = document.getElementById("views-root");
+
+    function renderCard(activity) {
+      return `
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity ${activity.id}</span>
+            <span class="pill time">${activity.duration}</span>
+          </div>
+          <h3>${activity.title}</h3>
+          <p class="objective">${activity.objective}</p>
+          <p>${activity.cardSummary}</p>
+          <div class="meta-row">
+            <span class="pill">${activity.format}</span>
+            <span class="pill">${activity.blooms}</span>
+          </div>
+          <a class="cta" href="#activity-${activity.id}-student">Open Student Activity</a>
+        </article>
+      `;
+    }
+
+    function renderStudentView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-student">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+              <a class="cta" href="#activity-${activity.id}-instructor">Open Instructor Version &rarr;</a>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id}</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.studentLead}</p>
+            </div>
+            <div class="detail-block">
+              <h3>Student Workspace Matrix</h3>
+              <p><strong>Learning Objective(s):</strong> ${activity.objective}</p>
+              <p><strong>Bloom's Level(s):</strong> ${activity.blooms}</p>
+              <p><strong>Format:</strong> ${activity.format}</p>
+              <p><strong>Duration:</strong> ${activity.duration}</p>
+              <p><strong>Task Description:</strong> ${activity.studentDescription}</p>
+              ${activity.extraStudentHtml || ""}
+              <div class="warning-panel">
+                <strong>Student Focus Target:</strong> ${activity.studentFocus}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderInstructorView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-instructor">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+              <a class="cta" href="#activity-${activity.id}-student">&larr; Back to Student Activity</a>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id} | Instructor Key</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.instructorLead}</p>
+            </div>
+            
+            <div class="instructor-gate" id="gate-container-${activity.id}">
+              <div class="lock-container">
+                <div class="lock-card">
+                  <h3>🔒 Instructor Core Key Locked</h3>
+                  <p>Enter the master password to view anatomical keys and solutions.</p>
+                  <input type="password" id="pw-input-${activity.id}" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, ${activity.id})">
+                  <button class="pw-btn" onclick="verifyAccess(${activity.id})">Unlock Key</button>
+                  <p class="error-msg" id="error-${activity.id}">Incorrect Password. Please try again.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-block" id="content-container-${activity.id}" style="display: none;">
+              <h3>Instructor Evaluation Reference</h3>
+              ${activity.instructorContent}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function isUnlocked() {
+      return localStorage.getItem('instructor_unlocked') === 'true';
+    }
+
+    function verifyAccess(id) {
+      const inputVal = document.getElementById(`pw-input-${id}`).value;
+      if (inputVal.toLowerCase() === 'hypothalamus') {
+        localStorage.setItem('instructor_unlocked', 'true');
+        unlockAllGates();
+      } else {
+        const errorEl = document.getElementById(`error-${id}`);
+        errorEl.style.display = 'block';
+      }
+    }
+
+    function checkPasswordOnEnter(event, id) {
+      if (event.key === 'Enter') {
+        verifyAccess(id);
+      }
+    }
+
+    function unlockAllGates() {
+      activities.forEach(activity => {
+        const gate = document.getElementById(`gate-container-${activity.id}`);
+        const content = document.getElementById(`content-container-${activity.id}`);
+        if (gate && content) {
+          gate.style.display = 'none';
+          content.style.display = 'block';
+        }
+      });
+    }
+
+    function handleGateVisibilityOnRoute() {
+      if (isUnlocked()) {
+        unlockAllGates();
+      } else {
+        activities.forEach(activity => {
+          const gate = document.getElementById(`gate-container-${activity.id}`);
+          const content = document.getElementById(`content-container-${activity.id}`);
+          if (gate && content) {
+            gate.style.display = 'block';
+            content.style.display = 'none';
+            // Clear any error messages from previous attempts
+            const errorEl = document.getElementById(`error-${activity.id}`);
+            if (errorEl) errorEl.style.display = 'none';
+            // Clear inputs
+            const inputEl = document.getElementById(`pw-input-${activity.id}`);
+            if (inputEl) inputEl.value = '';
+          }
+        });
+      }
+    }
+
+    // Build DOM elements
+    homeNav.innerHTML = activities.map((activity) => `<a class="nav-chip" href="#activity-${activity.id}-student">${activity.id}</a>`).join("");
+    activityGrid.innerHTML = activities.map(renderCard).join("");
+    viewsRoot.innerHTML = activities.map((activity) => renderStudentView(activity) + renderInstructorView(activity)).join("");
+
+    const views = Array.from(document.querySelectorAll(".view"));
+
+    function showViewFromHash() {
+      const hash = window.location.hash || "#home";
+      const target = document.querySelector(hash);
+      
+      views.forEach((view) => view.classList.remove("active"));
+      
+      if (target && target.classList.contains("view")) {
+        target.classList.add("active");
+        if (hash.includes('instructor')) {
+          handleGateVisibilityOnRoute();
+        }
+      } else {
+        document.getElementById("home").classList.add("active");
+      }
+      
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    window.addEventListener("hashchange", showViewFromHash);
+    window.addEventListener("DOMContentLoaded", showViewFromHash);
+  </script>
+</body>
+</html>

@@ -1,0 +1,1298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIOL 2402 CH20 Urinary System | Student Activities</title>
+  <style>
+    :root {
+      --ink: #111111;
+      --paper: #fffaf0;
+      --panel: #fffdf8;
+      --sky: #8ee3ef;
+      --lime: #d8f171;
+      --melon: #ffb997;
+      --rose: #ff8fab;
+      --sand: #f7e8d0;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 143, 171, 0.16), transparent 28%),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        var(--paper);
+      background-size: auto, 28px 28px, 28px 28px, auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .view {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .hero {
+      min-height: 72vh;
+      padding: 36px clamp(20px, 5vw, 72px);
+      display: grid;
+      align-content: center;
+      border-bottom: 5px solid var(--ink);
+      background: linear-gradient(135deg, var(--lime) 0 35%, var(--sky) 35% 68%, var(--rose) 68%);
+    }
+
+    .badge,
+    .pill,
+    .cta,
+    .back-btn,
+    .nav-chip,
+    .pw-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      box-shadow: 5px 5px 0 var(--ink);
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .badge:active, .pill:active, .cta:active, .back-btn:active, .nav-chip:active, .pw-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .back-btn { background: var(--lime); }
+    .cta { background: var(--rose); }
+    .nav-chip { min-width: 48px; background: var(--sky); }
+    .pw-btn { background: var(--lime); }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 0.94;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin-top: 24px;
+      max-width: 980px;
+      font-size: clamp(46px, 10vw, 112px);
+    }
+
+    .hero-copy {
+      margin-top: 20px;
+      max-width: 780px;
+      padding: 20px;
+      border: 4px solid var(--ink);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 9px 9px 0 var(--ink);
+      font-size: clamp(18px, 2.2vw, 26px);
+      font-weight: 800;
+    }
+
+    .layout {
+      padding: clamp(18px, 4vw, 52px);
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .panel,
+    .activity-card,
+    .detail-shell,
+    .detail-block,
+    .lock-card {
+      border: 4px solid var(--ink);
+      background: var(--panel);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .panel { padding: 18px; }
+    .panel h2 {
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .activity-card {
+      padding: 20px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .activity-card:nth-child(4n+1) { background: #fff8b8; }
+    .activity-card:nth-child(4n+2) { background: #dffbff; }
+    .activity-card:nth-child(4n+3) { background: #ffe0e8; }
+    .activity-card:nth-child(4n) { background: #f8efd7; }
+    .activity-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 12px 12px 0 var(--ink);
+    }
+
+    .card-top,
+    .meta-row,
+    .detail-top,
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .card-top,
+    .detail-top {
+      justify-content: space-between;
+    }
+
+    .meta-row {
+      justify-content: flex-start;
+      margin: 14px 0;
+    }
+
+    .pill.time { background: var(--sky); }
+    .pill.num { background: var(--melon); }
+    .meta-row .pill {
+      font-size: 12px;
+      background: var(--lime);
+    }
+
+    .activity-card h3 {
+      margin: 18px 0 12px;
+      font-size: 29px;
+    }
+
+    .objective {
+      margin: 0;
+      padding-left: 12px;
+      border-left: 8px solid var(--ink);
+      font-weight: 900;
+    }
+
+    .detail-shell {
+      margin: clamp(18px, 4vw, 38px);
+      padding: clamp(20px, 4vw, 42px);
+      background:
+        linear-gradient(180deg, rgba(142, 227, 239, 0.25), transparent 160px),
+        var(--panel);
+    }
+
+    .detail-header {
+      margin: 26px 0 22px;
+      padding-bottom: 18px;
+      border-bottom: 4px solid var(--ink);
+    }
+
+    .detail-header h2 {
+      margin-top: 18px;
+      font-size: clamp(34px, 6vw, 72px);
+    }
+
+    .detail-lead {
+      max-width: 920px;
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .detail-block {
+      padding: 20px;
+    }
+
+    .detail-block h3 {
+      margin-bottom: 14px;
+      font-size: 24px;
+    }
+
+    .detail-block p,
+    .detail-block li {
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .detail-block ul,
+    .detail-block ol {
+      margin: 10px 0;
+      padding-left: 22px;
+    }
+
+    .detail-block li {
+      margin-bottom: 8px;
+    }
+
+    .detail-block table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      margin: 20px 0;
+    }
+
+    .detail-block th,
+    .detail-block td {
+      border: 3px solid var(--ink);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 16px;
+    }
+
+    .detail-block th { background: var(--sand); font-weight: 900; }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .warning-panel {
+      border: 3px solid var(--ink);
+      background: var(--melon);
+      padding: 16px;
+      font-weight: 700;
+      margin: 20px 0;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    /* Security Lock Style */
+    .lock-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+    }
+
+    .lock-card {
+      max-width: 450px;
+      width: 100%;
+      padding: 30px;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .lock-card h3 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .lock-card input {
+      width: 100%;
+      padding: 12px;
+      border: 3px solid var(--ink);
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 15px;
+      outline: none;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .lock-card input:focus {
+      background: var(--sky);
+    }
+
+    .error-msg {
+      color: #d9383a;
+      font-weight: 900;
+      margin-top: 10px;
+      display: none;
+      text-transform: uppercase;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 24px clamp(18px, 4vw, 52px);
+      border-top: 5px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    @media (max-width: 860px) {
+      .detail-shell {
+        margin: 0;
+        border-left: 0;
+        border-right: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media print {
+      .panel,
+      .activity-card,
+      .detail-shell,
+      .detail-block {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="view active" id="home">
+    <header class="hero">
+      <span class="badge">BIOL 2402 | Chapter 20</span>
+      <h1>Urinary System</h1>
+      <p class="hero-copy">Student flipped lecture activities for kidney gross anatomy, nephron exchange mechanics, GFR autoregulation, tubular transport sorting, water/electrolyte balance, endocrine control, and diagnostic urinalysis.</p>
+      <div class="nav-strip" id="home-nav" aria-label="Activity navigation"></div>
+    </header>
+
+    <main class="layout">
+      <section class="intro">
+        <div class="panel">
+          <h2>Session Flow</h2>
+          <p>Begin with kidney macro-architecture and circulation maps, transition to physical GFR balances, dissect microscopic reabsorption/secretion paths, trace countercurrent loops, evaluate endocrine triggers, and solve diagnostic panels.</p>
+        </div>
+        <div class="panel">
+          <h2>Materials</h2>
+          <p>Blank paper or mini whiteboards, index cards, drawing tools or pencils, and a functional countdown clock.</p>
+        </div>
+        <div class="panel">
+          <h2>Student Goal</h2>
+          <p>Analyze structural, chemical, and neural feedback mechanisms to isolate exactly which physical compartment or pathway is disrupted.</p>
+        </div>
+      </section>
+
+      <section class="activity-grid" id="activity-grid"></section>
+    </main>
+
+    <footer>BIOL 2402 - Human Anatomy &amp; Physiology II | CH20 Urinary System | Student Version</footer>
+  </section>
+
+  <div id="views-root"></div>
+
+  <script>
+    const activities = [
+      {
+        id: 1,
+        duration: "8 minutes",
+        title: "Urinary System Function Map",
+        objective: "P-01-01 - Describe the major functions of the urinary system and which organs are responsible",
+        blooms: "Remember, Understand",
+        format: "Think-Pair-Share -> Whole Class",
+        cardSummary: "Students compile primary urinary processes, distinguish kidney regulation from lower tract transit, and categorize homeostatic tasks.",
+        studentLead: "Categorize the primary jobs of the urinary system and map them directly to their corresponding macroscopic organs.",
+        studentDescription: "Students individually list urinary system functions (2 min). Pairs sort functions into waste excretion, water balance, electrolyte balance, acid-base support, blood pressure/volume regulation, endocrine functions, and urine storage/elimination (4 min). Whole class links each function to kidney, ureter, bladder, or urethra (2 min).",
+        studentFocus: "Remember: Most metabolic filtration and homeostatic regulation occurs within the kidneys. The downstream tracts (ureters, bladder, urethra) exist strictly for transit, storage, and elimination.",
+        instructorLead: "Instructor reference mapping functional categories cleanly against anatomical sites.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Organ</th>
+                <th>Major Function</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Kidneys</strong></td>
+                <td>Filter blood plasma, regulate blood osmolarity and volume, maintain electrolyte and acid-base balances, excrete metabolic wastes, activate Vitamin D, secrete erythropoietin (EPO), and run gluconeogenesis under extreme fasting.</td>
+              </tr>
+              <tr>
+                <td><strong>Ureters</strong></td>
+                <td>Conduct processed urine from the renal pelvis down to the urinary bladder via peristaltic waves.</td>
+              </tr>
+              <tr>
+                <td><strong>Urinary Bladder</strong></td>
+                <td>Serves as a muscular, distensible storage vessel for urine before elimination. Uses the trigone as a structural guide.</td>
+              </tr>
+              <tr>
+                <td><strong>Urethra</strong></td>
+                <td>Channels urine from the bladder bladder neck to the outside of the body during micturition.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>Key Takeaway:</strong> Homeostasis is established entirely by renal parenchymal tissues; the remaining pathways represent specialized pelvic plumbing.</p>
+        `
+      },
+      {
+        id: 2,
+        duration: "12 minutes",
+        title: "Kidney Gross Anatomy and Coverings",
+        objective: "P-02-01, P-02-02 - Identify kidney anatomy, including coverings; Distinguish histologically between renal cortex and medulla",
+        blooms: "Remember, Understand, Apply",
+        format: "Individual -> Pair Check",
+        cardSummary: "Map protective physical layers, trace parenchymal sections, and locate structural lines separating cortex and medulla.",
+        studentLead: "Draft a clean frontal slice of the kidney, drawing the protective envelopes and interior chambers.",
+        studentDescription: "Students draw a frontal section of the kidney and label renal capsule, adipose capsule, renal fascia, cortex, medulla, renal pyramids, renal columns, papillae, minor calyces, major calyces, renal pelvis, hilum, ureter, renal artery, and renal vein. Pairs identify cortex versus medulla histological clues.",
+        studentFocus: "Track how the protective layers isolate the organ retroperitoneally. Focus on where urine collection spaces structurally diverge from functioning renal tissues.",
+        instructorLead: "Anatomical landmark table detailing coverings, functional tissue, and pelvic collecting architecture.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Anatomical Layer/Structure</th>
+                <th>Primary Significance &amp; Function</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Renal Fascia</strong></td>
+                <td>Outer layer of dense fibrous connective tissue anchoring the kidney retroperitoneally to the abdominal wall.</td>
+              </tr>
+              <tr>
+                <td><strong>Adipose Capsule</strong></td>
+                <td>Perirenal fat pad offering shock absorption and physical positioning protection.</td>
+              </tr>
+              <tr>
+                <td><strong>Renal Capsule</strong></td>
+                <td>Thin, transparent fibrous skin sitting directly on the cortex; acts as a structural barrier preventing infection entry.</td>
+              </tr>
+              <tr>
+                <td><strong>Renal Cortex</strong></td>
+                <td>Granular outer layer containing almost all renal corpuscles, proximal tubules, and distal tubules. High perfusion rate.</td>
+              </tr>
+              <tr>
+                <td><strong>Renal Medulla</strong></td>
+                <td>Striated inner region hosting renal pyramids. Contains parallel arrangements of nephron loops and collecting ducts.</td>
+              </tr>
+              <tr>
+                <td><strong>Calyces (Minor &amp; Major)</strong></td>
+                <td>Chambers that collect urine immediately exiting the renal papillae. Calyces merge to form the wide pelvis.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>Histological Distinction:</strong> The cortex displays a high density of spherical glomeruli and coiled tubules. The medulla is devoid of glomeruli, consisting entirely of long, parallel vertical stripes of loops and collecting ducts.</p>
+        `
+      },
+      {
+        id: 3,
+        duration: "13 minutes",
+        title: "Renal Blood Flow and Nephron Vessel Relay",
+        objective: "P-02-03, P-02-05 - Trace blood flow through the kidney from renal artery to renal vein; Identify nephron-associated vascular elements",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups construct the systemic microcirculatory sequence and analyze the two specialized capillary beds arranged in series.",
+        studentLead: "Track the complete arterial and venous path, highlighting the transition through the kidney's double-capillary portal system.",
+        studentDescription: "Groups build a renal blood flow sequence from renal artery to renal vein and insert nephron-level vessels. They explain why the kidney has two capillary beds in series.",
+        studentFocus: "Confirm that every vessel is represented in the correct sequence. Pay special attention to the transition from efferent arterioles to peritubular capillaries or vasa recta.",
+        instructorLead: "Master renal vascular circuit key tracing macro-to-micro transitions.",
+        instructorContent: `
+          <p><strong>Complete Vascular Sequencing:</strong></p>
+          <p>Renal Artery &rarr; Segmental Arteries &rarr; Interlobar Arteries &rarr; Arcuate Arteries &rarr; Cortical Radiate (Interlobular) Arteries &rarr; Afferent Arterioles &rarr; Glomerulus (Capillary Bed 1) &rarr; Efferent Arterioles &rarr; Peritubular Capillaries / Vasa Recta (Capillary Bed 2) &rarr; Cortical Radiate Veins &rarr; Arcuate Veins &rarr; Interlobar Veins &rarr; Renal Vein.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Capillary Bed</th>
+                <th>Anatomical Location</th>
+                <th>Primary Function</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Glomerular Capillaries</strong></td>
+                <td>Renal Corpuscle</td>
+                <td>High hydrostatic pressure drives high-volume, non-selective filtration of plasma.</td>
+              </tr>
+              <tr>
+                <td><strong>Peritubular Capillaries / Vasa Recta</strong></td>
+                <td>Surrounding Renal Tubules</td>
+                <td>Low hydrostatic pressure and high colloid osmotic pressure favor rapid solute and water reabsorption.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>Key Concept:</strong> This portal-like arrangement allows a single volume of blood to be sequentially filtered at high pressure and then immediately reclaimed/secreting substances at low pressure.</p>
+        `
+      },
+      {
+        id: 4,
+        duration: "15 minutes",
+        title: "Nephron Structure and Filtrate Pathway Build",
+        objective: "P-02-04, P-02-06, P-02-07 - Identify and describe a typical nephron; Compare cortical and juxtamedullary nephrons; Trace filtrate flow",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups model cortical vs. juxtamedullary nephrons, comparing loop configurations and mapping the path of early filtrate.",
+        studentLead: "Map the micro-anatomy of cortical and juxtamedullary nephrons, tracing filtrate pathways from the corpuscle down to the minor calyces.",
+        studentDescription: "Groups draw a cortical nephron and a juxtamedullary nephron. They label renal corpuscle, glomerular capsule, glomerulus, PCT, nephron loop, DCT, collecting duct, peritubular capillaries, and vasa recta. Groups trace filtrate through the nephron and compare loop length.",
+        studentFocus: "Differentiate the tubular segments by their location in the cortex or medulla. Be precise about where filtrate transitions into urine.",
+        instructorLead: "Filtrate pathway reference and comparative anatomical analysis.",
+        instructorContent: `
+          <p><strong>Filtrate Pathway Sequence:</strong></p>
+          <p>Glomerular Capsule &rarr; Proximal Convoluted Tubule (PCT) &rarr; Descending Limb of Nephron Loop &rarr; Ascending Limb of Nephron Loop &rarr; Distal Convoluted Tubule (DCT) &rarr; Collecting Duct &rarr; Papillary Duct (Urine here) &rarr; Minor Calyx.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Anatomical Feature</th>
+                <th>Cortical Nephron (~85%)</th>
+                <th>Juxtamedullary Nephron (~15%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Glomerulus Location</strong></td>
+                <td>Outer/Superficial Cortex</td>
+                <td>Deep Cortex near the Corticomedullary Border</td>
+              </tr>
+              <tr>
+                <td><strong>Loop of Henle Depth</strong></td>
+                <td>Short loop; barely enters outer medulla</td>
+                <td>Long loop; projects deep into inner medulla</td>
+              </tr>
+              <tr>
+                <td><strong>Associated Capillaries</strong></td>
+                <td>Peritubular Capillaries</td>
+                <td>Vasa Recta (runs parallel to loops)</td>
+              </tr>
+              <tr>
+                <td><strong>Major Function</strong></td>
+                <td>Bulk nutrient reabsorption and waste secretion</td>
+                <td>Generation and maintenance of the medullary osmotic gradient</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 5,
+        duration: "10 minutes",
+        title: "JGA and Tubuloglomerular Feedback",
+        objective: "P-02-08, P-04-07 - Identify juxtaglomerular apparatus location, structures, cells; Explain JGA role in tubuloglomerular feedback",
+        blooms: "Understand, Apply, Analyze",
+        format: "Pairs",
+        cardSummary: "Pairs map the vascular-tubular contact point, modeling chemical communication lines that govern GFR.",
+        studentLead: "Map the cellular layout of the Juxtaglomerular Apparatus (JGA) and model the negative feedback response to rapid flow rates.",
+        studentDescription: "Pairs draw the juxtaglomerular apparatus where the DCT contacts the afferent/efferent arterioles. They label macula densa, granular/JG cells, and extraglomerular mesangial cells, then predict responses to altered NaCl delivery.",
+        studentFocus: "Observe the physical proximity of Macula Densa cells to the smooth muscle cells of the afferent arteriole. Trace the local signaling pathway.",
+        instructorLead: "Cellular roles and feedback mechanisms within the JGA.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>JGA Component Cell Type</th>
+                <th>Location</th>
+                <th>Sensory or Motor Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Macula Densa</strong></td>
+                <td>Wall of the transition zone to DCT</td>
+                <td>Sensory: Detects NaCl concentration and flow velocity in the tubular fluid.</td>
+              </tr>
+              <tr>
+                <td><strong>Granular (JG) Cells</strong></td>
+                <td>Afferent arteriole wall</td>
+                <td>Motor: Smooth muscle cells that contract to adjust vessel diameter and synthesize/release renin.</td>
+              </tr>
+              <tr>
+                <td><strong>Extraglomerular Mesangial Cells</strong></td>
+                <td>Cleft between arterioles and tubule</td>
+                <td>Regulatory: Facilitate gap-junction signaling between Macula Densa and Granular cells.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>Tubuloglomerular Feedback (TGF) Mechanism:</strong></p>
+          <p>High systemic BP &rarr; High GFR &rarr; Fast flow through loop &rarr; Less time to reabsorb NaCl &rarr; High NaCl sensed by Macula Densa &rarr; Release of ATP/Adenosine &rarr; Afferent arteriole vasoconstriction &rarr; Decreased blood flow to glomerulus &rarr; GFR returns to normal baseline.</p>
+        `
+      },
+      {
+        id: 6,
+        duration: "13 minutes",
+        title: "Urinary Tract and Urine Exit Pathway",
+        objective: "P-03-01 through P-03-05 - Identify and describe ureters, bladder, urethra, sphincters, male/female anatomy, and trace urine",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups diagram lower tract histology and trace micturition pathways, distinguishing voluntary from involuntary control systems.",
+        studentLead: "Trace the path of processed urine through the urinary tract, noting structural sphincters and gender differences.",
+        studentDescription: "Groups draw the urinary tract and label ureters, bladder, trigone, detrusor muscle, urethra, internal urethral sphincter, external urethral sphincter, and male/female urethral differences. Groups trace urine from collecting duct to external urethral orifice.",
+        studentFocus: "Differentiate the autonomic control of the detrusor muscle and internal sphincter from the somatic control of the external sphincter.",
+        instructorLead: "Pelvic plumbing reference detailing sphincter controls and sex-based differences.",
+        instructorContent: `
+          <p><strong>Urine Exit Pathway:</strong></p>
+          <p>Collecting Duct &rarr; Papillary Duct &rarr; Minor Calyx &rarr; Major Calyx &rarr; Renal Pelvis &rarr; Ureter &rarr; Urinary Bladder &rarr; Urethra (via Internal and External Sphincters) &rarr; External Urethral Orifice.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Anatomical Element</th>
+                <th>Structural Tissue Type</th>
+                <th>Nervous System Control Profile</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Detrusor Muscle</strong></td>
+                <td>Smooth Muscle (3 layers)</td>
+                <td>Autonomic: Parasympathetic contracts; Sympathetic relaxes.</td>
+              </tr>
+              <tr>
+                <td><strong>Internal Urethral Sphincter</strong></td>
+                <td>Smooth Muscle (neck of bladder)</td>
+                <td>Autonomic: Sympathetic keeps it closed; Parasympathetic relaxes it.</td>
+              </tr>
+              <tr>
+                <td><strong>External Urethral Sphincter</strong></td>
+                <td>Skeletal Muscle (urogenital diaphragm)</td>
+                <td>Somatic: Pudendal nerve maintains voluntary contraction.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>Sex-Based Anatomical Differences:</strong></p>
+          <ul>
+            <li><strong>Female Urethra:</strong> Short (~3-4 cm), strictly handles urine. Higher susceptibility to urinary tract infections (UTIs).</li>
+            <li><strong>Male Urethra:</strong> Longer (~20 cm), divided into three regions (prostatic, membranous, spongy/penile). Serves both urinary and reproductive tracts.</li>
+          </ul>
+        `
+      },
+      {
+        id: 7,
+        duration: "12 minutes",
+        title: "Three Nephron Processes and Fluid Comparison",
+        objective: "P-04-01, P-04-02, P-04-03 - Describe filtration, reabsorption, secretion; Compare plasma, filtrate, urine; Excretion logic",
+        blooms: "Understand, Apply",
+        format: "Pairs",
+        cardSummary: "Pairs map the direction of solute movement across the tubular-vascular border and analyze the transport formula.",
+        studentLead: "Differentiate the three fundamental renal transactions and calculate final excretion rates based on active flux vectors.",
+        studentDescription: "Pairs draw a nephron tubule with capillaries and arrows for filtration, reabsorption, and secretion. They compare blood plasma, glomerular filtrate, and urine, then write the basic excretion logic for one solute.",
+        studentFocus: "Ensure arrows accurately reflect the movement of solutes relative to the tubular lumen and surrounding capillary beds.",
+        instructorLead: "Operational definitions and compositional profiles of renal fluid compartments.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Process</th>
+                <th>Physical Direction Vector</th>
+                <th>Major Constituents Included</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Glomerular Filtration</strong></td>
+                <td>Glomerulus to Bowman's Space</td>
+                <td>Water, glucose, amino acids, urea, ions (no cells, no large proteins).</td>
+              </tr>
+              <tr>
+                <td><strong>Tubular Reabsorption</strong></td>
+                <td>Tubular Lumen to Peritubular Blood</td>
+                <td>99% of water, all glucose, amino acids, bulk Na+, Cl-, HCO3-.</td>
+              </tr>
+              <tr>
+                <td><strong>Tubular Secretion</strong></td>
+                <td>Peritubular Blood to Tubular Lumen</td>
+                <td>H+, K+, creatinine, ammonia, drugs (penicillin, toxins).</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>The Excretion Equation:</strong></p>
+          <p><code>Excretion Rate = Filtration Rate - Reabsorption Rate + Secretion Rate</code></p>
+        `
+      },
+      {
+        id: 8,
+        duration: "15 minutes",
+        title: "Filtration Barrier and GFR Pressure Lab",
+        objective: "P-04-04, P-04-05, P-04-06 - Describe filtration structures; Define GFR and explain blood pressure, capsule, and colloid pressure effects",
+        blooms: "Remember, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups map the components of the filtration membrane and calculate how shifting pressure gradients alter Net Filtration Pressure.",
+        studentLead: "Model the three layers of the filtration barrier and calculate Net Filtration Pressure (NFP) using Starling forces.",
+        studentDescription: "Groups draw the filtration membrane and solve GFR pressure scenario cards. They identify how glomerular blood pressure, capsular fluid pressure, and blood colloid osmotic pressure affect filtration.",
+        studentFocus: "Look closely at how changes in systemic blood pressure or plasma protein concentration affect Net Filtration Pressure.",
+        instructorLead: "Structural barrier index and Starling pressure logic calculations.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Barrier Layer</th>
+                <th>Physical Anatomy</th>
+                <th>Functional Sieve Limit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Glomerular Endothelium</strong></td>
+                <td>Fenestrated capillary wall</td>
+                <td>Blocks cellular elements (RBCs, WBCs, platelets).</td>
+              </tr>
+              <tr>
+                <td><strong>2. Basement Membrane</strong></td>
+                <td>Gel-like glycoprotein layer</td>
+                <td>Negatively charged; repels and blocks medium-to-large plasma proteins.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Podocyte Slit Diaphragms</strong></td>
+                <td>Visceral layer with pedicels</td>
+                <td>Fine physical filter slits blocking almost all remaining small proteins.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>Net Filtration Pressure (NFP) Equation &amp; Baselines:</strong></p>
+          <p><code>NFP = HP_g - (OP_g + HP_c)</code></p>
+          <ul>
+            <li><code>HP_g</code> (Glomerular Capillary Hydrostatic Pressure) = <strong>55 mmHg</strong> (Promotes filtration)</li>
+            <li><code>OP_g</code> (Glomerular Blood Colloid Osmotic Pressure) = <strong>30 mmHg</strong> (Opposes filtration)</li>
+            <li><code>HP_c</code> (Capsular Hydrostatic Pressure) = <strong>15 mmHg</strong> (Opposes filtration)</li>
+            <li><code>NFP</code> = <code>55 - (30 + 15)</code> = <strong>+10 mmHg</strong> (Net forward filtration force)</li>
+          </ul>
+        `
+      },
+      {
+        id: 9,
+        duration: "16 minutes",
+        title: "Tubular Reabsorption and Secretion Transport Sort",
+        objective: "P-04-08, P-04-09, P-04-10, P-04-14 - Compare reabsorption/secretion by segment; Describe transport mechanisms; Identify reabsorption percentages",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups sort active and passive transport mechanisms, mapping reabsorptive workloads across nephron segments.",
+        studentLead: "Map the cellular transporters active along each segment of the renal tubule, noting active vs. passive pathways.",
+        studentDescription: "Groups sort transport cards by nephron segment and mechanism: active transport, facilitated diffusion, osmosis, electrochemical gradients, receptor-mediated endocytosis, transcytosis, and aquaporins. Groups identify where most filtrate is reabsorbed.",
+        studentFocus: "Differentiate between the unregulated reabsorption occurring in the proximal tubule and the hormone-regulated transport in the distal tubule.",
+        instructorLead: "Segmental transport distribution key.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Tubular Segment</th>
+                <th>Reabsorption Workload (% of Total)</th>
+                <th>Dominant Active/Passive Transport Mechanisms</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>PCT</strong></td>
+                <td>~65% of water and NaCl;<br>100% of glucose and amino acids</td>
+                <td>Active Na+/K+ ATPase (basolateral); Na+/Glucose symport (SGLT) and Na+/H+ antiport (apical); passive solvent drag.</td>
+              </tr>
+              <tr>
+                <td><strong>Descending Loop</strong></td>
+                <td>~15% of filtered water</td>
+                <td>Obligatory water reabsorption via high densities of Aquaporin-1 channels. Impermeable to solutes.</td>
+              </tr>
+              <tr>
+                <td><strong>Ascending Loop</strong></td>
+                <td>~25% of filtered Na+, Cl-, K+</td>
+                <td>Na+/K+/2Cl- symporter (NKCC2). Structurally impermeable to water. Dilutes the tubular fluid.</td>
+              </tr>
+              <tr>
+                <td><strong>DCT &amp; Collecting Duct</strong></td>
+                <td>Fine-tuned variable amounts<br>(~8-9% NaCl, ~19% water)</td>
+                <td>Aldosterone-induced Na+ channels (ENaC) and Na+/Cl- symporters; ADH-induced Aquaporin-2 insertions.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 10,
+        duration: "13 minutes",
+        title: "Solute Handling, Clearance, and Drug Elimination",
+        objective: "P-04-11, P-04-12, P-04-13, P-04-17 - Solute handling; Explain clearance; Explain inulin/creatinine clearance; Waste elimination",
+        blooms: "Apply, Analyze",
+        format: "Pairs",
+        cardSummary: "Pairs calculate renal clearance values and evaluate how transport saturation limits clearance rates.",
+        studentLead: "Differentiate solute clearance pathways, calculating GFR using clinical biomarkers.",
+        studentDescription: "Pairs compare renal handling for glucose, Na+, K+, urea, creatinine, and penicillin-like secreted drugs. They distinguish clearance from handling and explain why inulin or creatinine can estimate GFR.",
+        studentFocus: "Consider why the appearance of glucose in urine indicates saturation of transport maximum (Tm) proteins.",
+        instructorLead: "Biomarker clearance and solute handling reference key.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Substance</th>
+                <th>Clearance (Cx) relative to GFR (Cinulin)</th>
+                <th>Net Renal Handling Logic</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Glucose</strong></td>
+                <td><code>C = 0 ml/min</code></td>
+                <td>Filtered and completely reabsorbed via proximal SGLT symporters (up to ~375 mg/min saturation).</td>
+              </tr>
+              <tr>
+                <td><strong>Sodium (Na+)</strong></td>
+                <td><code>C < 125 ml/min</code> (usually ~1)</td>
+                <td>Filtered and heavily reabsorbed; excretion rate varies to match dietary intake.</td>
+              </tr>
+              <tr>
+                <td><strong>Inulin</strong></td>
+                <td><code>C = 125 ml/min</code> (equal to GFR)</td>
+                <td>Filtered; neither reabsorbed nor secreted. Serves as the gold standard for measuring GFR.</td>
+              </tr>
+              <tr>
+                <td><strong>Creatinine</strong></td>
+                <td><code>C &asymp; 140 ml/min</code> (slightly > GFR)</td>
+                <td>Filtered and slightly secreted. Used clinically to estimate GFR without requiring an IV infusion.</td>
+              </tr>
+              <tr>
+                <td><strong>Penicillin / PAH</strong></td>
+                <td><code>C >> 125 ml/min</code> (up to 600)</td>
+                <td>Filtered and actively secreted; cleared rapidly from plasma.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>Key Equation:</strong> <code>C = (U * V) / P</code> (U = urine concentration, V = urine flow rate, P = plasma concentration).</p>
+        `
+      },
+      {
+        id: 11,
+        duration: "15 minutes",
+        title: "Filtrate Osmolarity and Dilute Urine Formation",
+        objective: "P-04-15, P-04-16 - Trace filtrate osmolarity changes; Explain loop permeability and medullary osmolarity in dilute urine",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups trace fluid concentration gradients through the nephron when anti-diuretic hormone is absent.",
+        studentLead: "Graph changes in fluid osmolarity as it travels through the renal tubule under hydration conditions (low ADH).",
+        studentDescription: "Groups graph filtrate osmolarity through PCT, descending limb, ascending limb, DCT, and collecting duct under low ADH conditions. They explain water permeability, salt movement, medullary osmolarity, and dilute urine formation.",
+        studentFocus: "Analyze how separating solute and water reabsorption in the loop of Henle allows the kidney to dilute urine.",
+        instructorLead: "Segmental osmolarity transition table and osmotic values.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Nephron Locus</th>
+                <th>Approximate Osmolarity</th>
+                <th>Primary Driver of Fluid Tonicity Change</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Glomerular Capsule</strong></td>
+                <td>300 mOsm/L (Isotonic)</td>
+                <td>Non-selective filtration of water and small solutes. Matches plasma.</td>
+              </tr>
+              <tr>
+                <td><strong>PCT End</strong></td>
+                <td>300 mOsm/L (Isotonic)</td>
+                <td>Solute and water are reabsorbed proportionally, maintaining isotonicity.</td>
+              </tr>
+              <tr>
+                <td><strong>Loop Bend (Tip)</strong></td>
+                <td>1200 mOsm/L (Hypertonic)</td>
+                <td>Water is extracted passively via aquaporins into the high-concentration medullary tissue.</td>
+              </tr>
+              <tr>
+                <td><strong>Ascending Loop End</strong></td>
+                <td>100 mOsm/L (Hypotonic)</td>
+                <td>Active salt export (NKCC2) coupled with water impermeability dilutes the fluid.</td>
+              </tr>
+              <tr>
+                <td><strong>Collecting Duct (Hydrated)</strong></td>
+                <td>&asymp; 50-70 mOsm/L (Dilute)</td>
+                <td>Without ADH, the collecting duct remains impermeable to water. Dilute urine is excreted.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 12,
+        duration: "10 minutes",
+        title: "Normal Urine Composition and Urinalysis Clues",
+        objective: "P-04-18, P-09-02 - Describe normal urine composition; Given urinary disruption, predict possible causes",
+        blooms: "Remember, Apply, Analyze",
+        format: "Pairs",
+        cardSummary: "Pairs sort urine components and trace abnormal urinary findings back to specific physiological dysfunctions.",
+        studentLead: "Diagnose pathological states by analyzing urine solute concentrations and microscopic findings.",
+        studentDescription: "Pairs sort urinalysis cards into normal expected components and abnormal findings. They infer possible causes for glucose, protein, blood, ketones, bacteria, or casts in urine.",
+        studentFocus: "Differentiate between systemic metabolic overloads (like glucose in diabetes) and localized structural damage (like protein from glomerular disease).",
+        instructorLead: "Urinalysis clinical diagnostic reference.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Abnormal Constituent</th>
+                <th>Clinical Designation</th>
+                <th>Likely Pathological Cause</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Glucose</strong></td>
+                <td>Glucosuria</td>
+                <td>Diabetes mellitus (plasma glucose exceeds the SGLT transport maximum of ~180 mg/dL).</td>
+              </tr>
+              <tr>
+                <td><strong>Proteins (Albumin)</strong></td>
+                <td>Proteinuria / Albuminuria</td>
+                <td>Glomerular filtration barrier damage (hypertension, glomerulonephritis, toxins).</td>
+              </tr>
+              <tr>
+                <td><strong>Red Blood Cells</strong></td>
+                <td>Hematuria</td>
+                <td>Urinary tract bleeding, kidney stones, trauma, severe infection.</td>
+              </tr>
+              <tr>
+                <td><strong>Ketone Bodies</strong></td>
+                <td>Ketonuria</td>
+                <td>Diabetic ketoacidosis (DKA), starvation, extreme low-carbohydrate diet.</td>
+              </tr>
+              <tr>
+                <td><strong>White Blood Cells</strong></td>
+                <td>Pyuria</td>
+                <td>Urinary tract infection (UTI) of the bladder (cystitis) or kidney (pyelonephritis).</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 13,
+        duration: "18 minutes",
+        title: "RAAS, Aldosterone, ADH, and Natriuretic Peptide Control",
+        objective: "P-05-01 through P-05-04 - Describe RAAS pathways and effects; Describe aldosterone, ADH, and natriuretic peptide release and nephron effects",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups construct interlocking hormonal signaling pathways, mapping systemic triggers directly to distal transporter adjustments.",
+        studentLead: "Model systemic fluid control pathways, detailing hormone-to-receptor triggers and downstream fluid shifts.",
+        studentDescription: "Groups build four hormone pathway maps: RAAS/angiotensin II, aldosterone, ADH, and natriuretic peptides. They identify stimuli, sources, target nephron segments, transport changes, urine effects, and blood volume/pressure effects.",
+        studentFocus: "Note how the body uses different hormones to independently manage sodium balance (aldosterone) and water balance (ADH).",
+        instructorLead: "Master reference for fluid-electrolyte regulatory hormones.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Endocrine Factor</th>
+                <th>Primary Systemic Trigger</th>
+                <th>Target Cell Locus</th>
+                <th>Primary Cellular Mechanism &amp; Output</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Angiotensin II</strong></td>
+                <td>Low blood pressure (via JGA Renin release)</td>
+                <td>Adrenal cortex, systemic arterioles</td>
+                <td>Stimulates aldosterone release; vasoconstriction; stimulates hypothalamic thirst centers.</td>
+              </tr>
+              <tr>
+                <td><strong>Aldosterone</strong></td>
+                <td>Angiotensin II, elevated plasma K+</td>
+                <td>Principal Cells of DCT/CD</td>
+                <td>Upregulates basolateral Na+/K+ pumps and apical ENaC channels. Reabsorbs Na+; secretes K+.</td>
+              </tr>
+              <tr>
+                <td><strong>ADH (Vasopressin)</strong></td>
+                <td>High plasma osmolarity, low blood volume</td>
+                <td>Principal Cells of CD</td>
+                <td>Triggers intracellular GPCR pathway to insert Aquaporin-2 channels apically. Reclaims water.</td>
+              </tr>
+              <tr>
+                <td><strong>ANP (Natriuretic)</strong></td>
+                <td>High atrial stretch (high blood volume)</td>
+                <td>Afferent arterioles, CD cells</td>
+                <td>Dilates afferent arterioles to boost GFR; blocks Na+ reabsorption. Promotes sodium and water loss.</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 14,
+        duration: "14 minutes",
+        title: "Kidney Endocrine Functions and Micturition",
+        objective: "P-06-01 through P-06-03, P-07-01, P-07-02 - Vitamin D, EPO, and PTH renal roles; Describe micturition reflex and voluntary control",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups map the kidney's non-circulatory regulatory pathways and model the neural loops governing bladder emptying.",
+        studentLead: "Model the kidney's role in bone health and oxygen transport, alongside the neural pathways of bladder control.",
+        studentDescription: "Groups create two mini-maps: kidney endocrine activities and micturition. They connect kidneys to vitamin D activation, EPO release, PTH effects on calcium/phosphate, bladder stretch, autonomic reflexes, and voluntary sphincter control.",
+        studentFocus: "Trace how physical sensations (like bladder stretch or tissue hypoxia) stimulate coordinated hormonal or neural responses.",
+        instructorLead: "Endocrine outputs and neurological reflex pathways.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr>
+                <th>Renal Regulatory Process</th>
+                <th>Stimulus or Trigger Factor</th>
+                <th>Systemic Target &amp; Final Physiological Effect</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Erythropoietin (EPO)</strong></td>
+                <td>Hypoxia (low O2 delivery sensed by renal cortex)</td>
+                <td>Red bone marrow: Stimulates erythropoiesis, raising oxygen-carrying capacity.</td>
+              </tr>
+              <tr>
+                <td><strong>Calcitriol Activation</strong></td>
+                <td>PTH stimulation in response to low serum Ca2+</td>
+                <td>Small Intestine: Enhances dietary calcium absorption.</td>
+              </tr>
+              <tr>
+                <td><strong>PTH Action on Kidneys</strong></td>
+                <td>Low blood calcium (via parathyroid sensors)</td>
+                <td>Increases Ca2+ reabsorption in the DCT; inhibits phosphate reabsorption in the PCT.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>The Micturition Reflex:</strong></p>
+          <p>Bladder volume > 200mL &rarr; Stretch receptors in detrusor wall activate &rarr; Visceral sensory afferent fibers travel to spinal cord (S2-S4) &rarr; Parasympathetic efferents travel back to bladder &rarr; Detrusor muscle contracts, internal sphincter relaxes &rarr; Somatic motor output (pudendal nerve) must be consciously inhibited to relax the external sphincter and permit urination.</p>
+        `
+      },
+      {
+        id: 15,
+        duration: "18 minutes",
+        title: "Urinary Homeostasis Integration Case (Synthesis 1)",
+        objective: "P-04-01, P-04-11, P-04-15, P-05-01 through P-05-04, P-08-01 - Integrate processes and hormonal control of homeostasis",
+        blooms: "Analyze, Evaluate",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups analyze the dehydration cascade, tracking structural adaptations, hormone balances, and fluid corrections.",
+        studentLead: "Trace the physiological cascade triggered by severe fluid loss, integrating pressure changes with urine concentration.",
+        studentDescription: "Groups analyze dehydration after heavy sweating. They identify changes in plasma osmolarity, blood volume, GFR tendency, RAAS, aldosterone, ADH, nephron transport, urine volume/concentration, and sodium/potassium/water handling.",
+        studentFocus: "Connect fluid compartment shifts directly to JGA activation and high-efficiency water reclamation in the collecting duct.",
+        instructorLead: "Dehydration cascade tracking logic and homeostatic endpoints.",
+        instructorContent: `
+          <p><strong>Dehydration Pathway Cascades ( heavy sweat water loss ):</strong></p>
+          <ol>
+            <li><strong>Osmolarity Shifts:</strong> Extracellular fluid (ECF) osmolarity rises, drawing water out of cells. Osmoreceptors in the hypothalamus trigger immediate thirst and high ADH release.</li>
+            <li><strong>Volume &amp; Pressure Drops:</strong> Blood volume and blood pressure fall, reducing GFR.</li>
+            <li><strong>JGA Activation:</strong> Low GFR and reduced stretch in afferent arterioles trigger granular cells to release renin.</li>
+            <li><strong>RAAS Pathway:</strong> Renin converts angiotensinogen to Angiotensin I, which ACE converts to Angiotensin II.</li>
+            <li><strong>Downstream Hormonal Effects:</strong> Angiotensin II triggers vasoconstriction and stimulates aldosterone release from the adrenal cortex.</li>
+            <li><strong>Tubular Adaptations:</strong>
+              <ul>
+                <li><strong>Aldosterone:</strong> Reabsorbs NaCl in the DCT/CD to preserve blood volume.</li>
+                <li><strong>ADH:</strong> Inserts Aquaporin-2 channels in the collecting duct, driving water reabsorption into the hypertonic medullary interstitium.</li>
+              </ul>
+            </li>
+            <li><strong>Excretory Outcome:</strong> Excretes a low volume of highly concentrated, dark yellow urine (up to 1200 mOsm/L).</li>
+          </ol>
+        `
+      },
+      {
+        id: 16,
+        duration: "20 minutes",
+        title: "Urinary Disruption Case Conference (Synthesis 2)",
+        objective: "P-02-04, P-04-04 through P-04-06, P-04-10, P-04-11, P-05-03, P-06-02, P-09-01, P-09-02 - Predict changes and causes of urinary disruption",
+        blooms: "Analyze, Evaluate",
+        format: "Small Groups (4-6 students) -> Whole Class Discussion",
+        cardSummary: "Groups analyze five distinct clinical conditions, evaluating metabolic overloading, barrier damage, and endocrine pathway dropouts.",
+        studentLead: "Diagnose anatomical sites of injury based on clinical presentations, trace fluid shifts, and predict downstream complications.",
+        studentDescription: "Groups analyze five urinary disruption cases. For each, they identify the affected structure/process, predict effects on filtration, reabsorption, secretion, urine composition, or homeostasis, and infer possible causes. Groups share one case during debrief.",
+        studentFocus: "Trace each disorder back to its primary source: determine if the issue stems from an altered blood supply, a broken filtration barrier, or a downstream hormonal signaling failure.",
+        extraStudentHtml: `
+          <h3>Disruption Cases for Analysis</h3>
+          <ul>
+            <li><strong>Case 1: Hyperglycemia</strong><br>A person has high blood glucose and glucose appears in their urine.</li>
+            <li><strong>Case 2: Glomerular Injury</strong><br>A patient presents with large amounts of albumin and red blood cells in their urine.</li>
+            <li><strong>Case 3: Central Diabetes Insipidus</strong><br>A patient produces large volumes of highly dilute urine (~50 mOsm/L) and is constantly thirsty.</li>
+            <li><strong>Case 4: Bilateral Renal Artery Stenosis</strong><br>A patient has narrowed renal arteries, reducing blood flow to the kidneys.</li>
+            <li><strong>Case 5: End-Stage Renal Disease (ESRD)</strong><br>A patient has advanced kidney disease and presents with severe anemia.</li>
+          </ul>
+        `,
+        instructorLead: "Diagnostic breakdown pathways and mechanical root causes for all clinical configurations.",
+        instructorContent: `
+          <p><strong>Diagnostic Analysis &amp; Class Key:</strong></p>
+          
+          <p><strong>Case 1: Hyperglycemia</strong><br>
+          - <em>Affected structure/process:</em> Proximal convoluted tubule (SGLT symporters).<br>
+          - <em>Mechanism:</em> Plasma glucose level exceeds renal threshold (~180 mg/dL), saturating all available transporters. Unreabsorbed glucose remains in the lumen, acting as an osmotic diuretic that pulls water with it.<br>
+          - <em>Consequences:</em> Polyuria (high urine volume), glucosuria, thirst, dehydration.</p>
+
+          <p><strong>Case 2: Glomerular Injury</strong><br>
+          - <em>Affected structure/process:</em> Glomerular filtration membrane (fenestrations, charge, or slit diaphragms).<br>
+          - <em>Mechanism:</em> Inflammation or pressure damage compromises the size/charge barrier, allowing large plasma proteins and cells to slip into Bowman's space.<br>
+          - <em>Consequences:</em> Proteinuria, hematuria, decreased blood colloid osmotic pressure, and peripheral edema.</p>
+
+          <p><strong>Case 3: Central Diabetes Insipidus</strong><br>
+          - <em>Affected structure/process:</em> Hypothalamus/posterior pituitary (ADH production or release failure).<br>
+          - <em>Mechanism:</em> The collecting ducts lack ADH-mediated Aquaporin-2 channels. Water cannot be reabsorbed, despite a strong medullary concentration gradient.<br>
+          - <em>Consequences:</em> Polyuria (up to 20L/day), severe thirst, high risk of dehydration and hypernatremia.</p>
+
+          <p><strong>Case 4: Bilateral Renal Artery Stenosis</strong><br>
+          - <em>Affected structure/process:</em> Afferent arteriole perfusion pressure / JGA.<br>
+          - <em>Mechanism:</em> The kidneys perceive the drop in perfusion pressure as systemic hypotension. Granular cells release renin, hyper-activating the RAAS pathway.<br>
+          - <em>Consequences:</em> Severe systemic hypertension, sodium retention, and hypokalemia.</p>
+
+          <p><strong>Case 5: End-Stage Renal Disease (ESRD)</strong><br>
+          - <em>Affected structure/process:</em> Renal cortical interstitial endocrine cells.<br>
+          - <em>Mechanism:</em> Damaged parenchymal tissue cannot produce erythropoietin (EPO). Red bone marrow lacks the stimulus for red blood cell production.<br>
+          - <em>Consequences:</em> Severe normocytic, normochromic anemia and systemic fatigue.</p>
+        `
+      }
+    ];
+
+    const activityGrid = document.getElementById("activity-grid");
+    const homeNav = document.getElementById("home-nav");
+    const viewsRoot = document.getElementById("views-root");
+
+    function renderCard(activity) {
+      return `
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity ${activity.id}</span>
+            <span class="pill time">${activity.duration}</span>
+          </div>
+          <h3>${activity.title}</h3>
+          <p class="objective">${activity.objective}</p>
+          <p>${activity.cardSummary}</p>
+          <div class="meta-row">
+            <span class="pill">${activity.format}</span>
+            <span class="pill">${activity.blooms}</span>
+          </div>
+          <a class="cta" href="#activity-${activity.id}-student">Open Student Activity</a>
+        </article>
+      `;
+    }
+
+    function renderStudentView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-student">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+              <a class="cta" href="#activity-${activity.id}-instructor">Open Instructor Version &rarr;</a>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id}</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.studentLead}</p>
+            </div>
+            <div class="detail-block">
+              <h3>Student Workspace Matrix</h3>
+              <p><strong>Learning Objective(s):</strong> ${activity.objective}</p>
+              <p><strong>Bloom's Level(s):</strong> ${activity.blooms}</p>
+              <p><strong>Format:</strong> ${activity.format}</p>
+              <p><strong>Duration:</strong> ${activity.duration}</p>
+              <p><strong>Task Description:</strong> ${activity.studentDescription}</p>
+              ${activity.extraStudentHtml || ""}
+              <div class="warning-panel">
+                <strong>Student Focus Target:</strong> ${activity.studentFocus}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderInstructorView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-instructor">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+              <a class="cta" href="#activity-${activity.id}-student">&larr; Back to Student Activity</a>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id} | Instructor Key</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.instructorLead}</p>
+            </div>
+            
+            <div class="instructor-gate" id="gate-container-${activity.id}">
+              <div class="lock-container">
+                <div class="lock-card">
+                  <h3>🔒 Instructor Core Key Locked</h3>
+                  <p>Enter the master password to view anatomical keys and solutions.</p>
+                  <input type="password" id="pw-input-${activity.id}" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, ${activity.id})">
+                  <button class="pw-btn" onclick="verifyAccess(${activity.id})">Unlock Key</button>
+                  <p class="error-msg" id="error-${activity.id}">Incorrect Password. Please try again.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-block" id="content-container-${activity.id}" style="display: none;">
+              <h3>Instructor Evaluation Reference</h3>
+              ${activity.instructorContent}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // Security Gate State Logic
+    function isUnlocked() {
+      return localStorage.getItem('instructor_unlocked') === 'true';
+    }
+
+    function verifyAccess(id) {
+      const inputVal = document.getElementById(`pw-input-${id}`).value;
+      if (inputVal.toLowerCase() === 'hypothalamus') {
+        localStorage.setItem('instructor_unlocked', 'true');
+        unlockAllGates();
+      } else {
+        const errorEl = document.getElementById(`error-${id}`);
+        errorEl.style.display = 'block';
+      }
+    }
+
+    function checkPasswordOnEnter(event, id) {
+      if (event.key === 'Enter') {
+        verifyAccess(id);
+      }
+    }
+
+    function unlockAllGates() {
+      activities.forEach(activity => {
+        const gate = document.getElementById(`gate-container-${activity.id}`);
+        const content = document.getElementById(`content-container-${activity.id}`);
+        if (gate && content) {
+          gate.style.display = 'none';
+          content.style.display = 'block';
+        }
+      });
+    }
+
+    function handleGateVisibilityOnRoute() {
+      if (isUnlocked()) {
+        unlockAllGates();
+      } else {
+        activities.forEach(activity => {
+          const gate = document.getElementById(`gate-container-${activity.id}`);
+          const content = document.getElementById(`content-container-${activity.id}`);
+          if (gate && content) {
+            gate.style.display = 'block';
+            content.style.display = 'none';
+            // Clear any error messages from previous attempts
+            const errorEl = document.getElementById(`error-${activity.id}`);
+            if (errorEl) errorEl.style.display = 'none';
+            // Clear inputs
+            const inputEl = document.getElementById(`pw-input-${activity.id}`);
+            if (inputEl) inputEl.value = '';
+          }
+        });
+      }
+    }
+
+    // Build DOM
+    homeNav.innerHTML = activities.map((activity) => `<a class="nav-chip" href="#activity-${activity.id}-student">${activity.id}</a>`).join("");
+    activityGrid.innerHTML = activities.map(renderCard).join("");
+    viewsRoot.innerHTML = activities.map((activity) => renderStudentView(activity) + renderInstructorView(activity)).join("");
+
+    const views = Array.from(document.querySelectorAll(".view"));
+
+    function showViewFromHash() {
+      const hash = window.location.hash || "#home";
+      const target = document.querySelector(hash);
+      
+      views.forEach((view) => view.classList.remove("active"));
+      
+      if (target && target.classList.contains("view")) {
+        target.classList.add("active");
+        if (hash.includes('instructor')) {
+          handleGateVisibilityOnRoute();
+        }
+      } else {
+        document.getElementById("home").classList.add("active");
+      }
+      
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    window.addEventListener("hashchange", showViewFromHash);
+    window.addEventListener("DOMContentLoaded", showViewFromHash);
+  </script>
+</body>
+</html>

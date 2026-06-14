@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIOL 2401 CH03 Cellular Level of Organization | Student Activities</title>
+  <style>
+    :root {
+      --ink: #111111;
+      --paper: #fffaf0;
+      --panel: #fffdf8;
+      --sky: #8ee3ef;
+      --lime: #d8f171;
+      --melon: #ffb997;
+      --rose: #ff8fab;
+      --sand: #f7e8d0;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 143, 171, 0.16), transparent 28%),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        var(--paper);
+      background-size: auto, 28px 28px, 28px 28px, auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .view {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .hero {
+      min-height: 72vh;
+      padding: 36px clamp(20px, 5vw, 72px);
+      display: grid;
+      align-content: center;
+      border-bottom: 5px solid var(--ink);
+      background: linear-gradient(135deg, var(--lime) 0 35%, var(--sky) 35% 68%, var(--rose) 68%);
+    }
+
+    .badge,
+    .pill,
+    .cta,
+    .back-btn,
+    .nav-chip,
+    .pw-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      box-shadow: 5px 5px 0 var(--ink);
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .badge:active, .pill:active, .cta:active, .back-btn:active, .nav-chip:active, .pw-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .back-btn { background: var(--lime); }
+    .cta { background: var(--rose); }
+    .nav-chip { min-width: 48px; background: var(--sky); }
+    .pw-btn { background: var(--lime); }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 0.94;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin-top: 24px;
+      max-width: 1040px;
+      font-size: clamp(44px, 9vw, 86px);
+    }
+
+    .hero-copy {
+      margin-top: 20px;
+      max-width: 840px;
+      padding: 20px;
+      border: 4px solid var(--ink);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 9px 9px 0 var(--ink);
+      font-size: clamp(18px, 2.2vw, 26px);
+      font-weight: 800;
+    }
+
+    .layout {
+      padding: clamp(18px, 4vw, 52px);
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .panel,
+    .activity-card,
+    .detail-shell,
+    .detail-block,
+    .lock-card {
+      border: 4px solid var(--ink);
+      background: var(--panel);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .panel { padding: 18px; }
+    .panel h2 {
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .activity-card {
+      padding: 20px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .activity-card:nth-child(4n+1) { background: #fff8b8; }
+    .activity-card:nth-child(4n+2) { background: #dffbff; }
+    .activity-card:nth-child(4n+3) { background: #ffe0e8; }
+    .activity-card:nth-child(4n) { background: #f8efd7; }
+    .activity-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 12px 12px 0 var(--ink);
+    }
+
+    .card-top,
+    .meta-row,
+    .detail-top,
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .card-top,
+    .detail-top {
+      justify-content: space-between;
+    }
+
+    .meta-row {
+      justify-content: flex-start;
+      margin: 14px 0;
+    }
+
+    .pill.time { background: var(--sky); }
+    .pill.num { background: var(--melon); }
+    .meta-row .pill {
+      font-size: 12px;
+      background: var(--lime);
+    }
+
+    .activity-card h3 {
+      margin: 18px 0 12px;
+      font-size: 29px;
+    }
+
+    .objective {
+      margin: 0;
+      padding-left: 12px;
+      border-left: 8px solid var(--ink);
+      font-weight: 900;
+    }
+
+    .detail-shell {
+      margin: clamp(18px, 4vw, 38px);
+      padding: clamp(20px, 4vw, 42px);
+      background:
+        linear-gradient(180deg, rgba(142, 227, 239, 0.25), transparent 160px),
+        var(--panel);
+    }
+
+    .detail-header {
+      margin: 26px 0 22px;
+      padding-bottom: 18px;
+      border-bottom: 4px solid var(--ink);
+    }
+
+    .detail-header h2 {
+      margin-top: 18px;
+      font-size: clamp(34px, 5vw, 64px);
+    }
+
+    .detail-lead {
+      max-width: 920px;
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .detail-block {
+      padding: 20px;
+      overflow-x: auto;
+    }
+
+    .detail-block h3 {
+      margin-bottom: 14px;
+      font-size: 24px;
+    }
+
+    .detail-block p,
+    .detail-block li {
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .detail-block ul,
+    .detail-block ol {
+      margin: 10px 0;
+      padding-left: 22px;
+    }
+
+    .detail-block li {
+      margin-bottom: 8px;
+    }
+
+    .detail-block table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      margin: 20px 0;
+    }
+
+    .detail-block th,
+    .detail-block td {
+      border: 3px solid var(--ink);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 16px;
+    }
+
+    .detail-block th { background: var(--sand); font-weight: 900; }
+
+    code {
+      font-family: "Courier New", monospace;
+      font-weight: 900;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      padding: 1px 4px;
+    }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .warning-panel {
+      border: 3px solid var(--ink);
+      background: var(--melon);
+      padding: 16px;
+      font-weight: 700;
+      margin: 20px 0;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .lock-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+    }
+
+    .lock-card {
+      max-width: 450px;
+      width: 100%;
+      padding: 30px;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .lock-card h3 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .lock-card input {
+      width: 100%;
+      padding: 12px;
+      border: 3px solid var(--ink);
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 15px;
+      outline: none;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .lock-card input:focus {
+      background: var(--sky);
+    }
+
+    .error-msg {
+      color: #d9383a;
+      font-weight: 900;
+      margin-top: 10px;
+      display: none;
+      text-transform: uppercase;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 24px clamp(18px, 4vw, 52px);
+      border-top: 5px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    @media (max-width: 860px) {
+      .detail-shell {
+        margin: 0;
+        border-left: 0;
+        border-right: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media print {
+      .panel,
+      .activity-card,
+      .detail-shell,
+      .detail-block {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="view active" id="home">
+    <header class="hero">
+      <span class="badge">BIOL 2401 | Chapter 03</span>
+      <h1>Cellular Level of Organization</h1>
+      <p class="hero-copy">Student flipped lecture activities for plasma membrane structure, organelles, transport mechanisms, membrane potential, protein synthesis, DNA packaging, the cell cycle, mitosis, and integrated clinical cell biology.</p>
+      <div class="nav-strip" id="home-nav" aria-label="Activity navigation"></div>
+    </header>
+
+    <main class="layout">
+      <section class="intro">
+        <div class="panel">
+          <h2>Session Flow</h2>
+          <p>Build cellular structure first, move through membrane dynamics and electrical gradients, then trace information flow from DNA to protein before closing with cell-cycle regulation and clinical synthesis cases.</p>
+        </div>
+        <div class="panel">
+          <h2>Materials</h2>
+          <p>Blank paper, miniature whiteboards, dry-erase markers, paper strips or string for DNA packaging, crumpled paper objects for vesicular transport, codon charts, and a visible timer.</p>
+        </div>
+        <div class="panel">
+          <h2>Student Goal</h2>
+          <p>Explain how cellular structures, membrane transport systems, protein synthesis pathways, and cell division mechanisms produce normal physiology and predictable disease patterns when disrupted.</p>
+        </div>
+      </section>
+
+      <section class="activity-grid" id="activity-grid"></section>
+    </main>
+
+    <footer>BIOL 2401 - Human Anatomy &amp; Physiology I | CH03 Cellular Level of Organization | Student Version</footer>
+  </section>
+
+  <div id="views-root"></div>
+
+  <script>
+    const activities = [{"id": 1, "duration": "8 minutes", "title": "Cell Overview: Three-Part Sketch", "objective": "C-06-01, C-06-02, C-06-03 — Describe the three main parts of a cell; Compare cytoplasm vs. cytosol; Describe cytoskeleton structure and roles", "blooms": "Remember, Understand", "format": "Individual → Pairs", "cardSummary": "Each student draws a simplified generalized cell on paper and labels three main regions: plasma membrane, cytoplasm (including cytosol), and nucleus.", "studentLead": "Sketch the generalized cell and distinguish the cell boundary, working interior, nucleus, and cytoskeletal support system.", "studentDescription": "<p>Each student draws a simplified generalized cell on paper and labels three main regions: plasma membrane, cytoplasm (including cytosol), and nucleus. Inside the cytoplasm, they must draw and label three cytoskeleton components (microfilaments, intermediate filaments, microtubules) and write one function for each. After 5 minutes, pairs compare drawings: Partner A explains cytoplasm vs. cytosol; Partner B explains the three cytoskeleton structures. Each corrects the other's diagram (3 min).<\/p>\n", "studentFocus": "Do not use cytoplasm and cytosol as synonyms: cytoplasm includes cytosol, organelles, and inclusions; cytosol is only the fluid portion.", "instructorLead": "Reference key for the generalized cell regions and cytoskeletal components.", "instructorContent": "<p><strong>Three Main Parts:<\/strong><\/p>\n<ul>\n<li><strong>Plasma membrane:<\/strong> Selectively permeable boundary; controls what enters/exits cell; cell signaling<\/li>\n<li><strong>Cytoplasm:<\/strong> Everything between the plasma membrane and the nucleus; includes cytosol + organelles + inclusions<\/li>\n<li><strong>Nucleus:<\/strong> Contains DNA; controls cell activities; site of transcription<\/li>\n<\/ul>\n<p><strong>Cytoplasm vs. Cytosol:<\/strong><\/p>\n<ul>\n<li>Cytoplasm = cytosol + organelles + inclusions (everything inside the membrane except the nucleus)<\/li>\n<li>Cytosol = the gel-like fluid portion only (water + dissolved solutes + suspended proteins); ~55% of cell volume<\/li>\n<\/ul>\n<p><strong>Cytoskeleton:<\/strong><\/p>\n<ul>\n<li><strong>Microfilaments (actin filaments):<\/strong> Thinnest; support cell shape; involved in cell movement, muscle contraction, cytokinesis<\/li>\n<li><strong>Intermediate filaments:<\/strong> Medium-sized; provide mechanical strength and resistance to tension; anchor organelles (e.g., keratin in epithelial cells)<\/li>\n<li><strong>Microtubules:<\/strong> Largest; form mitotic spindle during cell division; form centrioles, cilia, and flagella; serve as &quot;tracks&quot; for organelle transport<\/li>\n<\/ul>\n<hr />\n"}, {"id": 2, "duration": "12 minutes", "title": "Plasma Membrane Speed Build", "objective": "C-07-01, C-07-02, C-07-03 — Describe the fluid mosaic model; Describe composition and arrangement of membrane components; Describe functions of membrane proteins", "blooms": "Remember, Understand", "format": "Small Groups (4-6 students)", "cardSummary": "Project a list of plasma membrane components (phospholipids, cholesterol, integral proteins, peripheral proteins, glycoproteins, glycolipids).", "studentLead": "Build a labeled fluid mosaic membrane model that connects each molecular component to its cellular function.", "studentDescription": "<p>Project a list of plasma membrane components (phospholipids, cholesterol, integral proteins, peripheral proteins, glycoproteins, glycolipids). Groups have 7 minutes to draw a membrane cross-section on paper and label where each component is located. For each component, they must also write one specific function. Groups share one interesting finding they identified (5 min debrief).<\/p>\n", "studentFocus": "Place carbohydrate chains only on the extracellular surface, and link each membrane component to a specific function.", "instructorLead": "Fluid mosaic model reference for membrane components, placement, and function.", "instructorContent": "<ul>\n<li><strong>Phospholipid bilayer:<\/strong> Creates selectively permeable barrier; hydrophobic core blocks water-soluble substances; hydrophilic heads face water on both sides<\/li>\n<li><strong>Cholesterol:<\/strong> Interspersed among phospholipids; stabilizes membrane fluidity (prevents too rigid at low temps, too fluid at high temps)<\/li>\n<li><strong>Integral (transmembrane) proteins:<\/strong> Span the entire bilayer; function as channels, carriers, receptors, or enzymes<\/li>\n<li><strong>Peripheral proteins:<\/strong> Attached to inner or outer membrane surface; provide structural support (anchor to cytoskeleton), enzyme activity, or cell signaling relay<\/li>\n<li><strong>Glycoproteins:<\/strong> Proteins with carbohydrate chains on extracellular surface; cell recognition (immune identification), receptor function<\/li>\n<li><strong>Glycolipids:<\/strong> Lipids with carbohydrate chains on extracellular surface; cell recognition, protection, stability<\/li>\n<\/ul>\n<p><strong>Fluid Mosaic Model Key Points:<\/strong><\/p>\n<ul>\n<li>&quot;Fluid&quot; = phospholipids and proteins drift laterally within the bilayer<\/li>\n<li>&quot;Mosaic&quot; = varied mixture of lipids, proteins, and carbohydrates<\/li>\n<li>Selectively permeable: Small nonpolar molecules pass freely; large/polar/charged molecules require protein assistance<\/li>\n<\/ul>\n<hr />\n"}, {"id": 3, "duration": "12 minutes", "title": "Organelle Tournament", "objective": "C-10-01, C-10-02 — Define organelle; Describe structure and function of cellular organelles", "blooms": "Remember, Understand, Evaluate", "format": "Individual → Whole Class", "cardSummary": "Present a \"tournament\" scenario where organelles compete based on functional criteria.", "studentLead": "Evaluate organelles by function and justify which structure best fits each cellular task.", "studentDescription": "<p>Present a &quot;tournament&quot; scenario where organelles compete based on functional criteria. Students vote by raising hands. Example matchups: &quot;Which is more essential for protein synthesis: ribosome or Golgi apparatus?&quot; or &quot;Which would a muscle cell have more of: mitochondria or peroxisomes?&quot; After each matchup, the instructor briefly discusses the reasoning and correct answer. Run 6–8 matchups.<\/p>\n<p><strong>Instructor Key (Sample Matchups):<\/strong><\/p>\n<ul>\n<li><strong>Protein synthesis champion:<\/strong> Ribosome vs. Golgi → <strong>Ribosome<\/strong> (actually assembles proteins from mRNA; Golgi modifies/sorts afterward)<\/li>\n<li><strong>Muscle cell abundance:<\/strong> Mitochondria vs. Peroxisomes → <strong>Mitochondria<\/strong> (muscles need massive ATP for contraction)<\/li>\n<li><strong>Detoxification specialist:<\/strong> Peroxisome vs. SER → <strong>SER<\/strong> (detoxifies drugs/alcohol in liver; peroxisomes handle fatty acids and H₂O₂)<\/li>\n<li><strong>Digestive power:<\/strong> Lysosome vs. Proteasome → <strong>Lysosome<\/strong> (digests larger materials including whole organelles; proteasomes handle tagged individual proteins)<\/li>\n<li><strong>Surface area champion:<\/strong> Microvilli vs. Cilia → <strong>Microvilli<\/strong> (specifically increases absorption surface area; cilia move substances across cell surfaces)<\/li>\n<li><strong>Protein processing pipeline:<\/strong> RER vs. Golgi → <strong>RER<\/strong> (synthesizes and initially folds proteins; Golgi is the &quot;shipping department&quot;)<\/li>\n<\/ul>\n<p><strong>Complete Organelle Reference:<\/strong><\/p>\n<table>\n<thead>\n<tr>\n  <th>Organelle<\/th>\n  <th>Membranous?<\/th>\n  <th>Key Function<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n  <td>Nucleus<\/td>\n  <td>Yes (double membrane)<\/td>\n  <td>Houses DNA; controls cell activity<\/td>\n<\/tr>\n<tr>\n  <td>Ribosome<\/td>\n  <td>No<\/td>\n  <td>Protein synthesis<\/td>\n<\/tr>\n<tr>\n  <td>Rough ER (RER)<\/td>\n  <td>Yes<\/td>\n  <td>Protein synthesis and modification; studded with ribosomes<\/td>\n<\/tr>\n<tr>\n  <td>Smooth ER (SER)<\/td>\n  <td>Yes<\/td>\n  <td>Lipid synthesis; detoxification; calcium storage<\/td>\n<\/tr>\n<tr>\n  <td>Golgi apparatus<\/td>\n  <td>Yes<\/td>\n  <td>Modifies, sorts, and packages proteins for secretion<\/td>\n<\/tr>\n<tr>\n  <td>Mitochondria<\/td>\n  <td>Yes (double membrane)<\/td>\n  <td>ATP production (cellular respiration)<\/td>\n<\/tr>\n<tr>\n  <td>Lysosome<\/td>\n  <td>Yes<\/td>\n  <td>Intracellular digestion of waste and debris<\/td>\n<\/tr>\n<tr>\n  <td>Peroxisome<\/td>\n  <td>Yes<\/td>\n  <td>Detoxifies harmful substances; breaks down fatty acids<\/td>\n<\/tr>\n<tr>\n  <td>Centrioles<\/td>\n  <td>No<\/td>\n  <td>Organize mitotic spindle during cell division<\/td>\n<\/tr>\n<tr>\n  <td>Cytoskeleton<\/td>\n  <td>No<\/td>\n  <td>Shape, support, intracellular transport, cell movement<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<hr />\n", "studentFocus": "Vote based on cellular function, not organelle name recognition. The strongest answer must explain why that organelle is required.", "instructorLead": "Organelle function tournament key and complete organelle reference table.", "instructorContent": ""}, {"id": 4, "duration": "12 minutes", "title": "Transport Mechanism Sorting", "objective": "C-08-01, C-08-02, C-08-03 — Compare ICF vs. ECF; Compare simple diffusion vs. facilitated diffusion; Compare facilitated diffusion, primary active transport, and secondary active transport", "blooms": "Understand, Analyze", "format": "Small Groups (4-6 students) with miniature whiteboards", "cardSummary": "Write 8 transport scenarios on the board (see list below).", "studentLead": "Classify membrane transport scenarios by gradient direction, protein use, and energy requirement.", "studentDescription": "<p>Write 8 transport scenarios on the board (see list below). Groups create a three-column table on their whiteboard: Passive (simple diffusion) | Passive (facilitated diffusion) | Active Transport. For each scenario, groups decide the correct column AND must write whether the substance moves with or against its concentration gradient. After 8 minutes, groups hold up whiteboards. Debrief the 2 most commonly missed scenarios (4 min).<\/p>\n<p><strong>Scenarios:<\/strong><\/p>\n<ol>\n<li>O₂ moves from the lungs into the blood<\/li>\n<li>Glucose enters a cell through a carrier protein, moving down its gradient<\/li>\n<li>Na⁺ is pumped out of a cell using ATP<\/li>\n<li>CO₂ crosses the cell membrane from high to low concentration<\/li>\n<li>K⁺ is pumped into a cell against its gradient by the Na⁺/K⁺ pump<\/li>\n<li>Water moves through aquaporins in kidney tubule cells<\/li>\n<li>Amino acids are moved into a cell against their gradient, coupled with Na⁺ moving down its gradient<\/li>\n<li>Steroid hormones pass directly through the phospholipid bilayer<\/li>\n<\/ol>\n", "studentFocus": "Protein use alone does not mean active transport; the decisive question is whether the substance moves with or against its gradient.", "instructorLead": "Transport classification key with gradient and energy logic.", "instructorContent": "<table>\n<thead>\n<tr>\n  <th>Scenario<\/th>\n  <th>Type<\/th>\n  <th>Gradient<\/th>\n  <th>Explanation<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n  <td>1. O₂ to blood<\/td>\n  <td>Simple diffusion<\/td>\n  <td>With (high → low)<\/td>\n  <td>Small, nonpolar molecule; passes directly through bilayer<\/td>\n<\/tr>\n<tr>\n  <td>2. Glucose via carrier<\/td>\n  <td>Facilitated diffusion<\/td>\n  <td>With (high → low)<\/td>\n  <td>Needs carrier protein (GLUT transporter); no ATP used<\/td>\n<\/tr>\n<tr>\n  <td>3. Na⁺ pumped out<\/td>\n  <td>Primary active transport<\/td>\n  <td>Against (low → high)<\/td>\n  <td>Na⁺/K⁺ ATPase directly uses ATP<\/td>\n<\/tr>\n<tr>\n  <td>4. CO₂ across membrane<\/td>\n  <td>Simple diffusion<\/td>\n  <td>With (high → low)<\/td>\n  <td>Small, nonpolar gas; freely crosses bilayer<\/td>\n<\/tr>\n<tr>\n  <td>5. K⁺ pumped in<\/td>\n  <td>Primary active transport<\/td>\n  <td>Against (low → high)<\/td>\n  <td>Na⁺/K⁺ ATPase directly uses ATP<\/td>\n<\/tr>\n<tr>\n  <td>6. Water via aquaporins<\/td>\n  <td>Facilitated diffusion (osmosis)<\/td>\n  <td>With (high → low water concentration)<\/td>\n  <td>Channel protein; no ATP; osmosis is a special case<\/td>\n<\/tr>\n<tr>\n  <td>7. Amino acids coupled with Na⁺<\/td>\n  <td>Secondary active transport<\/td>\n  <td>Against (for amino acid)<\/td>\n  <td>Uses energy stored in Na⁺ gradient (not directly ATP); Na⁺ moves with its gradient<\/td>\n<\/tr>\n<tr>\n  <td>8. Steroid hormones<\/td>\n  <td>Simple diffusion<\/td>\n  <td>With (high → low)<\/td>\n  <td>Lipid-soluble; passes directly through hydrophobic core<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>ICF vs. ECF Key Facts:<\/strong><\/p>\n<ul>\n<li>ICF (intracellular fluid): High K⁺, low Na⁺, high proteins, high phosphates<\/li>\n<li>ECF (extracellular fluid): High Na⁺, low K⁺, high Cl⁻, high HCO₃⁻<\/li>\n<\/ul>\n<hr />\n"}, {"id": 5, "duration": "10 minutes", "title": "Osmosis and Tonicity Prediction Lab", "objective": "C-08-04, C-08-05, C-08-06 — Define osmosis; Compare osmolarity and tonicity; Describe effects of hypertonic, isotonic, and hypotonic solutions on cells", "blooms": "Apply, Analyze", "format": "Pairs → Whole Class", "cardSummary": "Present three clinical scenarios involving IV fluid administration.", "studentLead": "Predict how solution tonicity changes cell volume through osmosis.", "studentDescription": "<p>Present three clinical scenarios involving IV fluid administration. Pairs must: (1) classify the solution as hypertonic, isotonic, or hypotonic relative to the cell, (2) predict the direction of water movement, and (3) draw the cell's appearance after exposure (normal, crenated/shrunken, or lysed/swollen). Pairs work for 6 minutes, then selected pairs present each scenario (4 min).<\/p>\n<p><strong>Scenarios &amp; Instructor Key:<\/strong><\/p>\n<p><strong>Scenario 1: Normal Saline (0.9% NaCl) IV<\/strong><\/p>\n<ul>\n<li>Tonicity: <strong>Isotonic<\/strong> — same solute concentration as blood cells<\/li>\n<li>Water movement: No net movement (water moves equally in both directions)<\/li>\n<li>Cell appearance: Normal shape maintained<\/li>\n<li>Clinical use: Fluid replacement without disturbing cell volume<\/li>\n<\/ul>\n<p><strong>Scenario 2: Distilled Water IV (accidental administration)<\/strong><\/p>\n<ul>\n<li>Tonicity: <strong>Hypotonic<\/strong> — lower solute concentration than blood cells<\/li>\n<li>Water movement: Water moves INTO the cell (toward higher solute concentration inside)<\/li>\n<li>Cell appearance: Cell swells → may lyse (hemolysis in RBCs)<\/li>\n<li>Clinical danger: Can cause hemolysis, cerebral edema, death<\/li>\n<\/ul>\n<p><strong>Scenario 3: 10% NaCl IV<\/strong><\/p>\n<ul>\n<li>Tonicity: <strong>Hypertonic<\/strong> — higher solute concentration than blood cells<\/li>\n<li>Water movement: Water moves OUT of the cell (toward higher solute concentration outside)<\/li>\n<li>Cell appearance: Cell shrinks/crenates<\/li>\n<li>Clinical use: Carefully used to treat severe hyponatremia or cerebral edema (draws water out of swollen tissues)<\/li>\n<\/ul>\n<p><strong>Key Concept Clarification:<\/strong><\/p>\n<ul>\n<li><strong>Osmolarity:<\/strong> Total solute concentration of a solution (measured in osmoles/L); a property of the solution itself<\/li>\n<li><strong>Tonicity:<\/strong> The effect of a solution on cell volume; depends on the concentration of NON-penetrating solutes only<\/li>\n<li>&quot;Water follows solute&quot; — water moves toward higher solute concentration via osmosis<\/li>\n<\/ul>\n<hr />\n", "studentFocus": "Separate osmolarity from tonicity. Tonicity predicts cell volume change and depends on non-penetrating solutes.", "instructorLead": "Osmosis and tonicity prediction key for clinical fluid scenarios.", "instructorContent": ""}, {"id": 6, "duration": "7 minutes", "title": "Vesicular Transport Dramatization", "objective": "C-08-07 — Compare and contrast exocytosis, endocytosis, phagocytosis, and pinocytosis", "blooms": "Understand, Apply", "format": "Whole Class Kinesthetic Activity", "cardSummary": "Select 8 student volunteers.", "studentLead": "Act out vesicular transport mechanisms and distinguish intake, release, fluid uptake, and particle engulfment.", "studentDescription": "<p>Select 8 student volunteers. Four students link arms in a circle to represent the plasma membrane. The instructor narrates 4 scenarios, and the &quot;membrane&quot; students must demonstrate the vesicular transport by opening and closing their circle to engulf or release objects (crumpled paper balls representing particles, a water bottle representing fluid, etc.). The rest of the class identifies the type of transport for each demonstration and writes the name on their paper.<\/p>\n<p><strong>Demonstrations &amp; Instructor Key:<\/strong><\/p>\n<table>\n<thead>\n<tr>\n  <th>Demonstration<\/th>\n  <th>Transport Type<\/th>\n  <th>Direction<\/th>\n  <th>Material<\/th>\n  <th>Energy?<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n  <td>Membrane wraps around a large paper ball (bacterium) and pulls it inside<\/td>\n  <td><strong>Phagocytosis<\/strong> (&quot;cell eating&quot;)<\/td>\n  <td>Into cell<\/td>\n  <td>Large solid particles<\/td>\n  <td>Yes (ATP)<\/td>\n<\/tr>\n<tr>\n  <td>Membrane forms a small pocket and sips in a water bottle (extracellular fluid)<\/td>\n  <td><strong>Pinocytosis<\/strong> (&quot;cell drinking&quot;)<\/td>\n  <td>Into cell<\/td>\n  <td>Extracellular fluid with dissolved solutes<\/td>\n  <td>Yes (ATP)<\/td>\n<\/tr>\n<tr>\n  <td>A paper ball inside the circle is pushed out as the membrane opens<\/td>\n  <td><strong>Exocytosis<\/strong><\/td>\n  <td>Out of cell<\/td>\n  <td>Secretory vesicle contents (hormones, neurotransmitters, waste)<\/td>\n  <td>Yes (ATP)<\/td>\n<\/tr>\n<tr>\n  <td>Membrane dimples inward and closes around a specific small object (receptor-mediated)<\/td>\n  <td><strong>Receptor-mediated endocytosis<\/strong><\/td>\n  <td>Into cell<\/td>\n  <td>Specific molecules (e.g., LDL cholesterol, iron)<\/td>\n  <td>Yes (ATP)<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>Key Distinctions:<\/strong><\/p>\n<ul>\n<li>All vesicular transport requires ATP (active processes)<\/li>\n<li>Endocytosis = bringing material IN (phagocytosis, pinocytosis, receptor-mediated)<\/li>\n<li>Exocytosis = sending material OUT<\/li>\n<li>Phagocytosis is specific to large particles; pinocytosis is nonspecific for fluid<\/li>\n<\/ul>\n<hr />\n", "studentFocus": "All vesicular transport uses ATP. Endocytosis brings material in; exocytosis sends material out.", "instructorLead": "Vesicular transport classification key.", "instructorContent": ""}, {"id": 7, "duration": "10 minutes", "title": "Resting Membrane Potential Diagramming", "objective": "C-09-01, C-09-02, C-09-03 — Define resting membrane potential; Explain role of ion gradients and membrane permeability; Explain how Na⁺/K⁺ ATPase maintains RMP", "blooms": "Understand, Analyze", "format": "Small Groups (4-6 students) with miniature whiteboards", "cardSummary": "Groups draw a cross-section of a cell membrane with the intracellular and extracellular spaces.", "studentLead": "Diagram the ion gradients and membrane permeability mechanisms that generate resting membrane potential.", "studentDescription": "<p>Groups draw a cross-section of a cell membrane with the intracellular and extracellular spaces. They must: (1) label where Na⁺ and K⁺ are concentrated (inside vs. outside), (2) draw the Na⁺/K⁺ ATPase pump and show it pumping 3 Na⁺ OUT and 2 K⁺ IN, (3) draw K⁺ leak channels showing K⁺ leaking back out, and (4) label the resulting charge on each side (inside negative, outside positive). Then answer: &quot;Why is the resting membrane potential approximately −70 mV?&quot; Groups present (7 min work + 3 min debrief).<\/p>\n", "studentFocus": "RMP is not produced by one mechanism alone; it reflects ion gradients, high K+ permeability, and the electrogenic Na+/K+ pump.", "instructorLead": "Resting membrane potential mechanism key.", "instructorContent": "<p><strong>Ion Distribution at Rest:<\/strong><\/p>\n<ul>\n<li>High Na⁺ OUTSIDE the cell, low Na⁺ inside<\/li>\n<li>High K⁺ INSIDE the cell, low K⁺ outside<\/li>\n<\/ul>\n<p><strong>Na⁺/K⁺ ATPase Pump:<\/strong><\/p>\n<ul>\n<li>Uses 1 ATP per cycle<\/li>\n<li>Pumps 3 Na⁺ OUT of the cell<\/li>\n<li>Pumps 2 K⁺ INTO the cell<\/li>\n<li>This is electrogenic: more positive charges leave than enter → contributes to negative interior<\/li>\n<\/ul>\n<p><strong>K⁺ Leak Channels:<\/strong><\/p>\n<ul>\n<li>Membrane is ~50–100× more permeable to K⁺ than Na⁺ at rest<\/li>\n<li>K⁺ leaks OUT of the cell down its concentration gradient through leak channels<\/li>\n<li>Each K⁺ leaving carries a positive charge out → inside becomes more negative<\/li>\n<\/ul>\n<p><strong>Why −70 mV?<\/strong><\/p>\n<ul>\n<li>The combined effect of the electrogenic Na⁺/K⁺ pump AND K⁺ leak channels creates a charge separation<\/li>\n<li>Inside is negative relative to outside<\/li>\n<li>The resting membrane potential (RMP) is approximately −70 mV in neurons<\/li>\n<li>This electrical gradient is essential for nerve impulse transmission and muscle contraction<\/li>\n<\/ul>\n<hr />\n"}, {"id": 8, "duration": "8 minutes", "title": "DNA Organization: From Chromatin to Chromosome", "objective": "C-13-03, C-13-04 — Describe DNA replication; Compare and contrast chromatin, chromosomes, and chromatids", "blooms": "Remember, Understand", "format": "Pairs — Kinesthetic Demonstration", "cardSummary": "Each pair uses a piece of paper or string to model DNA packaging.", "studentLead": "Model DNA packaging states before and after replication and division.", "studentDescription": "<p>Each pair uses a piece of paper or string to model DNA packaging. Step 1: Hold the paper flat (represents relaxed chromatin in interphase — DNA is loose and accessible for transcription). Step 2: Fold or crumple it tightly (represents condensed chromosome during mitosis — compact for separation). Step 3: Fold another identical piece and hold them together at one point (represents sister chromatids joined at the centromere after DNA replication). Instructor narrates each step and asks comprehension questions between steps.<\/p>\n", "studentFocus": "Chromatin, chromosomes, and chromatids are packaging states of the same genetic material, not different substances.", "instructorLead": "DNA packaging and replication terminology key.", "instructorContent": "<table>\n<thead>\n<tr>\n  <th>Term<\/th>\n  <th>Definition<\/th>\n  <th>When Present<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n  <td><strong>Chromatin<\/strong><\/td>\n  <td>Loose, uncoiled DNA wrapped around histone proteins<\/td>\n  <td>During interphase (G₁, S, G₂); allows gene access<\/td>\n<\/tr>\n<tr>\n  <td><strong>Chromosome<\/strong><\/td>\n  <td>Condensed, tightly coiled chromatin<\/td>\n  <td>During cell division (prophase onward); allows clean separation<\/td>\n<\/tr>\n<tr>\n  <td><strong>Chromatid<\/strong><\/td>\n  <td>One copy of a duplicated chromosome; two sister chromatids joined at centromere<\/td>\n  <td>After S phase (DNA replication) through metaphase<\/td>\n<\/tr>\n<tr>\n  <td><strong>Centromere<\/strong><\/td>\n  <td>Constriction point where sister chromatids are joined<\/td>\n  <td>Visible during prophase through metaphase<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>DNA Replication Key Points:<\/strong><\/p>\n<ul>\n<li>Occurs during S phase (synthesis phase) of interphase<\/li>\n<li>Semi-conservative: Each new DNA molecule has one original strand and one new strand<\/li>\n<li>Enzyme: DNA helicase unwinds; DNA polymerase builds new complementary strand<\/li>\n<li>Result: Each chromosome → 2 identical sister chromatids joined at centromere<\/li>\n<\/ul>\n<hr />\n"}, {"id": 9, "duration": "12 minutes", "title": "Transcription and Translation Assembly Line", "objective": "C-11-01, C-11-02, C-11-03 — Define genetic code, transcription, and translation; Explain RNA synthesis; Explain roles of tRNA, mRNA, and rRNA", "blooms": "Understand, Apply", "format": "Small Groups (4-6 students)", "cardSummary": "Each group simulates the \"central dogma\" assembly line on paper.", "studentLead": "Simulate transcription and translation from DNA template to amino acid sequence.", "studentDescription": "<p>Each group simulates the &quot;central dogma&quot; assembly line on paper. Step 1: Write a short DNA template strand sequence provided by the instructor (e.g., TAC-AAG-GCA-ATT). Step 2: Transcribe the DNA into mRNA (substituting complementary bases, using U instead of T). Step 3: Translate the mRNA into an amino acid sequence using a provided codon chart. Groups must also draw a simple diagram showing WHERE each step occurs (nucleus vs. cytoplasm) and label which RNA type is involved at each stage.<\/p>\n<p><strong>Given DNA Template Strand:<\/strong> TAC – AAG – GCA – ATT<\/p>\n", "studentFocus": "Track both location and molecule type: transcription occurs in the nucleus; translation occurs at ribosomes in the cytoplasm.", "instructorLead": "Central dogma transcription and translation key.", "instructorContent": "<p><strong>Step 1 – Transcription (occurs in the nucleus):<\/strong><\/p>\n<ul>\n<li>DNA template: TAC – AAG – GCA – ATT<\/li>\n<li>mRNA produced: AUG – UUC – CGU – UAA<\/li>\n<li>Process: RNA polymerase reads DNA 3'→5', builds mRNA 5'→3'<\/li>\n<li>RNA type: <strong>mRNA<\/strong> (messenger RNA) carries the message to the ribosome<\/li>\n<\/ul>\n<p><strong>Step 2 – Translation (occurs in the cytoplasm at the ribosome):<\/strong><\/p>\n<ul>\n<li>mRNA codons: AUG – UUC – CGU – UAA<\/li>\n<li>Amino acids: Met (start) – Phe – Arg – STOP<\/li>\n<li>Protein: Met – Phe – Arg (3 amino acids)<\/li>\n<\/ul>\n<p><strong>RNA Roles:<\/strong><\/p>\n<ul>\n<li><strong>mRNA (messenger RNA):<\/strong> Carries genetic code from DNA in nucleus to ribosome in cytoplasm<\/li>\n<li><strong>tRNA (transfer RNA):<\/strong> Brings specific amino acids to the ribosome; anticodon matches mRNA codon<\/li>\n<li><strong>rRNA (ribosomal RNA):<\/strong> Structural and catalytic component of ribosomes; site where translation occurs<\/li>\n<\/ul>\n<p><strong>Key Vocabulary:<\/strong><\/p>\n<ul>\n<li><strong>Genetic code:<\/strong> The set of rules by which nucleotide triplets (codons) specify amino acids<\/li>\n<li><strong>Transcription:<\/strong> DNA → mRNA (copying the gene's message)<\/li>\n<li><strong>Translation:<\/strong> mRNA → protein (reading the message to build a polypeptide)<\/li>\n<li><strong>Codon:<\/strong> Three-nucleotide sequence on mRNA that codes for one amino acid<\/li>\n<li><strong>Anticodon:<\/strong> Complementary three-nucleotide sequence on tRNA<\/li>\n<\/ul>\n<hr />\n"}, {"id": 10, "duration": "12 minutes", "title": "Cell Cycle Timeline Construction", "objective": "C-13-01, C-13-05 — Describe phases of the cell cycle; Describe mitosis and cytokinesis", "blooms": "Understand, Analyze", "format": "Small Groups (4-6 students) with miniature whiteboards", "cardSummary": "Groups draw a circular cell cycle diagram on their whiteboard, divided into the correct phases with approximate time proportions.", "studentLead": "Construct the cell-cycle timeline and trace chromosome behavior through mitosis and cytokinesis.", "studentDescription": "<p>Groups draw a circular cell cycle diagram on their whiteboard, divided into the correct phases with approximate time proportions. For each phase, they must list: (1) phase name, (2) key events, and (3) whether DNA is in chromatin or chromosome form. Then groups add the stages of mitosis (PMAT) within the M phase and describe what happens to chromosomes at each stage. Time: 8 min construction + 4 min class review.<\/p>\n", "studentFocus": "Interphase is most of the cycle; mitosis is only the nuclear-division portion of M phase.", "instructorLead": "Cell-cycle and mitosis timeline key.", "instructorContent": "<p><strong>Interphase (~90% of cell cycle):<\/strong><\/p>\n<table>\n<thead>\n<tr>\n  <th>Phase<\/th>\n  <th>Key Events<\/th>\n  <th>DNA Form<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n  <td><strong>G₁ (Gap 1)<\/strong><\/td>\n  <td>Cell grows; organelles replicate; normal cell functions; longest phase<\/td>\n  <td>Chromatin (loose)<\/td>\n<\/tr>\n<tr>\n  <td><strong>S (Synthesis)<\/strong><\/td>\n  <td>DNA replication occurs; each chromosome → 2 sister chromatids<\/td>\n  <td>Chromatin (replicating)<\/td>\n<\/tr>\n<tr>\n  <td><strong>G₂ (Gap 2)<\/strong><\/td>\n  <td>Cell prepares for division; centrioles replicate; proteins for mitosis synthesized<\/td>\n  <td>Chromatin (loose)<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>M Phase (Mitotic Phase) (~10% of cell cycle):<\/strong><\/p>\n<table>\n<thead>\n<tr>\n  <th>Stage<\/th>\n  <th>Key Events<\/th>\n  <th>Chromosome Behavior<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n  <td><strong>Prophase<\/strong><\/td>\n  <td>Chromatin condenses into visible chromosomes; nuclear envelope begins to break down; mitotic spindle forms from centrioles<\/td>\n  <td>Chromosomes condense; sister chromatids visible<\/td>\n<\/tr>\n<tr>\n  <td><strong>Metaphase<\/strong><\/td>\n  <td>Chromosomes align at the cell's equator (metaphase plate); spindle fibers attach to centromeres<\/td>\n  <td>Chromosomes lined up at center<\/td>\n<\/tr>\n<tr>\n  <td><strong>Anaphase<\/strong><\/td>\n  <td>Sister chromatids separate at centromere; pulled to opposite poles by spindle fibers<\/td>\n  <td>Chromatids (now called chromosomes) move apart<\/td>\n<\/tr>\n<tr>\n  <td><strong>Telophase<\/strong><\/td>\n  <td>Chromosomes decondense back to chromatin; nuclear envelopes reform around each set; spindle disassembles<\/td>\n  <td>Chromatin reforms<\/td>\n<\/tr>\n<tr>\n  <td><strong>Cytokinesis<\/strong><\/td>\n  <td>Cytoplasm divides; cleavage furrow pinches cell in two (animal cells)<\/td>\n  <td>N/A — division of cytoplasm<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>Result:<\/strong> 2 identical daughter cells, each with the same number of chromosomes as the parent cell (2n → 2n)<\/p>\n<hr />\n"}, {"id": 11, "duration": "8 minutes", "title": "Mitosis vs. Meiosis Comparison", "objective": "C-13-02 — Compare and contrast mitosis and meiosis", "blooms": "Analyze, Evaluate", "format": "Think-Pair-Share", "cardSummary": "Students individually create a T-chart comparing mitosis and meiosis across 6 criteria: (1) number of divisions, (2) number of daughter cells produced, (3) chromosome number in daughter cells, (4) genetic variation, (5) where it occurs...", "studentLead": "Compare mitosis and meiosis by division number, products, chromosome number, genetic variation, location, and purpose.", "studentDescription": "<p>Students individually create a T-chart comparing mitosis and meiosis across 6 criteria: (1) number of divisions, (2) number of daughter cells produced, (3) chromosome number in daughter cells, (4) genetic variation, (5) where it occurs in the body, and (6) purpose. After 4 minutes individual work, pairs compare and resolve discrepancies (2 min). Whole-class review (2 min).<\/p>\n", "studentFocus": "Mitosis preserves chromosome number and genetic identity; meiosis reduces chromosome number and increases genetic variation.", "instructorLead": "Mitosis-versus-meiosis comparison key.", "instructorContent": "<table>\n<thead>\n<tr>\n  <th>Feature<\/th>\n  <th>Mitosis<\/th>\n  <th>Meiosis<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n  <td>Number of divisions<\/td>\n  <td>1<\/td>\n  <td>2 (meiosis I and meiosis II)<\/td>\n<\/tr>\n<tr>\n  <td>Daughter cells produced<\/td>\n  <td>2<\/td>\n  <td>4<\/td>\n<\/tr>\n<tr>\n  <td>Chromosome number<\/td>\n  <td>Diploid (2n) — same as parent<\/td>\n  <td>Haploid (n) — half of parent<\/td>\n<\/tr>\n<tr>\n  <td>Genetic variation<\/td>\n  <td>Daughter cells are genetically identical to parent<\/td>\n  <td>Daughter cells are genetically unique (crossing over + independent assortment)<\/td>\n<\/tr>\n<tr>\n  <td>Where in body<\/td>\n  <td>All somatic (body) cells<\/td>\n  <td>Gonads only (ovaries, testes)<\/td>\n<\/tr>\n<tr>\n  <td>Purpose<\/td>\n  <td>Growth, repair, replacement<\/td>\n  <td>Production of gametes (egg and sperm)<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>Additional Key Points:<\/strong><\/p>\n<ul>\n<li>Mitosis produces clones; meiosis produces unique combinations<\/li>\n<li>Meiosis I separates homologous pairs; Meiosis II separates sister chromatids (similar to mitosis)<\/li>\n<li>Crossing over during prophase I of meiosis creates genetic diversity<\/li>\n<li>Errors in meiosis → nondisjunction → chromosomal disorders (e.g., Down syndrome — trisomy 21)<\/li>\n<\/ul>\n<hr />\n"}, {"id": 12, "duration": "10 minutes", "title": "Cell Cycle Regulation Scenarios", "objective": "C-13-01, C-13-05 — Understand cell cycle checkpoints and what happens when regulation fails", "blooms": "Analyze, Evaluate", "format": "Small Groups (4-6 students)", "cardSummary": "Present 3 clinical scenarios involving disrupted cell cycle regulation.", "studentLead": "Analyze how checkpoint failure and growth signaling errors produce abnormal cell proliferation.", "studentDescription": "<p>Present 3 clinical scenarios involving disrupted cell cycle regulation. Groups must: (1) identify which checkpoint or regulatory mechanism has failed, (2) predict the consequence at the cellular level, and (3) connect it to a clinical outcome. Groups work for 7 min, then debrief as a class (3 min).<\/p>\n<p><strong>Scenarios &amp; Instructor Key:<\/strong><\/p>\n<p><strong>Scenario 1: A patient has a mutation in the p53 gene<\/strong><\/p>\n<ul>\n<li>Normal function of p53: Tumor suppressor protein; monitors DNA damage at the G₁/S checkpoint; halts the cell cycle or triggers apoptosis (programmed cell death) if DNA damage is detected<\/li>\n<li>Consequence of mutation: Damaged DNA is NOT detected → cells with mutations continue to divide → accumulation of genetic errors<\/li>\n<li>Clinical outcome: Increased risk of cancer (p53 is mutated in &gt;50% of human cancers)<\/li>\n<\/ul>\n<p><strong>Scenario 2: A cell's growth factor receptors are permanently stuck in the &quot;ON&quot; position<\/strong><\/p>\n<ul>\n<li>Normal function: Growth factors bind receptors → signal the cell to proceed through the cell cycle → controlled growth<\/li>\n<li>Consequence of dysfunction: Continuous &quot;grow and divide&quot; signals even without growth factors → uncontrolled cell proliferation<\/li>\n<li>Clinical outcome: Cancer — this is the mechanism behind many oncogenes (e.g., HER2 in breast cancer)<\/li>\n<\/ul>\n<p><strong>Scenario 3: Chemotherapy drugs that target rapidly dividing cells<\/strong><\/p>\n<ul>\n<li>Mechanism: Many chemo drugs interfere with DNA replication (S phase) or mitotic spindle formation (M phase)<\/li>\n<li>Consequence: Cancer cells (rapid dividers) are killed, BUT normal rapidly dividing cells are also affected<\/li>\n<li>Clinical outcome: Side effects — hair loss (hair follicle cells), nausea (GI lining cells), immunosuppression (bone marrow cells) — all rapidly dividing cell populations<\/li>\n<\/ul>\n<hr />\n", "studentFocus": "A cell-cycle checkpoint failure matters clinically because damaged cells continue dividing instead of repairing or undergoing apoptosis.", "instructorLead": "Cell-cycle regulation clinical scenario key.", "instructorContent": ""}, {"id": 13, "duration": "12 minutes", "title": "Transport Integration Challenge *(Synthesis Activity 1)*", "objective": "C-07-01, C-07-03, C-08-01 through C-08-07, C-09-01, C-09-03 — Integrate membrane structure, all transport mechanisms, and membrane potential into a unified model", "blooms": "Analyze, Evaluate", "format": "Small Groups (4-6 students) → Whole Class Discussion", "cardSummary": "Present a detailed diagram of a generalized cell (drawn on the board or projected).", "studentLead": "Integrate membrane structure, transport mechanisms, and membrane potential into one functional cell model.", "studentDescription": "<p>Present a detailed diagram of a generalized cell (drawn on the board or projected). Label 8 numbered arrows showing different substances crossing the membrane. Groups must identify: (1) the transport mechanism for each arrow, (2) whether it is passive or active, (3) whether ATP is required, and (4) one clinical consequence if that transport mechanism fails. Groups work for 8 min, then 4 min class discussion.<\/p>\n<p><strong>Arrows &amp; Instructor Key:<\/strong><\/p>\n<table>\n<thead>\n<tr>\n  <th>Arrow<\/th>\n  <th>Substance<\/th>\n  <th>Mechanism<\/th>\n  <th>Passive/Active<\/th>\n  <th>ATP?<\/th>\n  <th>If It Fails<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n  <td>1<\/td>\n  <td>O₂ entering cell<\/td>\n  <td>Simple diffusion<\/td>\n  <td>Passive<\/td>\n  <td>No<\/td>\n  <td>Hypoxia → cell death<\/td>\n<\/tr>\n<tr>\n  <td>2<\/td>\n  <td>Glucose entering cell<\/td>\n  <td>Facilitated diffusion (GLUT transporter)<\/td>\n  <td>Passive<\/td>\n  <td>No<\/td>\n  <td>Cell energy starvation (diabetes mechanism)<\/td>\n<\/tr>\n<tr>\n  <td>3<\/td>\n  <td>Na⁺ being pumped out<\/td>\n  <td>Primary active transport (Na⁺/K⁺ ATPase)<\/td>\n  <td>Active<\/td>\n  <td>Yes<\/td>\n  <td>Loss of RMP → nerve/muscle dysfunction<\/td>\n<\/tr>\n<tr>\n  <td>4<\/td>\n  <td>K⁺ being pumped in<\/td>\n  <td>Primary active transport (Na⁺/K⁺ ATPase)<\/td>\n  <td>Active<\/td>\n  <td>Yes<\/td>\n  <td>Cardiac arrhythmia<\/td>\n<\/tr>\n<tr>\n  <td>5<\/td>\n  <td>Water entering cell<\/td>\n  <td>Osmosis via aquaporins<\/td>\n  <td>Passive<\/td>\n  <td>No<\/td>\n  <td>Cell swelling/lysis or dehydration<\/td>\n<\/tr>\n<tr>\n  <td>6<\/td>\n  <td>Amino acids entering cell<\/td>\n  <td>Secondary active transport (Na⁺ cotransport)<\/td>\n  <td>Active (indirect)<\/td>\n  <td>Indirect (uses Na⁺ gradient)<\/td>\n  <td>Protein synthesis impairment<\/td>\n<\/tr>\n<tr>\n  <td>7<\/td>\n  <td>Neurotransmitter released<\/td>\n  <td>Exocytosis<\/td>\n  <td>Active<\/td>\n  <td>Yes<\/td>\n  <td>Loss of neural communication<\/td>\n<\/tr>\n<tr>\n  <td>8<\/td>\n  <td>Bacterium engulfed by WBC<\/td>\n  <td>Phagocytosis<\/td>\n  <td>Active<\/td>\n  <td>Yes<\/td>\n  <td>Immunodeficiency; recurrent infections<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<hr />\n", "studentFocus": "For every membrane arrow, justify mechanism, energy use, gradient direction, and consequence of failure.", "instructorLead": "Integrated membrane transport failure key.", "instructorContent": ""}, {"id": 14, "duration": "14 minutes", "title": "From DNA to Disease: Cell Biology Concept Integration *(Synthesis Activity 2)*", "objective": "C-06-01, C-07-01, C-10-02, C-11-01, C-11-03, C-13-01, C-13-05 — Integrate cell structure, organelle function, protein synthesis, and cell cycle into a clinical case", "blooms": "Analyze, Evaluate", "format": "Small Groups (4-6 students) → Whole Class Discussion", "cardSummary": "Present a multi-step clinical case.", "studentLead": "Trace a clinical mutation from DNA to protein trafficking failure, membrane transport disruption, and patient symptoms.", "studentDescription": "<p>Present a multi-step clinical case. Groups trace the biological pathway from gene to protein to cell function to patient outcome, identifying the organelle, membrane, or process involved at each step. Groups work for 10 min, then 4 min whole-class debrief.<\/p>\n<p><strong>Case: Cystic Fibrosis — A Protein Trafficking Failure<\/strong><\/p>\n<p>A 2-year-old child presents with chronic lung infections and difficulty breathing. Genetic testing reveals a mutation in the gene encoding the CFTR protein (a chloride channel that normally sits in the plasma membrane of epithelial cells). The mutation causes the CFTR protein to misfold during production, and the misfolded protein is tagged for destruction before it ever reaches the cell surface.<\/p>\n<p><strong>Questions for Groups:<\/strong><\/p>\n<ol>\n<li>Where is the CFTR gene stored, and what is the first step in making the CFTR protein?<\/li>\n<li>Trace the pathway of the CFTR protein from gene to plasma membrane — name every organelle involved.<\/li>\n<li>At which step does the problem occur in this patient?<\/li>\n<li>Why does a missing chloride channel lead to thick mucus and lung infections?<\/li>\n<li>What type of transport does the CFTR channel normally perform?<\/li>\n<\/ol>\n", "studentFocus": "The CFTR mutation produces disease because protein misfolding prevents membrane placement, which disrupts chloride and water movement.", "instructorLead": "Cystic fibrosis protein-trafficking clinical integration key.", "instructorContent": "<p><strong>Q1: Gene location and first step<\/strong><\/p>\n<ul>\n<li>CFTR gene is stored in DNA in the <strong>nucleus<\/strong><\/li>\n<li>First step: <strong>Transcription<\/strong> — DNA → mRNA (in the nucleus)<\/li>\n<\/ul>\n<p><strong>Q2: Protein pathway (the secretory pathway)<\/strong><\/p>\n<ol>\n<li><strong>Nucleus:<\/strong> Transcription — DNA → mRNA<\/li>\n<li><strong>Ribosome on Rough ER:<\/strong> Translation — mRNA → polypeptide chain; protein is inserted into RER lumen and begins folding<\/li>\n<li><strong>Rough ER:<\/strong> Protein is folded and undergoes initial quality control<\/li>\n<li><strong>Transport vesicle:<\/strong> Budding from RER → carries protein to Golgi<\/li>\n<li><strong>Golgi apparatus:<\/strong> Further modification (glycosylation), sorting, and packaging into vesicles<\/li>\n<li><strong>Secretory vesicle:<\/strong> Transports finished protein to cell surface<\/li>\n<li><strong>Plasma membrane:<\/strong> Protein is inserted into the membrane via <strong>exocytosis<\/strong> — CFTR becomes a functional chloride channel<\/li>\n<\/ol>\n<p><strong>Q3: Where the problem occurs<\/strong><\/p>\n<ul>\n<li>At the <strong>Rough ER<\/strong> — the mutated protein misfolds and fails quality control<\/li>\n<li>The misfolded protein is tagged with ubiquitin and sent to <strong>proteasomes<\/strong> for degradation<\/li>\n<li>The CFTR protein never reaches the Golgi or the plasma membrane<\/li>\n<\/ul>\n<p><strong>Q4: Clinical consequence<\/strong><\/p>\n<ul>\n<li>Without CFTR chloride channels → Cl⁻ cannot move out of epithelial cells<\/li>\n<li>Without Cl⁻ outside the cell, water cannot follow by osmosis<\/li>\n<li>Result: Mucus on airway surfaces becomes thick and dehydrated<\/li>\n<li>Thick mucus traps bacteria → chronic infections → progressive lung damage<\/li>\n<\/ul>\n<p><strong>Q5: Transport type<\/strong><\/p>\n<ul>\n<li>CFTR normally performs <strong>facilitated diffusion<\/strong> (it is an ion channel for Cl⁻)<\/li>\n<li>Chloride moves down its concentration gradient through the channel; no ATP required for the transport itself<\/li>\n<li>(Note: The channel is regulated by ATP binding, but the Cl⁻ movement is passive)<\/li>\n<\/ul>\n<p><strong>Connections to Prior Chapters:<\/strong><\/p>\n<ul>\n<li>Protein structure determines function (Ch. 2: C-04-06)<\/li>\n<li>Denaturation/misfolding → loss of function (Ch. 2: C-04-06)<\/li>\n<li>Osmosis and water movement (Ch. 3: C-08-04, C-08-06)<\/li>\n<li>Homeostatic disruption (Ch. 1: B-01-01, B-02-03)<\/li>\n<\/ul>\n<hr />\n<h2>Pedagogical Conclusions<\/h2>\n<p>These 14 activities systematically build cellular literacy through four progressive phases:<\/p>\n<ol>\n<li><p><strong>Structural foundation<\/strong> (Activities 1–3): Students establish the cell's architectural plan — the three main regions, membrane structure, and organelle identification. These concrete, visual exercises provide the framework for understanding how the cell functions.<\/p>\n<\/li>\n<li><p><strong>Membrane dynamics<\/strong> (Activities 4–7): The sequence progresses from passive to active transport, then osmosis/tonicity, vesicular transport, and finally membrane potential. Each activity builds on the previous one, so students understand WHY cells need both passive and active mechanisms and HOW the resulting ion gradients create electrical potential.<\/p>\n<\/li>\n<li><p><strong>Information flow and reproduction<\/strong> (Activities 8–11): Students trace the central dogma (DNA → RNA → protein) and then the cell cycle (interphase → mitosis → cytokinesis). The comparison of mitosis vs. meiosis reinforces critical distinctions that students will need for the reproductive system later in the course.<\/p>\n<\/li>\n<li><p><strong>Integration and clinical reasoning<\/strong> (Activities 12–14): The three closing activities require students to synthesize across all chapter topics. The cell cycle regulation scenarios introduce cancer biology. The transport integration challenge connects every transport type in a single unified model. The cystic fibrosis case traces a single mutation from DNA through organelles to a whole-patient outcome, making abstract molecular biology clinically tangible.<\/p>\n<\/li>\n<\/ol>\n<hr />\n<h2>Implementation Recommendations<\/h2>\n<h3>Timing and Pacing<\/h3>\n<ul>\n<li>This chapter contains ~135 minutes of activities. Consider splitting across <strong>two class sessions:<\/strong><ul>\n<li><strong>Session A (~70 min):<\/strong> Activities 1–7 (cell structure, membrane, transport, osmosis, vesicular transport, membrane potential)<\/li>\n<li><strong>Session B (~65 min):<\/strong> Activities 8–14 (DNA organization, protein synthesis, cell cycle, mitosis/meiosis, regulation, synthesis activities)<\/li>\n<\/ul>\n<\/li>\n<li>Use Activity 6 (kinesthetic vesicular transport) as an energizer to break up the analytical transport activities.<\/li>\n<\/ul>\n<h3>Managing Group Dynamics<\/h3>\n<ul>\n<li>For the tournament (Activity 3), keep voting anonymous initially (heads down, thumbs up/down) to prevent peer pressure. Reveal and discuss after each round.<\/li>\n<li>For the assembly line (Activity 9), consider assigning roles: &quot;DNA reader,&quot; &quot;mRNA scribe,&quot; &quot;tRNA courier,&quot; &quot;Ribosome builder.&quot;<\/li>\n<\/ul>\n<h3>Common Student Difficulties<\/h3>\n<ul>\n<li><strong>Cytoplasm vs. cytosol:<\/strong> Students often use these interchangeably. Reinforce: cytosol is the LIQUID part; cytoplasm is EVERYTHING (liquid + organelles + inclusions).<\/li>\n<li><strong>Facilitated diffusion vs. active transport:<\/strong> Both use proteins. The key distinction is gradient direction: facilitated diffusion moves WITH the gradient (no ATP); active transport moves AGAINST it (ATP required).<\/li>\n<li><strong>Osmosis misconception:<\/strong> Students often say &quot;water moves toward the solute.&quot; More precisely: water moves toward the area of HIGHER solute concentration (lower free water concentration).<\/li>\n<li><strong>Transcription vs. translation location:<\/strong> Students confuse where each occurs. Use the mnemonic: &quot;transcription happens in the NUCLEUS (where the DNA lives); translation happens in the CYTOPLASM (at the ribosome).&quot;<\/li>\n<li><strong>Chromatin vs. chromosome:<\/strong> Same DNA, different packaging. Chromatin = loose (working form); chromosome = condensed (traveling form for division).<\/li>\n<\/ul>\n<h3>Materials Needed<\/h3>\n<ul>\n<li>Miniature whiteboards and dry-erase markers (for Activities 2, 4, 7, 10)<\/li>\n<li>Blank paper for each student<\/li>\n<li>String or paper strips for DNA modeling (Activity 8)<\/li>\n<li>Crumpled paper balls and a water bottle for vesicular transport demonstration (Activity 6)<\/li>\n<li>Codon chart (one per group, printed or written on board) for Activity 9<\/li>\n<li>Timer visible to class<\/li>\n<\/ul>\n<hr />\n<blockquote>\n<p><strong>Course:<\/strong> BIOL 2401 — Human Anatomy &amp; Physiology I (Lone Star College)\n<strong>File:<\/strong> <code>BIOL2401-CH3-Flipped_Activities.md<\/code>\n<strong>Path:<\/strong> <code>BIOL2401/lecture_activities/Unit_2/BIOL2401-CH3-Flipped_Activities.md<\/code><\/p>\n<\/blockquote>\n"}];
+
+    const activityGrid = document.getElementById("activity-grid");
+    const homeNav = document.getElementById("home-nav");
+    const viewsRoot = document.getElementById("views-root");
+
+    function renderCard(activity) {
+      return `
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity ${activity.id}</span>
+            <span class="pill time">${activity.duration}</span>
+          </div>
+          <h3>${activity.title}</h3>
+          <p class="objective">${activity.objective}</p>
+          <p>${activity.cardSummary}</p>
+          <div class="meta-row">
+            <span class="pill">${activity.format}</span>
+            <span class="pill">${activity.blooms}</span>
+          </div>
+          <a class="cta" href="#activity-${activity.id}-student">Open Student Activity</a>
+        </article>
+      `;
+    }
+
+    function renderStudentView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-student">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+              <a class="cta" href="#activity-${activity.id}-instructor">Open Instructor Version &rarr;</a>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id}</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.studentLead}</p>
+            </div>
+            <div class="detail-block">
+              <h3>Student Workspace Matrix</h3>
+              <p><strong>Learning Objective(s):</strong> ${activity.objective}</p>
+              <p><strong>Bloom's Level(s):</strong> ${activity.blooms}</p>
+              <p><strong>Format:</strong> ${activity.format}</p>
+              <p><strong>Duration:</strong> ${activity.duration}</p>
+              <p><strong>Methodology Description:</strong></p>
+              ${activity.studentDescription}
+              <div class="warning-panel">
+                <strong>Student Focus Target:</strong> ${activity.studentFocus}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderInstructorView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-instructor">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+              <a class="cta" href="#activity-${activity.id}-student">&larr; Back to Student Activity</a>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id} | Instructor Key</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.instructorLead}</p>
+            </div>
+
+            <div class="instructor-gate" id="gate-container-${activity.id}">
+              <div class="lock-container">
+                <div class="lock-card">
+                  <h3>🔒 Instructor Core Key Locked</h3>
+                  <p>Enter the master password to view anatomical keys and solutions.</p>
+                  <input type="password" id="pw-input-${activity.id}" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, ${activity.id})">
+                  <button class="pw-btn" onclick="verifyAccess(${activity.id})">Unlock Key</button>
+                  <p class="error-msg" id="error-${activity.id}">Incorrect Password. Please try again.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-block" id="content-container-${activity.id}" style="display: none;">
+              <h3>Instructor Evaluation Reference</h3>
+              ${activity.instructorContent}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function isUnlocked() {
+      return localStorage.getItem('instructor_unlocked') === 'true';
+    }
+
+    function verifyAccess(id) {
+      const inputVal = document.getElementById(`pw-input-${id}`).value;
+      if (inputVal.toLowerCase() === 'hypothalamus') {
+        localStorage.setItem('instructor_unlocked', 'true');
+        unlockAllGates();
+      } else {
+        const errorEl = document.getElementById(`error-${id}`);
+        errorEl.style.display = 'block';
+      }
+    }
+
+    function checkPasswordOnEnter(event, id) {
+      if (event.key === 'Enter') {
+        verifyAccess(id);
+      }
+    }
+
+    function unlockAllGates() {
+      activities.forEach(activity => {
+        const gate = document.getElementById(`gate-container-${activity.id}`);
+        const content = document.getElementById(`content-container-${activity.id}`);
+        if (gate && content) {
+          gate.style.display = 'none';
+          content.style.display = 'block';
+        }
+      });
+    }
+
+    function handleGateVisibilityOnRoute() {
+      if (isUnlocked()) {
+        unlockAllGates();
+      } else {
+        activities.forEach(activity => {
+          const gate = document.getElementById(`gate-container-${activity.id}`);
+          const content = document.getElementById(`content-container-${activity.id}`);
+          if (gate && content) {
+            gate.style.display = 'block';
+            content.style.display = 'none';
+            const errorEl = document.getElementById(`error-${activity.id}`);
+            if (errorEl) errorEl.style.display = 'none';
+            const inputEl = document.getElementById(`pw-input-${activity.id}`);
+            if (inputEl) inputEl.value = '';
+          }
+        });
+      }
+    }
+
+    homeNav.innerHTML = activities.map((activity) => `<a class="nav-chip" href="#activity-${activity.id}-student">${activity.id}</a>`).join("");
+    activityGrid.innerHTML = activities.map(renderCard).join("");
+    viewsRoot.innerHTML = activities.map((activity) => renderStudentView(activity) + renderInstructorView(activity)).join("");
+
+    const views = Array.from(document.querySelectorAll(".view"));
+
+    function showViewFromHash() {
+      const hash = window.location.hash || "#home";
+      const target = document.querySelector(hash);
+
+      views.forEach((view) => view.classList.remove("active"));
+
+      if (target && target.classList.contains("view")) {
+        target.classList.add("active");
+        if (hash.includes('instructor')) {
+          handleGateVisibilityOnRoute();
+        }
+      } else {
+        document.getElementById("home").classList.add("active");
+      }
+
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    window.addEventListener("hashchange", showViewFromHash);
+    window.addEventListener("DOMContentLoaded", showViewFromHash);
+  </script>
+</body>
+</html>

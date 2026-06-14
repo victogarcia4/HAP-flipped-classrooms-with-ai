@@ -1,0 +1,2278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIOL2401 CH05 Tissue Level of Organization | Student Activities</title>
+  <style>
+    :root {
+      --ink: #111111;
+      --paper: #fffaf0;
+      --panel: #fffdf8;
+      --sky: #8ee3ef;
+      --lime: #d8f171;
+      --melon: #ffb997;
+      --rose: #ff8fab;
+      --sand: #f7e8d0;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 143, 171, 0.16), transparent 28%),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        var(--paper);
+      background-size: auto, 28px 28px, 28px 28px, auto;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .view { display: none; min-height: 100vh; }
+    .view.active { display: block; }
+
+    .hero {
+      min-height: 72vh;
+      padding: 36px clamp(20px, 5vw, 72px);
+      display: grid;
+      align-content: center;
+      border-bottom: 5px solid var(--ink);
+      background: linear-gradient(135deg, var(--lime) 0 35%, var(--sky) 35% 68%, var(--rose) 68%);
+    }
+
+    .badge,
+    .pill,
+    .cta,
+    .back-btn,
+    .nav-chip,
+    .pw-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      box-shadow: 5px 5px 0 var(--ink);
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .badge:active, .pill:active, .cta:active, .back-btn:active, .nav-chip:active, .pw-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .back-btn { background: var(--lime); }
+    .cta { background: var(--rose); }
+    .nav-chip { min-width: 48px; background: var(--sky); }
+    .pw-btn { background: var(--lime); }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 0.94;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin-top: 24px;
+      max-width: 1040px;
+      font-size: clamp(46px, 10vw, 86px);
+    }
+
+    .hero-copy {
+      margin-top: 20px;
+      max-width: 820px;
+      padding: 20px;
+      border: 4px solid var(--ink);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 9px 9px 0 var(--ink);
+      font-size: clamp(18px, 2.2vw, 26px);
+      font-weight: 800;
+    }
+
+    .layout { padding: clamp(18px, 4vw, 52px); }
+
+    .intro {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .panel,
+    .activity-card,
+    .detail-shell,
+    .detail-block,
+    .lock-card {
+      border: 4px solid var(--ink);
+      background: var(--panel);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .panel { padding: 18px; }
+    .panel h2 { margin-bottom: 10px; font-size: 28px; }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .activity-card {
+      padding: 20px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .activity-card:nth-child(4n+1) { background: #fff8b8; }
+    .activity-card:nth-child(4n+2) { background: #dffbff; }
+    .activity-card:nth-child(4n+3) { background: #ffe0e8; }
+    .activity-card:nth-child(4n) { background: #f8efd7; }
+    .activity-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 12px 12px 0 var(--ink);
+    }
+
+    .card-top,
+    .meta-row,
+    .detail-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .card-top,
+    .detail-top { justify-content: space-between; }
+
+    .meta-row {
+      justify-content: flex-start;
+      margin: 14px 0;
+    }
+
+    .pill.time { background: var(--sky); }
+    .pill.num { background: var(--melon); }
+    .meta-row .pill {
+      font-size: 12px;
+      background: var(--lime);
+    }
+
+    .activity-card h3 {
+      margin: 18px 0 12px;
+      font-size: 29px;
+    }
+
+    .objective {
+      margin: 0;
+      padding-left: 12px;
+      border-left: 8px solid var(--ink);
+      font-weight: 900;
+    }
+
+    .detail-shell {
+      margin: clamp(18px, 4vw, 38px);
+      padding: clamp(20px, 4vw, 42px);
+      background:
+        linear-gradient(180deg, rgba(142, 227, 239, 0.25), transparent 160px),
+        var(--panel);
+    }
+
+    .detail-header {
+      margin: 26px 0 22px;
+      padding-bottom: 18px;
+      border-bottom: 4px solid var(--ink);
+    }
+
+    .detail-header h2 {
+      margin-top: 18px;
+      font-size: clamp(34px, 5vw, 64px);
+    }
+
+    .detail-lead {
+      max-width: 920px;
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .detail-block { padding: 20px; overflow-x: auto; }
+    .detail-block h3 { margin: 20px 0 14px; font-size: 24px; }
+    .detail-block h4, .detail-block h5, .detail-block h6 {
+      margin: 18px 0 8px;
+      font-size: 20px;
+      text-transform: uppercase;
+    }
+
+    .detail-block p,
+    .detail-block li {
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .detail-block ul,
+    .detail-block ol {
+      margin: 10px 0;
+      padding-left: 22px;
+    }
+
+    .detail-block li { margin-bottom: 8px; }
+
+    .detail-block table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      margin: 20px 0;
+    }
+
+    .detail-block th,
+    .detail-block td {
+      border: 3px solid var(--ink);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 16px;
+    }
+
+    .detail-block th {
+      background: var(--sand);
+      font-weight: 900;
+    }
+
+    .detail-block pre {
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      padding: 14px;
+      overflow-x: auto;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .detail-block code {
+      font-family: "Courier New", monospace;
+      font-weight: 800;
+      background: #fff8b8;
+      padding: 2px 4px;
+      border: 1px solid var(--ink);
+    }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .warning-panel {
+      border: 3px solid var(--ink);
+      background: var(--melon);
+      padding: 16px;
+      font-weight: 700;
+      margin: 20px 0;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .lock-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+    }
+
+    .lock-card {
+      max-width: 450px;
+      width: 100%;
+      padding: 30px;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .lock-card h3 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .lock-card input {
+      width: 100%;
+      padding: 12px;
+      border: 3px solid var(--ink);
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 15px;
+      outline: none;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .lock-card input:focus { background: var(--sky); }
+
+    .error-msg {
+      color: #d9383a;
+      font-weight: 900;
+      margin-top: 10px;
+      display: none;
+      text-transform: uppercase;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 24px clamp(18px, 4vw, 52px);
+      border-top: 5px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    @media (max-width: 860px) {
+      .detail-shell {
+        margin: 0;
+        border-left: 0;
+        border-right: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media print {
+      .panel,
+      .activity-card,
+      .detail-shell,
+      .detail-block {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="view active" id="home">
+    <header class="hero">
+      <span class="badge">BIOL2401 | Chapter 05</span>
+      <h1>Tissue Level of Organization</h1>
+      <p class="hero-copy">Student flipped lecture activities for epithelial classification, connective tissue matrix logic, cartilage, bone, blood, muscle, nervous tissue, tissue membranes, repair, and integrated organ-level tissue analysis.</p>
+      <div class="nav-strip" id="home-nav" aria-label="Activity navigation">
+        <a class="nav-chip" href="#activity-1-student">1</a>
+<a class="nav-chip" href="#activity-2-student">2</a>
+<a class="nav-chip" href="#activity-3-student">3</a>
+<a class="nav-chip" href="#activity-4-student">4</a>
+<a class="nav-chip" href="#activity-5-student">5</a>
+<a class="nav-chip" href="#activity-6-student">6</a>
+<a class="nav-chip" href="#activity-7-student">7</a>
+<a class="nav-chip" href="#activity-8-student">8</a>
+<a class="nav-chip" href="#activity-9-student">9</a>
+<a class="nav-chip" href="#activity-10-student">10</a>
+<a class="nav-chip" href="#activity-11-student">11</a>
+<a class="nav-chip" href="#activity-12-student">12</a>
+<a class="nav-chip" href="#activity-13-student">13</a>
+<a class="nav-chip" href="#activity-14-student">14</a>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="intro">
+        <div class="panel">
+          <h2>Session Flow</h2>
+          <p>Build from tissue classification and epithelial naming into connective tissue matrix logic, then compare cartilage, bone, blood, muscle, nervous tissue, membranes, repair, and whole-organ integration.</p>
+        </div>
+        <div class="panel">
+          <h2>Materials</h2>
+          <p>Large paper or miniature whiteboards, colored pencils or markers, index cards for sorting activities, pre-made scenario cards for synthesis work, and a visible timer.</p>
+        </div>
+        <div class="panel">
+          <h2>Student Goal</h2>
+          <p>Classify tissue types from structure, explain form-function relationships, predict repair outcomes, and analyze how multiple tissues coordinate organ-level function.</p>
+        </div>
+      </section>
+
+      <section class="activity-grid" id="activity-grid">
+        
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 1</span>
+            <span class="pill time">10 minutes</span>
+          </div>
+          <h3>Four Tissue Types: The Big Picture</h3>
+          <p class="objective">B-01-01, B-01-02 — Describe the four major tissue types and their general characteristics; Explain the relationship between form and function</p>
+          <p>Students individually create a 4-column table on paper: Tissue Type | General Characteristics | Primary Functions | One Example Location (4 min).</p>
+          <div class="meta-row">
+            <span class="pill">Individual → Small Groups (4-6 students)</span>
+            <span class="pill">Remember, Understand</span>
+          </div>
+          <a class="cta" href="#activity-1-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 2</span>
+            <span class="pill time">10 minutes</span>
+          </div>
+          <h3>Epithelial Tissue Classification Game</h3>
+          <p class="objective">B-02-01 — Classify epithelial tissues based on cell shape, number of cell layers, and presence of surface features</p>
+          <p>Write 8 epithelial tissue names on the board (see list below).</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students) — Competitive Game</span>
+            <span class="pill">Remember, Understand, Apply</span>
+          </div>
+          <a class="cta" href="#activity-2-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 3</span>
+            <span class="pill time">10 minutes</span>
+          </div>
+          <h3>Epithelial Tissue Location and Function Match</h3>
+          <p class="objective">B-02-02, B-02-03 — Describe locations where each epithelial type is found; Identify functions and correlate with structure</p>
+          <p>Provide pairs with 10 location/function scenarios (see below).</p>
+          <div class="meta-row">
+            <span class="pill">Pairs</span>
+            <span class="pill">Understand, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-3-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 4</span>
+            <span class="pill time">8 minutes</span>
+          </div>
+          <h3>Basement Membrane Build-a-Model</h3>
+          <p class="objective">B-02-04 — Describe the structural characteristics of the basement membrane and its function</p>
+          <p>Groups draw a cross-section of epithelial tissue on paper, including the basement membrane.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Understand, Apply</span>
+          </div>
+          <a class="cta" href="#activity-4-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 5</span>
+            <span class="pill time">12 minutes</span>
+          </div>
+          <h3>Gland Classification Challenge</h3>
+          <p class="objective">B-02-05 — Classify exocrine glands based on structure and mode of secretion</p>
+          <p>Groups receive descriptions of 6 exocrine glands (see below).</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Understand, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-5-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 6</span>
+            <span class="pill time">10 minutes</span>
+          </div>
+          <h3>Connective Tissue: The Matrix Matters</h3>
+          <p class="objective">B-03-01, B-03-02 — Compare general features of connective tissue categories; Describe characteristics of connective tissue proper</p>
+          <p>Pose this question: &quot;Why do all connective tissues have abundant extracellular matrix, while epithelial tissues have almost none?&quot; Students individually write 2–3 reasons (3 min).</p>
+          <div class="meta-row">
+            <span class="pill">Think-Pair-Share</span>
+            <span class="pill">Understand, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-6-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 7</span>
+            <span class="pill time">12 minutes</span>
+          </div>
+          <h3>Connective Tissue Proper Classification Puzzle</h3>
+          <p class="objective">B-03-03, B-03-04 — Classify connective tissue proper; Identify locations and functions</p>
+          <p>Groups receive descriptions of 6 connective tissue proper types (see below).</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Understand, Apply, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-7-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 8</span>
+            <span class="pill time">10 minutes</span>
+          </div>
+          <h3>Cartilage Comparison: Three Types, Three Purposes</h3>
+          <p class="objective">B-03-05, B-03-06 — Describe characteristics of the three types of cartilage; Identify locations and functions</p>
+          <p>Pairs create a Venn diagram comparing the three types of cartilage: hyaline, elastic, and fibrocartilage (7 min).</p>
+          <div class="meta-row">
+            <span class="pill">Pairs</span>
+            <span class="pill">Understand, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-8-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 9</span>
+            <span class="pill time">10 minutes</span>
+          </div>
+          <h3>Bone and Blood: The Unusual Connective Tissues</h3>
+          <p class="objective">B-03-07, B-03-08 — Describe characteristics of bone and blood as connective tissues</p>
+          <p>Present this challenge: &quot;Bone and blood seem VERY different from each other and from other connective tissues.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Understand, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-9-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 10</span>
+            <span class="pill time">10 minutes</span>
+          </div>
+          <h3>Muscle Tissue: Three Types, Three Locations, Three Control Mechanisms</h3>
+          <p class="objective">B-04-01 — Compare and contrast skeletal, cardiac, and smooth muscle tissue</p>
+          <p>Students individually create a comparison table (5 min): Skeletal vs.</p>
+          <div class="meta-row">
+            <span class="pill">Individual → Pairs</span>
+            <span class="pill">Understand, Analyze</span>
+          </div>
+          <a class="cta" href="#activity-10-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 11</span>
+            <span class="pill time">8 minutes</span>
+          </div>
+          <h3>Nervous Tissue: Neurons and Neuroglia</h3>
+          <p class="objective">B-05-01 — Describe the basic structure and function of neurons and neuroglia</p>
+          <p>Groups draw and label a neuron on paper (5 min), including: cell body (soma), dendrites, axon, axon terminals, myelin sheath (if present), and Schwann cells or oligodendrocytes.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Remember, Understand</span>
+          </div>
+          <a class="cta" href="#activity-11-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 12</span>
+            <span class="pill time">10 minutes</span>
+          </div>
+          <h3>Tissue Membranes: Covering and Lining</h3>
+          <p class="objective">Additional Concepts — Describe the four types of tissue membranes and their locations and functions</p>
+          <p>Provide pairs with 8 membrane scenarios (see below).</p>
+          <div class="meta-row">
+            <span class="pill">Pairs</span>
+            <span class="pill">Remember, Understand, Apply</span>
+          </div>
+          <a class="cta" href="#activity-12-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 13</span>
+            <span class="pill time">14 minutes</span>
+          </div>
+          <h3>Tissue Repair: Regeneration vs. Fibrosis *(Synthesis Activity 1)*</h3>
+          <p class="objective">Additional Concepts — Describe the steps in tissue repair and distinguish between regeneration and fibrosis; Integrate understanding of tissue types and their regenerative capacities</p>
+          <p>Present the stages of tissue repair.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students)</span>
+            <span class="pill">Understand, Analyze, Evaluate</span>
+          </div>
+          <a class="cta" href="#activity-13-student">Open Student Activity</a>
+        </article>
+    
+
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity 14</span>
+            <span class="pill time">14 minutes</span>
+          </div>
+          <h3>Tissue Type Integration: Organ Analysis *(Synthesis Activity 2)*</h3>
+          <p class="objective">B-01-01, B-01-02, B-02-03, B-03-04, B-04-01, B-05-01 — Integrate all four tissue types; Analyze how tissues work together in organs</p>
+          <p>Present this challenge: &quot;The stomach is an organ.</p>
+          <div class="meta-row">
+            <span class="pill">Small Groups (4-6 students) → Whole Class Discussion</span>
+            <span class="pill">Analyze, Evaluate</span>
+          </div>
+          <a class="cta" href="#activity-14-student">Open Student Activity</a>
+        </article>
+    
+      </section>
+    </main>
+
+    <footer>BIOL2401 - Human Anatomy &amp; Physiology I | CH05 Tissue Level of Organization | Student Version</footer>
+  </section>
+
+  <div id="views-root">
+    
+      <section class="view" id="activity-1-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-1-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 1</span>
+            <h2>Four Tissue Types: The Big Picture</h2>
+            <p class="detail-lead">Complete the student-facing task, document your reasoning, and prepare to defend the tissue-level evidence that supports your answer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> B-01-01, B-01-02 — Describe the four major tissue types and their general characteristics; Explain the relationship between form and function</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand</p>
+            <p><strong>Format:</strong> Individual → Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 10 minutes</p>
+            <p><strong>Task Description:</strong> Students individually create a 4-column table on paper: Tissue Type | General Characteristics | Primary Functions | One Example Location (4 min). Then groups combine their knowledge and add a fifth column: &quot;How does structure support function?&quot; (4 min). Instructor leads whole-class discussion highlighting form-function relationships (2 min).</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Tie every classification or prediction back to structural evidence, tissue location, and physiological function.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-1-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-1-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 1 | Instructor Key</span>
+            <h2>Four Tissue Types: The Big Picture</h2>
+            <p class="detail-lead">Resolved reference key for guided correction, board debrief, and clinical integration.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-1">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view tissue-level keys and solutions.</p>
+                <input type="password" id="pw-input-1" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 1)">
+                <button class="pw-btn" onclick="verifyAccess(1)">Unlock Key</button>
+                <p class="error-msg" id="error-1">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-1" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Tissue Type</th><th>General Characteristics</th><th>Primary Functions</th><th>Example Location</th><th>How Structure Supports Function</th></tr></thead><tbody>
+<tr><td>**Epithelial**</td><td>Tightly packed cells; little extracellular matrix; avascular; sits on basement membrane; apical (free) surface and basal surface; high cell turnover</td><td>Protection, secretion, absorption, filtration, sensory reception</td><td>Skin (epidermis), lining of digestive tract, kidney tubules, glands</td><td>Tight cell packing creates barrier; cells regenerate quickly to replace damaged cells; basement membrane anchors tissue</td></tr>
+<tr><td>**Connective**</td><td>Cells separated by abundant extracellular matrix (protein fibers + ground substance); usually vascularized; diverse cell types</td><td>Support, protection, binding tissues together, transport, energy storage, immune defense</td><td>Bone, blood, tendons, adipose tissue, dermis of skin</td><td>Extracellular matrix (collagen, elastin) provides strength and flexibility; diverse matrix compositions allow specialized functions</td></tr>
+<tr><td>**Muscle**</td><td>Long, excitable cells (muscle fibers) containing contractile proteins (actin and myosin); highly vascularized</td><td>Movement, heat generation, maintaining posture</td><td>Skeletal muscles, heart wall, walls of hollow organs (stomach, bladder, blood vessels)</td><td>Contractile proteins generate force; elongated cell shape allows shortening (contraction) along one axis</td></tr>
+<tr><td>**Nervous**</td><td>Neurons (transmit electrical signals) and neuroglia/glial cells (support neurons); highly specialized; limited regeneration in CNS</td><td>Rapid communication via electrical and chemical signals; regulate and coordinate body functions</td><td>Brain, spinal cord, nerves</td><td>Long neuron extensions (axons) allow signal transmission over long distances; glial cells support and insulate neurons</td></tr>
+</tbody></table>
+<p>**Key Form-Function Principles:**</p>
+<ul>
+<li>Epithelial: Barrier function requires tightly packed cells with minimal gaps</li>
+<li>Connective: Support function requires strong extracellular matrix (more matrix than cells)</li>
+<li>Muscle: Movement function requires contractile proteins organized in aligned filaments</li>
+<li>Nervous: Rapid communication requires electrically excitable cells with long extensions</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-2-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-2-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 2</span>
+            <h2>Epithelial Tissue Classification Game</h2>
+            <p class="detail-lead">Complete the student-facing task, document your reasoning, and prepare to defend the tissue-level evidence that supports your answer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> B-02-01 — Classify epithelial tissues based on cell shape, number of cell layers, and presence of surface features</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Apply</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students) — Competitive Game</p>
+            <p><strong>Duration:</strong> 10 minutes</p>
+            <p><strong>Task Description:</strong> Write 8 epithelial tissue names on the board (see list below). Groups have 7 minutes to create a classification key on paper: for each tissue, they must identify (1) cell shape (squamous, cuboidal, columnar), (2) number of layers (simple = one layer, stratified = multiple layers, pseudostratified = appears layered but isn&#x27;t), and (3) any special features (cilia, keratin, goblet cells, transitional). First three groups with fully correct answers earn recognition. Debrief naming system (3 min).
+
+**Epithelial Tissues to Classify:**
+1. Simple squamous epithelium
+2. Simple cuboidal epithelium
+3. Simple columnar epithelium
+4. Pseudostratified columnar epithelium
+5. Stratified squamous epithelium
+6. Stratified cuboidal epithelium
+7. Stratified columnar epithelium
+8. Transitional epithelium</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Tie every classification or prediction back to structural evidence, tissue location, and physiological function.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-2-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-2-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 2 | Instructor Key</span>
+            <h2>Epithelial Tissue Classification Game</h2>
+            <p class="detail-lead">Resolved reference key for guided correction, board debrief, and clinical integration.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-2">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view tissue-level keys and solutions.</p>
+                <input type="password" id="pw-input-2" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 2)">
+                <button class="pw-btn" onclick="verifyAccess(2)">Unlock Key</button>
+                <p class="error-msg" id="error-2">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-2" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Tissue Name</th><th>Cell Shape</th><th>Number of Layers</th><th>Special Features</th><th>Naming Logic</th></tr></thead><tbody>
+<tr><td>**Simple squamous**</td><td>Flat, scale-like (squamous)</td><td>Single layer (simple)</td><td>None</td><td>&quot;Simple&quot; = one layer; &quot;squamous&quot; = flat</td></tr>
+<tr><td>**Simple cuboidal**</td><td>Cube-shaped (cuboidal)</td><td>Single layer (simple)</td><td>Often has microvilli (brush border)</td><td>&quot;Cuboidal&quot; = cube-shaped cells</td></tr>
+<tr><td>**Simple columnar**</td><td>Tall, column-like (columnar)</td><td>Single layer (simple)</td><td>Often has goblet cells (mucus secretion) and/or cilia</td><td>&quot;Columnar&quot; = tall cells</td></tr>
+<tr><td>**Pseudostratified columnar**</td><td>Columnar (but cells vary in height)</td><td>Appears stratified but all cells touch basement membrane (pseudo = false)</td><td>Cilia and goblet cells (respiratory tract)</td><td>&quot;Pseudo&quot; = false; appears multilayered but isn&#x27;t</td></tr>
+<tr><td>**Stratified squamous**</td><td>Squamous cells at surface (basal cells may be cuboidal/columnar)</td><td>Multiple layers (stratified)</td><td>Keratinized (skin) or non-keratinized (mouth, esophagus, vagina)</td><td>Named by shape of SURFACE cells</td></tr>
+<tr><td>**Stratified cuboidal**</td><td>Cuboidal</td><td>2-3 layers (rare)</td><td>Found in ducts of large glands</td><td>Rare tissue type</td></tr>
+<tr><td>**Stratified columnar**</td><td>Columnar at surface</td><td>Multiple layers (rare)</td><td>Found in male urethra, large ducts</td><td>Rare tissue type</td></tr>
+<tr><td>**Transitional**</td><td>Variable shape—rounded when relaxed, flattened when stretched</td><td>Multiple layers (stratified)</td><td>Unique to urinary system (bladder, ureters); allows stretching</td><td>&quot;Transitional&quot; = changes shape</td></tr>
+</tbody></table>
+<p>**Naming System Summary:**</p>
+<ul>
+<li>**Step 1:** Number of layers → Simple (one) vs. Stratified (multiple) vs. Pseudostratified (false layering)</li>
+<li>**Step 2:** Cell shape (based on SURFACE cells) → Squamous (flat) vs. Cuboidal (cube) vs. Columnar (tall)</li>
+<li>**Step 3:** Special features → Cilia, goblet cells, keratin, transitional (stretchable)</li>
+</ul>
+<p>**Common Student Error:** Naming stratified tissues by basal cell shape instead of surface cell shape</p>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-3-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-3-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 3</span>
+            <h2>Epithelial Tissue Location and Function Match</h2>
+            <p class="detail-lead">Complete the student-facing task, document your reasoning, and prepare to defend the tissue-level evidence that supports your answer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> B-02-02, B-02-03 — Describe locations where each epithelial type is found; Identify functions and correlate with structure</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Analyze</p>
+            <p><strong>Format:</strong> Pairs</p>
+            <p><strong>Duration:</strong> 10 minutes</p>
+            <p><strong>Task Description:</strong> Provide pairs with 10 location/function scenarios (see below). Pairs must identify which epithelial tissue type is present and explain WHY that tissue type is suited for the function described. After 7 minutes, pairs swap answers with another pair for peer review (2 min). Instructor clarifies disputed answers (1 min).
+
+**Scenarios:**
+
+1. **Location:** Lining of air sacs (alveoli) in lungs | **Function:** Rapid gas exchange between air and blood
+2. **Location:** Lining of kidney tubules | **Function:** Reabsorption and secretion of substances
+3. **Location:** Lining of small intestine | **Function:** Absorption of nutrients; secretion of mucus
+4. **Location:** Lining of trachea and bronchi | **Function:** Move mucus and trapped particles up and out of airways
+5. **Location:** Epidermis of skin | **Function:** Protect underlying tissues from abrasion, pathogens, water loss
+6. **Location:** Lining of blood vessels (endothelium) | **Function:** Smooth surface to minimize friction; allow diffusion
+7. **Location:** Lining of urinary bladder | **Function:** Allow bladder to stretch as it fills with urine
+8. **Location:** Lining of esophagus | **Function:** Protect from abrasion as food passes through
+9. **Location:** Kidney glomerulus (capillaries) | **Function:** Filtration of blood
+10. **Location:** Thyroid gland follicles | **Function:** Secretion and storage of thyroid hormones</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Tie every classification or prediction back to structural evidence, tissue location, and physiological function.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-3-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-3-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 3 | Instructor Key</span>
+            <h2>Epithelial Tissue Location and Function Match</h2>
+            <p class="detail-lead">Resolved reference key for guided correction, board debrief, and clinical integration.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-3">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view tissue-level keys and solutions.</p>
+                <input type="password" id="pw-input-3" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 3)">
+                <button class="pw-btn" onclick="verifyAccess(3)">Unlock Key</button>
+                <p class="error-msg" id="error-3">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-3" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Scenario</th><th>Epithelial Type</th><th>Why This Type?</th></tr></thead><tbody>
+<tr><td>1. Alveoli</td><td>**Simple squamous**</td><td>Thin (one cell layer, flat cells) = minimal diffusion distance for O₂ and CO₂</td></tr>
+<tr><td>2. Kidney tubules</td><td>**Simple cuboidal**</td><td>Cuboidal cells have large cytoplasm for active transport; microvilli increase surface area for reabsorption</td></tr>
+<tr><td>3. Small intestine</td><td>**Simple columnar** (with goblet cells and microvilli)</td><td>Tall cells maximize absorption surface area; goblet cells secrete protective mucus; microvilli (brush border) increase surface area</td></tr>
+<tr><td>4. Trachea/bronchi</td><td>**Pseudostratified columnar** (ciliated, with goblet cells)</td><td>Cilia beat upward to move mucus; goblet cells produce mucus to trap particles; appears thick for protection</td></tr>
+<tr><td>5. Epidermis (skin)</td><td>**Stratified squamous** (keratinized)</td><td>Multiple layers resist abrasion; keratin waterproofs and protects; dead surface cells slough off</td></tr>
+<tr><td>6. Blood vessels (endothelium)</td><td>**Simple squamous**</td><td>Thin = allows diffusion of nutrients/wastes; smooth surface reduces friction and prevents clotting</td></tr>
+<tr><td>7. Urinary bladder</td><td>**Transitional**</td><td>Cells change shape to accommodate stretching; multiple layers prevent urine from leaking into tissues</td></tr>
+<tr><td>8. Esophagus</td><td>**Stratified squamous** (non-keratinized)</td><td>Multiple layers protect from abrasion; non-keratinized because moist environment (unlike skin)</td></tr>
+<tr><td>9. Kidney glomerulus</td><td>**Simple squamous**</td><td>Thin = allows rapid filtration of small molecules from blood into kidney tubule</td></tr>
+<tr><td>10. Thyroid follicles</td><td>**Simple cuboidal**</td><td>Cuboidal cells are secretory (produce thyroid hormones); surround follicle lumen where hormones are stored</td></tr>
+</tbody></table>
+<p>**Key Principle:** Epithelial tissue structure ALWAYS reflects its function. Thin = diffusion/filtration. Thick (stratified) = protection. Cilia = movement. Goblet cells = mucus secretion.</p>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-4-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-4-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 4</span>
+            <h2>Basement Membrane Build-a-Model</h2>
+            <p class="detail-lead">Complete the student-facing task, document your reasoning, and prepare to defend the tissue-level evidence that supports your answer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> B-02-04 — Describe the structural characteristics of the basement membrane and its function</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Apply</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 8 minutes</p>
+            <p><strong>Task Description:</strong> Groups draw a cross-section of epithelial tissue on paper, including the basement membrane. They must label: (1) epithelial cells (apical and basal surfaces), (2) basal lamina, (3) reticular lamina, (4) underlying connective tissue. Groups annotate the diagram with 3 functions of the basement membrane. After 6 minutes, groups display their diagrams and the instructor highlights key concepts (2 min).</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Tie every classification or prediction back to structural evidence, tissue location, and physiological function.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-4-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-4-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 4 | Instructor Key</span>
+            <h2>Basement Membrane Build-a-Model</h2>
+            <p class="detail-lead">Resolved reference key for guided correction, board debrief, and clinical integration.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-4">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view tissue-level keys and solutions.</p>
+                <input type="password" id="pw-input-4" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 4)">
+                <button class="pw-btn" onclick="verifyAccess(4)">Unlock Key</button>
+                <p class="error-msg" id="error-4">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-4" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p>**Basement Membrane Structure:**</p>
+<pre><code>
+    [Apical surface — free surface, exposed to air or lumen]
+           ↑
+    [Epithelial cells — tightly packed]
+           ↓
+    [Basal surface — base of epithelial cells]
+    ═══════════════════════════════════════
+    [BASEMENT MEMBRANE (acellular)]
+      ├─ Basal lamina (secreted by epithelial cells)
+      │   └─ Contains: Type IV collagen, laminin, proteoglycans
+      └─ Reticular lamina (secreted by connective tissue cells)
+          └─ Contains: Type VII collagen (anchoring fibrils), reticular fibers
+    ═══════════════════════════════════════
+    [Underlying connective tissue — contains blood vessels]
+</code></pre>
+<p>**Basement Membrane Components:**</p>
+<ul>
+<li>**Basal lamina:** Thin layer secreted by epithelial cells; contains type IV collagen and laminin (adhesion proteins)</li>
+<li>**Reticular lamina:** Layer secreted by underlying connective tissue; contains reticular fibers (type III collagen) and anchoring fibrils (type VII collagen)</li>
+<li>Together, basal lamina + reticular lamina = basement membrane (also called basal membrane)</li>
+</ul>
+<p>**Functions of Basement Membrane:**</p>
+<ol>
+<li>1. **Anchoring/attachment:** Binds epithelial tissue to underlying connective tissue; prevents epithelium from being torn off</li>
+<li>2. **Selective barrier:** Acts as a filter — allows nutrients and oxygen to diffuse from connective tissue blood vessels UP to avascular epithelium; prevents large molecules and cells from crossing</li>
+<li>3. **Scaffolding for tissue repair:** Guides epithelial cell migration during wound healing; helps epithelial cells regenerate in correct pattern</li>
+<li>4. **Structural support:** Provides physical support to epithelial cells</li>
+<li>5. **Cell signaling:** Influences cell differentiation, migration, and survival (laminin binds to integrin receptors on epithelial cells)</li>
+</ol>
+<p>**Clinical Relevance:**</p>
+<ul>
+<li>**Goodpasture syndrome:** Autoantibodies attack type IV collagen in basement membranes of kidneys and lungs → kidney failure and pulmonary hemorrhage</li>
+<li>**Diabetic nephropathy:** High blood glucose damages basement membrane in kidney glomeruli → thickening → impaired filtration → kidney disease</li>
+<li>**Cancer metastasis:** Cancer cells must break through basement membrane to invade surrounding tissues (secrete enzymes that degrade basement membrane)</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-5-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-5-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 5</span>
+            <h2>Gland Classification Challenge</h2>
+            <p class="detail-lead">Complete the student-facing task, document your reasoning, and prepare to defend the tissue-level evidence that supports your answer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> B-02-05 — Classify exocrine glands based on structure and mode of secretion</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Analyze</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 12 minutes</p>
+            <p><strong>Task Description:</strong> Groups receive descriptions of 6 exocrine glands (see below). For each gland, they must classify it by: (1) structure (simple vs. compound; tubular, acinar/alveolar, or tubuloalveolar), and (2) mode of secretion (merocrine, apocrine, holocrine). Groups also sketch a simple diagram of each structural type. After 9 minutes, groups present one gland classification to the class (3 min).
+
+**Gland Descriptions:**
+
+**Gland A:** Sweat glands in skin — single straight duct leading to a coiled secretory portion; secretory cells release secretion via exocytosis (vesicles fuse with membrane); cell remains intact
+
+**Gland B:** Sebaceous glands (oil glands) in skin — branched duct system; secretory cells accumulate lipids, then entire cell disintegrates to release secretion; new cells continually replace lost cells
+
+**Gland C:** Salivary glands — extensively branched duct system; secretory portions have grape-like clusters (acini) and tubular regions; secretion released via exocytosis
+
+**Gland D:** Mammary glands — branched ducts; secretory portions are alveoli (sac-like); lipid droplets are pinched off along with a small portion of the cell&#x27;s apical membrane (debated whether this is truly apocrine or merocrine)
+
+**Gland E:** Intestinal glands (crypts of Lieberkühn) — straight tubular glands that open directly onto intestinal surface (no duct branching); goblet cells release mucus via exocytosis
+
+**Gland F:** Gastric glands in stomach — simple branched tubular glands; secretory cells release HCl and pepsinogen via exocytosis</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Tie every classification or prediction back to structural evidence, tissue location, and physiological function.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-5-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-5-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 5 | Instructor Key</span>
+            <h2>Gland Classification Challenge</h2>
+            <p class="detail-lead">Resolved reference key for guided correction, board debrief, and clinical integration.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-5">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view tissue-level keys and solutions.</p>
+                <input type="password" id="pw-input-5" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 5)">
+                <button class="pw-btn" onclick="verifyAccess(5)">Unlock Key</button>
+                <p class="error-msg" id="error-5">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-5" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Gland</th><th>Structural Classification</th><th>Mode of Secretion</th><th>Explanation</th></tr></thead><tbody>
+<tr><td>**Gland A (Sweat glands)**</td><td>Simple coiled tubular</td><td>Merocrine (eccrine)</td><td>Simple = unbranched duct; tubular = tube-shaped secretory portion; merocrine = exocytosis, cell intact</td></tr>
+<tr><td>**Gland B (Sebaceous glands)**</td><td>Simple branched acinar (alveolar)</td><td>Holocrine</td><td>Simple branched = duct may branch slightly; acinar = sac-like secretory units; holocrine = entire cell disintegrates</td></tr>
+<tr><td>**Gland C (Salivary glands)**</td><td>Compound tubuloalveolar (tubuloalveolar)</td><td>Merocrine</td><td>Compound = extensively branched ducts; tubuloalveolar = has both tubular and acinar (grape-like) regions; merocrine = exocytosis</td></tr>
+<tr><td>**Gland D (Mammary glands)**</td><td>Compound alveolar (acinar)</td><td>Apocrine (or merocrine—debated)</td><td>Compound = branched ducts; alveolar = sac-like secretory units; traditionally classified as apocrine (cell apex pinches off), but modern evidence suggests mostly merocrine</td></tr>
+<tr><td>**Gland E (Intestinal glands)**</td><td>Simple tubular</td><td>Merocrine</td><td>Simple = unbranched duct opens directly to surface; tubular = tube-shaped; merocrine = goblet cells secrete mucus via exocytosis</td></tr>
+<tr><td>**Gland F (Gastric glands)**</td><td>Simple branched tubular</td><td>Merocrine</td><td>Simple branched = duct may branch once; tubular = tube-shaped; merocrine = exocytosis</td></tr>
+</tbody></table>
+<p>**Structural Classification Summary:**</p>
+<ul>
+<li>**Simple vs. Compound:**</li>
+<li>Simple = duct does not branch (or branches minimally)</li>
+<li>Compound = duct branches extensively</li>
+<li>**Secretory Portion Shape:**</li>
+<li>Tubular = tube-shaped</li>
+<li>Acinar/Alveolar = grape-like clusters (sac-shaped)</li>
+<li>Tubuloalveolar = combination of both</li>
+</ul>
+<p>**Mode of Secretion Summary:**</p>
+<ul>
+<li>**Merocrine (eccrine):** Secretion released via exocytosis; cell remains intact (MOST COMMON)</li>
+<li>Examples: Sweat glands (most), salivary glands, pancreas</li>
+<li>**Apocrine:** Secretion released by pinching off the apical portion of the cell; cell repairs itself</li>
+<li>Examples: Mammary glands (debated), some sweat glands in axilla and groin</li>
+<li>**Holocrine:** Entire cell disintegrates to release secretion; new cells replace lost cells</li>
+<li>Examples: Sebaceous glands (oil glands)</li>
+</ul>
+<p>**Mnemonic:** &quot;MeH-Apples-Hole&quot;</p>
+<ul>
+<li>**Me**rocrine = cell **intact** (most common)</li>
+<li>**Ap**ocrine = **Ap**ex pinches off</li>
+<li>**Hol**ocrine = **Whole** cell destroyed</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-6-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-6-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 6</span>
+            <h2>Connective Tissue: The Matrix Matters</h2>
+            <p class="detail-lead">Complete the student-facing task, document your reasoning, and prepare to defend the tissue-level evidence that supports your answer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> B-03-01, B-03-02 — Compare general features of connective tissue categories; Describe characteristics of connective tissue proper</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Analyze</p>
+            <p><strong>Format:</strong> Think-Pair-Share</p>
+            <p><strong>Duration:</strong> 10 minutes</p>
+            <p><strong>Task Description:</strong> Pose this question: &quot;Why do all connective tissues have abundant extracellular matrix, while epithelial tissues have almost none?&quot; Students individually write 2–3 reasons (3 min). Pairs discuss and refine their answer (3 min). Selected pairs share with the class. Instructor then presents a table comparing the four connective tissue categories and emphasizes the matrix components (4 min).</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Tie every classification or prediction back to structural evidence, tissue location, and physiological function.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-6-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-6-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 6 | Instructor Key</span>
+            <h2>Connective Tissue: The Matrix Matters</h2>
+            <p class="detail-lead">Resolved reference key for guided correction, board debrief, and clinical integration.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-6">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view tissue-level keys and solutions.</p>
+                <input type="password" id="pw-input-6" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 6)">
+                <button class="pw-btn" onclick="verifyAccess(6)">Unlock Key</button>
+                <p class="error-msg" id="error-6">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-6" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p>**Why Connective Tissue Has Abundant ECM:**</p>
+<ul>
+<li>**Function requires it:** Connective tissues provide structural support, binding, and protection — these functions are performed by the MATRIX (collagen fibers provide strength, elastic fibers provide stretch, ground substance resists compression), not by the cells</li>
+<li>**Cells are widely separated:** Unlike epithelial cells (which must form barriers and be tightly packed), connective tissue cells can be spread out because the matrix does the work</li>
+<li>**Matrix composition determines tissue properties:** Different ratios of fibers and ground substance create different tissue types (bone is rigid because of calcium salts; cartilage is firm but flexible; loose connective tissue is soft)</li>
+</ul>
+<p>**Four Categories of Connective Tissue:**</p>
+<table><thead><tr><th>Category</th><th>Matrix Characteristics</th><th>Cell Types</th><th>Primary Functions</th><th>Examples</th></tr></thead><tbody>
+<tr><td>**1. Connective Tissue Proper**</td><td>Fibers (collagen, elastic, reticular) + ground substance (gel-like)</td><td>Fibroblasts (make fibers), adipocytes (fat storage), immune cells (macrophages, mast cells)</td><td>Binding, support, protection, fat storage, immune defense</td><td>Loose CT (areolar, adipose, reticular); Dense CT (regular, irregular, elastic)</td></tr>
+<tr><td>**2. Cartilage**</td><td>Fibers embedded in firm, gel-like ground substance (chondroitin sulfate); avascular</td><td>Chondrocytes (produce matrix); chondroblasts (immature)</td><td>Support, cushioning, flexibility; resists compression</td><td>Hyaline cartilage, elastic cartilage, fibrocartilage</td></tr>
+<tr><td>**3. Bone (Osseous Tissue)**</td><td>Fibers (collagen) + hard ground substance (calcium phosphate crystals); highly vascularized</td><td>Osteocytes (maintain bone); osteoblasts (build bone); osteoclasts (break down bone)</td><td>Support, protection, mineral storage, blood cell production (marrow)</td><td>Compact bone, spongy bone</td></tr>
+<tr><td>**4. Blood**</td><td>Liquid matrix (plasma = water + proteins); no fibers in circulating blood</td><td>Red blood cells (RBCs), white blood cells (WBCs), platelets</td><td>Transport (O₂, CO₂, nutrients, wastes, hormones), immune defense, clotting</td><td>Blood</td></tr>
+</tbody></table>
+<p>**Connective Tissue Proper Components:**</p>
+<p>**Cells:**</p>
+<ul>
+<li>**Fibroblasts:** Most abundant; produce protein fibers (collagen, elastin, reticular fibers) and ground substance (proteoglycans, glycoproteins)</li>
+<li>**Adipocytes:** Fat cells; store triglycerides for energy; provide insulation and cushioning</li>
+<li>**Macrophages:** Phagocytic immune cells; engulf pathogens and debris</li>
+<li>**Mast cells:** Release histamine during inflammation and allergic reactions (vasodilation, increased permeability)</li>
+<li>**Immune cells:** Lymphocytes, plasma cells, neutrophils (migrate from blood into connective tissue)</li>
+</ul>
+<p>**Protein Fibers:**</p>
+<ul>
+<li>**Collagen fibers:** Most abundant; thick, strong, rope-like; resist tension (pulling forces); made of collagen protein</li>
+<li>**Elastic fibers:** Thin, branching; contain elastin protein; stretch and recoil (like rubber bands)</li>
+<li>**Reticular fibers:** Thin collagen fibers (type III collagen); form mesh-like networks; support soft organs (spleen, lymph nodes, bone marrow)</li>
+</ul>
+<p>**Ground Substance:**</p>
+<ul>
+<li>Gel-like material that fills space between cells and fibers</li>
+<li>Composed of: proteoglycans (trap water → resist compression), glycoproteins (cell adhesion), interstitial fluid</li>
+<li>In cartilage: chondroitin sulfate and hyaluronic acid make ground substance firm</li>
+<li>In bone: ground substance is calcified (hardened with calcium salts)</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-7-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-7-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 7</span>
+            <h2>Connective Tissue Proper Classification Puzzle</h2>
+            <p class="detail-lead">Complete the student-facing task, document your reasoning, and prepare to defend the tissue-level evidence that supports your answer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> B-03-03, B-03-04 — Classify connective tissue proper; Identify locations and functions</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Apply, Analyze</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 12 minutes</p>
+            <p><strong>Task Description:</strong> Groups receive descriptions of 6 connective tissue proper types (see below). For each, they must: (1) classify as loose or dense, (2) identify the subtype, (3) describe fiber arrangement, (4) list one location and one function. Groups create a comparison chart (9 min). Groups display charts and instructor clarifies common errors (3 min).
+
+**Tissue Descriptions:**
+
+**Tissue A:** Loosely arranged fibers and abundant ground substance; contains all three fiber types; fills spaces between organs; wraps around blood vessels and nerves
+
+**Tissue B:** Densely packed cells filled with large lipid droplets; very little extracellular matrix visible; nucleus pushed to edge of cell
+
+**Tissue C:** Delicate network of reticular fibers (type III collagen); forms internal framework of lymph nodes, spleen, and bone marrow
+
+**Tissue D:** Densely packed collagen fibers aligned in parallel bundles; fibroblasts aligned between fiber bundles; forms tendons and ligaments
+
+**Tissue E:** Densely packed collagen fibers arranged in multiple directions (irregular pattern); found in dermis of skin and organ capsules
+
+**Tissue F:** Densely packed elastic fibers arranged in branching networks; allows stretch and recoil; found in walls of large arteries and vocal cords</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Tie every classification or prediction back to structural evidence, tissue location, and physiological function.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-7-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-7-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 7 | Instructor Key</span>
+            <h2>Connective Tissue Proper Classification Puzzle</h2>
+            <p class="detail-lead">Resolved reference key for guided correction, board debrief, and clinical integration.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-7">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view tissue-level keys and solutions.</p>
+                <input type="password" id="pw-input-7" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 7)">
+                <button class="pw-btn" onclick="verifyAccess(7)">Unlock Key</button>
+                <p class="error-msg" id="error-7">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-7" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Tissue</th><th>Classification</th><th>Subtype</th><th>Fiber Arrangement</th><th>Location</th><th>Function</th></tr></thead><tbody>
+<tr><td>**Tissue A**</td><td>**Loose** connective tissue</td><td>**Areolar**</td><td>Loosely arranged collagen, elastic, and reticular fibers in gel-like ground substance</td><td>Throughout body: surrounds organs, blood vessels, nerves; forms lamina propria beneath epithelium; hypodermis (subcutaneous layer)</td><td>Binds tissues together; holds tissue fluid; provides cushioning; immune defense (contains macrophages, mast cells)</td></tr>
+<tr><td>**Tissue B**</td><td>**Loose** connective tissue</td><td>**Adipose**</td><td>Very few fibers; cells (adipocytes) dominate</td><td>Subcutaneous layer (hypodermis), around kidneys and heart, in bone marrow (yellow marrow), breast tissue</td><td>Energy storage (triglycerides); insulation; cushioning/protection of organs</td></tr>
+<tr><td>**Tissue C**</td><td>**Loose** connective tissue</td><td>**Reticular**</td><td>Reticular fibers (type III collagen) form mesh-like network</td><td>Internal framework of lymph nodes, spleen, bone marrow, liver</td><td>Support framework for soft organs; filters lymph and blood; supports blood cell formation in marrow</td></tr>
+<tr><td>**Tissue D**</td><td>**Dense** connective tissue</td><td>**Dense regular**</td><td>Collagen fibers aligned in PARALLEL (regular) bundles; fibroblasts in rows between fibers</td><td>Tendons (muscle to bone), ligaments (bone to bone), aponeuroses</td><td>Resist tension in ONE direction (along fiber axis); attach muscles to bones; connect bones at joints</td></tr>
+<tr><td>**Tissue E**</td><td>**Dense** connective tissue</td><td>**Dense irregular**</td><td>Collagen fibers arranged in MULTIPLE directions (irregular, woven pattern)</td><td>Dermis of skin, capsules of organs (kidney, spleen, testes), periosteum (bone covering)</td><td>Resist tension from MULTIPLE directions; provide strength and toughness; protect organs</td></tr>
+<tr><td>**Tissue F**</td><td>**Dense** connective tissue</td><td>**Dense elastic**</td><td>Elastic fibers dominate (instead of collagen); fibers branch and form networks</td><td>Walls of large arteries (aorta), vocal cords, ligaments between vertebrae (ligamentum flavum)</td><td>Allows stretching and recoil; arteries expand during systole and recoil during diastole; vocal cords vibrate</td></tr>
+</tbody></table>
+<p>**Classification Summary:**</p>
+<p>**Loose Connective Tissue:** MORE ground substance, FEWER fibers; soft, flexible</p>
+<ul>
+<li>Areolar (most common loose CT)</li>
+<li>Adipose (fat storage)</li>
+<li>Reticular (network for soft organs)</li>
+</ul>
+<p>**Dense Connective Tissue:** MORE fibers, LESS ground substance; strong, resistant to tension</p>
+<ul>
+<li>Dense regular (fibers parallel — tendons, ligaments)</li>
+<li>Dense irregular (fibers in multiple directions — dermis, capsules)</li>
+<li>Dense elastic (elastic fibers — arteries, vocal cords)</li>
+</ul>
+<p>**Key Principle:** Fiber arrangement reflects the direction(s) of stress the tissue must resist</p>
+<ul>
+<li>Parallel fibers (regular) = resist pulling in ONE direction</li>
+<li>Irregular fibers = resist pulling from MULTIPLE directions</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-8-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-8-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 8</span>
+            <h2>Cartilage Comparison: Three Types, Three Purposes</h2>
+            <p class="detail-lead">Complete the student-facing task, document your reasoning, and prepare to defend the tissue-level evidence that supports your answer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> B-03-05, B-03-06 — Describe characteristics of the three types of cartilage; Identify locations and functions</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Analyze</p>
+            <p><strong>Format:</strong> Pairs</p>
+            <p><strong>Duration:</strong> 10 minutes</p>
+            <p><strong>Task Description:</strong> Pairs create a Venn diagram comparing the three types of cartilage: hyaline, elastic, and fibrocartilage (7 min). The overlapping center should contain features ALL cartilage types share. Each outer section should contain unique features. Pairs also list one location and one function for each type. Instructor reveals answer and highlights clinical relevance (3 min).</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Tie every classification or prediction back to structural evidence, tissue location, and physiological function.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-8-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-8-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 8 | Instructor Key</span>
+            <h2>Cartilage Comparison: Three Types, Three Purposes</h2>
+            <p class="detail-lead">Resolved reference key for guided correction, board debrief, and clinical integration.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-8">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view tissue-level keys and solutions.</p>
+                <input type="password" id="pw-input-8" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 8)">
+                <button class="pw-btn" onclick="verifyAccess(8)">Unlock Key</button>
+                <p class="error-msg" id="error-8">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-8" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p>**All Cartilage Types Share (Center of Venn Diagram):**</p>
+<ul>
+<li>Avascular (no blood vessels) → nutrients diffuse through matrix from surrounding connective tissue (perichondrium or synovial fluid)</li>
+<li>Cells called chondrocytes (mature cartilage cells) housed in lacunae (small cavities in matrix)</li>
+<li>Chondroblasts (immature cells) produce matrix</li>
+<li>Extracellular matrix contains: ground substance (chondroitin sulfate, hyaluronic acid) + protein fibers</li>
+<li>Firm but flexible (resists compression)</li>
+<li>Heals slowly (because avascular)</li>
+<li>Surrounded by perichondrium (dense irregular connective tissue sheath) — EXCEPT articular cartilage and fibrocartilage</li>
+</ul>
+<p>**Hyaline Cartilage (Most Common):**</p>
+<ul>
+<li>**Unique features:**</li>
+<li>Matrix appears glassy and translucent (hyaline = &quot;glass-like&quot;)</li>
+<li>Contains fine collagen fibers (type II collagen) — not visible under light microscope</li>
+<li>Most abundant cartilage in body</li>
+<li>**Locations:**</li>
+<li>Articular cartilage (covers ends of long bones at joints)</li>
+<li>Costal cartilage (connects ribs to sternum)</li>
+<li>Cartilages of nose, trachea, bronchi, larynx</li>
+<li>Fetal skeleton (ossifies into bone during development)</li>
+<li>**Functions:**</li>
+<li>Reduces friction at joints; absorbs shock</li>
+<li>Supports respiratory passages (keeps airways open)</li>
+<li>Forms template for bone growth in fetus</li>
+</ul>
+<p>**Elastic Cartilage:**</p>
+<ul>
+<li>**Unique features:**</li>
+<li>Contains abundant elastic fibers (in addition to collagen) → matrix appears darker/more fibrous</li>
+<li>More flexible than hyaline cartilage; can bend and recoil</li>
+<li>Maintains shape after deformation</li>
+<li>**Locations:**</li>
+<li>External ear (auricle/pinna)</li>
+<li>Epiglottis (covers larynx during swallowing)</li>
+<li>Auditory (Eustachian) tubes</li>
+<li>**Functions:**</li>
+<li>Provides flexible support that can bend without breaking</li>
+<li>Maintains shape of ear; epiglottis bends to cover airway</li>
+</ul>
+<p>**Fibrocartilage:**</p>
+<ul>
+<li>**Unique features:**</li>
+<li>Contains thick bundles of collagen fibers (type I collagen) visible under microscope</li>
+<li>Matrix appears fibrous and dense</li>
+<li>Strongest, toughest cartilage (resists compression AND tension)</li>
+<li>Lacks perichondrium (transitions gradually into dense regular CT)</li>
+<li>Chondrocytes arranged in rows between collagen bundles</li>
+<li>**Locations:**</li>
+<li>Intervertebral discs (between vertebrae)</li>
+<li>Pubic symphysis (joint between pubic bones)</li>
+<li>Menisci of knee joint</li>
+<li>Cartilage in temporomandibular joint (TMJ)</li>
+<li>**Functions:**</li>
+<li>Resists compression AND tension (combines properties of cartilage and dense CT)</li>
+<li>Shock absorption (intervertebral discs cushion spine)</li>
+<li>Reinforces joints subjected to heavy stress</li>
+</ul>
+<p>**Clinical Notes:**</p>
+<ul>
+<li>**Osteoarthritis:** Breakdown of articular (hyaline) cartilage in joints → pain, stiffness, bone-on-bone grinding</li>
+<li>**Herniated disc:** Fibrocartilage of intervertebral disc ruptures → nucleus pulposus (gel center) protrudes → compresses spinal nerves → back pain, sciatica</li>
+<li>**Cauliflower ear:** Repeated trauma to external ear damages elastic cartilage → blood accumulates → fibrous scar tissue forms</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-9-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-9-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 9</span>
+            <h2>Bone and Blood: The Unusual Connective Tissues</h2>
+            <p class="detail-lead">Complete the student-facing task, document your reasoning, and prepare to defend the tissue-level evidence that supports your answer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> B-03-07, B-03-08 — Describe characteristics of bone and blood as connective tissues</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Analyze</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 10 minutes</p>
+            <p><strong>Task Description:</strong> Present this challenge: &quot;Bone and blood seem VERY different from each other and from other connective tissues. Why are they both classified as connective tissue?&quot; Groups discuss and list: (1) How bone and blood are SIMILAR to other connective tissues, (2) How bone and blood are DIFFERENT from typical connective tissue, (3) Three unique features of bone, (4) Three unique features of blood. Groups work 7 minutes, then whole-class debrief (3 min).</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Tie every classification or prediction back to structural evidence, tissue location, and physiological function.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-9-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-9-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 9 | Instructor Key</span>
+            <h2>Bone and Blood: The Unusual Connective Tissues</h2>
+            <p class="detail-lead">Resolved reference key for guided correction, board debrief, and clinical integration.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-9">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view tissue-level keys and solutions.</p>
+                <input type="password" id="pw-input-9" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 9)">
+                <button class="pw-btn" onclick="verifyAccess(9)">Unlock Key</button>
+                <p class="error-msg" id="error-9">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-9" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p>**Why Bone and Blood Are Connective Tissues:**</p>
+<p>**Similarities to Other Connective Tissues:**</p>
+<ul>
+<li>Both develop from embryonic mesenchyme (like all connective tissues)</li>
+<li>Both have cells separated by abundant extracellular matrix</li>
+<li>Both have matrix produced by the cells within the tissue</li>
+<li>Both are highly vascularized (unlike epithelial tissue and cartilage)</li>
+</ul>
+<p>**Differences from Typical Connective Tissue:**</p>
+<ul>
+<li>**Bone:** Matrix is hard and calcified (contains calcium phosphate crystals), not soft</li>
+<li>**Blood:** Matrix is liquid (plasma), not solid or gel-like; blood circulates throughout body rather than staying in one location</li>
+</ul>
+<p>---</p>
+<p>**BONE (Osseous Tissue):**</p>
+<p>**Unique Features:**</p>
+<ol>
+<li>1. **Hard, calcified matrix:**</li>
+</ol>
+<ul>
+<li>Organic component: Collagen fibers (type I collagen) provide flexibility and tensile strength</li>
+<li>Inorganic component: Calcium phosphate crystals (hydroxyapatite) provide hardness and compressive strength</li>
+<li>Combination makes bone both strong AND slightly flexible (prevents shattering)</li>
+</ul>
+<ol>
+<li>2. **Three cell types with opposing functions:**</li>
+</ol>
+<ul>
+<li>**Osteoblasts:** Build bone by secreting matrix (bone formation)</li>
+<li>**Osteocytes:** Mature bone cells trapped in lacunae; maintain bone matrix; sense mechanical stress</li>
+<li>**Osteoclasts:** Break down bone matrix (bone resorption); release calcium into blood</li>
+</ul>
+<ol>
+<li>3. **Highly vascularized and dynamic:**</li>
+</ol>
+<ul>
+<li>Blood vessels run through central canals (Haversian canals) in compact bone</li>
+<li>Bone is constantly remodeled (broken down and rebuilt) in response to stress and calcium homeostasis</li>
+<li>Stores 99% of body&#x27;s calcium; releases calcium when blood levels drop</li>
+</ul>
+<p>**Functions of Bone:**</p>
+<ul>
+<li>Support (framework for body)</li>
+<li>Protection (skull protects brain; ribcage protects heart and lungs)</li>
+<li>Movement (bones act as levers; muscles pull on bones to create movement)</li>
+<li>Mineral storage (calcium and phosphorus reservoir)</li>
+<li>Blood cell formation (hematopoiesis occurs in red bone marrow)</li>
+</ul>
+<p>---</p>
+<p>**BLOOD:**</p>
+<p>**Unique Features:**</p>
+<ol>
+<li>1. **Liquid extracellular matrix (plasma):**</li>
+</ol>
+<ul>
+<li>Plasma is 90% water + dissolved proteins (albumin, clotting factors, antibodies), nutrients, gases, hormones, wastes</li>
+<li>No fibers in circulating blood (fibrinogen converts to fibrin only during clotting)</li>
+<li>Liquid matrix allows blood to flow through vessels</li>
+</ul>
+<ol>
+<li>2. **Formed elements (cells and cell fragments):**</li>
+</ol>
+<ul>
+<li>**Red blood cells (RBCs / erythrocytes):** Carry O₂ and CO₂; contain hemoglobin; no nucleus when mature; most abundant cells</li>
+<li>**White blood cells (WBCs / leukocytes):** Immune defense; five types (neutrophils, lymphocytes, monocytes, eosinophils, basophils)</li>
+<li>**Platelets (thrombocytes):** Cell fragments from megakaryocytes; blood clotting</li>
+</ul>
+<ol>
+<li>3. **Circulates throughout the body:**</li>
+</ol>
+<ul>
+<li>Unlike other connective tissues (which stay in place), blood is pumped through the cardiovascular system</li>
+<li>Transports substances between tissues</li>
+<li>Distributes heat throughout body (thermoregulation)</li>
+</ul>
+<p>**Functions of Blood:**</p>
+<ul>
+<li>Transport: O₂, CO₂, nutrients, wastes, hormones, heat</li>
+<li>Regulation: pH (buffers), body temperature, water balance (osmotic pressure)</li>
+<li>Protection: Clotting (prevents blood loss), immune defense (WBCs, antibodies)</li>
+</ul>
+<p>---</p>
+<p>**Summary:**</p>
+<p>Both bone and blood are classified as connective tissue because they:</p>
+<ul>
+<li>Develop from mesenchyme</li>
+<li>Have abundant extracellular matrix (even though bone&#x27;s is hard and blood&#x27;s is liquid)</li>
+<li>Have cells dispersed in matrix</li>
+<li>Perform connective tissue functions (support, protection, transport)</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-10-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-10-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 10</span>
+            <h2>Muscle Tissue: Three Types, Three Locations, Three Control Mechanisms</h2>
+            <p class="detail-lead">Complete the student-facing task, document your reasoning, and prepare to defend the tissue-level evidence that supports your answer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> B-04-01 — Compare and contrast skeletal, cardiac, and smooth muscle tissue</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Analyze</p>
+            <p><strong>Format:</strong> Individual → Pairs</p>
+            <p><strong>Duration:</strong> 10 minutes</p>
+            <p><strong>Task Description:</strong> Students individually create a comparison table (5 min): Skeletal vs. Cardiac vs. Smooth muscle. Columns: Cell shape and structure, Location(s), Voluntary or involuntary control, Presence of striations (yes/no), Presence of intercalated discs (yes/no), Speed of contraction, Fatigue resistance. Pairs compare answers and resolve discrepancies (3 min). Instructor reveals answer and clarifies (2 min).</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Tie every classification or prediction back to structural evidence, tissue location, and physiological function.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-10-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-10-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 10 | Instructor Key</span>
+            <h2>Muscle Tissue: Three Types, Three Locations, Three Control Mechanisms</h2>
+            <p class="detail-lead">Resolved reference key for guided correction, board debrief, and clinical integration.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-10">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view tissue-level keys and solutions.</p>
+                <input type="password" id="pw-input-10" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 10)">
+                <button class="pw-btn" onclick="verifyAccess(10)">Unlock Key</button>
+                <p class="error-msg" id="error-10">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-10" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Feature</th><th>Skeletal Muscle</th><th>Cardiac Muscle</th><th>Smooth Muscle</th></tr></thead><tbody>
+<tr><td>**Cell shape and structure**</td><td>Long, cylindrical, unbranched fibers; multinucleated (many nuclei per cell); nuclei at periphery</td><td>Short, branched fibers; single nucleus (usually one, occasionally two) per cell; nucleus centrally located</td><td>Spindle-shaped (tapered at ends); single nucleus per cell; nucleus centrally located</td></tr>
+<tr><td>**Striations (banding pattern)**</td><td>YES — alternating light and dark bands (organized sarcomeres with actin and myosin filaments)</td><td>YES — alternating light and dark bands (organized sarcomeres)</td><td>NO — actin and myosin present but NOT organized into sarcomeres (no visible striations)</td></tr>
+<tr><td>**Intercalated discs**</td><td>NO</td><td>YES — specialized cell junctions between cardiac cells; contain desmosomes (hold cells together) and gap junctions (allow electrical signals to spread)</td><td>NO</td></tr>
+<tr><td>**Location(s)**</td><td>Attached to bones (via tendons); also in tongue, upper esophagus, external sphincters (voluntary control)</td><td>Wall of heart (myocardium) — found ONLY in the heart</td><td>Walls of hollow organs (stomach, intestines, bladder, uterus, blood vessels, airways, iris of eye)</td></tr>
+<tr><td>**Control**</td><td>**Voluntary** (somatic nervous system) — conscious control</td><td>**Involuntary** (autonomic nervous system + intrinsic pacemaker cells) — unconscious control</td><td>**Involuntary** (autonomic nervous system, hormones, local factors) — unconscious control</td></tr>
+<tr><td>**Contraction speed**</td><td>Fast contraction and relaxation</td><td>Moderate speed (slower than skeletal, faster than smooth)</td><td>Slow, sustained contraction</td></tr>
+<tr><td>**Fatigue resistance**</td><td>Varies by fiber type: &lt;br&gt;- Fast-twitch (Type II): Fast contraction, fatigues quickly &lt;br&gt;- Slow-twitch (Type I): Slow contraction, fatigue-resistant</td><td>Highly fatigue-resistant (cardiac muscle never rests — contracts ~70 times/min for entire life)</td><td>Highly fatigue-resistant (can maintain contraction for long periods, e.g., sustained vasoconstriction)</td></tr>
+<tr><td>**Regeneration ability**</td><td>Limited — satellite cells can repair small damage, but severe damage leads to scar tissue</td><td>Very limited — cardiac muscle cells do not divide after birth; damage (e.g., heart attack) leads to scar tissue</td><td>Moderate — smooth muscle cells can divide and regenerate</td></tr>
+<tr><td>**Special features**</td><td>Multinucleated (formed by fusion of many cells during development); very long fibers (up to 30 cm)</td><td>Autorhythmic (pacemaker cells generate their own electrical signals); intercalated discs allow heart to contract as a unit</td><td>Can stretch significantly without damage (important for bladder, uterus, stomach)</td></tr>
+</tbody></table>
+<p>**Key Distinctions:**</p>
+<p>**Skeletal Muscle:**</p>
+<ul>
+<li>Controlled voluntarily (you decide when to move your arm)</li>
+<li>Striated (organized sarcomeres)</li>
+<li>Multinucleated</li>
+<li>Attached to skeleton</li>
+<li>Fatigues relatively quickly (depends on fiber type)</li>
+</ul>
+<p>**Cardiac Muscle:**</p>
+<ul>
+<li>Involuntary control (heart beats automatically)</li>
+<li>Striated (organized sarcomeres)</li>
+<li>Branched cells connected by intercalated discs (allows synchronized contraction)</li>
+<li>Found ONLY in heart</li>
+<li>Never fatigues (must contract continuously for life)</li>
+<li>Autorhythmic (pacemaker cells set rhythm)</li>
+</ul>
+<p>**Smooth Muscle:**</p>
+<ul>
+<li>Involuntary control (regulates organ function automatically)</li>
+<li>NOT striated (no visible bands)</li>
+<li>Spindle-shaped cells</li>
+<li>Found in walls of hollow organs</li>
+<li>Slow but sustained contraction</li>
+<li>Highly fatigue-resistant</li>
+</ul>
+<p>**Mnemonic for Striations:**</p>
+<ul>
+<li>&quot;**S**keletal and **C**ardiac are **S**triped&quot; (SKeletal and Cardiac are Striped)</li>
+<li>Smooth is NOT striped (smooth = no striations)</li>
+</ul>
+<p>**Clinical Relevance:**</p>
+<ul>
+<li>**Myocardial infarction (heart attack):** Cardiac muscle cells die due to lack of oxygen → scar tissue (fibrosis) replaces muscle → reduced heart function (heart failure)</li>
+<li>**Muscular dystrophy:** Genetic disorder → progressive skeletal muscle degeneration → muscle replaced by fat and connective tissue</li>
+<li>**Asthma:** Smooth muscle in airway walls contracts excessively → airway narrowing → difficulty breathing</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-11-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-11-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 11</span>
+            <h2>Nervous Tissue: Neurons and Neuroglia</h2>
+            <p class="detail-lead">Complete the student-facing task, document your reasoning, and prepare to defend the tissue-level evidence that supports your answer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> B-05-01 — Describe the basic structure and function of neurons and neuroglia</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 8 minutes</p>
+            <p><strong>Task Description:</strong> Groups draw and label a neuron on paper (5 min), including: cell body (soma), dendrites, axon, axon terminals, myelin sheath (if present), and Schwann cells or oligodendrocytes. Groups also list four types of neuroglia (glial cells) and one function for each. Instructor projects correct diagram and clarifies neuron vs. neuroglia roles (3 min).</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Tie every classification or prediction back to structural evidence, tissue location, and physiological function.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-11-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-11-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 11 | Instructor Key</span>
+            <h2>Nervous Tissue: Neurons and Neuroglia</h2>
+            <p class="detail-lead">Resolved reference key for guided correction, board debrief, and clinical integration.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-11">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view tissue-level keys and solutions.</p>
+                <input type="password" id="pw-input-11" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 11)">
+                <button class="pw-btn" onclick="verifyAccess(11)">Unlock Key</button>
+                <p class="error-msg" id="error-11">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-11" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p>**NEURON Structure:**</p>
+<pre><code>
+         [Dendrites — receive signals from other neurons]
+                 ↓
+         [Cell body / Soma — contains nucleus; integrates signals]
+                 ↓
+         [Axon hillock — decision point: generate action potential?]
+                 ↓
+         [Axon — long extension; transmits electrical signals (action potentials)]
+                 ↓
+    [Myelin sheath — insulates axon; speeds up signal transmission]
+    (formed by Schwann cells in PNS; oligodendrocytes in CNS)
+                 ↓
+         [Axon terminals / Synaptic terminals — release neurotransmitters]
+                 ↓
+         [Synapse — gap between neurons; chemical signal crosses to next neuron]
+</code></pre>
+<p>**Neuron Function:**</p>
+<ul>
+<li>**Generate and transmit electrical signals** (action potentials) over long distances</li>
+<li>**Receive input** from other neurons via dendrites</li>
+<li>**Integrate information** in the cell body (decide whether to fire action potential)</li>
+<li>**Transmit signal** down axon to axon terminals</li>
+<li>**Release neurotransmitters** at synapse to communicate with next neuron, muscle cell, or gland</li>
+</ul>
+<p>**Key Neuron Features:**</p>
+<ul>
+<li>Highly specialized for electrical signaling (excitable cells)</li>
+<li>Long-lived (most neurons last your entire life)</li>
+<li>High metabolic rate (require constant supply of O₂ and glucose)</li>
+<li>Limited ability to regenerate (CNS neurons do not divide; PNS neurons can regenerate if cell body intact)</li>
+</ul>
+<p>---</p>
+<p>**NEUROGLIA (Glial Cells):**</p>
+<p>Neuroglia SUPPORT and PROTECT neurons. They do NOT generate action potentials. Outnumber neurons 10:1.</p>
+<table><thead><tr><th>Glial Cell Type</th><th>Location</th><th>Function</th></tr></thead><tbody>
+<tr><td>**Astrocytes**</td><td>CNS (brain and spinal cord)</td><td>- Form blood-brain barrier (regulate what enters brain from blood) &lt;br&gt;- Anchor neurons to blood vessels &lt;br&gt;- Regulate extracellular ion concentrations (K⁺ buffering) &lt;br&gt;- Recycle neurotransmitters &lt;br&gt;- Repair damaged neural tissue (form scar tissue)</td></tr>
+<tr><td>**Microglia**</td><td>CNS (brain and spinal cord)</td><td>- Immune defense cells of CNS &lt;br&gt;- Phagocytize pathogens, dead cells, and debris &lt;br&gt;- Monitor health of neurons</td></tr>
+<tr><td>**Ependymal cells**</td><td>CNS (line ventricles of brain and central canal of spinal cord)</td><td>- Produce cerebrospinal fluid (CSF) &lt;br&gt;- Circulate CSF (have cilia that beat) &lt;br&gt;- Form barrier between CSF and neural tissue</td></tr>
+<tr><td>**Oligodendrocytes**</td><td>CNS (brain and spinal cord)</td><td>- Form myelin sheaths around CNS axons &lt;br&gt;- One oligodendrocyte myelinates MULTIPLE axons &lt;br&gt;- Speeds up signal transmission (saltatory conduction)</td></tr>
+<tr><td>**Schwann cells**</td><td>PNS (peripheral nerves)</td><td>- Form myelin sheaths around PNS axons &lt;br&gt;- One Schwann cell myelinates ONE axon segment &lt;br&gt;- Speeds up signal transmission &lt;br&gt;- Aid in regeneration of damaged PNS axons</td></tr>
+<tr><td>**Satellite cells**</td><td>PNS (surround neuron cell bodies in ganglia)</td><td>- Support and protect neuron cell bodies in ganglia &lt;br&gt;- Regulate chemical environment around neurons</td></tr>
+</tbody></table>
+<p>**Summary:**</p>
+<ul>
+<li>**Neurons:** Transmit electrical signals (stars of the show)</li>
+<li>**Neuroglia:** Support, protect, nourish, and insulate neurons (support crew)</li>
+</ul>
+<p>**Mnemonic for CNS Glia:** &quot;AME-O&quot;</p>
+<ul>
+<li>**A**strocytes (blood-brain barrier, support)</li>
+<li>**M**icroglia (immune defense)</li>
+<li>**E**pendymal cells (CSF production)</li>
+<li>**O**ligodendrocytes (myelin in CNS)</li>
+</ul>
+<p>**Clinical Relevance:**</p>
+<ul>
+<li>**Multiple sclerosis (MS):** Autoimmune disease → immune system attacks myelin sheaths in CNS (oligodendrocytes destroyed) → disrupts signal transmission → muscle weakness, vision problems, numbness</li>
+<li>**Guillain-Barré syndrome:** Autoimmune disease → immune system attacks myelin sheaths in PNS (Schwann cells destroyed) → ascending paralysis</li>
+<li>**Gliomas:** Tumors arising from glial cells (astrocytoma, oligodendroglioma, ependymoma) — more common than neuron tumors because glial cells can divide</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-12-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-12-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 12</span>
+            <h2>Tissue Membranes: Covering and Lining</h2>
+            <p class="detail-lead">Complete the student-facing task, document your reasoning, and prepare to defend the tissue-level evidence that supports your answer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> Additional Concepts — Describe the four types of tissue membranes and their locations and functions</p>
+            <p><strong>Bloom's Level(s):</strong> Remember, Understand, Apply</p>
+            <p><strong>Format:</strong> Pairs</p>
+            <p><strong>Duration:</strong> 10 minutes</p>
+            <p><strong>Task Description:</strong> Provide pairs with 8 membrane scenarios (see below). Pairs identify which type of tissue membrane is described: mucous, serous, cutaneous, or synovial. Pairs also identify the tissue composition of each membrane type. After 7 minutes, instructor reveals answers and discusses clinical applications (3 min).
+
+**Scenarios:**
+
+1. Lines the nasal cavity; secretes mucus to trap dust particles; keeps tissue moist
+2. Covers the surface of the heart; secretes serous fluid to reduce friction as heart beats
+3. The skin; protects against abrasion, pathogens, and dehydration
+4. Lines the medullary cavity of long bones; contains no epithelium; secretes synovial fluid to lubricate joints
+5. Lines the stomach; secretes mucus to protect from acidic environment
+6. Lines the thoracic cavity (surrounds lungs); secretes serous fluid to reduce friction during breathing
+7. Lines the mouth and esophagus; kept moist by saliva
+8. Lines the knee joint cavity; produces thick, viscous fluid to cushion and lubricate the joint</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Tie every classification or prediction back to structural evidence, tissue location, and physiological function.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-12-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-12-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 12 | Instructor Key</span>
+            <h2>Tissue Membranes: Covering and Lining</h2>
+            <p class="detail-lead">Resolved reference key for guided correction, board debrief, and clinical integration.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-12">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view tissue-level keys and solutions.</p>
+                <input type="password" id="pw-input-12" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 12)">
+                <button class="pw-btn" onclick="verifyAccess(12)">Unlock Key</button>
+                <p class="error-msg" id="error-12">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-12" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <table><thead><tr><th>Scenario</th><th>Membrane Type</th><th>Tissue Composition</th><th>Explanation</th></tr></thead><tbody>
+<tr><td>1. Nasal cavity</td><td>**Mucous membrane (mucosa)**</td><td>Epithelial tissue (usually stratified squamous or pseudostratified columnar) + underlying connective tissue (lamina propria)</td><td>Lines body cavities that open to the exterior; secretes mucus to trap particles and keep surface moist</td></tr>
+<tr><td>2. Heart surface</td><td>**Serous membrane (serosa)** — specifically **visceral pericardium**</td><td>Simple squamous epithelium (mesothelium) + thin layer of areolar connective tissue</td><td>Covers organs in closed body cavities; secretes serous fluid (thin, watery) to reduce friction</td></tr>
+<tr><td>3. Skin</td><td>**Cutaneous membrane**</td><td>Stratified squamous epithelium (keratinized epidermis) + dense irregular connective tissue (dermis)</td><td>Only DRY membrane; exposed to air; protects against external environment</td></tr>
+<tr><td>4. (TRICK QUESTION — not a joint)</td><td>N/A — This describes bone marrow lining, not a membrane</td><td>N/A</td><td>Bone marrow cavity is lined by endosteum (thin layer of connective tissue), not a true membrane</td></tr>
+<tr><td>5. Stomach lining</td><td>**Mucous membrane (mucosa)**</td><td>Simple columnar epithelium + lamina propria (areolar CT)</td><td>Lines digestive tract; mucus protects from acid and enzymes; facilitates absorption</td></tr>
+<tr><td>6. Thoracic cavity (around lungs)</td><td>**Serous membrane (serosa)** — specifically **parietal pleura**</td><td>Simple squamous epithelium (mesothelium) + areolar connective tissue</td><td>Lines closed body cavity; secretes serous fluid to reduce friction during breathing</td></tr>
+<tr><td>7. Mouth and esophagus</td><td>**Mucous membrane (mucosa)**</td><td>Stratified squamous epithelium (non-keratinized) + lamina propria</td><td>Protects from abrasion (chewing, swallowing); kept moist by mucus and saliva</td></tr>
+<tr><td>8. Knee joint cavity</td><td>**Synovial membrane (synovial)**</td><td>Areolar connective tissue + adipose tissue; NO epithelium (unique!)</td><td>Lines joint cavities; secretes synovial fluid (thick, viscous, slippery) to lubricate and cushion joints</td></tr>
+</tbody></table>
+<p>---</p>
+<p>**Four Types of Tissue Membranes:**</p>
+<table><thead><tr><th>Membrane Type</th><th>Tissue Composition</th><th>Locations</th><th>Functions</th><th>Secretion</th></tr></thead><tbody>
+<tr><td>**Mucous Membrane (Mucosa)**</td><td>Epithelium (varies by location) + lamina propria (areolar CT)</td><td>Lines body cavities that OPEN TO EXTERIOR: &lt;br&gt;- Digestive tract (mouth to anus) &lt;br&gt;- Respiratory tract (nasal cavity to bronchi) &lt;br&gt;- Urinary tract &lt;br&gt;- Reproductive tract</td><td>- Protection from abrasion, pathogens, chemicals &lt;br&gt;- Secretion (mucus, digestive enzymes) &lt;br&gt;- Absorption (nutrients in small intestine)</td><td>**Mucus** (thick, sticky) — traps particles, lubricates, protects</td></tr>
+<tr><td>**Serous Membrane (Serosa)**</td><td>Simple squamous epithelium (mesothelium) + thin areolar CT</td><td>Lines CLOSED body cavities and covers organs: &lt;br&gt;- **Pleura** (surrounds lungs) &lt;br&gt;- **Pericardium** (surrounds heart) &lt;br&gt;- **Peritoneum** (lines abdominopelvic cavity, covers organs) &lt;br&gt;Each has parietal layer (lines cavity) and visceral layer (covers organ)</td><td>- Reduce friction between organs and cavity walls &lt;br&gt;- Allow organs to move smoothly (heart beating, lungs expanding, intestines moving)</td><td>**Serous fluid** (thin, watery) — lubricates, reduces friction</td></tr>
+<tr><td>**Cutaneous Membrane (Skin)**</td><td>Stratified squamous epithelium (keratinized epidermis) + dense irregular CT (dermis)</td><td>Covers external surface of body</td><td>- Protection (abrasion, pathogens, UV, chemicals, dehydration) &lt;br&gt;- Thermoregulation (sweating, blood flow) &lt;br&gt;- Sensation (touch, temperature, pain) &lt;br&gt;- Vitamin D synthesis</td><td>Sweat (cooling), sebum (oil — waterproofing, antibacterial)</td></tr>
+<tr><td>**Synovial Membrane**</td><td>Areolar CT + adipose tissue; **NO epithelium** (only membrane without epithelium!)</td><td>Lines joint cavities (knee, shoulder, elbow, etc.)</td><td>- Secretes synovial fluid into joint cavity &lt;br&gt;- Reduces friction during movement &lt;br&gt;- Nourishes articular cartilage (cartilage is avascular)</td><td>**Synovial fluid** (thick, viscous, egg-white consistency) — lubricates, cushions, nourishes cartilage</td></tr>
+</tbody></table>
+<p>---</p>
+<p>**Key Distinctions:**</p>
+<ul>
+<li>**Mucous membranes:** Line cavities OPEN to exterior (wet, produce mucus)</li>
+<li>**Serous membranes:** Line CLOSED cavities (wet, produce serous fluid)</li>
+<li>**Cutaneous membrane:** Exposed to air (dry, keratinized)</li>
+<li>**Synovial membranes:** Line joint cavities (NO epithelium, produce synovial fluid)</li>
+</ul>
+<p>**Clinical Applications:**</p>
+<ul>
+<li>**Pleurisy (pleuritis):** Inflammation of pleura → friction between layers → sharp chest pain with breathing</li>
+<li>**Pericarditis:** Inflammation of pericardium → friction → chest pain; fluid accumulation can compress heart (cardiac tamponade)</li>
+<li>**Peritonitis:** Inflammation of peritoneum (often from ruptured appendix or perforated ulcer) → severe abdominal pain; can be life-threatening</li>
+<li>**Arthritis:** Inflammation of synovial membrane → excess synovial fluid → joint swelling, pain, stiffness</li>
+</ul>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-13-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-13-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 13</span>
+            <h2>Tissue Repair: Regeneration vs. Fibrosis *(Synthesis Activity 1)*</h2>
+            <p class="detail-lead">Complete the student-facing task, document your reasoning, and prepare to defend the tissue-level evidence that supports your answer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> Additional Concepts — Describe the steps in tissue repair and distinguish between regeneration and fibrosis; Integrate understanding of tissue types and their regenerative capacities</p>
+            <p><strong>Bloom's Level(s):</strong> Understand, Analyze, Evaluate</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students)</p>
+            <p><strong>Duration:</strong> 14 minutes</p>
+            <p><strong>Task Description:</strong> Present the stages of tissue repair. Groups analyze 4 injury scenarios (see below) and predict: (1) Which tissues are damaged? (2) Will repair occur by regeneration (restore original tissue) or fibrosis (scar tissue)? (3) What are the functional consequences? Groups work 10 minutes, then whole-class debrief (4 min).
+
+**Stages of Tissue Repair (Instructor presents first):**
+
+1. **Inflammation:** Blood vessels dilate; increased permeability; immune cells (neutrophils, macrophages) arrive; clot forms to stop bleeding
+2. **Organization/Granulation tissue formation:** Granulation tissue (new capillaries + fibroblasts + loose connective tissue) fills wound; macrophages clear debris
+3. **Regeneration OR Fibrosis:**
+   - **Regeneration:** Original tissue type is restored (requires stem cells or mitotically active cells)
+   - **Fibrosis:** Dense irregular connective tissue (scar tissue) replaces original tissue (occurs when tissue cannot regenerate or damage is extensive)
+
+**Injury Scenarios:**
+
+**Injury 1:** Superficial skin abrasion (scraped knee) — epidermis is damaged but dermis is intact
+
+**Injury 2:** Deep laceration through skin and into underlying muscle — both skin and skeletal muscle are severed
+
+**Injury 3:** Myocardial infarction (heart attack) — portion of cardiac muscle dies due to blocked coronary artery
+
+**Injury 4:** Minor bone fracture (simple, clean break) — bone is broken but surrounding soft tissue is intact</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Tie every classification or prediction back to structural evidence, tissue location, and physiological function.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-13-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-13-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 13 | Instructor Key</span>
+            <h2>Tissue Repair: Regeneration vs. Fibrosis *(Synthesis Activity 1)*</h2>
+            <p class="detail-lead">Resolved reference key for guided correction, board debrief, and clinical integration.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-13">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view tissue-level keys and solutions.</p>
+                <input type="password" id="pw-input-13" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 13)">
+                <button class="pw-btn" onclick="verifyAccess(13)">Unlock Key</button>
+                <p class="error-msg" id="error-13">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-13" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p>---</p>
+<p>**Injury 1: Superficial Skin Abrasion**</p>
+<ul>
+<li>**Tissues damaged:** Epidermis (stratified squamous epithelium)</li>
+<li>**Repair mechanism:** **REGENERATION**</li>
+<li>**Why regeneration is possible:**</li>
+<li>Epidermis has high mitotic activity (stem cells in basal layer continuously divide)</li>
+<li>Basement membrane is intact (provides scaffold for epithelial cell migration)</li>
+<li>Damage is superficial (dermis and blood supply intact)</li>
+<li>**Repair process:**</li>
+<li>Basal cells divide and migrate across wound (epithelialization)</li>
+<li>Epidermis is fully restored within days</li>
+<li>No scar tissue forms (if only epidermis is damaged)</li>
+<li>**Functional outcome:** Complete restoration of function; no visible scar</li>
+</ul>
+<p>---</p>
+<p>**Injury 2: Deep Laceration (Skin + Muscle)**</p>
+<ul>
+<li>**Tissues damaged:** Epidermis, dermis (dense irregular CT), skeletal muscle</li>
+<li>**Repair mechanism:** **REGENERATION (epidermis) + FIBROSIS (dermis and muscle)**</li>
+<li>**Why mixed repair:**</li>
+<li>Epidermis: Can regenerate (stem cells in basal layer)</li>
+<li>Dermis: Damaged dermis is replaced mostly by scar tissue (dense irregular CT with less elasticity)</li>
+<li>Skeletal muscle: Limited regeneration capacity (satellite cells can repair small damage, but large tears heal by fibrosis)</li>
+<li>**Repair process:**</li>
+</ul>
+<ol>
+<li>1. Blood clot forms; inflammation</li>
+<li>2. Granulation tissue fills gap (new capillaries + fibroblasts)</li>
+<li>3. Fibroblasts deposit collagen → scar tissue (dense irregular CT)</li>
+<li>4. Epidermis regenerates over top</li>
+<li>5. Scar tissue contracts (wound contraction)</li>
+</ol>
+<ul>
+<li>**Functional outcome:**</li>
+<li>Visible scar (dermis structure not fully restored; fewer hair follicles, sebaceous glands, less elastic)</li>
+<li>Muscle strength reduced at injury site (scar tissue cannot contract)</li>
+<li>May limit range of motion if scar tissue is extensive</li>
+</ul>
+<p>---</p>
+<p>**Injury 3: Myocardial Infarction (Heart Attack)**</p>
+<ul>
+<li>**Tissues damaged:** Cardiac muscle (dies due to lack of O₂)</li>
+<li>**Repair mechanism:** **FIBROSIS (scar tissue)**</li>
+<li>**Why fibrosis:**</li>
+<li>Cardiac muscle cells do NOT divide after birth (terminally differentiated; no stem cells)</li>
+<li>Dead cardiac muscle is replaced by dense irregular connective tissue (scar tissue)</li>
+<li>Scar tissue is strong but NOT contractile</li>
+<li>**Repair process:**</li>
+</ul>
+<ol>
+<li>1. Inflammation (immune cells clear dead cardiac muscle cells)</li>
+<li>2. Granulation tissue forms</li>
+<li>3. Fibroblasts deposit collagen → permanent scar tissue</li>
+<li>4. Scar does not contract and is not electrically conductive</li>
+</ol>
+<ul>
+<li>**Functional outcome:**</li>
+<li>**Reduced pumping efficiency** (scar tissue cannot contract → less force generated during systole)</li>
+<li>Risk of heart failure if scar is large</li>
+<li>Risk of arrhythmias (scar disrupts electrical conduction pathways)</li>
+<li>Scar is permanent (cardiac muscle does NOT regenerate)</li>
+</ul>
+<p>---</p>
+<p>**Injury 4: Simple Bone Fracture**</p>
+<ul>
+<li>**Tissues damaged:** Bone (osseous tissue); some surrounding periosteum, blood vessels</li>
+<li>**Repair mechanism:** **REGENERATION** (bone can fully regenerate if properly aligned)</li>
+<li>**Why regeneration is possible:**</li>
+<li>Bone has excellent regenerative capacity (osteoblasts can produce new bone matrix)</li>
+<li>Fracture hematoma (blood clot) provides scaffold</li>
+<li>Periosteum contains osteogenic cells (stem cells that become osteoblasts)</li>
+<li>**Repair process (fracture healing):**</li>
+</ul>
+<ol>
+<li>1. **Fracture hematoma forms** (blood clot; broken blood vessels)</li>
+<li>2. **Fibrocartilage callus forms** (fibroblasts and chondrocytes produce fibrocartilage to bridge gap; soft callus)</li>
+<li>3. **Bony callus forms** (osteoblasts convert fibrocartilage to spongy bone; hard callus)</li>
+<li>4. **Bone remodeling** (osteoclasts and osteoblasts remodel spongy bone into compact bone; excess callus is removed; bone returns to original shape)</li>
+</ol>
+<ul>
+<li>**Functional outcome:**</li>
+<li>**Complete structural and functional restoration** (bone is stronger at fracture site after remodeling)</li>
+<li>No permanent scar (bone regenerates, does not form fibrous scar)</li>
+<li>Healing time: ~6–8 weeks for adults (longer for large bones, older individuals)</li>
+</ul>
+<p>---</p>
+<p>**Regenerative Capacity Summary (by Tissue Type):**</p>
+<table><thead><tr><th>Tissue Type</th><th>Regenerative Capacity</th><th>Explanation</th></tr></thead><tbody>
+<tr><td>**Epithelial tissue**</td><td>**Excellent**</td><td>High mitotic activity; stem cells continuously divide (skin, intestinal lining, liver)</td></tr>
+<tr><td>**Bone**</td><td>**Excellent**</td><td>Osteoblasts produce new bone; fractures heal completely</td></tr>
+<tr><td>**Areolar (loose) connective tissue**</td><td>**Good**</td><td>Fibroblasts are mitotically active; can regenerate</td></tr>
+<tr><td>**Dense connective tissue**</td><td>**Poor**</td><td>Heals by fibrosis (scar tissue); fewer cells, more fibers</td></tr>
+<tr><td>**Skeletal muscle**</td><td>**Limited**</td><td>Satellite cells repair small damage; large injuries → fibrosis</td></tr>
+<tr><td>**Cardiac muscle**</td><td>**None**</td><td>Cells do not divide after birth; heals by fibrosis (scar)</td></tr>
+<tr><td>**Nervous tissue (CNS)**</td><td>**None**</td><td>Neurons in brain and spinal cord do not divide; damage is permanent</td></tr>
+<tr><td>**Nervous tissue (PNS)**</td><td>**Limited**</td><td>Axons can regenerate if cell body intact and Schwann cells provide pathway</td></tr>
+<tr><td>**Cartilage**</td><td>**Very poor**</td><td>Avascular; slow cell division; heals very slowly, often incompletely</td></tr>
+</tbody></table>
+<p>**Key Principle:** Tissues with high mitotic activity (epithelium, bone) regenerate well. Tissues with low/no mitotic activity (cardiac muscle, CNS neurons) heal by fibrosis.</p>
+<p>---</p>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="view" id="activity-14-student">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-14-instructor">Open Instructor Version &rarr;</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 14</span>
+            <h2>Tissue Type Integration: Organ Analysis *(Synthesis Activity 2)*</h2>
+            <p class="detail-lead">Complete the student-facing task, document your reasoning, and prepare to defend the tissue-level evidence that supports your answer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Student Workspace Matrix</h3>
+            <p><strong>Learning Objective(s):</strong> B-01-01, B-01-02, B-02-03, B-03-04, B-04-01, B-05-01 — Integrate all four tissue types; Analyze how tissues work together in organs</p>
+            <p><strong>Bloom's Level(s):</strong> Analyze, Evaluate</p>
+            <p><strong>Format:</strong> Small Groups (4-6 students) → Whole Class Discussion</p>
+            <p><strong>Duration:</strong> 14 minutes</p>
+            <p><strong>Task Description:</strong> Present this challenge: &quot;The stomach is an organ. Organs are made of two or more tissue types working together. Identify ALL tissue types present in the stomach wall and explain how each contributes to stomach function.&quot; Groups analyze (10 min), then class debriefs with instructor guidance (4 min).</p>
+            
+            <div class="warning-panel">
+              <strong>Student Focus Target:</strong> Tie every classification or prediction back to structural evidence, tissue location, and physiological function.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="view" id="activity-14-instructor">
+        <div class="detail-shell">
+          <div class="detail-top">
+            <a class="back-btn" href="#home">&larr; Back to Student Activities</a>
+            <a class="cta" href="#activity-14-student">&larr; Back to Student Activity</a>
+          </div>
+          <div class="detail-header">
+            <span class="badge">Activity 14 | Instructor Key</span>
+            <h2>Tissue Type Integration: Organ Analysis *(Synthesis Activity 2)*</h2>
+            <p class="detail-lead">Resolved reference key for guided correction, board debrief, and clinical integration.</p>
+          </div>
+
+          <div class="instructor-gate" id="gate-container-14">
+            <div class="lock-container">
+              <div class="lock-card">
+                <h3>Instructor Core Key Locked</h3>
+                <p>Enter the master password to view tissue-level keys and solutions.</p>
+                <input type="password" id="pw-input-14" placeholder="Enter Password..." onkeydown="checkPasswordOnEnter(event, 14)">
+                <button class="pw-btn" onclick="verifyAccess(14)">Unlock Key</button>
+                <p class="error-msg" id="error-14">Incorrect Password. Please try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" id="content-container-14" style="display: none;">
+            <h3>Instructor Evaluation Reference</h3>
+            <p>**Stomach Wall — Tissue Composition (from lumen outward):**</p>
+<p>---</p>
+<p>**Layer 1: Mucosa (innermost layer)**</p>
+<p>**Epithelial Tissue:**</p>
+<ul>
+<li>**Type:** Simple columnar epithelium with goblet cells</li>
+<li>**Location:** Lines the lumen (inner surface)</li>
+<li>**Function:**</li>
+<li>Secretes mucus (protects stomach lining from acidic gastric juice)</li>
+<li>Contains gastric pits → lead to gastric glands</li>
+<li>Gastric glands contain specialized cells:</li>
+<li>Parietal cells: secrete HCl (acid)</li>
+<li>Chief cells: secrete pepsinogen (inactive enzyme)</li>
+<li>Mucous neck cells: secrete mucus</li>
+<li>Enteroendocrine cells: secrete hormones (gastrin)</li>
+<li>**Form-function relationship:** Tall columnar cells maximize secretion; mucus layer prevents self-digestion</li>
+</ul>
+<p>**Connective Tissue:**</p>
+<ul>
+<li>**Type:** Areolar connective tissue (lamina propria)</li>
+<li>**Location:** Beneath epithelium</li>
+<li>**Function:**</li>
+<li>Supports epithelium</li>
+<li>Contains blood vessels (deliver nutrients, remove wastes)</li>
+<li>Contains immune cells (lymphocytes, macrophages) — MALT (mucosa-associated lymphoid tissue)</li>
+<li>**Form-function relationship:** Loose structure allows diffusion and immune cell migration</li>
+</ul>
+<p>**Muscle Tissue:**</p>
+<ul>
+<li>**Type:** Smooth muscle (muscularis mucosae)</li>
+<li>**Location:** Thin layer at base of mucosa</li>
+<li>**Function:** Contracts to create small folds (rugae) in mucosa; increases surface area for secretion and absorption</li>
+<li>**Form-function relationship:** Smooth muscle allows involuntary, sustained contraction</li>
+</ul>
+<p>---</p>
+<p>**Layer 2: Submucosa**</p>
+<p>**Connective Tissue:**</p>
+<ul>
+<li>**Type:** Dense irregular connective tissue</li>
+<li>**Location:** Between mucosa and muscularis externa</li>
+<li>**Function:**</li>
+<li>Contains large blood vessels (supply nutrients; carry away absorbed materials)</li>
+<li>Contains lymphatic vessels (drain excess fluid, transport immune cells)</li>
+<li>Binds mucosa to muscularis externa</li>
+<li>**Form-function relationship:** Dense irregular CT resists stretching in multiple directions</li>
+</ul>
+<p>**Nervous Tissue:**</p>
+<ul>
+<li>**Type:** Submucosal nerve plexus (enteric nervous system)</li>
+<li>**Location:** Embedded in submucosa</li>
+<li>**Function:** Regulates gland secretion and blood flow in mucosa</li>
+<li>**Form-function relationship:** Neurons coordinate secretion of gastric juice</li>
+</ul>
+<p>---</p>
+<p>**Layer 3: Muscularis Externa**</p>
+<p>**Muscle Tissue:**</p>
+<ul>
+<li>**Type:** Smooth muscle (THREE layers — unique to stomach)</li>
+<li>Inner oblique layer</li>
+<li>Middle circular layer</li>
+<li>Outer longitudinal layer</li>
+<li>**Location:** Thick muscular layer</li>
+<li>**Function:**</li>
+<li>Churning (mechanical digestion) — mixes food with gastric juice to form chyme</li>
+<li>Peristalsis (propels chyme toward pyloric sphincter)</li>
+<li>Three layers allow powerful, multi-directional contractions</li>
+<li>**Form-function relationship:** Smooth muscle layers oriented in different directions enable churning motion</li>
+</ul>
+<p>**Nervous Tissue:**</p>
+<ul>
+<li>**Type:** Myenteric nerve plexus (enteric nervous system)</li>
+<li>**Location:** Between circular and longitudinal muscle layers</li>
+<li>**Function:** Regulates muscle contractions (controls motility and peristalsis)</li>
+<li>**Form-function relationship:** Neurons coordinate rhythmic contractions</li>
+</ul>
+<p>---</p>
+<p>**Layer 4: Serosa (outermost layer)**</p>
+<p>**Connective Tissue:**</p>
+<ul>
+<li>**Type:** Areolar connective tissue</li>
+<li>**Location:** Thin layer beneath epithelium</li>
+<li>**Function:** Supports epithelium; contains blood vessels</li>
+</ul>
+<p>**Epithelial Tissue:**</p>
+<ul>
+<li>**Type:** Simple squamous epithelium (mesothelium) — part of visceral peritoneum</li>
+<li>**Location:** Outer surface of stomach</li>
+<li>**Function:**</li>
+<li>Secretes serous fluid (lubricates; reduces friction as stomach moves against other organs)</li>
+<li>Covers and protects stomach</li>
+<li>**Form-function relationship:** Thin, smooth epithelium minimizes friction</li>
+</ul>
+<p>---</p>
+<p>**Summary: All Four Tissue Types in the Stomach**</p>
+<table><thead><tr><th>Tissue Type</th><th>Specific Types Present</th><th>Functions in Stomach</th></tr></thead><tbody>
+<tr><td>**Epithelial**</td><td>- Simple columnar (with goblet cells) &lt;br&gt;- Simple squamous (serosa)</td><td>- Secrete mucus, HCl, enzymes, hormones &lt;br&gt;- Protect from acid &lt;br&gt;- Reduce friction (serosa)</td></tr>
+<tr><td>**Connective**</td><td>- Areolar (lamina propria, submucosa, serosa) &lt;br&gt;- Dense irregular (submucosa)</td><td>- Support epithelium and muscle &lt;br&gt;- Deliver nutrients via blood vessels &lt;br&gt;- Immune defense (MALT) &lt;br&gt;- Bind layers together</td></tr>
+<tr><td>**Muscle**</td><td>- Smooth muscle (3 layers in muscularis externa; muscularis mucosae)</td><td>- Churn food (mechanical digestion) &lt;br&gt;- Propel chyme (peristalsis) &lt;br&gt;- Create folds (rugae)</td></tr>
+<tr><td>**Nervous**</td><td>- Neurons (submucosal plexus, myenteric plexus)</td><td>- Regulate secretion &lt;br&gt;- Coordinate muscle contractions &lt;br&gt;- Control motility</td></tr>
+</tbody></table>
+<p>---</p>
+<p>**Key Concept: Organs Are Integrated Tissue Systems**</p>
+<ul>
+<li>No tissue type works in isolation</li>
+<li>Each tissue contributes a specific function</li>
+<li>Tissue interactions enable complex organ functions</li>
+<li>Disruption of one tissue type impairs overall organ function</li>
+</ul>
+<p>**Examples:**</p>
+<ul>
+<li>**Gastric ulcer:** Epithelium is damaged (mucus layer fails) → stomach acid erodes into submucosa → pain, bleeding</li>
+<li>**Gastroparesis:** Smooth muscle dysfunction → stomach cannot churn or empty properly → nausea, vomiting, bloating</li>
+<li>**Autoimmune gastritis:** Immune cells attack parietal cells (epithelium) → loss of HCl secretion → impaired digestion and B12 absorption</li>
+</ul>
+<p>---</p>
+<p>This activity reinforces that anatomy and physiology are inseparable: the structure of each tissue type enables its function, and tissues collaborate to perform organ-level functions.</p>
+          </div>
+        </div>
+      </section>
+    
+  </div>
+
+  <script>
+    const activityIds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+
+    function isUnlocked() {
+      return localStorage.getItem('instructor_unlocked') === 'true';
+    }
+
+    function verifyAccess(id) {
+      const inputVal = document.getElementById(`pw-input-${id}`).value;
+      if (inputVal.toLowerCase() === 'hypothalamus') {
+        localStorage.setItem('instructor_unlocked', 'true');
+        unlockAllGates();
+      } else {
+        const errorEl = document.getElementById(`error-${id}`);
+        errorEl.style.display = 'block';
+      }
+    }
+
+    function checkPasswordOnEnter(event, id) {
+      if (event.key === 'Enter') {
+        verifyAccess(id);
+      }
+    }
+
+    function unlockAllGates() {
+      activityIds.forEach(id => {
+        const gate = document.getElementById(`gate-container-${id}`);
+        const content = document.getElementById(`content-container-${id}`);
+        if (gate && content) {
+          gate.style.display = 'none';
+          content.style.display = 'block';
+        }
+      });
+    }
+
+    function handleGateVisibilityOnRoute() {
+      if (isUnlocked()) {
+        unlockAllGates();
+      } else {
+        activityIds.forEach(id => {
+          const gate = document.getElementById(`gate-container-${id}`);
+          const content = document.getElementById(`content-container-${id}`);
+          if (gate && content) {
+            gate.style.display = 'block';
+            content.style.display = 'none';
+            const errorEl = document.getElementById(`error-${id}`);
+            if (errorEl) errorEl.style.display = 'none';
+            const inputEl = document.getElementById(`pw-input-${id}`);
+            if (inputEl) inputEl.value = '';
+          }
+        });
+      }
+    }
+
+    const views = Array.from(document.querySelectorAll(".view"));
+
+    function showViewFromHash() {
+      const hash = window.location.hash || "#home";
+      const target = document.querySelector(hash);
+
+      views.forEach((view) => view.classList.remove("active"));
+
+      if (target && target.classList.contains("view")) {
+        target.classList.add("active");
+        if (hash.includes('instructor')) {
+          handleGateVisibilityOnRoute();
+        }
+      } else {
+        document.getElementById("home").classList.add("active");
+      }
+
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    window.addEventListener("hashchange", showViewFromHash);
+    window.addEventListener("DOMContentLoaded", showViewFromHash);
+  </script>
+</body>
+</html>

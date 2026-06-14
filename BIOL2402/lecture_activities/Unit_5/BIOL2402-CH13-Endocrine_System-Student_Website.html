@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIOL 2402 CH13 Endocrine System | Student Activities</title>
+  <style>
+    :root {
+      --ink: #111111;
+      --paper: #fffaf0;
+      --panel: #fffdf8;
+      --sky: #8ee3ef;
+      --lime: #d8f171;
+      --melon: #ffb997;
+      --rose: #ff8fab;
+      --sand: #f7e8d0;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 143, 171, 0.16), transparent 28%),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        var(--paper);
+      background-size: auto, 28px 28px, 28px 28px, auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .view {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .hero {
+      min-height: 72vh;
+      padding: 36px clamp(20px, 5vw, 72px);
+      display: grid;
+      align-content: center;
+      border-bottom: 5px solid var(--ink);
+      background: linear-gradient(135deg, var(--lime) 0 35%, var(--sky) 35% 68%, var(--rose) 68%);
+    }
+
+    .badge,
+    .pill,
+    .cta,
+    .back-btn,
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      box-shadow: 5px 5px 0 var(--ink);
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .back-btn { background: var(--lime); }
+    .cta { background: var(--rose); }
+    .nav-chip { min-width: 48px; background: var(--sky); }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 0.94;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin-top: 24px;
+      max-width: 980px;
+      font-size: clamp(46px, 10vw, 112px);
+    }
+
+    .hero-copy {
+      margin-top: 20px;
+      max-width: 780px;
+      padding: 20px;
+      border: 4px solid var(--ink);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 9px 9px 0 var(--ink);
+      font-size: clamp(18px, 2.2vw, 26px);
+      font-weight: 800;
+    }
+
+    .layout {
+      padding: clamp(18px, 4vw, 52px);
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .panel,
+    .activity-card,
+    .detail-shell,
+    .detail-block {
+      border: 4px solid var(--ink);
+      background: var(--panel);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .panel { padding: 18px; }
+    .panel h2 {
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .activity-card {
+      padding: 20px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .activity-card:nth-child(4n+1) { background: #fff8b8; }
+    .activity-card:nth-child(4n+2) { background: #dffbff; }
+    .activity-card:nth-child(4n+3) { background: #ffe0e8; }
+    .activity-card:nth-child(4n) { background: #f8efd7; }
+    .activity-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 12px 12px 0 var(--ink);
+    }
+
+    .card-top,
+    .meta-row,
+    .detail-top,
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .card-top,
+    .detail-top {
+      justify-content: space-between;
+    }
+
+    .meta-row {
+      justify-content: flex-start;
+      margin: 14px 0;
+    }
+
+    .pill.time { background: var(--sky); }
+    .pill.num { background: var(--melon); }
+    .meta-row .pill {
+      font-size: 12px;
+      background: var(--lime);
+    }
+
+    .activity-card h3 {
+      margin: 18px 0 12px;
+      font-size: 29px;
+    }
+
+    .objective {
+      margin: 0;
+      padding-left: 12px;
+      border-left: 8px solid var(--ink);
+      font-weight: 900;
+    }
+
+    .detail-shell {
+      margin: clamp(18px, 4vw, 38px);
+      padding: clamp(20px, 4vw, 42px);
+      background:
+        linear-gradient(180deg, rgba(142, 227, 239, 0.25), transparent 160px),
+        var(--panel);
+    }
+
+    .detail-header {
+      margin: 26px 0 22px;
+      padding-bottom: 18px;
+      border-bottom: 4px solid var(--ink);
+    }
+
+    .detail-header h2 {
+      margin-top: 18px;
+      font-size: clamp(34px, 6vw, 72px);
+    }
+
+    .detail-lead {
+      max-width: 920px;
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .detail-block {
+      padding: 20px;
+    }
+
+    .detail-block h3 {
+      margin-bottom: 14px;
+      font-size: 24px;
+    }
+
+    .detail-block p,
+    .detail-block li {
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .detail-block ul,
+    .detail-block ol {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    .detail-block table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+    }
+
+    .detail-block th,
+    .detail-block td {
+      border: 2px solid var(--ink);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 15px;
+    }
+
+    .detail-block th { background: var(--sand); }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 24px clamp(18px, 4vw, 52px);
+      border-top: 5px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    @media (max-width: 860px) {
+      .detail-shell {
+        margin: 0;
+        border-left: 0;
+        border-right: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media print {
+      .panel,
+      .activity-card,
+      .detail-shell,
+      .detail-block {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="view active" id="home">
+    <header class="hero">
+      <span class="badge">BIOL 2402 | Chapter 13</span>
+      <h1>Endocrine System</h1>
+      <p class="hero-copy">Student flipped lecture activities for hormone pathways, target cells, feedback loops, pituitary control, stress physiology, homeostasis, and endocrine disruption.</p>
+      <div class="nav-strip" id="home-nav" aria-label="Activity navigation"></div>
+    </header>
+
+    <main class="layout">
+      <section class="intro">
+        <div class="panel">
+          <h2>Session Flow</h2>
+          <p>Start with endocrine language, then move into hormone classes, receptors, feedback, pituitary control, gland pathways, stress response, and clinical prediction.</p>
+        </div>
+        <div class="panel">
+          <h2>Materials</h2>
+          <p>Blank paper or mini whiteboards, index cards, optional colored pencils or markers, optional pathway templates, and a timer.</p>
+        </div>
+        <div class="panel">
+          <h2>Student Goal</h2>
+          <p>For every case, identify the stimulus, gland or endocrine cell, hormone, target, response, and feedback signal.</p>
+        </div>
+      </section>
+
+      <section class="activity-grid" id="activity-grid"></section>
+    </main>
+
+    <footer>BIOL 2402 - Human Anatomy &amp; Physiology II | CH13 Endocrine System | Student Version</footer>
+  </section>
+
+  <div id="views-root"></div>
+
+  <script>
+    const activities = [
+      {
+        id: 1,
+        duration: "8 minutes",
+        title: "Endocrine System Functions: Slow Control Map",
+        objective: "J-01-01, J-01-02 - Describe endocrine functions and define hormone, endocrine gland, endocrine tissue, and target cell",
+        blooms: "Remember, Understand",
+        format: "Think-Pair-Share -> Whole Class",
+        cardSummary: "Students list long-term body processes, sort them into endocrine categories, and help build a class master map.",
+        studentLead: "Students identify body processes that need long-term regulation, sort them into endocrine function categories, and help create a whole-class concept map.",
+        studentDescription: "Students individually list body processes that require long-term regulation (2 min). Pairs sort examples into endocrine function categories: metabolism, growth/development, reproduction, stress response, fluid/electrolyte balance, and blood glucose/calcium regulation (4 min). Whole class builds a master map linking each category to one hormone example (2 min).",
+        studentFocus: "Endocrine signals affect only cells with the correct receptor, even though many hormones travel widely in the blood.",
+        instructorLead: "Instructor reference for key vocabulary, major endocrine functions, and representative examples tied to the student map.",
+        instructorContent: `
+          <table>
+            <tr><th>Term/Function</th><th>Meaning</th><th>Example</th></tr>
+            <tr><td>Hormone</td><td>Chemical messenger released into blood or extracellular fluid</td><td>Insulin, thyroid hormone, cortisol</td></tr>
+            <tr><td>Endocrine gland</td><td>Ductless gland that secretes hormones into interstitial fluid or blood</td><td>Thyroid, adrenal, pituitary</td></tr>
+            <tr><td>Endocrine tissue or organ</td><td>Tissue or organ with hormone-secreting cells</td><td>Pancreatic islets, kidney endocrine cells</td></tr>
+            <tr><td>Target cell</td><td>Cell with receptors for a specific hormone</td><td>Liver cell responding to glucagon</td></tr>
+            <tr><td>Major functions</td><td>Long-term regulation of body processes</td><td>Growth, metabolism, reproduction, stress, homeostasis</td></tr>
+          </table>
+        `
+      },
+      {
+        id: 2,
+        duration: "12 minutes",
+        title: "Nervous vs. Endocrine Control Comparison",
+        objective: "J-01-03, J-01-04 - Compare nervous and endocrine control and distinguish classic hormones from neurohormones",
+        blooms: "Understand, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups compare signaling systems and classify examples as classic hormones or neurohormones.",
+        studentLead: "Groups compare how the nervous and endocrine systems signal, target cells, and control body responses over time.",
+        studentDescription: "Groups complete a comparison table for nervous and endocrine signaling. Required categories: anatomical pathway, signal type, target determination, speed, duration, intensity coding, and example response. Groups then classify examples as classic hormones or neurohormones.",
+        studentFocus: "Create a pathway, compare examples, and prepare to explain your reasoning.",
+        instructorLead: "Instructor comparison of signaling pathways, target determination, timing, and the distinction between classic hormones and neurohormones.",
+        instructorContent: `
+          <table>
+            <tr><th>Feature</th><th>Nervous System</th><th>Endocrine System</th></tr>
+            <tr><td>Signal pathway</td><td>Neuron to specific synapse or effector</td><td>Hormone released into blood</td></tr>
+            <tr><td>Target determination</td><td>Anatomy of neural connection and receptors</td><td>Target cell receptors</td></tr>
+            <tr><td>Speed</td><td>Fast, often milliseconds</td><td>Slower, seconds to days</td></tr>
+            <tr><td>Duration</td><td>Usually brief</td><td>Often longer lasting</td></tr>
+            <tr><td>Intensity coding</td><td>Action potential frequency and recruited neurons</td><td>Hormone concentration and receptor sensitivity</td></tr>
+            <tr><td>Example</td><td>Withdrawal reflex</td><td>Thyroid hormone regulation of metabolism</td></tr>
+          </table>
+          <p><strong>Classic hormone:</strong> Secreted by endocrine cells into blood, such as insulin from pancreatic beta cells.</p>
+          <p><strong>Neurohormone:</strong> Secreted by neurons into blood, such as ADH or oxytocin from hypothalamic neurons through the posterior pituitary.</p>
+        `
+      },
+      {
+        id: 3,
+        duration: "12 minutes",
+        title: "Hormone Chemical Class Card Sort",
+        objective: "J-02-01, J-02-02 - Classify hormones and compare steroid and peptide production, storage, release, and transport",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups sort hormone cards by class and compare how steroid and peptide hormones behave.",
+        studentLead: "Groups classify hormones by chemical class and compare how those classes shape storage, release, transport, and receptor behavior.",
+        studentDescription: "Groups sort hormone cards into steroid, peptide/protein, and amino acid-derived categories. Then groups compare steroid and peptide hormones using production, storage, release, solubility, and blood transport.",
+        studentFocus: "Peptide hormones usually cannot cross the plasma membrane, while steroid hormones can diffuse through the membrane and bind intracellular receptors.",
+        extraStudentHtml: "<p><strong>Cards:</strong> Insulin, glucagon, ADH, oxytocin, growth hormone, ACTH, cortisol, aldosterone, estrogen, testosterone, thyroid hormone, epinephrine, norepinephrine, melatonin, parathyroid hormone, calcitonin.</p>",
+        instructorLead: "Instructor key for sorting representative hormones and reinforcing the major distinctions between peptide, steroid, and amino acid-derived classes.",
+        instructorContent: `
+          <table>
+            <tr><th>Hormone Class</th><th>Examples</th><th>General Features</th></tr>
+            <tr><td>Peptide or protein</td><td>Insulin, glucagon, ADH, oxytocin, GH, ACTH, PTH, calcitonin</td><td>Made in advance, stored in vesicles, released by exocytosis, water soluble, often circulates free</td></tr>
+            <tr><td>Steroid</td><td>Cortisol, aldosterone, estrogen, testosterone</td><td>Derived from cholesterol, synthesized on demand, lipid soluble, travels bound to carrier proteins</td></tr>
+            <tr><td>Amino acid-derived</td><td>Thyroid hormone, epinephrine, norepinephrine, melatonin</td><td>Derived from tyrosine or tryptophan; properties vary by hormone</td></tr>
+          </table>
+        `
+      },
+      {
+        id: 4,
+        duration: "11 minutes",
+        title: "Receptor Location and Mechanism Match",
+        objective: "J-02-03, J-02-04 - Compare plasma membrane and intracellular hormone receptors",
+        blooms: "Understand, Apply, Analyze",
+        format: "Pairs",
+        cardSummary: "Pairs match hormone examples to receptor location, mechanism, and response speed.",
+        studentLead: "Pairs connect hormone chemistry to receptor location, signaling pathway, and response speed.",
+        studentDescription: "Pairs match hormone examples to receptor location and mechanism. They draw two simplified pathways: a peptide hormone binding a membrane receptor and a steroid hormone binding an intracellular receptor. Pairs predict which pathway is usually faster and which often changes gene expression.",
+        studentFocus: "Hormone action depends on receptor location, receptor type, and target-cell signaling pathways, not just the hormone name.",
+        instructorLead: "Instructor comparison of membrane and intracellular receptors, mechanisms, and likely response times.",
+        instructorContent: `
+          <table>
+            <tr><th>Receptor Type</th><th>Typical Hormones</th><th>Mechanism</th><th>Response Speed</th></tr>
+            <tr><td>Plasma membrane receptor</td><td>Peptide hormones and catecholamines</td><td>Hormone binds receptor; second messengers or kinase pathways alter cell activity</td><td>Often faster</td></tr>
+            <tr><td>Intracellular receptor</td><td>Steroid hormones and thyroid hormone</td><td>Hormone-receptor complex changes transcription and protein synthesis</td><td>Often slower, longer-lasting</td></tr>
+          </table>
+        `
+      },
+      {
+        id: 5,
+        duration: "10 minutes",
+        title: "Hormone Secretion Trigger Sorting Tree",
+        objective: "J-03-01 - Describe signals that initiate hormone production and secretion",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups sort secretion examples by trigger type and add a feedback signal to each pathway.",
+        studentLead: "Groups distinguish monitored variables, neural signals, neurohormones, and tropic hormones as endocrine triggers.",
+        studentDescription: "Groups sort examples by secretion trigger: humoral or monitored variable, neural input, neurohormone, or other hormone. Groups add one feedback signal for each example.",
+        studentFocus: "Students often call all feedback hormonal. Some endocrine secretion begins with blood chemistry or neural signals before hormones are involved.",
+        instructorLead: "Instructor reference for the main trigger categories that initiate endocrine secretion and the common examples for each type.",
+        instructorContent: `
+          <table>
+            <tr><th>Trigger Type</th><th>Meaning</th><th>Example</th></tr>
+            <tr><td>Humoral or monitored variable</td><td>Blood level of a regulated variable changes</td><td>Low blood Ca2+ stimulates PTH; high blood glucose stimulates insulin</td></tr>
+            <tr><td>Neural input</td><td>Direct innervation stimulates secretion</td><td>Sympathetic input stimulates adrenal medulla</td></tr>
+            <tr><td>Neurohormone</td><td>Neurons release hormone into blood</td><td>Hypothalamic releasing hormones regulate anterior pituitary</td></tr>
+            <tr><td>Other hormone</td><td>Tropic hormone stimulates endocrine gland</td><td>TSH stimulates thyroid hormone secretion</td></tr>
+          </table>
+        `
+      },
+      {
+        id: 6,
+        duration: "10 minutes",
+        title: "Simple Endocrine Negative Feedback Loop",
+        objective: "J-03-02 - Describe a simple endocrine pathway in which the response is the negative feedback signal",
+        blooms: "Understand, Apply",
+        format: "Pairs",
+        cardSummary: "Pairs diagram a simple endocrine reflex and explain how the response reduces the original stimulus.",
+        studentLead: "Pairs build a complete simple endocrine reflex pathway and explain why the response reduces the original disturbance.",
+        studentDescription: "Pairs choose insulin, glucagon, or parathyroid hormone and diagram the pathway using stimulus, endocrine cell, hormone, target cell, response, and negative feedback. Pairs then explain why the response reduces the original stimulus.",
+        studentFocus: "In simple endocrine reflexes, the regulated variable itself often controls hormone secretion.",
+        instructorLead: "Instructor example of a simple endocrine pathway in which the response itself becomes the negative feedback signal.",
+        instructorContent: `
+          <table>
+            <tr><th>Pathway Part</th><th>Insulin Example</th></tr>
+            <tr><td>Stimulus</td><td>Blood glucose rises after a meal</td></tr>
+            <tr><td>Endocrine cell</td><td>Pancreatic beta cell</td></tr>
+            <tr><td>Hormone</td><td>Insulin</td></tr>
+            <tr><td>Target cells</td><td>Liver, skeletal muscle, adipose tissue, many body cells</td></tr>
+            <tr><td>Response</td><td>Glucose uptake and storage increase; blood glucose decreases</td></tr>
+            <tr><td>Negative feedback</td><td>Lower blood glucose reduces insulin secretion</td></tr>
+          </table>
+        `
+      },
+      {
+        id: 7,
+        duration: "13 minutes",
+        title: "Hypothalamus-Pituitary Anatomy Build",
+        objective: "J-04-01, J-04-04, J-04-06 - Describe hypothalamus, anterior pituitary, posterior pituitary, portal system, and hypothalamic control",
+        blooms: "Remember, Understand, Apply",
+        format: "Individual -> Pair Check",
+        cardSummary: "Students draw the anatomy and annotate how the hypothalamus controls each pituitary lobe.",
+        studentLead: "Students diagram the anatomy and clearly separate what is made by the hypothalamus, anterior pituitary, and posterior pituitary.",
+        studentDescription: "Students draw the hypothalamus, infundibulum, anterior pituitary, posterior pituitary, hypothalamic-hypophyseal portal system, and hypothalamic neurons projecting to the posterior pituitary. Pairs annotate how the hypothalamus controls each pituitary lobe.",
+        studentFocus: "The anterior pituitary makes and secretes its own hormones. The posterior pituitary stores and releases hormones made by hypothalamic neurons.",
+        instructorLead: "Instructor anatomy and function summary for the hypothalamus and both pituitary lobes.",
+        instructorContent: `
+          <table>
+            <tr><th>Structure</th><th>Relationship or Function</th></tr>
+            <tr><td>Hypothalamus</td><td>Links nervous and endocrine systems; secretes regulatory hormones and produces ADH and oxytocin</td></tr>
+            <tr><td>Anterior pituitary</td><td>Glandular tissue controlled by hypothalamic releasing and inhibiting hormones through portal blood</td></tr>
+            <tr><td>Posterior pituitary</td><td>Neural tissue that stores and releases hypothalamic hormones</td></tr>
+            <tr><td>Portal system</td><td>Blood vessels carry hypothalamic regulatory hormones directly to anterior pituitary</td></tr>
+            <tr><td>Infundibulum</td><td>Stalk connecting hypothalamus and pituitary</td></tr>
+          </table>
+        `
+      },
+      {
+        id: 8,
+        duration: "16 minutes",
+        title: "Anterior Pituitary Hormone Pathway Chart",
+        objective: "J-04-02, J-04-03, J-04-04 - Describe anterior pituitary hormones, control pathways, targets, effects, and negative feedback",
+        blooms: "Remember, Understand, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups complete a pathway chart and compare three-level endocrine axes with simple reflexes.",
+        studentLead: "Groups complete a multi-hormone pathway chart and compare three-level pituitary axes with simpler endocrine reflexes.",
+        studentDescription: "Groups complete an anterior pituitary hormone chart. For each hormone, they identify hypothalamic control, primary target, effect, and whether it is tropic. Groups then compare a three-level axis to a simple endocrine reflex.",
+        studentFocus: "Many anterior pituitary hormones are tropic hormones because they regulate other endocrine glands.",
+        instructorLead: "Instructor chart of major anterior pituitary hormones and a sample three-level negative feedback axis.",
+        instructorContent: `
+          <table>
+            <tr><th>Anterior Pituitary Hormone</th><th>Major Target(s)</th><th>Main Effect</th></tr>
+            <tr><td>TSH</td><td>Thyroid gland</td><td>Stimulates thyroid hormone secretion</td></tr>
+            <tr><td>ACTH</td><td>Adrenal cortex</td><td>Stimulates cortisol secretion</td></tr>
+            <tr><td>FSH</td><td>Gonads</td><td>Stimulates gamete production and ovarian follicle development</td></tr>
+            <tr><td>LH</td><td>Gonads</td><td>Stimulates ovulation or testosterone secretion</td></tr>
+            <tr><td>GH</td><td>Many tissues, liver</td><td>Growth and metabolism; liver secretes IGFs</td></tr>
+            <tr><td>Prolactin</td><td>Mammary glands</td><td>Milk production</td></tr>
+          </table>
+          <p><strong>Three-level negative feedback example:</strong> Hypothalamus releases TRH -> anterior pituitary releases TSH -> thyroid releases T3/T4 -> thyroid hormones inhibit TRH and TSH release.</p>
+        `
+      },
+      {
+        id: 9,
+        duration: "10 minutes",
+        title: "Posterior Pituitary: ADH and Oxytocin Cases",
+        objective: "J-04-05, J-04-06 - Name posterior pituitary hormones and describe hypothalamic control, targets, and effects",
+        blooms: "Understand, Apply, Analyze",
+        format: "Pairs",
+        cardSummary: "Pairs analyze dehydration and labor scenarios to trace hormone production, release, and effects.",
+        studentLead: "Pairs use case analysis to trace hypothalamic hormone production, posterior pituitary release, and target effects.",
+        studentDescription: "Pairs analyze two scenarios: dehydration after intense exercise and cervical stretch during labor. For each, they identify the hormone, where it is produced, where it is stored and released, target tissues, and major effects.",
+        studentFocus: "ADH secretion is mainly controlled by osmolarity and blood volume or pressure. Oxytocin during labor is a positive feedback example because uterine contractions promote more cervical stretch.",
+        instructorLead: "Instructor summary for the two posterior pituitary hormones, where they are produced, and what they do.",
+        instructorContent: `
+          <table>
+            <tr><th>Hormone</th><th>Produced By</th><th>Released From</th><th>Primary Targets and Effects</th></tr>
+            <tr><td>ADH</td><td>Hypothalamic neurons</td><td>Posterior pituitary</td><td>Kidneys retain water; blood vessels constrict at higher levels</td></tr>
+            <tr><td>Oxytocin</td><td>Hypothalamic neurons</td><td>Posterior pituitary</td><td>Uterine smooth muscle contraction; milk ejection</td></tr>
+          </table>
+        `
+      },
+      {
+        id: 10,
+        duration: "14 minutes",
+        title: "Thyroid and Parathyroid Calcium-Metabolism Map",
+        objective: "J-05-01, J-05-02 - Describe thyroid and parathyroid anatomy, hormones, control pathways, targets, and effects",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups build linked maps for thyroid hormone regulation and calcium control.",
+        studentLead: "Groups connect thyroid hormone regulation and calcium control while keeping anatomy, source tissue, and target effects clear.",
+        studentDescription: "Groups draw the thyroid and posterior parathyroid glands. They build two linked maps: thyroid hormone control through TRH/TSH and calcium regulation through PTH/calcitonin. Groups identify target tissues and predicted blood-level changes.",
+        studentFocus: "PTH is the primary endocrine defense against low blood calcium.",
+        instructorLead: "Instructor chart showing source tissue, control pathway, and effects for T3/T4, calcitonin, and PTH.",
+        instructorContent: `
+          <table>
+            <tr><th>Hormone</th><th>Source</th><th>Control</th><th>Main Targets and Effects</th></tr>
+            <tr><td>T3/T4</td><td>Thyroid follicular cells</td><td>TRH -> TSH pathway; negative feedback by T3/T4</td><td>Increases metabolic rate; supports growth and nervous system development</td></tr>
+            <tr><td>Calcitonin</td><td>Thyroid parafollicular cells</td><td>High blood Ca2+</td><td>Can lower blood Ca2+ by inhibiting osteoclast activity; minor role in adults</td></tr>
+            <tr><td>PTH</td><td>Parathyroid chief cells</td><td>Low blood Ca2+</td><td>Raises blood Ca2+ through bone, kidneys, and vitamin D activation</td></tr>
+          </table>
+        `
+      },
+      {
+        id: 11,
+        duration: "15 minutes",
+        title: "Adrenal Gland Zone and Stress Response Sort",
+        objective: "J-05-03, J-07-01, J-07-02, J-07-03 - Describe adrenal cortex anatomy and short- vs. long-term stress hormones",
+        blooms: "Remember, Understand, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups label adrenal zones and sort short-term and long-term stress responses.",
+        studentLead: "Groups map adrenal anatomy to short-term and long-term stress hormones, then organize physiological responses by source and timing.",
+        studentDescription: "Groups draw an adrenal gland and label cortex, medulla, and adrenal cortex zones. They sort stress-response cards into short-term and long-term responses and link each to hormone source and effect.",
+        studentFocus: "Create a pathway, compare examples, and prepare to explain your reasoning.",
+        instructorLead: "Instructor table for adrenal cortex zones, adrenal medulla function, and general adaptation syndrome context.",
+        instructorContent: `
+          <table>
+            <tr><th>Region</th><th>Hormone(s)</th><th>Control</th><th>Main Effects</th></tr>
+            <tr><td>Zona glomerulosa</td><td>Aldosterone</td><td>RAAS and blood K+</td><td>Increases Na+ retention, water retention, and K+ secretion</td></tr>
+            <tr><td>Zona fasciculata</td><td>Cortisol</td><td>CRH -> ACTH pathway</td><td>Supports long-term stress, raises blood glucose, affects metabolism and immune activity</td></tr>
+            <tr><td>Zona reticularis</td><td>Androgens</td><td>ACTH influence</td><td>Contributes weak sex steroids</td></tr>
+            <tr><td>Adrenal medulla</td><td>Epinephrine and norepinephrine</td><td>Sympathetic preganglionic neurons</td><td>Short-term stress: increased heart rate, blood pressure, blood glucose, airflow</td></tr>
+          </table>
+          <p><strong>General adaptation syndrome:</strong> Alarm reaction -> resistance stage -> exhaustion if stress is prolonged and compensation fails.</p>
+        `
+      },
+      {
+        id: 12,
+        duration: "12 minutes",
+        title: "Pancreatic Endocrine Control of Blood Glucose",
+        objective: "J-05-04, J-08-01, J-09-01 - Describe pancreatic endocrine hormones and predict effects of blood glucose changes",
+        blooms: "Understand, Apply, Analyze",
+        format: "Pairs",
+        cardSummary: "Pairs build opposing feedback loops for high and low blood glucose and predict reduced insulin signaling.",
+        studentLead: "Pairs build opposing insulin and glucagon loops, then predict what happens when insulin signaling is reduced.",
+        studentDescription: "Pairs build two opposing feedback loops: high blood glucose and low blood glucose. They identify pancreatic islet cells, hormones, target tissues, and responses. Then pairs predict consequences when insulin signaling is reduced.",
+        studentFocus: "Create a pathway, compare examples, and prepare to explain your reasoning.",
+        instructorLead: "Instructor summary of alpha and beta cell responses and a prediction for reduced insulin signaling.",
+        instructorContent: `
+          <table>
+            <tr><th>Condition</th><th>Endocrine Cell</th><th>Hormone</th><th>Target Response</th></tr>
+            <tr><td>High blood glucose</td><td>Beta cells</td><td>Insulin</td><td>Cells increase glucose uptake; liver and muscle store glycogen; adipose stores fat</td></tr>
+            <tr><td>Low blood glucose</td><td>Alpha cells</td><td>Glucagon</td><td>Liver breaks down glycogen and makes or releases glucose</td></tr>
+          </table>
+          <p><strong>Reduced insulin signaling prediction:</strong> Blood glucose remains elevated, cells may have reduced glucose uptake, fats may be used more heavily for energy, and long-term vessel, nerve, kidney, and eye complications can occur.</p>
+        `
+      },
+      {
+        id: 13,
+        duration: "14 minutes",
+        title: "Thymus, Diffuse Endocrine Tissues, and Local Messengers",
+        objective: "J-05-05, J-05-06, J-06-01 through J-06-05 - Describe thymus, diffuse endocrine tissues, and local chemical messengers",
+        blooms: "Remember, Understand, Analyze",
+        format: "Jigsaw Small Groups",
+        cardSummary: "Expert groups learn one messenger category and then teach it back to mixed groups.",
+        studentLead: "Students distinguish classic hormones from local messengers by comparing source, range of action, targets, and representative functions.",
+        studentDescription: "Expert groups each learn one messenger category: thymic hormones, diffuse endocrine hormones, paracrines and autocrines, eicosanoids, growth factors and cytokines, or nitric oxide. Students return to mixed groups and teach source, range of action, target, and example function.",
+        studentFocus: "Classic hormones usually travel through blood to distant targets, while many local messengers act nearby and are rapidly degraded.",
+        instructorLead: "Instructor reference for thymic hormones, diffuse endocrine tissues, and the major local messenger categories.",
+        instructorContent: `
+          <table>
+            <tr><th>Messenger or Source</th><th>Range and Function</th></tr>
+            <tr><td>Thymic hormones</td><td>Support T lymphocyte development and immune function, especially earlier in life</td></tr>
+            <tr><td>Diffuse endocrine tissues</td><td>Examples include heart ANP, kidney erythropoietin, renin, calcitriol, GI hormones, adipose leptin</td></tr>
+            <tr><td>Paracrine</td><td>Acts on nearby cells</td></tr>
+            <tr><td>Autocrine</td><td>Acts on the same cell that secreted it</td></tr>
+            <tr><td>Eicosanoids</td><td>Prostaglandins and leukotrienes; local regulation of inflammation, smooth muscle, pain, and blood flow</td></tr>
+            <tr><td>Growth factors or cytokines</td><td>Cell growth, division, differentiation, and immune communication</td></tr>
+            <tr><td>Nitric oxide</td><td>Short-lived local messenger; promotes smooth muscle relaxation such as vasodilation</td></tr>
+          </table>
+        `
+      },
+      {
+        id: 14,
+        duration: "18 minutes",
+        title: "Endocrine Homeostasis Integration Case",
+        objective: "J-03-02, J-04-02, J-05-01 through J-05-04, J-08-01 - Integrate endocrine feedback pathways with homeostasis",
+        blooms: "Analyze, Evaluate",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups solve three homeostasis cases by tracing the regulated variable, hormone pathway, and feedback.",
+        studentLead: "Groups synthesize multiple endocrine pathways by solving homeostasis cases involving calcium, glucose, and thyroid regulation.",
+        studentDescription: "Groups analyze three homeostasis cases. For each, they identify the regulated variable, endocrine sensor or control tissue, hormone pathway, target organs, feedback signal, and predicted consequence if the pathway fails.",
+        studentFocus: "Endocrine homeostasis depends on matching the stimulus to the correct gland, hormone, target tissue, and feedback signal.",
+        extraStudentHtml: `
+          <h3>Cases</h3>
+          <ul>
+            <li>Blood calcium falls after dietary calcium intake has been low for several days.</li>
+            <li>Blood glucose rises after a high-carbohydrate meal.</li>
+            <li>Thyroid hormone levels are low, and the hypothalamus and anterior pituitary respond.</li>
+          </ul>
+        `,
+        instructorLead: "Instructor case notes for low calcium, high blood glucose, and low thyroid hormone feedback.",
+        instructorContent: `
+          <p><strong>Case 1:</strong> Low blood Ca2+ activates PTH from parathyroid glands. Bone releases Ca2+, kidneys retain Ca2+, kidneys activate vitamin D to increase intestinal Ca2+ absorption, and rising Ca2+ reduces PTH secretion.</p>
+          <p><strong>Case 2:</strong> High blood glucose activates insulin from pancreatic beta cells. Targets increase glucose uptake and storage, and falling blood glucose reduces insulin secretion.</p>
+          <p><strong>Case 3:</strong> TRH -> TSH -> T3/T4 pathway raises metabolism. If the thyroid is the failing level, low T3/T4 can slow metabolism, reduce heat production, and increase TRH and TSH.</p>
+        `
+      },
+      {
+        id: 15,
+        duration: "20 minutes",
+        title: "Endocrine Disruption Clinical Prediction",
+        objective: "J-02-04, J-04-02, J-05-01 through J-05-04, J-07-01, J-09-01, J-09-02 - Predict consequences and possible causes of endocrine disruption",
+        blooms: "Analyze, Evaluate",
+        format: "Small Groups (4-6 students) -> Whole Class Discussion",
+        cardSummary: "Groups analyze five disruption cases and infer the affected hormone pathway and likely consequences.",
+        studentLead: "Groups locate the disrupted level in endocrine cases and predict hormone patterns, body consequences, and possible causes.",
+        studentDescription: "Groups analyze five disruption cases. For each, they identify the likely affected hormone pathway, predict hormone-level patterns when possible, explain consequences, and infer at least one possible cause. Groups share one case during debrief.",
+        studentFocus: "Endocrine cases are best solved by locating the disrupted level: hormone synthesis, hormone release, receptor response, target-cell signaling, or feedback control.",
+        extraStudentHtml: `
+          <h3>Cases</h3>
+          <ol>
+            <li>A person has low iodine intake for many months and develops low thyroid hormone output.</li>
+            <li>A patient has high cortisol for a prolonged period due to chronic ACTH stimulation.</li>
+            <li>A person produces too little ADH and excretes very large volumes of dilute urine.</li>
+            <li>A patient has high blood glucose despite normal or high insulin levels.</li>
+            <li>A person has low blood calcium and abnormally low PTH.</li>
+          </ol>
+        `,
+        instructorLead: "Instructor summary for each endocrine disruption case and the likely disrupted pathway level.",
+        instructorContent: `
+          <p><strong>Case 1:</strong> Low iodine lowers thyroid hormone synthesis; T3/T4 fall and TRH/TSH may rise, with reduced metabolic rate and possible thyroid enlargement.</p>
+          <p><strong>Case 2:</strong> Chronic ACTH stimulation drives high cortisol, altering glucose metabolism, protein and fat metabolism, immune activity, and stress regulation.</p>
+          <p><strong>Case 3:</strong> Low ADH reduces water reabsorption, causing dilute urine, dehydration risk, and increased plasma osmolarity.</p>
+          <p><strong>Case 4:</strong> High glucose with normal or high insulin suggests insulin resistance and persistent hyperglycemia risk.</p>
+          <p><strong>Case 5:</strong> Low calcium with low PTH suggests inadequate parathyroid response and may increase neuromuscular excitability, including muscle spasms or tetany.</p>
+        `
+      }
+    ];
+
+    const activityGrid = document.getElementById("activity-grid");
+    const homeNav = document.getElementById("home-nav");
+    const viewsRoot = document.getElementById("views-root");
+
+    function renderCard(activity) {
+      return `
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity ${activity.id}</span>
+            <span class="pill time">${activity.duration}</span>
+          </div>
+          <h3>${activity.title}</h3>
+          <p class="objective">${activity.objective}</p>
+          <p>${activity.cardSummary}</p>
+          <div class="meta-row">
+            <span class="pill">${activity.format}</span>
+            <span class="pill">${activity.blooms}</span>
+          </div>
+          <a class="cta" href="#activity-${activity.id}-student">Open Student Activity</a>
+        </article>
+      `;
+    }
+
+    function renderStudentView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-student">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <a class="back-btn" href="#home">Back to Student Activities</a>
+              <a class="cta" href="#activity-${activity.id}-instructor">Open Instructor Version</a>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id}</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.studentLead}</p>
+            </div>
+            <div class="detail-block">
+              <h3>Student Activity</h3>
+              <p><strong>Learning Objective(s):</strong> ${activity.objective}</p>
+              <p><strong>Bloom's Level(s):</strong> ${activity.blooms}</p>
+              <p><strong>Format:</strong> ${activity.format}</p>
+              <p><strong>Duration:</strong> ${activity.duration}</p>
+              <p><strong>Description:</strong> ${activity.studentDescription}</p>
+              ${activity.extraStudentHtml || ""}
+              <p><strong>Student Focus:</strong> ${activity.studentFocus}</p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderInstructorView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-instructor">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <a class="back-btn" href="#home">Back to Student Activities</a>
+              <a class="cta" href="#activity-${activity.id}-student">Back to Student Activity</a>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id} | Instructor</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.instructorLead}</p>
+            </div>
+            <div class="detail-block">
+              <h3>Instructor Key Snapshot</h3>
+              ${activity.instructorContent}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    homeNav.innerHTML = activities.map((activity) => `<a class="nav-chip" href="#activity-${activity.id}-student">${activity.id}</a>`).join("");
+    activityGrid.innerHTML = activities.map(renderCard).join("");
+    viewsRoot.innerHTML = activities.map((activity) => renderStudentView(activity) + renderInstructorView(activity)).join("");
+
+    const views = Array.from(document.querySelectorAll(".view"));
+
+    function showViewFromHash() {
+      const hash = window.location.hash || "#home";
+      const target = document.querySelector(hash);
+      views.forEach((view) => view.classList.remove("active"));
+      if (target && target.classList.contains("view")) {
+        target.classList.add("active");
+      } else {
+        document.getElementById("home").classList.add("active");
+      }
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    window.addEventListener("hashchange", showViewFromHash);
+    window.addEventListener("DOMContentLoaded", showViewFromHash);
+  </script>
+</body>
+</html>

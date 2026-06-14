@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIOL 2402 CH14 Cardiovascular System: Blood | Student Activities</title>
+  
+  <style>
+    :root {
+      --ink: #111111;
+      --paper: #fffaf0;
+      --panel: #fffdf8;
+      --sky: #8ee3ef;
+      --lime: #d8f171;
+      --melon: #ffb997;
+      --rose: #ff8fab;
+      --sand: #f7e8d0;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 143, 171, 0.16), transparent 28%),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        var(--paper);
+      background-size: auto, 28px 28px, 28px 28px, auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .view {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .hero {
+      min-height: 72vh;
+      padding: 36px clamp(20px, 5vw, 72px);
+      display: grid;
+      align-content: center;
+      border-bottom: 5px solid var(--ink);
+      background: linear-gradient(135deg, var(--lime) 0 35%, var(--sky) 35% 68%, var(--rose) 68%);
+    }
+
+    .badge,
+    .pill,
+    .cta,
+    .back-btn,
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      box-shadow: 5px 5px 0 var(--ink);
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .back-btn { background: var(--lime); }
+    .cta { background: var(--rose); }
+    .nav-chip { min-width: 48px; background: var(--sky); }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 0.94;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin-top: 24px;
+      max-width: 980px;
+      font-size: clamp(46px, 10vw, 112px);
+    }
+
+    .hero-copy {
+      margin-top: 20px;
+      max-width: 780px;
+      padding: 20px;
+      border: 4px solid var(--ink);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 9px 9px 0 var(--ink);
+      font-size: clamp(18px, 2.2vw, 26px);
+      font-weight: 800;
+    }
+
+    .layout {
+      padding: clamp(18px, 4vw, 52px);
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .panel,
+    .activity-card,
+    .detail-shell,
+    .detail-block {
+      border: 4px solid var(--ink);
+      background: var(--panel);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .panel { padding: 18px; }
+    .panel h2 {
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .activity-card {
+      padding: 20px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .activity-card:nth-child(4n+1) { background: #fff8b8; }
+    .activity-card:nth-child(4n+2) { background: #dffbff; }
+    .activity-card:nth-child(4n+3) { background: #ffe0e8; }
+    .activity-card:nth-child(4n) { background: #f8efd7; }
+    .activity-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 12px 12px 0 var(--ink);
+    }
+
+    .card-top,
+    .meta-row,
+    .detail-top,
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .card-top,
+    .detail-top {
+      justify-content: space-between;
+    }
+
+    .meta-row {
+      justify-content: flex-start;
+      margin: 14px 0;
+    }
+
+    .pill.time { background: var(--sky); }
+    .pill.num { background: var(--melon); }
+    .meta-row .pill {
+      font-size: 12px;
+      background: var(--lime);
+    }
+
+    .activity-card h3 {
+      margin: 18px 0 12px;
+      font-size: 29px;
+    }
+
+    .objective {
+      margin: 0;
+      padding-left: 12px;
+      border-left: 8px solid var(--ink);
+      font-weight: 900;
+    }
+
+    .detail-shell {
+      margin: clamp(18px, 4vw, 38px);
+      padding: clamp(20px, 4vw, 42px);
+      background:
+        linear-gradient(180deg, rgba(142, 227, 239, 0.25), transparent 160px),
+        var(--panel);
+    }
+
+    .detail-header {
+      margin: 26px 0 22px;
+      padding-bottom: 18px;
+      border-bottom: 4px solid var(--ink);
+    }
+
+    .detail-header h2 {
+      margin-top: 18px;
+      font-size: clamp(34px, 6vw, 72px);
+    }
+
+    .detail-lead {
+      max-width: 920px;
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .detail-block {
+      padding: 20px;
+    }
+
+    .detail-block h3 {
+      margin-bottom: 14px;
+      font-size: 24px;
+    }
+
+    .detail-block p,
+    .detail-block li {
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .detail-block ul,
+    .detail-block ol {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    .detail-block table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+    }
+
+    .detail-block th,
+    .detail-block td {
+      border: 2px solid var(--ink);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 15px;
+    }
+
+    .detail-block th { background: var(--sand); }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 24px clamp(18px, 4vw, 52px);
+      border-top: 5px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    @media (max-width: 860px) {
+      .detail-shell {
+        margin: 0;
+        border-left: 0;
+        border-right: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media print {
+      .panel,
+      .activity-card,
+      .detail-shell,
+      .detail-block {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <section class="view active" id="home">
+    <header class="hero">
+      <span class="badge">BIOL 2402 | Chapter 14</span>
+      <h1>Cardiovascular System: Blood</h1>
+      <p class="hero-copy">Student flipped lecture activities for plasma layers, formed elements, hematopoiesis, erythropoietin loops, platelet plug aggregation, coagulation cascades, and ABO/Rh transfusion compatibility.</p>
+      <div class="nav-strip" id="home-nav" aria-label="Activity navigation"></div>
+    </header>
+
+    <main class="layout">
+      <section class="intro">
+        <div class="panel">
+          <h2>Session Flow</h2>
+          <p>Connect blood to cardiovascular system functions, analyze blood composition, trace hemostasis pathways, and predict blood group compatibility.</p>
+        </div>
+        <div class="panel">
+          <h2>Materials</h2>
+          <p>Blank paper or mini whiteboards, index cards, optional colored pencils or markers, optional pathway templates, and a timer.</p>
+        </div>
+        <div class="panel">
+          <h2>Student Goal</h2>
+          <p>For every clinical case, identify the core blood components, cellular lifespans, feedback loops, and antigen-antibody interactions.</p>
+        </div>
+      </section>
+
+      <section class="activity-grid" id="activity-grid"></section>
+    </main>
+
+    <footer>BIOL 2402 - Human Anatomy &amp; Physiology II | CH14 Blood | Student Version</footer>
+  </section>
+
+  <!-- Container for dynamically rendered views -->
+  <div id="views-root"></div>
+
+  <script>
+    const activities = [
+      {
+        id: 1,
+        duration: "8 minutes",
+        title: "Blood as the Transport Tissue Map",
+        objective: "K-01-01 - Describe the major functions of each component of the cardiovascular system: blood, heart, and blood vessels",
+        blooms: "Remember, Understand",
+        format: "Think-Pair-Share -> Whole Class",
+        cardSummary: "Students list transport and regulation examples, sort them by category, and build a cardiovascular system map.",
+        studentLead: "Students connect blood components to transport, regulation, and protection roles across the cardiovascular system.",
+        studentDescription: "Students individually list examples of things blood transports or helps regulate (2 min). Pairs sort examples into transport, regulation, and protection categories (4 min). Whole class links blood, heart, and blood vessels into one cardiovascular function map (2 min).",
+        studentFocus: "Endocrine signals, metabolic waste, nutrients, and respiratory gases are transported concurrently through systemic circuits.",
+        instructorLead: "Instructor reference for key cardiovascular components and functional classifications of blood.",
+        instructorContent: `
+          <table>
+            <tr><th>Cardiovascular Component</th><th>Major Function</th></tr>
+            <tr><td><strong>Blood</strong></td><td>Transports gases, nutrients, wastes, hormones, heat, immune cells, and clotting factors</td></tr>
+            <tr><td><strong>Heart</strong></td><td>Generates pressure to move blood through pulmonary and systemic circuits</td></tr>
+            <tr><td><strong>Blood vessels</strong></td><td>Distribute blood, regulate hydrostatic pressure, and provide thin exchange surfaces</td></tr>
+          </table>
+          <p><strong>Functional Classifications of Blood:</strong></p>
+          <ul>
+            <li><strong>Transport:</strong> O2, CO2, organic nutrients (lipids, glucose), metabolic wastes (urea, creatinine), hormones, and heat.</li>
+            <li><strong>Regulation:</strong> Systemic pH (bicarbonate buffer system), core body temperature, fluid volume, and interstitial osmolarity.</li>
+            <li><strong>Protection:</strong> Leukocytes (immune defense), plasma proteins (antibodies, complement), and platelets/clotting proteins (hemostasis).</li>
+          </ul>
+        `
+      },
+      {
+        id: 2,
+        duration: "10 minutes",
+        title: "Blood Composition Layer Diagram",
+        objective: "K-02-01, K-02-02 - Describe blood plasma and formed elements",
+        blooms: "Remember, Understand, Apply",
+        format: "Individual -> Pair Check",
+        cardSummary: "Students sketch a centrifuged blood tube with plasma, buffy coat, and RBC layers.",
+        studentLead: "Sketch and label a centrifuged blood sample to map out the physical partitioning of connective tissue components.",
+        studentDescription: "Students draw a centrifuged blood tube and label plasma, buffy coat, erythrocytes, leukocytes, and platelets. Pairs add approximate proportions and list major plasma components.",
+        studentFocus: "Recognize blood as a specialized fluid connective tissue with a liquid extracellular matrix (plasma) and suspended cells.",
+        instructorLead: "Instructor key for blood tube layering proportions and primary solute components of plasma.",
+        instructorContent: `
+          <table>
+            <tr><th>Layer / Component</th><th>Description</th><th>Approximate Proportion</th></tr>
+            <tr><td><strong>Plasma</strong></td><td>Liquid extracellular matrix containing water, proteins, and small solutes</td><td>~55% of whole blood</td></tr>
+            <tr><td><strong>Buffy Coat</strong></td><td>Thin, white/gray layer composed of nucleated leukocytes and cell fragments (platelets)</td><td>&lt;1% of whole blood</td></tr>
+            <tr><td><strong>Erythrocytes</strong></td><td>Packed red blood cells; determines hematocrit</td><td>~45% of whole blood (varies by sex)</td></tr>
+          </table>
+          <p><strong>Plasma Composition Breakdown:</strong></p>
+          <ul>
+            <li><strong>Water:</strong> ~92% (acts as a solvent, heat absorber, and transport medium).</li>
+            <li><strong>Plasma Proteins:</strong> ~7% (Albumin, Globulins, Fibrinogen, Regulatory proteins).</li>
+            <li><strong>Other Solutes:</strong> ~1% (Electrolytes like Na+/K+/Cl-, nutrients like glucose/lipids, respiratory gases, metabolic wastes).</li>
+          </ul>
+        `
+      },
+      {
+        id: 3,
+        duration: "9 minutes",
+        title: "Plasma Protein Function Match",
+        objective: "K-02-03 - List major plasma proteins, functions, and sites of production",
+        blooms: "Remember, Understand, Apply",
+        format: "Pairs",
+        cardSummary: "Pairs align plasma proteins with their functional priorities and analyze the consequences of hepatic impairment.",
+        studentLead: "Map primary plasma proteins to their liver synthesis origins and homeostatic transport/clotting functions.",
+        studentDescription: "Pairs match plasma protein cards to functions and production sites. They then explain what might happen to blood osmotic balance or clotting if protein production is impaired.",
+        studentFocus: "Distinguish between albumin's colloid osmotic pressure contribution and fibrinogen's polymerization role in clotting.",
+        instructorLead: "Instructor matching guide for primary plasma proteins and clinical impacts of synthesis failure.",
+        instructorContent: `
+          <table>
+            <tr><th>Plasma Protein</th><th>Major Function</th><th>Primary Site of Production</th></tr>
+            <tr><td><strong>Albumin</strong></td><td>Maintains colloid osmotic pressure; transports hydrophobic fatty acids and steroid hormones</td><td>Liver</td></tr>
+            <tr><td><strong>Globulins</strong></td><td>Alpha/Beta: Transport metals and lipids. Gamma: Antibodies for adaptive immune defense</td><td>Liver (Alpha/Beta); Plasma cells / B-lymphocytes (Gamma)</td></tr>
+            <tr><td><strong>Fibrinogen</strong></td><td>Soluble precursor polymerizes into insoluble fibrin strands during coagulation</td><td>Liver</td></tr>
+            <tr><td><strong>Regulatory Proteins</strong></td><td>Enzymes, proenzymes, and peptide hormones circulating systemically</td><td>Various tissues</td></tr>
+          </table>
+          <p><strong>Clinical Pathology Focus:</strong> If the liver is compromised (cirrhosis, hepatitis), plasma protein levels fall. Reduced albumin decreases colloid osmotic pressure, resulting in fluid shifting into the interstitium (ascites/edema). Reduced clotting factors like fibrinogen impairs clotting mechanisms.</p>
+        `
+      },
+      {
+        id: 4,
+        duration: "12 minutes",
+        title: "Formed Element Structure-Function Grid",
+        objective: "K-02-04 - Compare erythrocytes, leukocytes, and platelets",
+        blooms: "Remember, Understand, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups cross-analyze dimensions, nucleus status, abundance, and functional mechanics of RBCs, WBCs, and platelets.",
+        studentLead: "Analyze physical and morphological parameters of erythrocytes, leukocytes, and cell fragments (platelets).",
+        studentDescription: "Groups complete a grid comparing formed elements by size, nucleus, abundance, structure, and function. Each group explains how structure supports function for one formed element.",
+        studentFocus: "Relate biconcavity and lack of organelles in RBCs to gas transport efficiency vs. the defense motility of WBCs.",
+        instructorLead: "Instructor standard grid for formed element comparisons and structure-function logic.",
+        instructorContent: `
+          <table>
+            <tr><th>Formed Element</th><th>Morphology & Organelles</th><th>Relative Abundance</th><th>Primary Function</th></tr>
+            <tr><td><strong>Erythrocytes (RBCs)</strong></td><td>Biconcave disc, anucleate, lacks mitochondria; packed with hemoglobin</td><td>~4.2 - 6.1 million / uL</td><td>Transports O2 and some CO2 between lungs and tissues</td></tr>
+            <tr><td><strong>Leukocytes (WBCs)</strong></td><td>Spherical, nucleated, full organelle complement; may contain visible granules</td><td>~4,500 - 11,000 / uL</td><td>Mediate immune response, phagocytosis, and tissue inflammation</td></tr>
+            <tr><td><strong>Platelets</strong></td><td>Anucleate cell fragments derived from larger bone marrow megakaryocytes</td><td>~150,000 - 400,000 / uL</td><td>Forms initial platelet plug; releases procoagulant granules</td></tr>
+          </table>
+          <p><strong>Key Structure-Function Links:</strong></p>
+          <ul>
+            <li><strong>RBCs:</strong> Anucleate biconcavity maximizes surface-area-to-volume ratio for rapid gas diffusion, and allows cell flexibility inside microcapillaries. Lacking mitochondria prevents the cell from consuming the oxygen it transports.</li>
+            <li><strong>Platelets:</strong> Small size and high glycoprotein receptor density enable rapid adhesion and aggregation when exposed to subendothelial collagen.</li>
+          </ul>
+        `
+      },
+      {
+        id: 5,
+        duration: "13 minutes",
+        title: "Leukocyte Differential Lineup",
+        objective: "K-02-05 - List leukocytes by relative prevalence and describe major functions",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups establish the physiological abundance profile of leukocytes and map granular vs. agranular cell defenses.",
+        studentLead: "Arrange the five primary leukocytes in clinical prevalence order and analyze individual immunological weapons.",
+        studentDescription: "Groups arrange leukocyte cards from most to least common in normal blood, then match each to morphology clues and major functions. Groups create one memory sentence for the prevalence order.",
+        studentFocus: "Develop a functional mnemonic (e.g., 'Never Let Monkeys Eat Bananas') to master differential distributions.",
+        instructorLead: "Instructor differential distribution lineup, functional specialties, and diagnostic correlations.",
+        instructorContent: `
+          <table>
+            <tr><th>Order</th><th>Leukocyte</th><th>Class</th><th>Relative %</th><th>Key Functions & Diagnostic Significance</th></tr>
+            <tr><td>1</td><td><strong>Neutrophils</strong></td><td>Granulocyte</td><td>50 - 70%</td><td>Phagocytize bacteria; release cytotoxic granules. High numbers indicate acute bacterial infection.</td></tr>
+            <tr><td>2</td><td><strong>Lymphocytes</strong></td><td>Agranulocyte</td><td>20 - 40%</td><td>T-cells (cellular immunity), B-cells (humoral antibodies), NK cells (surveillance). Elevated in viral infections.</td></tr>
+            <tr><td>3</td><td><strong>Monocytes</strong></td><td>Agranulocyte</td><td>2 - 8%</td><td>Differentiate into mobile macrophages. High numbers show chronic infections or viral disease.</td></tr>
+            <tr><td>4</td><td><strong>Eosinophils</strong></td><td>Granulocyte</td><td>1 - 4%</td><td>Phagocytize antigen-antibody complexes; combat parasitic worms. Elevated in allergies and parasites.</td></tr>
+            <tr><td>5</td><td><strong>Basophils</strong></td><td>Granulocyte</td><td>&lt;1%</td><td>Release histamine (vasodilator) and heparin (anticoagulant). Promotes inflammatory tissue responses.</td></tr>
+          </table>
+        `
+      },
+      {
+        id: 6,
+        duration: "12 minutes",
+        title: "Hemoglobin and Bilirubin Pathway Trace",
+        objective: "K-02-06 - Describe hemoglobin structure/function and breakdown products",
+        blooms: "Understand, Apply",
+        format: "Pairs",
+        cardSummary: "Pairs track the catabolism of globin, recycling of iron, and processing of the heme ring into bilirubin.",
+        studentLead: "Diagram hemoglobin sub-components and trace the physiological pathway of heme destruction to biliary excretion.",
+        studentDescription: "Pairs draw a hemoglobin molecule with four globin chains and heme groups. They trace erythrocyte breakdown from old RBC to bilirubin elimination, identifying what happens to iron, globin, and heme.",
+        studentFocus: "Map how the yellow-green pigment bilirubin links red blood cell lifespans directly to hepatic and biliary function.",
+        instructorLead: "Instructor pathway trace for hemoglobin components and excretion outcomes.",
+        instructorContent: `
+          <table>
+            <tr><th>Hemoglobin Component</th><th>Breakdown and Catabolic Fate</th></tr>
+            <tr><td><strong>Globin Proteins</strong></td><td>Hydrolyzed by macrophages into free amino acids; returned to bone marrow or recycled for cellular protein synthesis</td></tr>
+            <tr><td><strong>Iron (Fe2+)</strong></td><td>Stripped from heme; binds transferrin protein in blood, stored inside liver via ferritin, then recycled to bone marrow for erythropoiesis</td></tr>
+            <tr><td><strong>Heme Ring</strong></td><td>Converted by macrophage enzymes into green biliverdin, then yellow bilirubin. Bilirubin travels to liver via albumin, is excreted in bile, and converted by gut bacteria into stercobilin (fecal pigment) or urobilin (urine pigment)</td></tr>
+          </table>
+          <p><strong>Clinical Note:</strong> If bilirubin processing is blocked (due to liver disease, biliary duct obstruction, or excessive hemolytic breakdown), bilirubin accumulates in subcutaneous tissues, producing jaundice.</p>
+        `
+      },
+      {
+        id: 7,
+        duration: "12 minutes",
+        title: "Hematocrit and Blood Count Interpretation",
+        objective: "K-02-07, K-02-08 - Define hematocrit and state normal adult blood count ranges",
+        blooms: "Remember, Apply, Analyze",
+        format: "Pairs",
+        cardSummary: "Pairs evaluate mock hematology panels to distinguish clinical states like anemia, leukocytosis, and thrombocytopenia.",
+        studentLead: "Interpret hematological values and predict consequences of deviations from physiological baselines.",
+        studentDescription: "Pairs interpret simplified lab values for hematocrit, RBC count, WBC count, and platelet count. They identify whether each value is low, normal, or high and predict one possible consequence.",
+        studentFocus: "Master physiological ranges for adult males vs. females to accurately diagnose volume deficits vs. cell count shifts.",
+        instructorLead: "Instructor diagnostic reference sheet for adult blood counts and clinical pathology correlations.",
+        instructorContent: `
+          <table>
+            <tr><th>Measurement</th><th>Normal Adult Male Range</th><th>Normal Adult Female Range</th><th>Consequences of Abnormalities</th></tr>
+            <tr><td><strong>Hematocrit (Hct)</strong></td><td>42 - 52%</td><td>37 - 47%</td><td>Low: Anemia / tissue hypoxia / lethargy.<br>High: Polycythemia / elevated blood viscosity / increased workload on heart.</td></tr>
+            <tr><td><strong>RBC Count</strong></td><td>4.7 - 6.1 million / uL</td><td>4.2 - 5.4 million / uL</td><td>Low: Decreased oxygen carrying capacity.<br>High: Risk of thrombosis and microvascular occlusion.</td></tr>
+            <tr><td><strong>Total WBC Count</strong></td><td colspan="2">4,500 - 11,000 / uL</td><td>Low: Leukopenia (immune vulnerability).<br>High: Leukocytosis (infection, leukemic response).</td></tr>
+            <tr><td><strong>Platelet Count</strong></td><td colspan="2">150,000 - 400,000 / uL</td><td>Low: Thrombocytopenia (risk of internal hemorrhage).<br>High: Thrombocytosis (spontaneous vascular blood clots).</td></tr>
+          </table>
+        `
+      },
+      {
+        id: 8,
+        duration: "13 minutes",
+        title: "Hematopoietic Stem Cell Family Tree",
+        objective: "K-03-01, K-03-03, K-03-04 - Describe hematopoiesis locations and basic leukopoiesis/thrombopoiesis",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups map myeloid and lymphoid cell lineages branching from a multipotent hemocytoblast in red marrow.",
+        studentLead: "Draft a comprehensive lineage map starting from a single bone marrow precursor down to mature formed elements.",
+        studentDescription: "Groups create a blood cell production family tree beginning with hematopoietic stem cells in red bone marrow. They branch to myeloid and lymphoid lineages, then to erythrocytes, leukocytes, and platelets.",
+        studentFocus: "Recognize that distinct functional cells (immune vs. transport) share a single bone marrow origin cell.",
+        instructorLead: "Instructor myeloid vs. lymphoid lineage blueprint and thrombopoietic mechanics.",
+        instructorContent: `
+          <table>
+            <tr><th>Lineage Pathway</th><th>Committed Progenitors</th><th>Mature Formed Elements Derived</th></tr>
+            <tr><td><strong>Myeloid Lineage</strong></td><td>Megakaryoblasts, Proerythroblasts, Myeloblasts, Monoblasts</td><td>Erythrocytes, Platelets (via Megakaryocyte shedding), Neutrophils, Eosinophils, Basophils, Monocytes</td></tr>
+            <tr><td><strong>Lymphoid Lineage</strong></td><td>Lymphoblasts</td><td>T-lymphocytes, B-lymphocytes, Natural Killer (NK) cells</td></tr>
+          </table>
+          <p><strong>Structural Landmarks of Hematopoiesis:</strong></p>
+          <ul>
+            <li><strong>Location:</strong> Confined primarily to red bone marrow inside epiphyses of long bones, vertebrae, ribs, sternum, and pelvic bones in adults.</li>
+            <li><strong>Stem Cell Identity:</strong> The pluripotent Hematopoietic Stem Cell (HSC / Hemocytoblast) is the founding precursor of all blood formed elements.</li>
+            <li><strong>Thrombopoiesis Control:</strong> Thrombopoietin (TPO) stimulates megakaryocyte growth and fragmentation into platelets.</li>
+          </ul>
+        `
+      },
+      {
+        id: 9,
+        duration: "11 minutes",
+        title: "Erythropoiesis and EPO Feedback",
+        objective: "K-03-02 - Explain erythropoiesis, reticulocytes, and regulation through erythropoietin",
+        blooms: "Understand, Apply, Analyze",
+        format: "Pairs",
+        cardSummary: "Pairs model the homeostatic endocrine loop of hypoxia-induced kidney EPO release stimulating red bone marrow.",
+        studentLead: "Diagram the step-by-step maturation of erythrocytes and map the negative feedback loop controlling red cell mass.",
+        studentDescription: "Pairs diagram erythropoiesis from stem cell to reticulocyte to mature erythrocyte. They add the low-oxygen stimulus, kidney EPO release, red bone marrow response, and negative feedback when oxygen-carrying capacity improves.",
+        studentFocus: "Identify reticulocytes as the crucial clinical index of acute bone marrow regenerative capacity.",
+        instructorLead: "Instructor erythropoiesis feedback parameters and reticulocyte clinical values.",
+        instructorContent: `
+          <table>
+            <tr><th>Homeostatic Loop Component</th><th>Physiological Implementation</th></tr>
+            <tr><td><strong>Stimulus</strong></td><td>Hypoxia (low tissue oxygen delivery due to hemorrhage, high altitude, or lung pathology)</td></tr>
+            <tr><td><strong>Sensor & Integrator</strong></td><td>Juxtaglomerular kidney cells detect oxygen tension drop and synthesize Erythropoietin (EPO)</td></tr>
+            <tr><td><strong>Target Tissue</strong></td><td>Hematopoietic stem cells / Proerythroblasts in Red Bone Marrow</td></tr>
+            <tr><td><strong>Erythropoietic Path</strong></td><td>Hemocytoblast -> Myeloid progenitor -> Proerythroblast -> Erythroblast (expels nucleus) -> Reticulocyte -> Mature RBC</td></tr>
+            <tr><td><strong>Biological Output</strong></td><td>Elevated numbers of circulating erythrocytes increase oxygen delivery, providing negative feedback on kidney EPO synthesis</td></tr>
+          </table>
+          <p><strong>Clinical Significance of Reticulocytes:</strong> Reticulocytes contain residual ribosomal networks and spend 1-2 days in blood before maturing. Normal reticulocyte counts are ~0.5 - 2%. A high count indicates rapid bone marrow recovery from blood loss or hemolytic anemia.</p>
+        `
+      },
+      {
+        id: 10,
+        duration: "13 minutes",
+        title: "Vascular Phase and Platelet Plug Sequence",
+        objective: "K-04-01, K-04-02, K-04-05 - Describe vascular spasm, endothelial roles, platelet plug formation, and positive feedback",
+        blooms: "Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups sequence hemostasis events: vascular spasm, collagen exposure, platelet adhesion, activation, and aggregation.",
+        studentLead: "Model the rapid primary hemostasis phase and trace the positive feedback cycle of platelet recruitment.",
+        studentDescription: "Groups sequence hemostasis cards from vessel injury to platelet plug. They identify endothelial cell roles and explain how platelet activation recruits more platelets.",
+        studentFocus: "Differentiate early, localized 'platelet adhesion' (to wall) from 'platelet aggregation' (to other platelets).",
+        instructorLead: "Instructor master sequence for vascular spasm and platelet plug accumulation triggers.",
+        instructorContent: `
+          <ol>
+            <li><strong>Vascular Spasm:</strong> Physical trauma triggers smooth muscle in the vascular wall to contract, reducing regional blood flow. Endothelial cells release endothelins.</li>
+            <li><strong>Platelet Adhesion:</strong> Damage exposes subendothelial collagen. Circulating platelets bind the collagen directly via <strong>von Willebrand factor (vWF)</strong> anchors.</li>
+            <li><strong>Platelet Activation / Degranulation:</strong> Adhered platelets swell, extend cellular projections, and release active secretory vesicles containing ADP, Serotonin, and Thromboxane A2 (TXA2).</li>
+            <li><strong>Platelet Aggregation (Positive Feedback):</strong> ADP and TXA2 bind adjacent platelets, activating them. These recruit and attach more platelets, forming a physical plug.</li>
+          </ol>
+          <p><strong>Vessel Wall Guardrails:</strong> Intact endothelial cells produce nitric oxide and prostacyclin (PGI2) to actively inhibit platelet aggregation outside the injury zone, ensuring localization of the plug.</p>
+        `
+      },
+      {
+        id: 11,
+        duration: "16 minutes",
+        title: "Coagulation Cascade Pathway Map",
+        objective: "K-04-03, K-04-04, K-04-06 - Describe coagulation, compare intrinsic/extrinsic/common pathways, and explain vitamin K",
+        blooms: "Remember, Understand, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups map contact activation (intrinsic) and tissue damage (extrinsic) pathways merging at Factor X into common fibrin mesh.",
+        studentLead: "Diagram secondary hemostasis pathways resulting in insoluble fibrin deposition and list vitamin K-dependent factors.",
+        studentDescription: "Groups build a simplified coagulation pathway map with three entry points: intrinsic, extrinsic, and common pathway. They trace both pathways to thrombin formation, fibrinogen conversion to fibrin, and fibrin clot stabilization.",
+        studentFocus: "Highlight thrombin's central catalytic role as both a procoagulant amplifier and fibrin converter.",
+        instructorLead: "Instructor simplified cascade mapping matrix and liver-vitamin K integration rules.",
+        instructorContent: `
+          <table>
+            <tr><th>Pathway Feature</th><th>Intrinsic Pathway</th><th>Extrinsic Pathway</th><th>Common Pathway</th></tr>
+            <tr><td><strong>Primary Stimulus</strong></td><td>Internal damage; exposed vascular collagen or glass exposure</td><td>External tissue trauma; damaged tissue cells outside vessel</td><td>Activation of Factor X by either intrinsic or extrinsic pathways</td></tr>
+            <tr><td><strong>Cascade Initiators</strong></td><td>Factor XII (Hageman factor)</td><td>Tissue Factor (Factor III / Thromboplastin)</td><td>Factor X, Factor V, Ca2+, and platelet phospholipids</td></tr>
+            <tr><td><strong>Velocity</strong></td><td>Slower (minutes; utilizes several intermediate factors)</td><td>Rapid (seconds; fewer enzymatic steps required)</td><td>Vessel plugging final stabilization phase</td></tr>
+            <tr><td><strong>Fibrin Outcome</strong></td><td colspan="2">N/A - pathways converge at the common pathway</td><td>Prothrombinase converts prothrombin to <strong>thrombin</strong>. Thrombin converts soluble fibrinogen to insoluble <strong>fibrin mesh</strong>.</td></tr>
+          </table>
+          <p><strong>Vitamin K Role:</strong> Vitamin K is a critical cofactor needed by liver hepatocytes to synthesize Prothrombin (Factor II) and Factors VII, IX, and X. Warfarin / Coumadin blocks Vitamin K recycling to prevent pathological thrombosis.</p>
+        `
+      },
+      {
+        id: 12,
+        duration: "9 minutes",
+        title: "Fibrinolysis and Clot Control",
+        objective: "K-04-07 - Describe fibrinolysis and roles of plasminogen, tissue plasminogen activator, and plasmin",
+        blooms: "Understand, Apply",
+        format: "Pairs",
+        cardSummary: "Pairs diagram clot resolution biochemistry, detailing tPA's enzymatic conversion of plasminogen to fibrin-digesting plasmin.",
+        studentLead: "Trace the enzymatic pathways that safely dismantle clots once endothelial vessel integrity is restored.",
+        studentDescription: "Pairs draw a clot with fibrin strands, then trace fibrinolysis from plasminogen activation to fibrin breakdown. They explain why clot formation and clot removal must both be controlled.",
+        studentFocus: "Contrast anticoagulant mechanisms (preventing clots) with fibrinolytic mechanisms (dissolving existing clots).",
+        instructorLead: "Instructor fibrinolytic pathways map and regulatory checks to prevent systemic bleeding.",
+        instructorContent: `
+          <table>
+            <tr><th>Biochemical Component</th><th>Functional Role in Fibrinolysis</th></tr>
+            <tr><td><strong>Plasminogen</strong></td><td>Inactive plasma proenzyme synthesized by the liver and trapped inside the fibrin mesh during clot formation</td></tr>
+            <tr><td><strong>Tissue Plasminogen Activator (tPA)</strong></td><td>Synthesized and slowly released by healed vascular endothelial cells; enzymatically cuts plasminogen to activate it</td></tr>
+            <tr><td><strong>Plasmin</strong></td><td>Active proteolytic enzyme that digests fibrin fibers, converting the solid clot into soluble breakdown fragments</td></tr>
+          </table>
+          <p><strong>Physiological Regulation Check:</strong> Fibrinolysis must be localized. Excess circulating plasmin is quickly neutralized by alpha-2-antiplasmin to prevent widespread destruction of systemic clotting factors.</p>
+        `
+      },
+      {
+        id: 13,
+        duration: "13 minutes",
+        title: "ABO and Rh Blood Type Table",
+        objective: "K-05-01, K-05-02, K-05-03 - Explain RBC antigens, ABO antibodies, and Rh classification",
+        blooms: "Remember, Understand, Apply",
+        format: "Individual -> Pair Check",
+        cardSummary: "Students map blood types to native erythrocyte membrane antigens and matching plasma IgM antibodies.",
+        studentLead: "Construct a comprehensive matrix of surface antigens, genetically pre-formed antibodies, and Rh protein variations.",
+        studentDescription: "Students complete an ABO/Rh table showing RBC surface antigens and plasma antibodies for each ABO type, then add Rh positive/negative status. Pairs check each other and explain why antibodies matter during transfusion.",
+        studentFocus: "Master the inverse relationship: Type O blood expresses NO antigens but hosts BOTH pre-formed antibodies.",
+        instructorLead: "Instructor master blood group antigen-antibody profile guide.",
+        instructorContent: `
+          <table>
+            <tr><th>Blood Group Type</th><th>Erythrocyte Membrane Antigens</th><th>Plasma Circulating Antibodies</th><th>Can Receive Blood From:</th></tr>
+            <tr><td><strong>Type A</strong></td><td>A antigen</td><td>Anti-B antibodies</td><td>A, O</td></tr>
+            <tr><td><strong>Type B</strong></td><td>B antigen</td><td>Anti-A antibodies</td><td>B, O</td></tr>
+            <tr><td><strong>Type AB</strong></td><td>A and B antigens</td><td>Neither antibody</td><td>A, B, AB, O (ABO universal recipient)</td></tr>
+            <tr><td><strong>Type O</strong></td><td>Neither antigen</td><td>Both Anti-A and Anti-B antibodies</td><td>O (ABO universal donor)</td></tr>
+          </table>
+          <p><strong>Rh D-Antigen Rules:</strong> Rh positive (Rh+) indicates presence of D antigen on red cells; Rh negative (Rh-) indicates lack of D antigen. Pre-formed anti-Rh antibodies are absent in all individuals; Rh- people only synthesize anti-Rh antibodies after exposure to Rh+ blood cells.</p>
+        `
+      },
+      {
+        id: 14,
+        duration: "18 minutes",
+        title: "Transfusion Compatibility Challenge",
+        objective: "K-05-04, K-05-05 - Describe anti-Rh antibody development and predict transfusion compatibility",
+        blooms: "Apply, Analyze, Evaluate",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups evaluate donor-recipient pairings and analyze maternal-fetal Rh antigen sensitization pathways.",
+        studentLead: "Evaluate clinical transfusion compatibility scenarios and map the immune steps of hemolytic disease of the newborn.",
+        studentDescription: "Groups receive donor-recipient cards and decide whether each transfusion is compatible for packed RBCs. For incompatible pairs, groups identify the antigen-antibody conflict and predict the result. Groups also analyze an Rh-negative pregnancy exposure scenario.",
+        studentFocus: "Differentiate pre-formed ABO antibodies from Rh antibodies which require sensitizing exposure events.",
+        instructorLead: "Instructor compatibility matrix and clinical notes on fetomaternal hemorrhage management.",
+        instructorContent: `
+          <table>
+            <tr><th>Donor RBC Type</th><th>Recipient Plasma Type</th><th>Outcome of Packed RBC Infusion</th></tr>
+            <tr><td><strong>O negative (O-)</strong></td><td>Any type</td><td><strong>Compatible:</strong> Universal donor cells lack A, B, and Rh surface antigens. Recipient plasma antibodies have no targets to bind.</td></tr>
+            <tr><td><strong>AB positive (AB+)</strong></td><td>O negative (O-)</td><td><strong>Incompatible:</strong> Severe hemolytic reaction. Recipient's Anti-A, Anti-B, and newly generated anti-Rh antibodies attack donor antigens.</td></tr>
+            <tr><td><strong>A positive (A+)</strong></td><td>A negative (A-)</td><td><strong>Variable:</strong> Safe on first exposure, but triggers anti-Rh production. Subsequent infusions will cause acute immune hemolysis.</td></tr>
+          </table>
+          <p><strong>Hemolytic Disease of the Newborn (HDN):</strong> Occurs only in an Rh- mother carrying an Rh+ fetus. Fetomaternal hemorrhage at delivery sensitizes the mother. During a subsequent Rh+ pregnancy, IgG anti-Rh antibodies cross the placenta to destroy fetal erythrocytes. Managed preventatively with RhoGAM injections to bind fetal cells before maternal sensitization occurs.</p>
+        `
+      },
+      {
+        id: 15,
+        duration: "20 minutes",
+        title: "Blood Disorders and Hemostasis Cases",
+        objective: "K-02-04 through K-02-08, K-03-02, K-04-01 through K-04-07, K-05-05 - Integrate blood composition, hematopoiesis, hemostasis, and transfusion reasoning",
+        blooms: "Analyze, Evaluate",
+        format: "Small Groups (4-6 students) -> Whole Class Discussion",
+        cardSummary: "Groups evaluate clinical patient profiles including iron deficiency, thrombocytopenia, vitamin K deficits, and hemolysis.",
+        studentLead: "Synthesize blood pathology cases to locate the biochemical, cellular, or immunological failure point.",
+        studentDescription: "Groups analyze five brief cases. For each, they identify the affected blood component or process, predict consequences, and infer possible causes. Groups share one case during debrief.",
+        studentFocus: "Categorize hematological issues systematically: RBC oxygen-carrying failure vs. platelet/coagulation hemostatic failure.",
+        instructorLead: "Instructor diagnostic guide and pathophysiology breakdown for blood system clinical cases.",
+        instructorContent: `
+          <p><strong>Case 1: Chronic blood loss showing low hematocrit</strong></p>
+          <ul>
+            <li><strong>Disruption:</strong> Decreased erythrocyte count and hemoglobin supply.</li>
+            <li><strong>Consequence:</strong> Chronic microcytic anemia, systemic tissue hypoxia, compensatory elevated heart rate, fatigue.</li>
+            <li><strong>Primary Cause:</strong> Iron deficiency (iron is lost in hemoglobin via blood, preventing new synthesis).</li>
+          </ul>
+          <p><strong>Case 2: Low platelet count (Thrombocytopenia) with bruising</strong></p>
+          <ul>
+            <li><strong>Disruption:</strong> Inability of platelets to initiate primary hemostasis.</li>
+            <li><strong>Consequence:</strong> Failed platelet plug formation. Visible petechiae and ecchymosis (easy bruising) from minor capillary leaks.</li>
+            <li><strong>Primary Cause:</strong> Bone marrow suppression, drug side-effects, or autoimmune platelet destruction (ITP).</li>
+          </ul>
+          <p><strong>Case 3: Prolonged clotting after fat-malabsorption</strong></p>
+          <ul>
+            <li><strong>Disruption:</strong> Interruption of secondary hemostasis (coagulation cascade).</li>
+            <li><strong>Consequence:</strong> Normal platelet plug forms but lacks structural fibrin reinforcement, leading to persistent slow bleeding.</li>
+            <li><strong>Primary Cause:</strong> Vitamin K deficiency (fat-malabsorption limits uptake of lipid-soluble vitamins, halting liver synthesis of factors II, VII, IX, and X).</li>
+          </ul>
+          <p><strong>Case 4: Elevated reticulocyte counts after acute hemorrhage</strong></p>
+          <ul>
+            <li><strong>Disruption:</strong> Elevated reticulocytosis.</li>
+            <li><strong>Consequence:</strong> Normal, productive response; shows red bone marrow is functional and responding to EPO drive.</li>
+            <li><strong>Primary Cause:</strong> Blood loss activates the kidneys to secrete EPO, stimulating erythropoiesis.</li>
+          </ul>
+          <p><strong>Case 5: Agglutination during mismatched transfusion</strong></p>
+          <ul>
+            <li><strong>Disruption:</strong> Severe antigen-antibody immune reaction.</li>
+            <li><strong>Consequence:</strong> Complement-mediated hemolysis, acute kidney failure due to hemoglobin blocking kidney tubules, and potential systemic shock.</li>
+            <li><strong>Primary Cause:</strong> Transfusing incompatible cells (e.g., Type A cells into a Type B recipient with circulating anti-A antibodies).</li>
+          </ul>
+        `
+      }
+    ];
+
+    const activityGrid = document.getElementById("activity-grid");
+    const homeNav = document.getElementById("home-nav");
+    const viewsRoot = document.getElementById("views-root");
+
+    function renderCard(activity) {
+      return `
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num font-mono-custom">Activity ${activity.id}</span>
+            <span class="pill time">${activity.duration}</span>
+          </div>
+          <h3>${activity.title}</h3>
+          <p class="objective font-mono-custom">${activity.objective}</p>
+          <p>${activity.cardSummary}</p>
+          <div class="meta-row">
+            <span class="pill">${activity.format}</span>
+            <span class="pill">${activity.blooms}</span>
+          </div>
+          <a class="cta" href="#activity-${activity.id}-student">Open Student Activity</a>
+        </article>
+      `;
+    }
+
+    function renderStudentView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-student">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <a class="back-btn" href="#home">Back to Student Activities</a>
+              <a class="cta" href="#activity-${activity.id}-instructor">Open Instructor Version</a>
+            </div>
+            <div class="detail-header">
+              <span class="badge font-mono-custom">Activity ${activity.id}</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.studentLead}</p>
+            </div>
+            <div class="detail-block">
+              <h3>Student Activity Instructions</h3>
+              <p><strong>Learning Objective(s):</strong> ${activity.objective}</p>
+              <p><strong>Bloom's Level(s):</strong> ${activity.blooms}</p>
+              <p><strong>Format:</strong> ${activity.format}</p>
+              <p><strong>Duration:</strong> ${activity.duration}</p>
+              <p><strong>Description:</strong> ${activity.studentDescription}</p>
+              ${activity.extraStudentHtml || ""}
+              <p><strong>Student Focus:</strong> ${activity.studentFocus}</p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderInstructorView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-instructor">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <a class="back-btn" href="#home">Back to Student Activities</a>
+              <a class="cta" href="#activity-${activity.id}-student">Back to Student Activity</a>
+            </div>
+            <div class="detail-header">
+              <span class="badge font-mono-custom">Activity ${activity.id} | Instructor Key</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.instructorLead}</p>
+            </div>
+            <div class="detail-block">
+              <h3>Instructor Key Snapshot</h3>
+              ${activity.instructorContent}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    homeNav.innerHTML = activities.map((activity) => `<a class="nav-chip" href="#activity-${activity.id}-student">${activity.id}</a>`).join("");
+    activityGrid.innerHTML = activities.map(renderCard).join("");
+    viewsRoot.innerHTML = activities.map((activity) => renderStudentView(activity) + renderInstructorView(activity)).join("");
+
+    const views = Array.from(document.querySelectorAll(".view"));
+
+    function showViewFromHash() {
+      const hash = window.location.hash || "#home";
+      const target = document.querySelector(hash);
+      views.forEach((view) => view.classList.remove("active"));
+      if (target && target.classList.contains("view")) {
+        target.classList.add("active");
+      } else {
+        document.getElementById("home").classList.add("active");
+      }
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    window.addEventListener("hashchange", showViewFromHash);
+    window.addEventListener("DOMContentLoaded", showViewFromHash);
+  </script>
+</body>
+</html>

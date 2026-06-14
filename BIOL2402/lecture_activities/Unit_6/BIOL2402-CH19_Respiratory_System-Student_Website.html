@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIOL 2402 CH19 Respiratory System | Student Activities</title>
+  <style>
+    :root {
+      --ink: #111111;
+      --paper: #fffaf0;
+      --panel: #fffdf8;
+      --sky: #8ee3ef;
+      --lime: #d8f171;
+      --melon: #ffb997;
+      --rose: #ff8fab;
+      --sand: #f7e8d0;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 143, 171, 0.16), transparent 28%),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        var(--paper);
+      background-size: auto, 28px 28px, 28px 28px, auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .view {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .hero {
+      min-height: 72vh;
+      padding: 36px clamp(20px, 5vw, 72px);
+      display: grid;
+      align-content: center;
+      border-bottom: 5px solid var(--ink);
+      background: linear-gradient(135deg, var(--lime) 0 35%, var(--sky) 35% 68%, var(--rose) 68%);
+    }
+
+    .badge,
+    .pill,
+    .cta,
+    .back-btn,
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      box-shadow: 5px 5px 0 var(--ink);
+      font-weight: 900;
+      text-transform: uppercase;
+      font-family: monospace;
+    }
+
+    .back-btn { background: var(--lime); cursor: pointer; }
+    .cta { background: var(--rose); cursor: pointer; }
+    .nav-chip { min-width: 48px; background: var(--sky); cursor: pointer; }
+    .nav-chip:hover, .back-btn:hover, .cta:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 0.94;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin-top: 24px;
+      max-width: 980px;
+      font-size: clamp(40px, 8vw, 84px);
+    }
+
+    .hero-copy {
+      margin-top: 20px;
+      max-width: 780px;
+      padding: 20px;
+      border: 4px solid var(--ink);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 9px 9px 0 var(--ink);
+      font-size: clamp(16px, 2vw, 22px);
+      font-weight: 800;
+    }
+
+    .layout {
+      padding: clamp(18px, 4vw, 52px);
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .panel,
+    .activity-card,
+    .detail-shell,
+    .detail-block {
+      border: 4px solid var(--ink);
+      background: var(--panel);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .panel { padding: 18px; }
+    .panel h2 {
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .activity-card {
+      padding: 20px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .activity-card:nth-child(4n+1) { background: #fff8b8; }
+    .activity-card:nth-child(4n+2) { background: #dffbff; }
+    .activity-card:nth-child(4n+3) { background: #ffe0e8; }
+    .activity-card:nth-child(4n) { background: #f8efd7; }
+    
+    .activity-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 12px 12px 0 var(--ink);
+    }
+
+    .card-top,
+    .meta-row,
+    .detail-top,
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .card-top,
+    .detail-top {
+      justify-content: space-between;
+    }
+
+    .meta-row {
+      justify-content: flex-start;
+      margin: 14px 0;
+    }
+
+    .pill.time { background: var(--sky); }
+    .pill.num { background: var(--melon); }
+    .meta-row .pill {
+      font-size: 12px;
+      background: var(--lime);
+    }
+
+    .activity-card h3 {
+      margin: 18px 0 12px;
+      font-size: 24px;
+      word-wrap: break-word;
+    }
+
+    .objective {
+      margin: 0;
+      padding-left: 12px;
+      border-left: 8px solid var(--ink);
+      font-weight: 900;
+      font-family: monospace;
+      font-size: 13px;
+    }
+
+    .detail-shell {
+      margin: clamp(18px, 4vw, 38px);
+      padding: clamp(20px, 4vw, 42px);
+      background:
+        linear-gradient(180deg, rgba(142, 227, 239, 0.25), transparent 160px),
+        var(--panel);
+    }
+
+    .detail-header {
+      margin: 26px 0 22px;
+      padding-bottom: 18px;
+      border-bottom: 4px solid var(--ink);
+    }
+
+    .detail-header h2 {
+      margin-top: 18px;
+      font-size: clamp(30px, 5vw, 54px);
+    }
+
+    .detail-lead {
+      max-width: 920px;
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .detail-block {
+      padding: 24px;
+      background: #ffffff;
+    }
+
+    .detail-block h3 {
+      margin-bottom: 14px;
+      font-size: 24px;
+    }
+
+    .detail-block p,
+    .detail-block li {
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .detail-block ul,
+    .detail-block ol {
+      margin: 12px 0;
+      padding-left: 22px;
+    }
+
+    .detail-block table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      margin: 20px 0;
+    }
+
+    .detail-block th,
+    .detail-block td {
+      border: 3px solid var(--ink);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 16px;
+    }
+
+    .detail-block th { background: var(--sand); font-weight: 900; }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .notebook-container {
+      margin-top: 24px;
+    }
+
+    .notebook-container textarea {
+      width: 100%;
+      height: 150px;
+      border: 3px solid var(--ink);
+      padding: 12px;
+      font-family: monospace;
+      font-size: 14px;
+      background: #ffffff;
+      box-shadow: 5px 5px 0 var(--ink);
+      resize: vertical;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(17,17,17,0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: var(--panel);
+      border: 4px solid var(--ink);
+      box-shadow: 9px 9px 0 var(--ink);
+      padding: 30px;
+      width: 100%;
+      max-width: 480px;
+      transform: scale(0.9);
+      transition: transform 0.2s ease;
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-card h2 {
+      margin-bottom: 15px;
+      font-size: 26px;
+    }
+
+    .modal-card p {
+      font-size: 15px;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .modal-card input {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      margin-bottom: 10px;
+      font-family: inherit;
+    }
+
+    .modal-card .error-msg {
+      color: #df2020;
+      font-weight: 900;
+      margin-bottom: 15px;
+      display: none;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 24px clamp(18px, 4vw, 52px);
+      border-top: 5px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .focus-box {
+      border: 3px solid var(--ink);
+      background: var(--melon);
+      padding: 16px;
+      margin-top: 20px;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .focus-box strong {
+      display: block;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      font-size: 14px;
+      font-family: monospace;
+    }
+
+    @media (max-width: 860px) {
+      .detail-shell {
+        margin: 0;
+        border-left: 0;
+        border-right: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media print {
+      .panel,
+      .activity-card,
+      .detail-shell,
+      .detail-block {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================== -->
+  <!-- SCREEN 1: ALL ACTIVITIES DASHBOARD -->
+  <!-- ========================================== -->
+  <section class="view active" id="home">
+    <header class="hero">
+      <span class="badge">BIOL 2402 | Chapter 19</span>
+      <h1>Respiratory System</h1>
+      <p class="hero-copy">Student flipped classroom workbook analyzing pulmonary ventilation, gas laws, gas exchange mechanisms, transport kinetics, and chemical chemoreceptor control loops.</p>
+      <div class="nav-strip" id="home-nav" aria-label="Activity navigation"></div>
+    </header>
+
+    <main class="layout">
+      <!-- Intro Cards -->
+      <section class="intro">
+        <div class="panel">
+          <h2>Session Flow</h2>
+          <p>Map respiratory anatomy, evaluate ventilation mechanics, calculate lung capacities, analyze gas diffusion gradients, and predict acid-base compensation loops.</p>
+        </div>
+        <div class="panel">
+          <h2>Materials</h2>
+          <p>Blank paper or mini whiteboards, index cards, optional colored pencils or markers, pathway templates, and a timing device.</p>
+        </div>
+        <div class="panel">
+          <h2>Student Goal</h2>
+          <p>For every clinical case, trace pressure-volume relationships, partial pressure gradients, transport paths, and chemoreceptor feedback loops.</p>
+        </div>
+      </section>
+
+      <section class="activity-grid" id="activity-grid"></section>
+    </main>
+
+    <footer>BIOL 2402 - Human Anatomy &amp; Physiology II | CH19 Respiratory System | Student Version</footer>
+  </section>
+
+  <!-- Container for dynamically rendered views -->
+  <div id="views-root"></div>
+
+  <!-- Instructor Key Password Modal -->
+  <div class="modal-overlay" id="password-modal">
+    <div class="modal-card">
+      <h2>🔐 Instructor Keys Locked</h2>
+      <p>Enter the master clinical keyword (the neural brain region coordinating systemic homeostatic output) to reveal solutions.</p>
+      <input type="password" id="gate-password-input" placeholder="Enter keyword here..." onkeydown="handlePasswordKeydown(event)">
+      <div class="error-msg" id="password-error">Incorrect keyword! Hint: hypothalamus.</div>
+      <div class="modal-actions">
+        <button class="back-btn" onclick="closePasswordModal()">Cancel</button>
+        <button class="cta" onclick="verifyInstructorCode()">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT DEFINING ACTIVITIES AND ROUTING -->
+  <script>
+    const activities = [
+      {
+        id: 1,
+        duration: "8 minutes",
+        title: "Respiratory Function and Process Map",
+        objective: "M-01-01, M-01-02 - Describe respiratory functions and major respiratory processes",
+        blooms: "Remember, Understand",
+        format: "Think-Pair-Share -> Whole Class",
+        cardSummary: "Students sort respiratory actions into physiological compartments, mapping pathways from atmosphere to cellular use.",
+        studentLead: "List respiratory system functions, organize them into standard process categories, and build a master sequence.",
+        studentDescription: "Students individually list respiratory system functions (2 min). Pairs sort examples into ventilation, pulmonary gas exchange, gas transport, tissue gas exchange, pH regulation, sound production, olfaction, and protection (4 min). Whole class builds a master sequence from atmosphere to tissues (2 min).",
+        studentFocus: "Respiration is more than breathing; it includes exchange and transport steps that support cellular respiration and pH homeostasis.",
+        instructorLead: "Instructor reference key mapping primary respiratory processes to physiological definitions.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Process</th><th>Meaning</th><th>Target Area</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Ventilation</strong></td><td>Movement of air into and out of lungs</td><td>Atmosphere &rarr; Alveoli</td></tr>
+              <tr><td><strong>Pulmonary gas exchange</strong></td><td>O2 enters blood and CO2 leaves blood at alveoli</td><td>Alveoli &harr; Pulmonary Capillaries</td></tr>
+              <tr><td><strong>Gas transport</strong></td><td>Blood carries O2 and CO2 throughout systemic loops</td><td>Pulmonary Capillaries &harr; Systemic Capillaries</td></tr>
+              <tr><td><strong>Tissue gas exchange</strong></td><td>O2 leaves blood and CO2 enters blood at tissues</td><td>Systemic Capillaries &harr; Intracellular Spaces</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 2,
+        duration: "12 minutes",
+        title: "Air Pathway and Respiratory Zones",
+        objective: "M-02-01, M-02-02, M-02-03 - Compare conducting/respiratory zones, upper/lower tract, and air pathway",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups diagram the full sequence of airway passages, separating mechanical conduction from active molecular exchange boundaries.",
+        studentLead: "Create an air pathway flowchart from the nose to the alveoli, marking anatomical zones and functional boundaries.",
+        studentDescription: "Groups create an air pathway flowchart from nose to alveoli. They label upper/lower tract divisions and mark conducting versus respiratory portions. Groups explain where gas exchange first becomes possible.",
+        studentFocus: "The conducting zone moves, filters, warms, and humidifies air, while the respiratory zone is optimized strictly for gas exchange.",
+        instructorLead: "Instructor airway pathway sequence and functional zone classification key.",
+        instructorContent: `
+          <p><strong>Unidirectional Air Flow Path:</strong></p>
+          <p>Nose &rarr; Pharynx &rarr; Larynx &rarr; Trachea &rarr; Main Bronchus &rarr; Lobar Bronchus &rarr; Segmental Bronchus &rarr; Bronchioles &rarr; Terminal Bronchioles &rarr; Respiratory Bronchioles &rarr; Alveolar Ducts &rarr; Alveoli.</p>
+          <p><strong>Zone Classifications:</strong></p>
+          <ul>
+            <li><strong>Conducting Zone:</strong> Nose to Terminal Bronchioles. Anatomical dead space; functions to prepare and route air without performing diffusion.</li>
+            <li><strong>Respiratory Zone:</strong> Respiratory Bronchioles to Alveoli. Microscopic, thin-walled spaces containing type I alveolar cells that permit rapid gas diffusion.</li>
+          </ul>
+        `
+      },
+      {
+        id: 3,
+        duration: "16 minutes",
+        title: "Upper Airway, Larynx, and Phonation Stations",
+        objective: "M-02-04 through M-02-08 - Describe nasal cavity, sinuses, pharynx, larynx, vocal folds, and phonation",
+        blooms: "Remember, Understand, Analyze",
+        format: "Rotating Stations",
+        cardSummary: "Students rotate through stations to contrast mucosal structures, vocal folds, and laryngeal cartilage alignments.",
+        studentLead: "Analyze upper tract stations to evaluate structural support, epithelial shifts, and sound generation mechanisms.",
+        studentDescription: "Stations cover nasal cavity/sinuses, pharynx, laryngeal cartilages, vestibular versus vocal folds, and phonation. Groups rotate and add structure, epithelium or tissue clue, function, and one clinical connection.",
+        studentFocus: "Look closely at how structural cartilage shifts in the larynx directly coordinate airway protection with pitch control.",
+        instructorLead: "Instructor summary mapping upper airway regions to histological profiles and functional outcomes.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Region / Structure</th><th>Primary Epithelium</th><th>Key Functional Role</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Nasal Cavity / Sinuses</strong></td><td>Pseudostratified ciliated columnar</td><td>Warms, filters, and humidifies incoming air</td></tr>
+              <tr><td><strong>Pharynx (Nasopharynx)</strong></td><td>Pseudostratified ciliated columnar</td><td>Strictly air conduit; drains auditory tubes</td></tr>
+              <tr><td><strong>Pharynx (Oropharynx / Laryngopharynx)</strong></td><td>Stratified squamous</td><td>Shared passage for air and food; resists mechanical abrasion</td></tr>
+              <tr><td><strong>Larynx (Vocal Folds)</strong></td><td>Stratified squamous overlying elastic fibers</td><td>Sound production (phonation) via vocal cord vibration</td></tr>
+              <tr><td><strong>Trachea</strong></td><td>Pseudostratified ciliated columnar</td><td>Ciliary escalator sweeps trapped dust upward toward pharynx</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 4,
+        duration: "18 minutes",
+        title: "Trachea, Bronchial Tree, Pleura, and Lungs Build",
+        objective: "M-02-09 through M-02-19 - Describe trachea, bronchial tree, respiratory membrane, histology changes, pleura, lungs, and bronchopulmonary segments",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups construct complete anatomical overlays mapping the trachea's C-rings, bronchial smooth muscle shifts, and pleural membranes.",
+        studentLead: "Sketch the lower respiratory tree to map cartilage transitions, pleural layers, and the components of the respiratory membrane.",
+        studentDescription: "Groups draw the trachea, bronchial tree, pleural membranes, and lungs. Required labels include C-shaped cartilage, esophagus position, bronchi, bronchioles, terminal/respiratory bronchioles, alveoli, respiratory membrane, visceral/parietal pleura, pleural cavity, right/left lung lobes, and bronchopulmonary segments.",
+        studentFocus: "Recognize that as bronchi branch into bronchioles, cartilage support decreases and smooth muscle density increases, allowing active airway resistance control.",
+        instructorLead: "Instructor anatomical key for tracheal configurations, airway transitions, and exchange boundaries.",
+        instructorContent: `
+          <p><strong>Lower Respiratory Structural Adaptations:</strong></p>
+          <ul>
+            <li><strong>Trachea C-Rings:</strong> Keep the airway patent under changing pressures, while the posterior soft trachealis muscle expands to accommodate boluses transiting the esophagus.</li>
+            <li><strong>Respiratory Membrane (0.5 micrometers):</strong> Made of alveolar type I cells, capillary endothelial cells, and their fused basement membranes. Essential for ultra-fast gas diffusion.</li>
+            <li><strong>Pleural Cavity:</strong> Visceral and parietal pleura enclose a thin film of serous fluid, creating surface tension that prevents lung collapse and forces the lungs to expand with the chest wall.</li>
+          </ul>
+        `
+      },
+      {
+        id: 5,
+        duration: "13 minutes",
+        title: "Ventilation Muscles, Nerves, and Pressure Vocabulary",
+        objective: "M-03-01 through M-03-05 - Define ventilation, inspiration/expiration, muscles, nerves, and respiratory pressures",
+        blooms: "Remember, Understand, Apply",
+        format: "Pairs",
+        cardSummary: "Pairs map the neuromuscular inputs (phrenic, intercostals) to the physical pressure variations driving quiet vs. forced breathing.",
+        studentLead: "Analyze the neuromuscular drivers of breathing and correlate them with the pressure values that direct airflow.",
+        studentDescription: "Pairs complete a ventilation table for quiet inspiration, deep inspiration, quiet expiration, and forced expiration. They add phrenic/intercostal nerves and define atmospheric, intrapulmonary, intrapleural, and transpulmonary pressures.",
+        studentFocus: "Intrapleural pressure must remain subatmospheric (negative) relative to intrapulmonary pressure to keep the lungs inflated.",
+        instructorLead: "Instructor reference key for ventilation pressures, motor nerve paths, and muscle recruitment.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Ventilation Phase</th><th>Primary Motor Nerve</th><th>Active Muscles Recruited</th><th>Pressure Changes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Quiet Inspiration</strong></td><td>Phrenic, Intercostal nerves</td><td>Diaphragm, External Intercostals</td><td>Intrapulmonary drops to -1 mmHg</td></tr>
+              <tr><td><strong>Quiet Expiration</strong></td><td>No active nerve drive (passive)</td><td>None (recoil of lungs/chest wall)</td><td>Intrapulmonary rises to +1 mmHg</td></tr>
+              <tr><td><strong>Forced Expiration</strong></td><td>Accessory spinal nerves</td><td>Internal Intercostals, Abdominals</td><td>Intrapulmonary forced to +20+ mmHg</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Pressure Baselines (at Sea Level):</strong> Atmospheric = 760 mmHg. Intrapulmonary = varies during breathing cycle. Intrapleural = always subatmospheric (~756 mmHg at rest). Transpulmonary = Intrapulmonary - Intrapleural (~4 mmHg; represents the force opposing elastic lung recoil).</p>
+        `
+      },
+      {
+        id: 6,
+        duration: "12 minutes",
+        title: "Boyle's Law Breathing Mechanics",
+        objective: "M-03-06, M-03-08 - Apply pressure-volume relationships and lung collapse/expansion forces",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups construct step-by-step vector models showing how changes in thoracic volume physically generate pressure gradients.",
+        studentLead: "Model the mechanical steps of Boyle's Law to illustrate how changes in container volume drive systemic airflow.",
+        studentDescription: "Groups use a two-column diagram to compare inspiration and expiration. They show thoracic volume, intrapulmonary pressure, airflow direction, elastic recoil, and subatmospheric intrapleural pressure.",
+        studentFocus: "Remember: Volume changes must happen first, causing pressure changes that subsequently drive airflow.",
+        instructorLead: "Instructor sequence mapping Boyle's Law mechanical stages during breathing.",
+        instructorContent: `
+          <p><strong>Boyle's Law Formula:</strong> P1V1 = P2V2 (Pressure and volume of a gas are inversely proportional inside a closed container).</p>
+          <ol>
+            <li><strong>Inspiration Sequence:</strong> Diaphragm contracts and flattens; external intercostals pull ribs up and out &rarr; thoracic cavity volume (V) increases &rarr; intrapulmonary pressure (P) drops below atmospheric (759 mmHg) &rarr; air flows down the pressure gradient until equilibrium is reached.</li>
+            <li><strong>Expiration Sequence:</strong> Diaphragm/ribs relax &rarr; lung elastic tissues recoil, decreasing thoracic cavity volume (V) &rarr; intrapulmonary pressure (P) rises above atmospheric (761 mmHg) &rarr; air flows out of the lungs.</li>
+          </ol>
+        `
+      },
+      {
+        id: 7,
+        duration: "13 minutes",
+        title: "Resistance, Compliance, Surfactant, and Surface Tension Cases",
+        objective: "M-03-07, M-03-08 - Explain effects of bronchoconstriction, compliance, surfactant, surface tension, and collapse forces",
+        blooms: "Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups analyze scenarios altering physical lung properties, mapping bronchoconstriction, compliance loss, or surfactant deficit.",
+        studentLead: "Analyze case cards of altered lung physics to predict changes in airway resistance, surface tension, and work of breathing.",
+        studentDescription: "Groups analyze four scenario cards: bronchoconstriction, reduced compliance, deficient surfactant, and pneumothorax. They predict effects on ventilation and work of breathing.",
+        studentFocus: "Surfactant reduces alveolar surface tension, preventing small alveoli from collapsing into larger ones.",
+        instructorLead: "Instructor pathophysiology key for mechanical lung disorders.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Physical Disruption</th><th>Underlying Mechanism</th><th>Consequence for Work of Breathing</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Bronchoconstriction (Asthma)</strong></td><td>Parasympathetic drive or histamine constricts bronchiolar smooth muscle</td><td>High airway resistance; requires accessory muscles to force expiration</td></tr>
+              <tr><td><strong>Reduced Compliance (Fibrosis)</strong></td><td>Scar tissue replaces elastic fibers in the lung interstitium</td><td>Stiff lungs; requires high inspiratory effort to expand the thorax</td></tr>
+              <tr><td><strong>Surfactant Deficit (IRDS)</strong></td><td>Type II alveolar cells fail to secrete dipalmitoylphosphatidylcholine</td><td>High water surface tension collapses alveoli during expiration</td></tr>
+              <tr><td><strong>Pneumothorax</strong></td><td>Air enters pleural cavity, breaking the negative pressure seal</td><td>Intrapleural pressure equals atmospheric, causing immediate lung collapse (atelectasis)</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 8,
+        duration: "15 minutes",
+        title: "Spirometry Volumes, Capacities, and Alveolar Ventilation",
+        objective: "M-04-01 through M-04-04 - Define/calculate lung volumes/capacities, dead space, minute ventilation, and alveolar ventilation",
+        blooms: "Remember, Apply, Analyze",
+        format: "Pairs",
+        cardSummary: "Pairs analyze spirograms to calculate alveolar ventilation, accounting for anatomical dead space.",
+        studentLead: "Label spirometry volumes and calculate physiological minute versus alveolar ventilation rates.",
+        studentDescription: "Pairs label a simplified spirogram with TV, IRV, ERV, RV, IC, FRC, VC, and TLC. They calculate minute ventilation and alveolar ventilation from sample values and explain anatomical dead space.",
+        studentFocus: "Understand that rapid, shallow breathing can result in zero alveolar ventilation if the tidal volume is less than anatomical dead space.",
+        instructorLead: "Instructor calculation guide and equations for pulmonary diagnostics.",
+        instructorContent: `
+          <p><strong>Core Spirometry Equations:</strong></p>
+          <ul>
+            <li><strong>Vital Capacity (VC):</strong> TV + IRV + ERV. <br><em>Example:</em> 500mL (TV) + 3000mL (IRV) + 1200mL (ERV) = 4700mL.</li>
+            <li><strong>Total Lung Capacity (TLC):</strong> VC + RV. <br><em>Example:</em> 4700mL + 1200mL (RV) = 5900mL.</li>
+            <li><strong>Minute Ventilation (Ve):</strong> RR * TV. <br><em>Example:</em> 12 breaths/min * 500mL = 6000 mL/min (6.0 L/min).</li>
+            <li><strong>Alveolar Ventilation (Va):</strong> RR * (TV - Dead Space). <br><em>Example (Dead space = 150mL):</em> 12 * (500 - 150) = 4200 mL/min (4.2 L/min).</li>
+          </ul>
+        `
+      },
+      {
+        id: 9,
+        duration: "15 minutes",
+        title: "Partial Pressure and Pulmonary Gas Exchange",
+        objective: "M-05-01 through M-05-05 - Explain partial pressure, solubility, pulmonary gradients, and diffusion factors",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups construct vector models of gas exchange across the respiratory membrane using Dalton's and Henry's laws.",
+        studentLead: "Model partial pressure gradients across the respiratory membrane and analyze factors affecting diffusion speed.",
+        studentDescription: "Groups draw an alveolus and pulmonary capillary. They label relative PO2 and PCO2 gradients, net O2/CO2 movement, and factors that change diffusion: gradient, surface area, permeability, and distance.",
+        studentFocus: "Even though carbon dioxide's pressure gradient is smaller than oxygen's, CO2 diffuses rapidly because of its high solubility in plasma.",
+        instructorLead: "Instructor key detailing gas partial pressures, solubility mechanics, and diffusion variables.",
+        instructorContent: `
+          <p><strong>Dalton's & Henry's Law Application:</strong></p>
+          <ul>
+            <li><strong>Oxygen Gradient:</strong> Alveolar PO2 (~104 mmHg) is much higher than deoxygenated blood PO2 (~40 mmHg), driving O2 into the capillary.</li>
+            <li><strong>Carbon Dioxide Gradient:</strong> Deoxygenated blood PCO2 (~45 mmHg) is higher than alveolar PCO2 (~40 mmHg), driving CO2 out of the capillary.</li>
+            <li><strong>Solubility Match:</strong> CO2 is about 20 times more soluble in liquid than O2, allowing equal amounts of gas exchange despite a smaller pressure gradient.</li>
+          </ul>
+          <p><strong>Fick's Law of Diffusion Variables:</strong> Diffusion rate increases with greater surface area or a larger pressure gradient, and decreases with increased membrane thickness (distance).</p>
+        `
+      },
+      {
+        id: 10,
+        duration: "14 minutes",
+        title: "Ventilation-Perfusion Matching and Tissue Gas Exchange",
+        objective: "M-05-06 through M-05-09 - Explain V/Q coupling, pulmonary arteriole/bronchiole responses, tissue gradients, and cellular respiration effects",
+        blooms: "Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups map autoregulatory arteriole and bronchiole diameter adjustments to model ventilation-perfusion matching.",
+        studentLead: "Predict blood flow and airway adjustments that keep ventilation matched with blood perfusion (V/Q coupling).",
+        studentDescription: "Groups compare alveoli with high ventilation/low perfusion, low ventilation/high perfusion, and normal matching. They then trace gas movement at systemic tissues during rest and exercise.",
+        studentFocus: "Understand how pulmonary arterioles behave opposite to systemic arterioles: low oxygen causes pulmonary vasoconstriction.",
+        instructorLead: "Instructor V/Q coupling autoregulation reference table.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Alveolar Ventilation State</th><th>Local Oxygen / CO2 Levels</th><th>Pulmonary Arteriole Response</th><th>Local Bronchiole Response</th><th>Physiological Outcome</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Under-ventilated Alveolus (Low V/Q)</strong></td><td>Low PO2, High PCO2</td><td><strong>Vasoconstriction</strong> (shunts blood to better-ventilated areas)</td><td><strong>Bronchodilation</strong> (improves local airflow)</td><td>Perfusion is redirected to healthy tissue</td></tr>
+              <tr><td><strong>Over-ventilated Alveolus (High V/Q)</strong></td><td>High PO2, Low PCO2</td><td><strong>Vasodilation</strong> (increases perfusion to match air supply)</td><td><strong>Bronchoconstriction</strong> (diverts air to other alveoli)</td><td>Ventilation and perfusion are balanced</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 11,
+        duration: "16 minutes",
+        title: "Oxygen Transport and Hemoglobin Saturation",
+        objective: "M-06-01 through M-06-07 - Describe O2 transport, Hb binding, saturation curve, shifts, and fetal hemoglobin",
+        blooms: "Understand, Apply, Analyze",
+        format: "Pairs",
+        cardSummary: "Pairs plot oxygen-hemoglobin dissociation curves, analyzing how metabolic variables shift affinity.",
+        studentLead: "Draw the oxygen-hemoglobin dissociation curve and analyze chemical shifts that control oxygen unloading in tissues.",
+        studentDescription: "Pairs sketch an oxygen-hemoglobin saturation curve and label lung and tissue PO2 regions. They predict effects of right and left shifts and compare adult with fetal hemoglobin.",
+        studentFocus: "A right shift in the hemoglobin curve means oxygen is released more easily, supporting hard-working tissues.",
+        instructorLead: "Instructor hemoglobin curve shift reference and physiological variables.",
+        instructorContent: `
+          <p><strong>Curve Coordinates (The Sigmoid Profile):</strong></p>
+          <ul>
+            <li><strong>Lungs (PO2 ~100 mmHg):</strong> Hemoglobin is highly saturated (~98%), ensuring maximum oxygen loading.</li>
+            <li><strong>Tissues at Rest (PO2 ~40 mmHg):</strong> Saturation drops to ~75%, meaning ~25% of O2 is unloaded to resting tissues.</li>
+          </ul>
+          <p><strong>Modulators of Affinity:</strong></p>
+          <table>
+            <thead>
+              <tr><th>Direction of Shift</th><th>Systemic Variables</th><th>Effect on Oxygen Affinity</th><th>Functional Context</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Right Shift (Bohr Effect)</strong></td><td>High CO2, High H+ (low pH), High temperature, High 2,3-BPG</td><td>Decreased affinity; O2 is released more easily</td><td>Skeletal muscle during exercise</td></tr>
+              <tr><td><strong>Left Shift</strong></td><td>Low CO2, Low H+ (high pH), Low temperature, Low 2,3-BPG</td><td>Increased affinity; O2 binds more tightly</td><td>Hypothermia or pulmonary capillaries</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Fetal Hemoglobin:</strong> Has a left-shifted curve compared to adult hemoglobin, allowing the fetus to extract O2 across the placenta.</p>
+        `
+      },
+      {
+        id: 12,
+        duration: "18 minutes",
+        title: "Carbon Dioxide Transport and pH",
+        objective: "M-06-08 through M-06-14 - Describe CO2 transport, bicarbonate equation, pH, PCO2 effects, carbaminohemoglobin, carbonic anhydrase, H+ buffering, chloride shift, and O2 saturation effects",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups diagram intracellular red blood cell reactions, tracking the chloride shift and carbonic anhydrase steps.",
+        studentLead: "Trace the three paths of carbon dioxide transport in blood and connect the bicarbonate buffer equation to blood pH.",
+        studentDescription: "Groups trace CO2 from tissue cell to lung alveolus. They map dissolved CO2, carbaminohemoglobin, bicarbonate formation, carbonic anhydrase, H+ binding to hemoglobin, chloride shift, and reversal in pulmonary capillaries.",
+        studentFocus: "Carbonic anhydrase inside red blood cells converts CO2 and water into carbonic acid, which dissociates into hydrogen ions and bicarbonate.",
+        instructorLead: "Instructor biochemical breakdown of systemic and pulmonary carbon dioxide transport.",
+        instructorContent: `
+          <p><strong>Three Methods of CO2 Transport:</strong> 1) Dissolved in plasma (~7%), 2) Bound to hemoglobin carbamino-amino termini (~23%), and 3) Converted to bicarbonate ions (~70%).</p>
+          <p><strong>Reversible Bicarbonate Buffer Equation:</strong></p>
+          <p>CO2 + H2O &harr; H2CO3 &harr; H+ + HCO3-</p>
+          <ul>
+            <li><strong>At Systemic Tissues:</strong> High CO2 drives the reaction to the right. Carbonic anhydrase converts CO2 to carbonic acid, which dissociates into H+ and HCO3-. Hemoglobin binds (buffers) the H+ ions, promoting oxygen release (Haldane effect). HCO3- is pumped out of the RBC in exchange for Cl- (<strong>Chloride Shift</strong>).</li>
+            <li><strong>At Pulmonary Capillaries:</strong> Low alveolar PCO2 reverses this process. HCO3- enters the RBC as Cl- exits (reverse chloride shift). Carbonic anhydrase converts carbonic acid back to CO2 and H2O, and CO2 diffuses into the alveoli.</li>
+          </ul>
+        `
+      },
+      {
+        id: 13,
+        duration: "15 minutes",
+        title: "Brainstem Respiratory Centers and Chemoreceptor Control",
+        objective: "M-07-01 through M-07-05 - Describe respiratory centers, stimuli, chemoreceptors, breathing patterns, and hyperventilation/breath-holding",
+        blooms: "Remember, Understand, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups diagram chemoreceptor feedback loops, comparing central CSF hydrogen sensors with peripheral arterial oxygen monitors.",
+        studentLead: "Model the neural control of breathing, comparing how central and peripheral chemoreceptors respond to changing blood chemistry.",
+        studentDescription: "Groups build a control pathway from blood chemistry to brainstem centers to respiratory muscles. They compare central and peripheral chemoreceptors and define eupnea, hyperpnea, hyperventilation, hypoventilation, panting, and apnea.",
+        studentFocus: "Our primary drive to breathe is determined by CO2 and pH, not oxygen levels.",
+        instructorLead: "Instructor neurochemical key for respiratory rhythm generation and chemoreceptor reflex arcs.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Control Element</th><th>Anatomical Location</th><th>Primary Chemical / Neural Stimulus</th><th>Controlled Output</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Ventral Respiratory Group (VRG)</strong></td><td>Medulla Oblongata</td><td>Receives pacemaking inputs and chemical feedback</td><td>Generates the basic breathing rhythm (eupnea)</td></tr>
+              <tr><td><strong>Dorsal Respiratory Group (DRG)</strong></td><td>Medulla Oblongata</td><td>Vagus and Glossopharyngeal sensory nerves</td><td>Integrates sensory inputs to adjust the breathing rate</td></tr>
+              <tr><td><strong>Central Chemoreceptors</strong></td><td>Brainstem tissue (ventrolateral medulla)</td><td>Hydrogen ions (H+) in cerebrospinal fluid (CSF) derived from arterial CO2</td><td>Increases ventilation rate and depth when H+ rises</td></tr>
+              <tr><td><strong>Peripheral Chemoreceptors</strong></td><td>Carotid and Aortic Bodies</td><td>Low PO2 (&lt;60 mmHg), high PCO2, and low arterial pH</td><td>Signals medullary centers to increase breathing</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Hyperventilation Effect:</strong> Lowers arterial PCO2 (hypocapnia), which reduces CSF hydrogen levels. This delays the chemoreceptor drive to breathe, allowing longer breath-holding but risking hypoxia.</p>
+        `
+      },
+      {
+        id: 14,
+        duration: "12 minutes",
+        title: "Breathing Pattern and Acid-Base Prediction",
+        objective: "M-06-10 through M-06-12, M-07-04, M-08-01, M-08-02 - Predict effects of ventilation changes on CO2, pH, bicarbonate, and homeostasis",
+        blooms: "Apply, Analyze",
+        format: "Pairs",
+        cardSummary: "Pairs analyze blood gas shifts during hyperventilation, hypoventilation, or apnea to predict acid-base imbalances.",
+        studentLead: "Predict how alterations in breathing rate and depth shift blood carbon dioxide levels and alter pH.",
+        studentDescription: "Pairs analyze hyperventilation, hypoventilation, apnea, exercise hyperpnea, and panting. For each, they predict PCO2, H+, pH direction, and homeostatic consequence.",
+        studentFocus: "Remember: Hypoventilation causes carbon dioxide retention, leading to respiratory acidosis; hyperventilation causes respiratory alkalosis.",
+        instructorLead: "Instructor predictive key for ventilation-induced acid-base shifts.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Breathing Disruption</th><th>Arterial PCO2 Change</th><th>Arterial Hydrogen Ion / pH Shift</th><th>Homeostatic Acid-Base Diagnosis</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Hypoventilation / Apnea</strong></td><td>Elevated PCO2 (Hypercapnia)</td><td>High H+ / Low pH (&lt;7.35)</td><td><strong>Respiratory Acidosis</strong></td></tr>
+              <tr><td><strong>Hyperventilation</strong></td><td>Decreased PCO2 (Hypocapnia)</td><td>Low H+ / High pH (&gt;7.45)</td><td><strong>Respiratory Alkalosis</strong></td></tr>
+              <tr><td><strong>Exercise Hyperpnea</strong></td><td>Unchanged (ventilation matches increased CO2 production)</td><td>Stable H+ / Stable pH</td><td><strong>Homeostasis maintained</strong></td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 15,
+        duration: "18 minutes",
+        title: "Respiratory Homeostasis Integration Case",
+        objective: "M-03-06, M-04-04, M-05-04 through M-05-09, M-06-01 through M-06-14, M-07-01 through M-07-03, M-08-01, M-08-02 - Integrate ventilation, gas exchange, gas transport, and respiratory control",
+        blooms: "Analyze, Evaluate",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups trace the systemic response to intense exercise, connecting tissue carbon dioxide generation to hyperpnea.",
+        studentLead: "Trace the integrated physiological adjustments that support elevated metabolic oxygen demand during intense exercise.",
+        studentDescription: "Groups analyze climbing stairs. They identify changing tissue O2/CO2 gradients, ventilation changes, hemoglobin unloading, CO2 transport, chemoreceptor input, respiratory center output, and cardiovascular connections.",
+        studentFocus: "Consider how physical, chemical, and neural changes coordinate to meet tissue metabolic demand during exercise.",
+        instructorLead: "Instructor homeostatic integration sequence for exercise-induced hyperpnea.",
+        instructorContent: `
+          <p><strong>Systemic Exercise Integration Sequence:</strong></p>
+          <ol>
+            <li><strong>Intracellular Metabolic Surge:</strong> Working muscle cells consume O2 and produce CO2, H+ (lactic acid), and heat.</li>
+            <li><strong>Tissue Gradients Expand:</strong> Local PO2 drops while PCO2 rises. This steepens the pressure gradient, driving rapid O2 diffusion out of systemic capillaries and CO2 entry.</li>
+            <li><strong>Affinity Shift (Bohr Effect):</strong> Local heat and acidity shift the hemoglobin saturation curve to the right, promoting oxygen unloading to active muscle tissue.</li>
+            <li><strong>Vascular Transport:</strong> CO2 enters red blood cells, converting to bicarbonate ions. Excess H+ is buffered by hemoglobin.</li>
+            <li><strong>Chemoreceptor Activation:</strong> Increased CO2 and H+ levels are detected by peripheral and central chemoreceptors.</li>
+            <li><strong>Medullary Center Output:</strong> The dorsal and ventral respiratory groups increase motor signal output along phrenic and intercostal nerves.</li>
+            <li><strong>Ventilation Adjustments:</strong> Rate and depth of breathing increase (hyperpnea), maintaining alveolar PO2 and blood pH under high workloads.</li>
+          </ol>
+        `
+      },
+      {
+        id: 16,
+        duration: "20 minutes",
+        title: "Respiratory Disruption Case Conference",
+        objective: "M-02-15, M-03-07, M-04-04, M-05-05, M-05-07, M-06-03, M-07-03, M-09-01, M-09-02 - Predict respiratory changes, consequences, and possible causes",
+        blooms: "Analyze, Evaluate",
+        format: "Small Groups (4-6 students) -> Whole Class Discussion",
+        cardSummary: "Groups analyze cases including pulmonary fibrosis, collapsed lung fields, asthma bronchoconstriction, and altitude hypoxia.",
+        studentLead: "Analyze five clinical cases of respiratory dysfunction, identify the specific failure points, and predict physiological consequences.",
+        studentDescription: "Groups analyze five respiratory disruption cases. For each, they identify the affected structure/process, predict effects on ventilation, diffusion, gas transport, pH, or oxygen delivery, and infer possible causes. Groups share one case during debrief.",
+        studentFocus: "Determine the primary failure point in each case: is it an airway resistance problem, a diffusion membrane block, or a transport deficit?",
+        instructorLead: "Instructor diagnostic guide and pathophysiology breakdown for clinical respiratory cases.",
+        instructorContent: `
+          <p><strong>Case 1: Pulmonary Fibrosis (Thickened Respiratory Membrane)</strong></p>
+          <ul>
+            <li><strong>Affected Process:</strong> Gas diffusion across the respiratory membrane.</li>
+            <li><strong>Pathophysiology:</strong> Accumulation of fibrous scar tissue increases the diffusion distance (thickness). This slows oxygen diffusion, leading to hypoxemia, while compliance falls, increasing the work of breathing.</li>
+            <li><strong>Causes:</strong> Occupational exposure to silica/asbestos, chronic inflammatory lung disease, or drug toxicity.</li>
+          </ul>
+          <p><strong>Case 2: Atelectasis (Collapsed Alveoli)</strong></p>
+          <ul>
+            <li><strong>Affected Process:</strong> Alveolar ventilation and effective surface area.</li>
+            <li><strong>Pathophysiology:</strong> Loss of alveolar air space reduces the surface area available for gas exchange. This causes a ventilation-perfusion mismatch, leading to hypoxemia as blood bypasses unventilated lung fields.</li>
+            <li><strong>Causes:</strong> Airway obstruction, surfactant deficiency, pneumothorax, or surgical compression.</li>
+          </ul>
+          <p><strong>Case 3: Acute Asthma Attack (Bronchoconstriction)</strong></p>
+          <ul>
+            <li><strong>Affected Process:</strong> Airway resistance in the conducting zone.</li>
+            <li><strong>Pathophysiology:</strong> Smooth muscle spasms and mucus secretion narrow the bronchioles. This increases resistance, restricting airflow during expiration and causing hyperinflation and wheezing.</li>
+            <li><strong>Causes:</strong> Allergen exposure, respiratory irritants, cold air, or parasympathetic overactivity.</li>
+          </ul>
+          <p><strong>Case 4: High Altitude Ascent</strong></p>
+          <ul>
+            <li><strong>Affected Process:</strong> Inspired gas partial pressure gradient.</li>
+            <li><strong>Pathophysiology:</strong> Lower atmospheric pressure reduces inspired and alveolar PO2. This narrows the pressure gradient into the blood, reducing hemoglobin saturation and causing tissue hypoxia.</li>
+            <li><strong>Causes:</strong> High altitude ascent without acclimatization.</li>
+          </ul>
+          <p><strong>Case 5: Hypoventilation (CO2 Retention)</strong></p>
+          <ul>
+            <li><strong>Affected Process:</strong> Carbon dioxide elimination and acid-base balance.</li>
+            <li><strong>Pathophysiology:</strong> Insufficient ventilation causes arterial PCO2 to rise. This shifts the bicarbonate buffer reaction to the right, increasing hydrogen ion concentration and causing respiratory acidosis.</li>
+            <li><strong>Causes:</strong> CNS depression from narcotics/sedatives, neuromuscular disease, or severe airway obstruction.</li>
+          </ul>
+        `
+      }
+    ];
+
+    const activityGrid = document.getElementById("activity-grid");
+    const homeNav = document.getElementById("home-nav");
+    const viewsRoot = document.getElementById("views-root");
+    const passwordModal = document.getElementById("password-modal");
+    const passwordError = document.getElementById("password-error");
+    const passwordInput = document.getElementById("gate-password-input");
+
+    let pendingHash = ""; // Stores target hash during password verification
+
+    function renderCard(activity) {
+      return `
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity ${activity.id}</span>
+            <span class="pill time">${activity.duration}</span>
+          </div>
+          <h3>${activity.title}</h3>
+          <p class="objective">${activity.objective}</p>
+          <p>${activity.cardSummary}</p>
+          <div class="meta-row">
+            <span class="pill">${activity.format}</span>
+            <span class="pill">${activity.blooms}</span>
+          </div>
+          <button class="cta w-full" onclick="navigateToHash('#activity-${activity.id}-student')">Open Student Activity</button>
+        </article>
+      `;
+    }
+
+    function renderStudentView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-student">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <button class="back-btn" onclick="navigateToHash('#home')">← Back to Student Activities</button>
+              <button class="cta" onclick="handleInstructorAccess('#activity-${activity.id}-instructor')">Open Instructor Version →</button>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id}</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.studentLead}</p>
+            </div>
+            <div class="detail-block">
+              <h3>Student Activity Instructions</h3>
+              <p><strong>Learning Objective(s):</strong> ${activity.objective}</p>
+              <p><strong>Bloom's Level(s):</strong> ${activity.blooms}</p>
+              <p><strong>Format:</strong> ${activity.format}</p>
+              <p><strong>Duration:</strong> ${activity.duration}</p>
+              
+              <div class="focus-box">
+                <strong>Methodology Description:</strong>
+                <p style="margin:0; font-size:15px; font-weight:bold;">${activity.studentDescription}</p>
+              </div>
+
+              <div class="focus-box" style="background:var(--sky);">
+                <strong>Student Focus:</strong>
+                <p style="margin:0; font-size:15px; font-weight:bold;">${activity.studentFocus}</p>
+              </div>
+
+              <!-- Persistent Interactive Notebook -->
+              <div class="notebook-container">
+                <label style="display:block; font-size:13px; font-weight:bold; margin-bottom:6px; font-family:monospace; text-transform:uppercase;">
+                  Your Flipped Session Notes & Hypothesis (Saves Automatically):
+                </label>
+                <textarea id="notebook-${activity.id}" placeholder="Use this workspace to record your group findings, construct flow charts, and formulate physiological arguments..." oninput="saveNoteState(${activity.id})"></textarea>
+              </div>
+
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderInstructorView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-instructor">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <button class="back-btn" onclick="navigateToHash('#home')">← Back to Student Activities</button>
+              <button class="cta" onclick="navigateToHash('#activity-${activity.id}-student')">Back to Student Activity</button>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id} | Instructor Key</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.instructorLead}</p>
+            </div>
+            <div class="detail-block">
+              <h3>Instructor Key Snapshot</h3>
+              ${activity.instructorContent}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    homeNav.innerHTML = activities.map((activity) => `<button class="nav-chip" onclick="navigateToHash('#activity-${activity.id}-student')">${activity.id}</button>`).join("");
+    activityGrid.innerHTML = activities.map(renderCard).join("");
+    viewsRoot.innerHTML = activities.map((activity) => renderStudentView(activity) + renderInstructorView(activity)).join("");
+
+    const views = Array.from(document.querySelectorAll(".view"));
+
+    function navigateToHash(hash) {
+      window.location.hash = hash;
+    }
+
+    function showViewFromHash() {
+      const hash = window.location.hash || "#home";
+      
+      // Gate instructor pages behind password check
+      if (hash.includes("-instructor")) {
+        const isUnlocked = localStorage.getItem("BIOL2402_CH19_Unlocked") === "true";
+        if (!isUnlocked) {
+          pendingHash = hash;
+          openPasswordModal();
+          window.location.hash = hash.replace("-instructor", "-student");
+          return;
+        }
+      }
+
+      const target = document.querySelector(hash);
+      views.forEach((view) => view.classList.remove("active"));
+      if (target && target.classList.contains("view")) {
+        target.classList.add("active");
+      } else {
+        document.getElementById("home").classList.add("active");
+      }
+      
+      // Load saved notes if entering student detail view
+      if (hash.includes("-student")) {
+        const id = hash.split("-")[1];
+        const savedNote = localStorage.getItem(`BIOL2402_CH19_note_${id}`);
+        const textarea = document.getElementById(`notebook-${id}`);
+        if (textarea && savedNote) {
+          textarea.value = savedNote;
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    function handleInstructorAccess(targetInstructorHash) {
+      const isUnlocked = localStorage.getItem("BIOL2402_CH19_Unlocked") === "true";
+      if (isUnlocked) {
+        navigateToHash(targetInstructorHash);
+      } else {
+        pendingHash = targetInstructorHash;
+        openPasswordModal();
+      }
+    }
+
+    function openPasswordModal() {
+      passwordModal.classList.add("active");
+      passwordInput.value = "";
+      passwordError.style.display = "none";
+      setTimeout(() => passwordInput.focus(), 100);
+    }
+
+    function closePasswordModal() {
+      passwordModal.classList.remove("active");
+      pendingHash = "";
+    }
+
+    function handlePasswordKeydown(event) {
+      if (event.key === "Enter") {
+        verifyInstructorCode();
+      }
+    }
+
+    function verifyInstructorCode() {
+      const inputVal = passwordInput.value.trim().toLowerCase();
+      // Master keyword is "hypothalamus"
+      if (inputVal === "hypothalamus") {
+        localStorage.setItem("BIOL2402_CH19_Unlocked", "true");
+        passwordModal.classList.remove("active");
+        if (pendingHash) {
+          navigateToHash(pendingHash);
+        }
+      } else {
+        passwordError.style.display = "block";
+        passwordInput.value = "";
+        passwordInput.focus();
+      }
+    }
+
+    function saveNoteState(activityId) {
+      const textarea = document.getElementById(`notebook-${activityId}`);
+      if (textarea) {
+        localStorage.setItem(`BIOL2402_CH19_note_${activityId}`, textarea.value);
+      }
+    }
+
+    window.addEventListener("hashchange", showViewFromHash);
+    window.addEventListener("DOMContentLoaded", showViewFromHash);
+  </script>
+</body>
+</html>

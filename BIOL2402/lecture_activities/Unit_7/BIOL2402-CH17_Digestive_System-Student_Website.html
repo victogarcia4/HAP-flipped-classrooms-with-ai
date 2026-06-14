@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIOL 2402 CH17 Digestive System | Student Activities</title>
+  <style>
+    :root {
+      --ink: #111111;
+      --paper: #fffaf0;
+      --panel: #fffdf8;
+      --sky: #8ee3ef;
+      --lime: #d8f171;
+      --melon: #ffb997;
+      --rose: #ff8fab;
+      --sand: #f7e8d0;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 143, 171, 0.16), transparent 28%),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        var(--paper);
+      background-size: auto, 28px 28px, 28px 28px, auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .view {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .hero {
+      min-height: 72vh;
+      padding: 36px clamp(20px, 5vw, 72px);
+      display: grid;
+      align-content: center;
+      border-bottom: 5px solid var(--ink);
+      background: linear-gradient(135deg, var(--lime) 0 35%, var(--sky) 35% 68%, var(--rose) 68%);
+    }
+
+    .badge,
+    .pill,
+    .cta,
+    .back-btn,
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      box-shadow: 5px 5px 0 var(--ink);
+      font-weight: 900;
+      text-transform: uppercase;
+      font-family: monospace;
+    }
+
+    .back-btn { background: var(--lime); cursor: pointer; }
+    .cta { background: var(--rose); cursor: pointer; }
+    .nav-chip { min-width: 48px; background: var(--sky); cursor: pointer; }
+    .nav-chip:hover, .back-btn:hover, .cta:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 0.94;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin-top: 24px;
+      max-width: 980px;
+      font-size: clamp(40px, 8vw, 84px);
+    }
+
+    .hero-copy {
+      margin-top: 20px;
+      max-width: 780px;
+      padding: 20px;
+      border: 4px solid var(--ink);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 9px 9px 0 var(--ink);
+      font-size: clamp(16px, 2vw, 22px);
+      font-weight: 800;
+    }
+
+    .layout {
+      padding: clamp(18px, 4vw, 52px);
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .panel,
+    .activity-card,
+    .detail-shell,
+    .detail-block {
+      border: 4px solid var(--ink);
+      background: var(--panel);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .panel { padding: 18px; }
+    .panel h2 {
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .activity-card {
+      padding: 20px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .activity-card:nth-child(4n+1) { background: #fff8b8; }
+    .activity-card:nth-child(4n+2) { background: #dffbff; }
+    .activity-card:nth-child(4n+3) { background: #ffe0e8; }
+    .activity-card:nth-child(4n) { background: #f8efd7; }
+    
+    .activity-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 12px 12px 0 var(--ink);
+    }
+
+    .card-top,
+    .meta-row,
+    .detail-top,
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .card-top,
+    .detail-top {
+      justify-content: space-between;
+    }
+
+    .meta-row {
+      justify-content: flex-start;
+      margin: 14px 0;
+    }
+
+    .pill.time { background: var(--sky); }
+    .pill.num { background: var(--melon); }
+    .meta-row .pill {
+      font-size: 12px;
+      background: var(--lime);
+    }
+
+    .activity-card h3 {
+      margin: 18px 0 12px;
+      font-size: 24px;
+      word-wrap: break-word;
+    }
+
+    .objective {
+      margin: 0;
+      padding-left: 12px;
+      border-left: 8px solid var(--ink);
+      font-weight: 900;
+      font-family: monospace;
+      font-size: 13px;
+    }
+
+    .detail-shell {
+      margin: clamp(18px, 4vw, 38px);
+      padding: clamp(20px, 4vw, 42px);
+      background:
+        linear-gradient(180deg, rgba(142, 227, 239, 0.25), transparent 160px),
+        var(--panel);
+    }
+
+    .detail-header {
+      margin: 26px 0 22px;
+      padding-bottom: 18px;
+      border-bottom: 4px solid var(--ink);
+    }
+
+    .detail-header h2 {
+      margin-top: 18px;
+      font-size: clamp(30px, 5vw, 54px);
+    }
+
+    .detail-lead {
+      max-width: 920px;
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .detail-block {
+      padding: 24px;
+      background: #ffffff;
+    }
+
+    .detail-block h3 {
+      margin-bottom: 14px;
+      font-size: 24px;
+    }
+
+    .detail-block p,
+    .detail-block li {
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .detail-block ul,
+    .detail-block ol {
+      margin: 12px 0;
+      padding-left: 22px;
+    }
+
+    .detail-block table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      margin: 20px 0;
+    }
+
+    .detail-block th,
+    .detail-block td {
+      border: 3px solid var(--ink);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 16px;
+    }
+
+    .detail-block th { background: var(--sand); font-weight: 900; }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .notebook-container {
+      margin-top: 24px;
+    }
+
+    .notebook-container textarea {
+      width: 100%;
+      height: 150px;
+      border: 3px solid var(--ink);
+      padding: 12px;
+      font-family: monospace;
+      font-size: 14px;
+      background: #ffffff;
+      box-shadow: 5px 5px 0 var(--ink);
+      resize: vertical;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(17,17,17,0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: var(--panel);
+      border: 4px solid var(--ink);
+      box-shadow: 9px 9px 0 var(--ink);
+      padding: 30px;
+      width: 100%;
+      max-width: 480px;
+      transform: scale(0.9);
+      transition: transform 0.2s ease;
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-card h2 {
+      margin-bottom: 15px;
+      font-size: 26px;
+    }
+
+    .modal-card p {
+      font-size: 15px;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .modal-card input {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      margin-bottom: 10px;
+      font-family: inherit;
+    }
+
+    .modal-card .error-msg {
+      color: #df2020;
+      font-weight: 900;
+      margin-bottom: 15px;
+      display: none;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 24px clamp(18px, 4vw, 52px);
+      border-top: 5px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .focus-box {
+      border: 3px solid var(--ink);
+      background: var(--melon);
+      padding: 16px;
+      margin-top: 20px;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .focus-box strong {
+      display: block;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      font-size: 14px;
+      font-family: monospace;
+    }
+
+    @media (max-width: 860px) {
+      .detail-shell {
+        margin: 0;
+        border-left: 0;
+        border-right: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media print {
+      .panel,
+      .activity-card,
+      .detail-shell,
+      .detail-block {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================== -->
+  <!-- SCREEN 1: ALL ACTIVITIES DASHBOARD -->
+  <!-- ========================================== -->
+  <section class="view active" id="home">
+    <header class="hero">
+      <span class="badge">BIOL 2402 | Chapter 17</span>
+      <h1>Digestive System</h1>
+      <p class="hero-copy">Student flipped classroom workbook analyzing GI tract organization, mechanical vs. chemical digestion, regional anatomy, accessory organ secretions, nutrient absorption, and neural-hormonal regulation loops.</p>
+      <div class="nav-strip" id="home-nav" aria-label="Activity navigation"></div>
+    </header>
+
+    <main class="layout">
+      <!-- Intro Cards -->
+      <section class="intro">
+        <div class="panel">
+          <h2>Session Flow</h2>
+          <p>Map the alimentary canal and accessory organs, investigate tunic layers, analyze regional processing structures, trace biliary apparatus flow, and evaluate neural-hormonal feedback loops.</p>
+        </div>
+        <div class="panel">
+          <h2>Materials</h2>
+          <p>Blank paper or mini whiteboards, index cards, optional colored pencils or markers, anatomical path outlines, and a timing device.</p>
+        </div>
+        <div class="panel">
+          <h2>Student Goal</h2>
+          <p>For every clinical case, trace chyme transit, list active digestive enzymes, identify the accessory helper organs involved, and map the neural or hormonal feedback controls.</p>
+        </div>
+      </section>
+
+      <section class="activity-grid" id="activity-grid"></section>
+    </main>
+
+    <footer>BIOL 2402 - Human Anatomy &amp; Physiology II | CH17 Digestive System | Student Version</footer>
+  </section>
+
+  <!-- Container for dynamically rendered views -->
+  <div id="views-root"></div>
+
+  <!-- Instructor Key Password Modal -->
+  <div class="modal-overlay" id="password-modal">
+    <div class="modal-card">
+      <h2>🔐 Instructor Keys Locked</h2>
+      <p>Enter the master clinical keyword (the neural brain region coordinating systemic homeostatic output) to reveal solutions.</p>
+      <input type="password" id="gate-password-input" placeholder="Enter keyword here..." onkeydown="handlePasswordKeydown(event)">
+      <div class="error-msg" id="password-error">Incorrect keyword! Hint: hypothalamus.</div>
+      <div class="modal-actions">
+        <button class="back-btn" onclick="closePasswordModal()">Cancel</button>
+        <button class="cta" onclick="verifyInstructorCode()">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT DEFINING ACTIVITIES AND ROUTING -->
+  <script>
+    const activities = [
+      {
+        id: 1,
+        duration: "10 minutes",
+        title: "Digestive System Function and Pathway Map",
+        objective: "N-01-01 through N-01-05, N-02-01 - Describe digestive functions, GI/accessory organs, digestion types, peristalsis, and GI pathway",
+        blooms: "Remember, Understand",
+        format: "Think-Pair-Share -> Whole Class",
+        cardSummary: "Students sort primary digestive tasks into standard process categories and trace the continuous pathway from mouth to anus.",
+        studentLead: "Organize the key processes of digestion and trace the anatomical path of ingested material.",
+        studentDescription: "Students individually list digestive processes (2 min). Pairs sort them into ingestion, propulsion, mechanical digestion, chemical digestion, secretion, absorption, compaction, and defecation (4 min). Whole class traces the path of ingested material through the GI tract and identifies accessory organs (4 min).",
+        studentFocus: "Food moves through the alimentary canal; accessory organs support digestion by mechanical processing or secretion.",
+        instructorLead: "Instructor reference mapping principal digestive steps, alimentary canal progression, and accessory organs.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Component Classification</th><th>Anatomical Parts Included</th><th>Primary Physiological Role</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>GI Tract (Alimentary Canal)</strong></td><td>Oral cavity, pharynx, esophagus, stomach, small intestine, large intestine, rectum, anal canal</td><td>Continuous muscular tube that physically contains, digests, and absorbs food contents</td></tr>
+              <tr><td><strong>Accessory Digestive Organs</strong></td><td>Teeth, tongue, salivary glands, liver, gallbladder, pancreas</td><td>Glands or structures that mechanically break down food or secrete chemicals to facilitate digestion</td></tr>
+              <tr><td><strong>Mechanical Digestion</strong></td><td>Teeth grinding, stomach churning, intestinal segmentation</td><td>Physical pulverization of food to increase surface area without chemical bond cleavage</td></tr>
+              <tr><td><strong>Chemical Digestion</strong></td><td>Enzymatic hydrolysis in mouth, stomach, and intestines</td><td>Enzymatic cleavage of covalent bonds, converting polymers into absorbable monomers</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 2,
+        duration: "11 minutes",
+        title: "GI Tract Wall Layer Build",
+        objective: "N-02-01, N-02-02 - Identify and describe GI tract tunics: mucosa, submucosa, muscularis, and serosa/adventitia",
+        blooms: "Remember, Understand, Apply",
+        format: "Individual -> Pair Check",
+        cardSummary: "Students construct standard histological layer maps, identifying epithelial linings, smooth muscles, and enteric nerve plexuses.",
+        studentLead: "Model and annotate the classic four-layered tunic wall of the digestive tract, indicating specialized sublayers.",
+        studentDescription: "Students draw a generalized GI tract wall and label mucosa, submucosa, muscularis externa, serosa/adventitia, epithelium, lamina propria, muscularis mucosae, enteric plexuses, circular muscle, and longitudinal muscle. Pairs add one function for each tunic (4 min).",
+        studentFocus: "Identify where enteric nervous system plexuses reside and how they control mucosal secretion vs. muscle layer motility.",
+        instructorLead: "Instructor reference key mapping the four generic tunics of the GI tract wall.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Layer / Tunic</th><th>Histological Components</th><th>Primary Functional Role</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Mucosa</strong></td><td>Epithelium (simple columnar or stratified squamous), Lamina propria (MALT), Muscularis mucosae</td><td>Secretes mucus, digestive enzymes, and hormones; absorbs nutrients; protects against pathogens</td></tr>
+              <tr><td><strong>Submucosa</strong></td><td>Dense irregular connective tissue, blood/lymph vessels, elastic fibers, submucosal nerve plexus (Meissner)</td><td>Nourishes surrounding tissues; regulates mucosal secretions and local blood flow</td></tr>
+              <tr><td><strong>Muscularis Externa</strong></td><td>Inner circular smooth muscle, myenteric nerve plexus (Auerbach), outer longitudinal smooth muscle</td><td>Generates peristalsis (propulsion) and segmentation (mixing) to mechanically process food</td></tr>
+              <tr><td><strong>Serosa / Adventitia</strong></td><td>Visceral peritoneum (simple squamous + areolar CT) or fibrous adventitia</td><td>Protects and reduces friction in intraperitoneal organs (serosa); anchors retroperitoneal organs (adventitia)</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 3,
+        duration: "13 minutes",
+        title: "Peritoneum and Mesentery Sorting Challenge",
+        objective: "N-03-01 through N-03-05 - Describe peritoneum, mesenteries, and intraperitoneal versus retroperitoneal organs",
+        blooms: "Remember, Understand, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups classify abdominal organs by peritoneal relationships, mapping mesentery functions and structural anchors.",
+        studentLead: "Analyze peritoneal relationships and map the double-layered membranes holding viscera in place.",
+        studentDescription: "Groups draw peritoneal layers and sort digestive organs as intraperitoneal or retroperitoneal. They identify mesentery proper, mesocolon, lesser omentum, and greater omentum and explain what travels in mesenteries.",
+        studentFocus: "A mesentery is a double layer of visceral peritoneum. It doesn't just hold organs—it serves as the highway for nerves, blood vessels, and lymphatics.",
+        instructorLead: "Instructor structural guide mapping peritoneal compartments and organ classifications.",
+        instructorContent: `
+          <p><strong>Peritoneal Classifications:</strong></p>
+          <ul>
+            <li><strong>Intraperitoneal Organs:</strong> Stomach, jejunum, ileum, transverse colon, sigmoid colon, liver, gallbladder, spleen. (Suspended in the peritoneal cavity by mesenteries; fully covered by visceral peritoneum).</li>
+            <li><strong>Retroperitoneal Organs:</strong> Duodenum, pancreas, ascending colon, descending colon, rectum, kidneys, adrenal glands. (Positioned posterior to the parietal peritoneum; covered by peritoneum on anterior face only).</li>
+          </ul>
+          <p><strong>Major Mesenteries and Omenta:</strong></p>
+          <table>
+            <thead>
+              <tr><th>Structure</th><th>Anatomical Connections</th><th>Key Function</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Mesentery Proper</strong></td><td>Small intestine (jejunum/ileum) to posterior abdominal wall</td><td>Anchors small intestine loops; prevents twisting</td></tr>
+              <tr><td><strong>Mesocolon</strong></td><td>Transverse and sigmoid colon to posterior wall</td><td>Secures sections of the large intestine</td></tr>
+              <tr><td><strong>Greater Omentum</strong></td><td>Greater curvature of stomach; drapes over small intestines</td><td>Fat storage, macrophage insulation, cushions organs</td></tr>
+              <tr><td><strong>Lesser Omentum</strong></td><td>Lesser curvature of stomach to liver</td><td>Stabilizes stomach; carries hepatic portal system vessels</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 4,
+        duration: "16 minutes",
+        title: "Oral Cavity, Saliva, Teeth, and Tongue Stations",
+        objective: "N-04-01 through N-04-07 - Describe oral cavity boundaries, mastication, palate/uvula, tongue, teeth, salivary glands, and saliva",
+        blooms: "Remember, Understand, Apply",
+        format: "Rotating Stations",
+        cardSummary: "Students rotate through stations to compare oral boundaries, teeth layouts, salivary enzymes, and swallowing preparations.",
+        studentLead: "Analyze mechanical and chemical processes initiating food breakdown within the oral cavity.",
+        studentDescription: "Stations cover oral cavity boundaries, palate/uvula, tongue/papillae, teeth, salivary glands, and saliva. Groups rotate and add structure, epithelium, secretion, and primary function for each site.",
+        studentFocus: "Saliva is not just water. It contains salivary amylase (begins starch digestion), lingual lipase (fat digestion), lysozyme, and IgA (protection).",
+        instructorLead: "Instructor reference key mapping oral cavity components to histological structures and secretory functions.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Structure / Gland</th><th>Histology / Secretion</th><th>Primary Digestive Role</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Palate (Hard vs. Soft)</strong></td><td>Keratinized stratified squamous (hard); non-keratinized overlying skeletal muscle (soft)</td><td>Hard palate forms rigid surface for tongue; soft palate and uvula rise to block nasopharynx during deglutition</td></tr>
+              <tr><td><strong>Teeth (Incisors, Canines, Molars)</strong></td><td>Enamel, dentin, pulp cavity containing vessels and nerves</td><td>Mechanical digestion: Incisors cut, canines tear, premolars/molars grind bolus</td></tr>
+              <tr><td><strong>Parotid Gland</strong></td><td>Serous cells secreting watery salivary amylase</td><td>Inhibits microbes, begins carbohydrate chemical breakdown</td></tr>
+              <tr><td><strong>Submandibular / Sublingual</strong></td><td>Mixed serous and mucous secretions</td><td>Produces viscous mucus for lubrication and bolus cohesive binding</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 5,
+        duration: "13 minutes",
+        title: "Pharynx, Esophagus, and Deglutition Flow",
+        objective: "N-05-01, N-06-01 through N-06-04, N-11-01 - Describe pharynx, esophagus, esophageal specializations, and swallowing",
+        blooms: "Understand, Apply, Analyze",
+        format: "Pairs",
+        cardSummary: "Pairs map the neuromuscular sequence of swallowing, tracing bolus movement from the pharynx down to the lower esophageal sphincter.",
+        studentLead: "Detail the skeletal-to-smooth muscle transitions and neuromuscular steps coordinating deglutition.",
+        studentDescription: "Pairs trace a bolus from oral cavity through pharynx and esophagus. They identify nasopharynx, oropharynx, laryngopharynx, esophagus location, esophageal tunic specializations, upper/lower sphincters, glottis closure, larynx elevation, and epiglottis role.",
+        studentFocus: "Look closely at how the esophagus changes muscle type: the upper third is skeletal muscle, the middle is mixed, and the lower third is strictly smooth muscle.",
+        instructorLead: "Instructor sequence mapping the three phases of swallowing.",
+        instructorContent: `
+          <p><strong>The Three Phases of Deglutition:</strong></p>
+          <ol>
+            <li><strong>Voluntary Phase (Buccal):</strong> Tongue pushes food bolus against hard palate, driving it backward into the oropharynx.</li>
+            <li><strong>Pharyngeal Phase (Involuntary):</strong> Sensory receptors signal swallowing center in medulla. <br>
+              <em>Airway protection steps:</em> Uvula and soft palate rise (blocks nasopharynx); larynx rises and epiglottis drapes downward (blocks larynx); vestibular/vocal folds close glottis. Upper esophageal sphincter relaxes.</li>
+            <li><strong>Esophageal Phase (Involuntary):</strong> Peristaltic waves (alternating circular and longitudinal muscle contraction) propel bolus downward. Lower esophageal (cardiac) sphincter relaxes to let bolus enter stomach.</li>
+          </ol>
+        `
+      },
+      {
+        id: 6,
+        duration: "16 minutes",
+        title: "Stomach Anatomy and Gastric Gland Match",
+        objective: "N-07-01 through N-07-07 - Describe stomach anatomy, functions, tunic specializations, gastric glands/cells, sphincters, and rugae",
+        blooms: "Remember, Understand, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups construct complete stomach overlays mapping cardia, fundus, pyloric regions, rugae, and cell types of gastric pits.",
+        studentLead: "Sketch the stomach anatomy and identify secretory outputs from specialized gastric pit cells.",
+        studentDescription: "Groups draw the stomach and label cardia, fundus, body, pylorus, rugae, lesser/greater curvatures, inferior esophageal sphincter, pyloric sphincter, three muscularis layers, gastric pits/glands, mucous cells, parietal cells, chief cells, and enteroendocrine cells.",
+        studentFocus: "Notice the stomach has an extra muscularis layer: the inner oblique muscle. This is essential for mechanical churning, tearing, and mixing.",
+        instructorLead: "Instructor gastric pit cell secretory output and functional role key.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Gastric Gland Cell</th><th>Primary Secretory Output</th><th>Physiological Role in Digestion</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Mucous Neck Cells</strong></td><td>Acidic, thin soluble mucus</td><td>Protects mucosal wall from mechanical wear and acidic chyme</td></tr>
+              <tr><td><strong>Parietal Cells</strong></td><td>Hydrochloric Acid (HCl) and Intrinsic Factor</td><td>HCl kills pathogens, denatures proteins, activates pepsin. Intrinsic factor is required for vitamin B12 absorption in the ileum</td></tr>
+              <tr><td><strong>Chief Cells</strong></td><td>Pepsinogen (inactive zymogen)</td><td>Activated by HCl to form <strong>pepsin</strong>, which cleaves proteins into peptides</td></tr>
+              <tr><td><strong>Enteroendocrine (G-Cells)</strong></td><td>Gastrin (hormone released into blood)</td><td>Stimulates parietal cell HCl release, stomach motility, and gastric emptying</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 7,
+        duration: "13 minutes",
+        title: "Small Intestine Absorptive Surface Build",
+        objective: "N-08-01 through N-08-06 - Describe small intestine anatomy, segments, functions, specializations, and structures",
+        blooms: "Remember, Understand, Apply",
+        format: "Individual -> Pair Check",
+        cardSummary: "Pairs map circular folds, villi, and microvilli, detailing how structural modifications optimize transport surface area.",
+        studentLead: "Build anatomical diagrams illustrating duodenal glands, villus structure, lacteals, and the brush border membrane.",
+        studentDescription: "Students draw the small intestine and one villus. They label duodenum, jejunum, ileum, circular folds, villi, microvilli, lacteal, capillaries, intestinal glands, duodenal glands, and Peyer patches. Pairs add how each specialization supports digestion or absorption.",
+        studentFocus: "Remember: Circular folds slow chyme movement; villi contain blood capillaries and lymphatic lacteals; microvilli carry the digestive brush-border enzymes.",
+        instructorLead: "Instructor small intestinal segment histology and structural adaptation reference.",
+        instructorContent: `
+          <p><strong>Small Intestine Segment Characteristics:</strong></p>
+          <ul>
+            <li><strong>Duodenum (approx. 10 inches):</strong> Receives chyme, bile, and pancreatic juices. Houses alkaline-secreting <em>duodenal (Brunner's) glands</em> to neutralize incoming stomach acid.</li>
+            <li><strong>Jejunum (approx. 8 feet):</strong> Primary site of chemical digestion and nutrient absorption. Features prominent, tall plicae circulares and villi.</li>
+            <li><strong>Ileum (approx. 12 feet):</strong> Empties into cecum via ileocecal valve. Absorbs recycled bile salts and vitamin B12. Features dense lymphoid clusters called <em>Peyer's patches</em> to prevent retrograde bacterial contamination from the colon.</li>
+          </ul>
+          <p><strong>Surface Area Expansions (Three Levels):</strong></p>
+          <ol>
+            <li><strong>Circular Folds (Plicae Circulares):</strong> Submucosal folds that force chyme to spiral slowly through the lumen.</li>
+            <li><strong>Villi:</strong> Mucosal finger-like projections containing a vascular core and single lymphatic <strong>lacteal</strong> (for lipid absorption).</li>
+            <li><strong>Microvilli (Brush Border):</strong> Folds of the apical plasma membrane of simple columnar enterocytes, hosting brush border enzymes.</li>
+          </ol>
+        `
+      },
+      {
+        id: 8,
+        duration: "13 minutes",
+        title: "Large Intestine, Rectum, and Anal Canal Map",
+        objective: "N-09-01 through N-09-06 - Describe large intestine, rectum, and anal canal anatomy, segments, functions, tunic specializations, and anal sphincters",
+        blooms: "Remember, Understand, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups construct colon loops, mapping flexures, teniae coli bands, haustra, and internal vs. external anal sphincters.",
+        studentLead: "Sketch the large intestine to trace fecal compaction pathways and analyze the neuromuscular controls of defecation.",
+        studentDescription: "Groups draw the large intestine and label cecum, appendix, ascending/transverse/descending/sigmoid colon, right/left colic flexures, rectum, anal canal, haustra, teniae coli, epiploic appendages, internal anal sphincter, and external anal sphincter.",
+        studentFocus: "Teniae coli are longitudinal muscle bands. Their tonic contraction pulls the large intestine wall into pockets called haustra.",
+        instructorLead: "Instructor large intestine structural adaptations and anal sphincter control reference.",
+        instructorContent: `
+          <p><strong>Large Intestine Features and Specializations:</strong></p>
+          <ul>
+            <li><strong>Absence of Villi:</strong> The large intestine lacks villi because chemical digestion is finished; instead, it features deep crypts lined with goblet cells to secrete lubricating mucus.</li>
+            <li><strong>Teniae Coli & Haustra:</strong> Three bands of longitudinal smooth muscle (teniae coli) bundle the wall into pocket-like sacs (haustra).</li>
+            <li><strong>Defecation Sphincter Systems:</strong>
+              <ul>
+                <li><strong>Internal Anal Sphincter:</strong> Thickening of the circular smooth muscle layer; controlled involuntarily by parasympathetic fibers.</li>
+                <li><strong>External Anal Sphincter:</strong> Skeletal muscle of the pelvic floor; controlled voluntarily by somatic motor nerves.</li>
+              </ul>
+            </li>
+          </ul>
+        `
+      },
+      {
+        id: 9,
+        duration: "18 minutes",
+        title: "Liver, Gallbladder, Pancreas, and Biliary Apparatus",
+        objective: "N-10-01 through N-10-12 - Describe accessory digestive organs, classic hepatic lobule, pancreas histology, biliary apparatus, and bile/pancreatic juice flow",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups map classic hepatic lobules and pancreatic acini, tracing bile and pancreatic juice into the duodenum.",
+        studentLead: "Diagram the microanatomy of a liver lobule and trace the ducts carrying accessory digestive juices into the duodenum.",
+        studentDescription: "Groups create a combined accessory organ map. They label liver lobes/ligaments/porta hepatis, classic hepatic lobule, gallbladder, pancreas, pancreatic acini/islets, hepatic ducts, cystic duct, common bile duct, pancreatic duct, hepatopancreatic ampulla, sphincter, and major duodenal papilla. Groups trace bile and pancreatic juice.",
+        studentFocus: "Keep endocrine (islets of Langerhans) and exocrine (acinar cells) pancreatic functions distinct. Acini produce the digestive enzymes.",
+        instructorLead: "Instructor hepatic lobule blood/bile flow and biliary tract duct sequence key.",
+        instructorContent: `
+          <p><strong>Classic Hepatic Lobule Features:</strong></p>
+          <ul>
+            <li><strong>The Portal Triad:</strong> At each of the six corners, contains a branch of the <em>hepatic artery</em> (oxygen-rich), a branch of the <em>hepatic portal vein</em> (nutrient-rich, oxygen-poor), and a <em>bile duct</em>.</li>
+            <li><strong>Flow Paths:</strong> Blood flows inward from portal triads through liver sinusoids toward the <strong>central vein</strong>. Bile flows outward through bile canaliculi toward the portal triad's bile duct.</li>
+          </ul>
+          <p><strong>Biliary Duct Apparatus Flow Path:</strong></p>
+          <p>Right/Left Hepatic Ducts &rarr; Common Hepatic Duct <br>
+            &harr; Cystic Duct (leads to and from the Gallbladder for bile storage/concentration) <br>
+            &rarr; Common Bile Duct <br>
+            &harr; Joins Main Pancreatic Duct (from pancreatic exocrine acinar cells) <br>
+            &rarr; Hepatopancreatic Ampulla (of Vater) <br>
+            &rarr; Passes through the Sphincter of Oddi &rarr; Duodenal Lumen (Major Duodenal Papilla).</p>
+        `
+      },
+      {
+        id: 10,
+        duration: "13 minutes",
+        title: "GI Motility Pattern Comparison",
+        objective: "N-01-04, N-11-02 through N-11-04 - Compare motility patterns, chyme effects, and defecation reflex",
+        blooms: "Understand, Apply, Analyze",
+        format: "Pairs",
+        cardSummary: "Pairs differentiate propulsive peristalsis from mixing segmentation waves and diagram autonomic defecation reflex loops.",
+        studentLead: "Map the mechanical differences between propulsive and mixing motility, and detail the defecation reflex arc.",
+        studentDescription: "Pairs compare peristalsis, mixing waves, segmentation, and mass movement using drawings and scenarios. They then map the defecation reflex with rectal stretch, autonomic reflex, internal sphincter relaxation, and voluntary external sphincter control.",
+        studentFocus: "Segmentation is a mixing mechanism that does not cause net forward propulsion. Its main role is to mix chyme with enzymes and expose it to the mucosa.",
+        instructorLead: "Instructor comparison key for motility patterns and the defecation reflex sequence.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Motility Pattern</th><th>Primary Smooth Muscle Action</th><th>Anatomical Location</th><th>Primary Physiological Purpose</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Peristalsis</strong></td><td>Adjacent segments contract and relax, producing a wave of forward propulsion</td><td>Esophagus, stomach, small and large intestines</td><td>Propels food and waste forward along the alimentary canal</td></tr>
+              <tr><td><strong>Segmentation</strong></td><td>Nonadjacent segments contract and relax, producing localized mixing</td><td>Small intestine (dominant)</td><td>Mixes chyme with digestive enzymes; maximizes mucosal contact for absorption</td></tr>
+              <tr><td><strong>Mass Movements</strong></td><td>Intense, long-lasting peristaltic contractions driving feces</td><td>Large intestine (colon)</td><td>Forces feces into the rectum; typically occurs 3-4 times daily (gastrocolic reflex)</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Autonomic Defecation Reflex Loop:</strong> Feces fill and stretch the rectum &rarr; sensory fibers stimulate sacral parasympathetic centers &rarr; parasympathetic motor output contracts rectal smooth muscles and relaxes the <strong>internal anal sphincter</strong> (involuntary). Defecation is completed only when somatic motor nerves relax the <strong>external anal sphincter</strong> (voluntary).</p>
+        `
+      },
+      {
+        id: 11,
+        duration: "18 minutes",
+        title: "Chemical Digestion Enzyme Matrix",
+        objective: "N-12-01, N-12-02, N-12-03, N-12-04 - List digestive enzymes, sources/substrates/products, digestion locations, zymogens, HCl, and emulsification",
+        blooms: "Remember, Understand, Apply",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups build master biochemical maps tracing carbohydrate, protein, and lipid enzymatic breakdown from polymer to monomer.",
+        studentLead: "Synthesize the enzymatic sources, optimal pH conditions, and substrates that digest macromolecules.",
+        studentDescription: "Groups complete an enzyme matrix for carbohydrates, proteins, lipids, and nucleic acids. They identify enzyme source, substrate, product, location, and whether accessory secretions such as HCl, bicarbonate, or bile salts are needed.",
+        studentFocus: "Look closely at why the pancreas secretes proteases as inactive zymogens (trypsinogen, chymotrypsinogen). This prevents autodigestion of the pancreas.",
+        instructorLead: "Instructor master chemical digestion matrix and zymogen activation details.",
+        instructorContent: `
+          <table>
+            <thead>
+              <tr><th>Macromolecule Class</th><th>Key Enzymes</th><th>Synthesis Source</th><th>Digestion Site</th><th>End Products Absorbed</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Carbohydrates</strong></td><td>Salivary amylase, Pancreatic amylase, Brush border enzymes (lactase, sucrase, maltase)</td><td>Salivary glands, Pancreas exocrine acini, Small intestine microvilli</td><td>Mouth, Duodenal lumen, Jejunal brush border</td><td>Monosaccharides (Glucose, Galactose, Fructose)</td></tr>
+              <tr><td><strong>Proteins</strong></td><td>Pepsin, Trypsin, Chymotrypsin, Carboxypeptidase, Aminopeptidase</td><td>Stomach chief cells (pepsinogen), Pancreas, Small intestine enterocytes</td><td>Stomach, Duodenal lumen, Jejunal brush border</td><td>Amino acids, Dipeptides, Tripeptides</td></tr>
+              <tr><td><strong>Lipids</strong></td><td>Lingual lipase, Gastric lipase, Pancreatic lipase (facilitated by **bile salts**)</td><td>Tongue, Stomach, Pancreas</td><td>Stomach (minor), Duodenal lumen (dominant)</td><td>Monoglycerides and free fatty acids</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Pancreatic Protease Activation (Zymogens):</strong> Enteropeptidase on the intestinal brush border activates pancreatic <em>trypsinogen</em> to form <strong>trypsin</strong>. Trypsin then activates <em>chymotrypsinogen</em> and <em>procarboxypeptidase</em> into their active digestive forms, chymotrypsin and carboxypeptidase.</p>
+        `
+      },
+      {
+        id: 12,
+        duration: "16 minutes",
+        title: "Absorption Pathways and Bile Salt Recycling",
+        objective: "N-13-01 through N-13-05 - Describe nutrient, mineral, vitamin, bile salt, and water absorption",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups diagram intracellular transport mechanics of nutrients, comparing blood capillary uptake with chylomicron lacteal absorption.",
+        studentLead: "Model active and passive nutrient transport across enterocyte membranes and map the recycling of bile salts.",
+        studentDescription: "Groups draw one villus and trace absorption of monosaccharides, amino acids, fatty acids/monoglycerides, calcium, iron, fat-soluble vitamins, water-soluble vitamins, vitamin B12, bile salts, and water. They identify blood capillaries versus lacteals.",
+        studentFocus: "Water-soluble nutrients enter mucosal capillaries and travel to the liver via the hepatic portal vein. Lipids enter lacteals and bypass the liver via the lymphatic system.",
+        instructorLead: "Instructor nutrient absorption transport and bile recycling key.",
+        instructorContent: `
+          <p><strong>Absorption Transport Mechanics:</strong></p>
+          <ul>
+            <li><strong>Glucose & Galactose:</strong> Co-transported with Na+ via the SGLT1 secondary active transporter on the apical membrane; exits the basolateral membrane via GLUT2 facilitated diffusion into blood capillaries.</li>
+            <li><strong>Amino Acids:</strong> Co-transported with Na+ via active carrier proteins; diffuse into blood capillaries.</li>
+            <li><strong>Monoglycerides & Fatty Acids:</strong> Solubilized into <strong>micelles</strong> by bile salts to reach the enterocyte membrane. Lipids diffuse into the cell, are re-esterified into triglycerides in the smooth ER, and packaged with proteins to form <strong>chylomicrons</strong>. Chylomicrons exit via exocytosis and enter lymphatic **lacteals**.</li>
+            <li><strong>Vitamin B12:</strong> Binds <em>intrinsic factor</em> (secreted by gastric parietal cells); the complex is absorbed via receptor-mediated endocytosis in the terminal ileum.</li>
+          </ul>
+          <p><strong>Enterohepatic Circulation (Bile Salt Recycling):</strong> Approx. 95% of secreted bile salts are reabsorbed in the terminal ileum, travel back to the liver via the hepatic portal vein, and are re-secreted in bile.</p>
+        `
+      },
+      {
+        id: 13,
+        duration: "10 minutes",
+        title: "Microbiome and Digestive Mass Balance",
+        objective: "N-12-05, N-15-01, N-15-02 - Describe microbiome roles, digestive mass balance, and body-system homeostasis",
+        blooms: "Understand, Apply, Analyze",
+        format: "Pairs",
+        cardSummary: "Pairs balance daily secretory inputs against mucosal absorption rates, evaluating gut microbiota contributions.",
+        studentLead: "Model digestive mass-balance flow and evaluate the metabolic contributions of the intestinal microbiome.",
+        studentDescription: "Pairs build a mass-balance diagram showing fluid intake, saliva, gastric juice, pancreatic juice, bile, intestinal secretions, absorption, and fecal loss. They add microbiome contributions and links to immune, endocrine, cardiovascular, and urinary systems.",
+        studentFocus: "Of the approx. 9 liters of fluid entering the GI tract daily, only about 150 mL is normally excreted in feces. The rest is absorbed.",
+        instructorLead: "Instructor daily fluid balance and microbiome contribution reference.",
+        instructorContent: `
+          <p><strong>Daily Digestive Fluid Mass Balance:</strong></p>
+          <ul>
+            <li><strong>Total Inputs (approx. 9,200 mL):</strong>
+              <ul>
+                <li>Ingested fluid/food: ~2,000 mL</li>
+                <li>Saliva secretions: ~1,500 mL</li>
+                <li>Gastric juice secretions: ~2,000 mL</li>
+                <li>Bile secretions: ~500 mL</li>
+                <li>Pancreatic juice secretions: ~1,500 mL</li>
+                <li>Intestinal secretions: ~1,700 mL</li>
+              </ul>
+            </li>
+            <li><strong>Total Absorption (approx. 9,050 mL):</strong>
+              <ul>
+                <li>Small Intestine: ~8,000 mL</li>
+                <li>Large Intestine: ~1,050 mL</li>
+              </ul>
+            </li>
+            <li><strong>Fecal Excretion:</strong> ~150 mL of water lost daily.</li>
+          </ul>
+          <p><strong>Intestinal Microbiome Roles:</strong> Large intestine bacteria ferment indigestible carbohydrates (producing short-chain fatty acids), synthesize B vitamins and Vitamin K, and interact with the immune system.</p>
+        `
+      },
+      {
+        id: 14,
+        duration: "16 minutes",
+        title: "Neural and Hormonal Regulation of Digestion",
+        objective: "N-14-01 through N-14-05 - Describe ENS, autonomic effects, digestive reflexes, phases, and GI hormones",
+        blooms: "Understand, Apply, Analyze",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups trace the integration of enteric reflexes and the cephalic, gastric, and intestinal phases.",
+        studentLead: "Analyze short and long reflexes regulating GI function, and compile secretory triggers of primary gut hormones.",
+        studentDescription: "Groups map short reflexes, long reflexes, cephalic phase, gastric phase, and intestinal phase. They compare sympathetic and parasympathetic effects and complete a hormone table for gastrin, CCK, and secretin.",
+        studentFocus: "Understand how the enteric nervous system (ENS) acts as the 'second brain.' It can coordinate digestive reflexes independently of the central nervous system.",
+        instructorLead: "Instructor regulatory phases and GI hormone reference key.",
+        instructorContent: `
+          <p><strong>Three Phases of Gastric Secretion:</strong></p>
+          <ol>
+            <li><strong>Cephalic Phase:</strong> Sight, smell, or thought of food triggers vagal (parasympathetic) signals to stimulate gastric secretions before food enters the stomach.</li>
+            <li><strong>Gastric Phase:</strong> Food stretching the stomach wall and elevated pH activate local ENS and long vagal reflexes, stimulating gastrin and acid release.</li>
+            <li><strong>Intestinal Phase:</strong> Chyme enters the duodenum, triggering the enterogastric reflex and hormone release (secretin, CCK) to slow gastric emptying and protect the duodenum.</li>
+          </ol>
+          <p><strong>Key GI Hormones:</strong></p>
+          <table>
+            <thead>
+              <tr><th>Hormone</th><th>Primary Secretion Site</th><th>Stimulus for Release</th><th>Primary Target & Actions</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Gastrin</strong></td><td>Stomach G-cells</td><td>Peptides, stomach distension, vagal stimulation</td><td>Increases parietal cell HCl release; stimulates gastric motility and mucosal growth</td></tr>
+              <tr><td><strong>Secretin</strong></td><td>Duodenal S-cells</td><td>Acidic chyme (low pH) in duodenum</td><td>Stimulates duct cells of pancreas/biliary tract to secrete bicarbonate-rich fluid; inhibits gastric acid and motility</td></tr>
+              <tr><td><strong>Cholecystokinin (CCK)</strong></td><td>Duodenal I-cells</td><td>Fatty acids and amino acids in duodenum</td><td>Stimulates pancreatic acinar enzyme release; contracts gallbladder; relaxes sphincter of Oddi; inhibits gastric emptying</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: 15,
+        duration: "18 minutes",
+        title: "Digestive Integration Case",
+        objective: "N-01-03, N-07-05, N-08-05, N-10-12, N-11-03, N-12-01 through N-12-04, N-13-01 through N-13-05, N-14-05 - Integrate digestion, secretion, motility, and absorption",
+        blooms: "Analyze, Evaluate",
+        format: "Small Groups (4-6 students)",
+        cardSummary: "Groups trace a mixed meal containing starch, protein, fat, water, minerals, and vitamins from mouth to ileum.",
+        studentLead: "Trace the sequential physical, chemical, and neural processing of a complex meal.",
+        studentDescription: "Groups analyze a mixed meal containing starch, protein, fat, water, minerals, and vitamins from mouth to ileum. They identify mechanical digestion, chemical digestion, secretions, enzymes, regulatory signals, absorption route, and leftover material entering the colon.",
+        studentFocus: "Keep the timeline clear: trace where each macromolecule begins digestion, where most is digested, and how it is absorbed.",
+        instructorLead: "Instructor master reference sequence tracing a mixed meal.",
+        instructorContent: `
+          <p><strong>Systemic Mixed Meal Digest-Transit Sequence:</strong></p>
+          <ol>
+            <li><strong>Oral Processing:</strong> Mastication mechanically breaks down the meal. Salivary amylase begins starch breakdown; lingual lipase begins fat breakdown.</li>
+            <li><strong>Pharyngeal & Esophageal Transit:</strong> Deglutition centers seal airways; peristalsis drives the bolus into the stomach.</li>
+            <li><strong>Gastric Processing:</strong> Inner oblique muscle churns contents into acidic chyme. Parietal HCl denatures proteins and activates pepsinogen from chief cells into active <strong>pepsin</strong> to begin protein digestion. Gastrin maintains acid secretion.</li>
+            <li><strong>Duodenal Entry & Neutralization:</strong> Acidic chyme stimulates duodenal secretin and CCK. Secretin triggers pancreatic bicarbonate release to neutralize acid; CCK triggers gallbladder contraction to release **bile salts** (emulsify lipids) and pancreatic enzyme release (amylase, lipases, proteases).</li>
+            <li><strong>Small Intestine Digestion & Absorption:</strong> Pancreatic lipases break down emulsified fats into fatty acids/monoglycerides, which enter <strong>lacteals</strong> as chylomicrons. Pancreatic amylase and brush border enzymes finish starch digestion; pancreatic proteases and brush border peptidases finish protein digestion into amino acids. Monosaccharides and amino acids enter blood capillaries.</li>
+            <li><strong>Terminal Ileum Absorption:</strong> Reabsorbs recycled bile salts and absorbs Vitamin B12 bound to gastric intrinsic factor.</li>
+            <li><strong>Colon Entry:</strong> Indigestible fiber, unabsorbed water, and residual ions pass the ileocecal valve, where the colon compacts waste and absorbs water.</li>
+          </ol>
+        `
+      },
+      {
+        id: 16,
+        duration: "20 minutes",
+        title: "Digestive Disruption Case Conference",
+        objective: "N-03-04, N-07-06, N-10-05, N-10-12, N-11-04, N-12-03, N-12-04, N-13-03, N-13-05, N-16-01, N-16-02 - Predict digestive consequences and possible causes of digestive disruptions",
+        blooms: "Analyze, Evaluate",
+        format: "Small Groups (4-6 students) -> Whole Class Discussion",
+        cardSummary: "Groups analyze cases including partial gastrectomies, common bile duct blocks, malabsorptive celiac damage, and fluid deficits.",
+        studentLead: "Analyze five clinical cases of digestive dysfunction, identify the specific failure points, and predict physiological consequences.",
+        studentDescription: "Groups analyze five digestive disruption cases. For each, they identify the affected structure/process, predict consequences, and infer possible causes. Groups share one case during debrief.",
+        studentFocus: "Look closely at the primary failure point in each case: is it an enzyme delivery problem, an absorptive surface deficit, or a barrier breakdown?",
+        instructorLead: "Instructor diagnostic guide and pathophysiology breakdown for clinical digestive cases.",
+        instructorContent: `
+          <p><strong>Case 1: Partial Gastrectomy (Loss of Parietal & Chief Cells)</strong></p>
+          <ul>
+            <li><strong>Affected Process:</strong> Gastric acid secretion and intrinsic factor production.</li>
+            <li><strong>Pathophysiology:</strong> Loss of parietal cells reduces HCl, impairing pepsin activation and protein digestion. More importantly, loss of *intrinsic factor* prevents Vitamin B12 absorption in the ileum, leading to <em>pernicious anemia</em>.</li>
+            <li><strong>Causes:</strong> Gastric cancer resection, bariatric bypass surgery, or severe chronic ulcer disease.</li>
+          </ul>
+          <p><strong>Case 2: Gallstone Blockage of Common Bile Duct (Choledocholithiasis)</strong></p>
+          <ul>
+            <li><strong>Affected Process:</strong> Bile delivery and fat emulsification.</li>
+            <li><strong>Pathophysiology:</strong> Bile salts cannot reach the duodenum. Lipid emulsification fails, reducing pancreatic lipase efficiency. Lipids pass undigested into the colon, causing fatty stools (<em>steatorrhea</em>) and deficiencies in fat-soluble vitamins (A, D, E, K).</li>
+            <li><strong>Causes:</strong> Cholelithiasis, biliary tract tumor, or pancreatic head tumor.</li>
+          </ul>
+          <p><strong>Case 3: Celiac Disease (Atrophy of Small Intestine Villi)</strong></p>
+          <ul>
+            <li><strong>Affected Process:</strong> Mucosal surface area and nutrient absorption.</li>
+            <li><strong>Pathophysiology:</strong> Immune-mediated destruction of villi flattens the mucosal surface. Absorptive surface area falls dramatically, causing generalized malabsorption, chronic diarrhea, and nutritional deficits.</li>
+            <li><strong>Causes:</strong> Autoimmune response triggered by dietary gluten exposure in genetically susceptible individuals.</li>
+          </ul>
+          <p><strong>Case 4: Severe Diarrhea (Fluid Volume Deficit)</strong></p>
+          <ul>
+            <li><strong>Affected Process:</strong> Water and electrolyte absorption and fluid homeostasis.</li>
+            <li><strong>Pathophysiology:</strong> Rapid chyme transit limits colon reabsorption time. Large amounts of water, sodium, potassium, and bicarbonate are excreted, causing rapid dehydration, hypokalemia, and metabolic acidosis.</li>
+            <li><strong>Causes:</strong> Bacterial/viral infection (cholera, rotavirus) or inflammatory bowel disease flare.</li>
+          </ul>
+          <p><strong>Case 5: Gastroesophageal Reflux Disease (GERD)</strong></p>
+          <ul>
+            <li><strong>Affected Process:</strong> Lower esophageal barrier defense.</li>
+            <li><strong>Pathophysiology:</strong> Lower esophageal sphincter (LES) fails to remain closed. Acidic stomach contents back up into the esophagus, irritating the non-keratinized stratified squamous lining and causing inflammation (esophagitis).</li>
+            <li><strong>Causes:</strong> Hiatal hernia, obesity, pregnancy, or high caffeine/fat intake relaxing the LES.</li>
+          </ul>
+        `
+      }
+    ];
+
+    const activityGrid = document.getElementById("activity-grid");
+    const homeNav = document.getElementById("home-nav");
+    const viewsRoot = document.getElementById("views-root");
+    const passwordModal = document.getElementById("password-modal");
+    const passwordError = document.getElementById("password-error");
+    const passwordInput = document.getElementById("gate-password-input");
+
+    let pendingHash = ""; // Stores target hash during password verification
+
+    function renderCard(activity) {
+      return `
+        <article class="activity-card">
+          <div class="card-top">
+            <span class="pill num">Activity ${activity.id}</span>
+            <span class="pill time">${activity.duration}</span>
+          </div>
+          <h3>${activity.title}</h3>
+          <p class="objective">${activity.objective}</p>
+          <p>${activity.cardSummary}</p>
+          <div class="meta-row">
+            <span class="pill">${activity.format}</span>
+            <span class="pill">${activity.blooms}</span>
+          </div>
+          <button class="cta w-full" onclick="navigateToHash('#activity-${activity.id}-student')">Open Student Activity</button>
+        </article>
+      `;
+    }
+
+    function renderStudentView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-student">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <button class="back-btn" onclick="navigateToHash('#home')">← Back to Student Activities</button>
+              <button class="cta" onclick="handleInstructorAccess('#activity-${activity.id}-instructor')">Open Instructor Version →</button>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id}</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.studentLead}</p>
+            </div>
+            <div class="detail-block">
+              <h3>Student Activity Instructions</h3>
+              <p><strong>Learning Objective(s):</strong> ${activity.objective}</p>
+              <p><strong>Bloom's Level(s):</strong> ${activity.blooms}</p>
+              <p><strong>Format:</strong> ${activity.format}</p>
+              <p><strong>Duration:</strong> ${activity.duration}</p>
+              
+              <div class="focus-box">
+                <strong>Methodology Description:</strong>
+                <p style="margin:0; font-size:15px; font-weight:bold;">${activity.studentDescription}</p>
+              </div>
+
+              <div class="focus-box" style="background:var(--sky);">
+                <strong>Student Focus:</strong>
+                <p style="margin:0; font-size:15px; font-weight:bold;">${activity.studentFocus}</p>
+              </div>
+
+              <!-- Persistent Interactive Notebook -->
+              <div class="notebook-container">
+                <label style="display:block; font-size:13px; font-weight:bold; margin-bottom:6px; font-family:monospace; text-transform:uppercase;">
+                  Your Flipped Session Notes & Hypothesis (Saves Automatically):
+                </label>
+                <textarea id="notebook-${activity.id}" placeholder="Use this workspace to record your group findings, construct flow charts, and formulate physiological arguments..." oninput="saveNoteState(${activity.id})"></textarea>
+              </div>
+
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderInstructorView(activity) {
+      return `
+        <section class="view" id="activity-${activity.id}-instructor">
+          <div class="detail-shell">
+            <div class="detail-top">
+              <button class="back-btn" onclick="navigateToHash('#home')">← Back to Student Activities</button>
+              <button class="cta" onclick="navigateToHash('#activity-${activity.id}-student')">Back to Student Activity</button>
+            </div>
+            <div class="detail-header">
+              <span class="badge">Activity ${activity.id} | Instructor Key</span>
+              <h2>${activity.title}</h2>
+              <p class="detail-lead">${activity.instructorLead}</p>
+            </div>
+            <div class="detail-block">
+              <h3>Instructor Key Snapshot</h3>
+              ${activity.instructorContent}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    homeNav.innerHTML = activities.map((activity) => `<button class="nav-chip" onclick="navigateToHash('#activity-${activity.id}-student')">${activity.id}</button>`).join("");
+    activityGrid.innerHTML = activities.map(renderCard).join("");
+    viewsRoot.innerHTML = activities.map((activity) => renderStudentView(activity) + renderInstructorView(activity)).join("");
+
+    const views = Array.from(document.querySelectorAll(".view"));
+
+    function navigateToHash(hash) {
+      window.location.hash = hash;
+    }
+
+    function showViewFromHash() {
+      const hash = window.location.hash || "#home";
+      
+      // Gate instructor pages behind password check
+      if (hash.includes("-instructor")) {
+        const isUnlocked = localStorage.getItem("BIOL2402_CH17_Unlocked") === "true";
+        if (!isUnlocked) {
+          pendingHash = hash;
+          openPasswordModal();
+          window.location.hash = hash.replace("-instructor", "-student");
+          return;
+        }
+      }
+
+      const target = document.querySelector(hash);
+      views.forEach((view) => view.classList.remove("active"));
+      if (target && target.classList.contains("view")) {
+        target.classList.add("active");
+      } else {
+        document.getElementById("home").classList.add("active");
+      }
+      
+      // Load saved notes if entering student detail view
+      if (hash.includes("-student")) {
+        const id = hash.split("-")[1];
+        const savedNote = localStorage.getItem(`BIOL2402_CH17_note_${id}`);
+        const textarea = document.getElementById(`notebook-${id}`);
+        if (textarea && savedNote) {
+          textarea.value = savedNote;
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    function handleInstructorAccess(targetInstructorHash) {
+      const isUnlocked = localStorage.getItem("BIOL2402_CH17_Unlocked") === "true";
+      if (isUnlocked) {
+        navigateToHash(targetInstructorHash);
+      } else {
+        pendingHash = targetInstructorHash;
+        openPasswordModal();
+      }
+    }
+
+    function openPasswordModal() {
+      passwordModal.classList.add("active");
+      passwordInput.value = "";
+      passwordError.style.display = "none";
+      setTimeout(() => passwordInput.focus(), 100);
+    }
+
+    function closePasswordModal() {
+      passwordModal.classList.remove("active");
+      pendingHash = "";
+    }
+
+    function handlePasswordKeydown(event) {
+      if (event.key === "Enter") {
+        verifyInstructorCode();
+      }
+    }
+
+    function verifyInstructorCode() {
+      const inputVal = passwordInput.value.trim().toLowerCase();
+      // Master keyword is "hypothalamus"
+      if (inputVal === "hypothalamus") {
+        localStorage.setItem("BIOL2402_CH17_Unlocked", "true");
+        passwordModal.classList.remove("active");
+        if (pendingHash) {
+          navigateToHash(pendingHash);
+        }
+      } else {
+        passwordError.style.display = "block";
+        passwordInput.value = "";
+        passwordInput.focus();
+      }
+    }
+
+    function saveNoteState(activityId) {
+      const textarea = document.getElementById(`notebook-${activityId}`);
+      if (textarea) {
+        localStorage.setItem(`BIOL2402_CH17_note_${activityId}`, textarea.value);
+      }
+    }
+
+    window.addEventListener("hashchange", showViewFromHash);
+    window.addEventListener("DOMContentLoaded", showViewFromHash);
+  </script>
+</body>
+</html>
